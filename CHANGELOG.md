@@ -10,6 +10,9 @@ Die Nummer steht nur in `package.json` (`version`) und wird bei jeder ausgeliefe
 sie erscheint unten im Setup zusammen mit der Build-Kennung (wechselt bei jeder Codeänderung).
 
 
+## 2.187.3
+- Richtige Antworten (auch bei „Wie heißt das auf Englisch?“) sind in dunklen Designs und Saison-Looks jetzt hellgrün mit dunkler Schrift statt dunkelgrün (Kontrast ≥ 7); Lückentext-Treffer nutzt das kräftige Grün.
+
 ## 2.187.2
 - **Knöpfe reagieren wieder**: In den Saison-Looks lagen die Dekorationen (Geschenke, Bäume, Lebkuchenmänner, fliegende Figuren) über dem Inhalt und fingen Antippen ab; der Knopf „Alle Spielmodi und Einheiten“ am Ende der Startseite war davon verdeckt. Jetzt hat die Startseite im Saison-Look unten Platz über der Dekoration, fliegende Figuren sind nicht mehr antippbar, und Konfetti/Schnee liegen hinter den Karten statt über dem Text.
 - **Leichter für das Handy**: Konfetti/Schnee mit geringerer Auflösung; während einer Übung laufen keine Dekorations-Animationen der Kopfzeile mehr; die Kopfzeile wird beim Antworten nicht mehr neu vermessen; Speichern etwas seltener gebündelt (900 ms), beim Schließen weiter sofort.
