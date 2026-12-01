@@ -10,6 +10,10 @@ Die Nummer steht nur in `package.json` (`version`) und wird bei jeder ausgeliefe
 sie erscheint unten im Setup zusammen mit der Build-Kennung (wechselt bei jeder Codeänderung).
 
 
+## 2.187.0
+- **Kopfzeile neu sortiert**: Münzen · Booster · Serie mit Schutz · Leben, jeweils als antippbare Pille. Tipp auf 🪙 = Münzen heute, auf ⚡ = Booster, auf 🔥 = Streakretter, auf ❤️ = Herzen.
+- **Ein Herz mit Zahl** statt fünf Herzen („❤️ 3“). Bei 1–2 Herzen pulsiert es rot, bei 0 ist es rot gefüllt. Neues Herzen-Fenster mit Erklärung und Zeit bis zum nächsten Herz. Ohne Herzen steht „❤️ ∞“.
+
 ## 2.186.0
 - „Herbst“ ist unter Lernen nicht mehr wählbar (weder als Schuljahr/Stufe noch in der Einheitenliste oder im Fortschritt). Die Herbstwörter bleiben für den Herbst-Look (Igel, Ernte); eine frühere Auswahl wird still entfernt.
 

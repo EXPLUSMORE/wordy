@@ -1039,6 +1039,14 @@ div.msr{cursor:default}.msr.done{opacity:.7}.msr .mst{flex:0 0 20px;height:20px;
 #hBoost{cursor:pointer}#hBoost.ready{animation:fzp 2.4s ease-in-out infinite}
 .boostbn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:2px solid var(--gold,#c98a00);border-radius:16px;background:color-mix(in srgb,var(--gold,#c98a00) 14%,var(--card));color:var(--ink);padding:9px 12px;font:inherit;cursor:pointer}
 .boostbn span{font-size:26px}.boostbn b{display:block;font-size:15px}.boostbn small{display:block;font-size:12px;color:var(--ink-2)}
+/* KOPFZEILE (v2.187): Münzen · Booster · Serie mit Schutz · Leben als Pillen */
+header#top .hpill{padding:3px 9px;border-radius:999px;background:rgba(128,128,128,.13);border:1px solid rgba(128,128,128,.3);font-weight:800;font-size:12.5px;cursor:pointer;gap:3px;-webkit-tap-highlight-color:transparent}
+header#top .hpill:active{transform:scale(.96)}header#top .hpill.gold{color:var(--gold,#c98a00)}header#top .hpill.heart{color:var(--bad,#c0392b)}
+header#top .hpill.heart.low{animation:hpLow 1.3s ease-in-out infinite;border-color:var(--bad,#c0392b)}header#top .hpill.heart.zero{background:var(--bad,#c0392b);color:#fff}
+@keyframes hpLow{50%{transform:scale(1.08)}}@media (prefers-reduced-motion:reduce){header#top .hpill.heart.low{animation:none}}
+@media (max-width:400px){header#top .hpill{padding:3px 7px;font-size:12px}}
+@media (max-width:340px){header#top .hpill{padding:2px 5px;font-size:11px;gap:2px}header#top .hfz{margin-left:2px}header#top{gap:3px}}
+header#top.dn .hpill{padding:2px 6px;font-size:11.5px}
 /* ===== LADEN NEU (Anprobe-Bühne) ===== */
 .lad .lstage{position:sticky;top:0;z-index:8;height:178px;border-radius:22px;background:linear-gradient(#cfe9f3,#eaf5fa);border:2px solid var(--line);overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.14)}
 :root[data-theme="dark"] .lad .lstage{background:linear-gradient(#233a5e,#1a2742)}
@@ -1883,7 +1891,7 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
 </style>
 
 
-<script>window.WORDY_VERSION="2.186.0";window.WORDY_BUILD="e5504ee71f";</script>
+<script>window.WORDY_VERSION="2.187.0";window.WORDY_BUILD="f4dd24f687";</script>
 </head>
 <body>
 <div id="app">
@@ -1896,10 +1904,10 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
     </div>
     <div class="hstk" id="hStk" hidden title="Deine Sticker"></div>
     <div class="spacer"></div>
-    <div class="stat" id="hBoost" title="XP-Booster: doppelte XP" hidden style="color:var(--gold,#c98a00);font-weight:800">⚡</div>
-    <div class="stat" title="Münzen">🪙 <b id="hCoins" class="tnum">0</b></div>
-    <div class="stat" title="Streak">🔥 <b id="hStreak" class="tnum">0</b></div>
-    <div class="stat hearts" id="hHearts" title="Herzen">♥♥♥♥♥</div>
+    <div class="stat hpill" id="hCoinsBtn" role="button" title="Münzen">🪙 <b id="hCoins" class="tnum">0</b></div>
+    <div class="stat hpill gold" id="hBoost" role="button" title="XP-Booster: doppelte XP" hidden>⚡</div>
+    <div class="stat hpill" id="hStreakBtn" role="button" title="Streak und Streakretter">🔥 <b id="hStreak" class="tnum">0</b><span id="hFz" class="hfz"></span></div>
+    <div class="stat hpill heart" id="hHearts" role="button" title="Herzen">❤️ <b class="tnum">5</b></div>
   </header>
   <main id="view"></main>
   <nav id="tabs">
@@ -12637,8 +12645,8 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     $("#hStreak").textContent = st.streak.count;
     var fz = $("#hFz"); if (fz) { var si = S.streakInfo(); fz.textContent = "🛡️" + si.freezes; fz.className = "hfz" + (si.freezes ? "" : " none"); }
     var hEl = $("#hHearts");
-    if (!st.settings.hearts) { hEl.textContent = "∞"; hEl.title = "Ohne Herzen"; }
-    else { S.regenHearts(); hEl.setAttribute("data-n", st.hearts); hEl.innerHTML = "<span style='color:var(--bad)'>" + "♥".repeat(st.hearts) + "</span><span style='color:var(--line)'>" + "♥".repeat(5 - st.hearts) + "</span>"; }
+    if (!st.settings.hearts) { hEl.innerHTML = "❤️ <b>∞</b>"; hEl.title = "Ohne Herzen"; hEl.className = "stat hpill heart"; }
+    else { S.regenHearts(); hEl.setAttribute("data-n", st.hearts); hEl.innerHTML = "❤️ <b class='tnum'>" + st.hearts + "</b>"; hEl.className = "stat hpill heart" + (st.hearts <= 0 ? " zero" : st.hearts <= 2 ? " low" : ""); hEl.title = st.hearts + " von 5 Herzen"; }
     global.VTC.applyLook(st.profile, st.settings.themeMode, st.settings.design, seasonNow());
     ambientSync(); spiderSync();
     var hb = $("#hBoost");
@@ -13993,6 +14001,16 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
       if (k === "go") { var r = S.boostStart(); ov.remove(); toast(r.error || "⚡ Booster läuft: 15 Minuten doppelte XP beim Üben."); renderHeader(); render(); }
     });
   }
+  /* Herzen-Fenster (v2.187): Tipp auf ❤️ in der Kopfzeile */
+  function heartSheet() {
+    if (document.querySelector(".srmd")) return; var st = S.state, on = st.settings.hearts, n = st.hearts, ms = S.heartsIn(), mm = Math.floor(ms / 60000), ss = ("0" + Math.floor(ms / 1000 % 60)).slice(-2), row = "";
+    for (var k = 0; k < 5; k++) row += '<span class="fzs' + (on && k < n ? " on" : "") + '">❤️</span>';
+    var ov = document.createElement("div"); ov.className = "srmd"; ov.id = "heartSheet";
+    ov.innerHTML = '<div class="dsh" style="text-align:center"><div class="dshg"></div><div class="eyebrow">Herzen</div><h3>' + (on ? "❤️ " + n + " von 5" : "Herzen sind aus") + '</h3>' + (on ? '<div class="fzrow">' + row + '</div>' : '') +
+      '<p class="small muted" style="margin:6px 0 10px;text-align:left">' + (on ? 'Jeder Fehler beim Üben kostet ein Herz. Sind alle weg, pausiert das Üben, bis wieder ein Herz da ist. Alle 8 Minuten kommt eins zurück.' + (n < 5 ? ' <b>Das nächste Herz in ' + mm + ':' + ss + '.</b>' : ' Du bist voll aufgeladen.') : 'Deine Eltern oder du habt die Herzen ausgeschaltet – Üben geht ohne Unterbrechung. Einschalten kannst du unter Profil › Optionen › Lernen.') + '</p>' +
+      '<button class="btn soft" data-hs="x">Alles klar</button></div>';
+    document.body.appendChild(ov); ov.addEventListener("click", function (e) { if (e.target === ov || (e.target.closest && e.target.closest("[data-hs]"))) ov.remove(); });
+  }
   /* Streakretter-Fenster (v2.184): Tipp auf die Serie in der Kopfzeile */
   function streakSheet() {
     if (document.querySelector(".srmd")) return; var i = S.streakInfo(), sh = "";
@@ -14160,8 +14178,9 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
   }
   if (global.VTS2) hbHooks();
   (function () { var hb0 = $("#hBoost"); if (hb0) { hb0.setAttribute("role", "button"); hb0.addEventListener("click", function () { if (sessionEl.hidden) boostSheet(); }); } })();
-  (function () { var hs = $("#hStreak"); if (hs && hs.parentNode) { var st0 = hs.parentNode; st0.id = "hStreakBtn"; st0.setAttribute("role", "button"); st0.title = "Streak und Streakretter"; var fz0 = document.createElement("span"); fz0.id = "hFz"; fz0.className = "hfz"; st0.appendChild(fz0); st0.addEventListener("click", function () { if (sessionEl.hidden) streakSheet(); }); } })();
-  (function () { var hc = $("#hCoins"); if (hc && hc.parentNode) { hc.parentNode.id = "hCoinsBtn"; hc.parentNode.setAttribute("role", "button"); hc.parentNode.addEventListener("click", function () { if (sessionEl.hidden) coinSheet(); }); } })();
+  (function () { var st0 = $("#hStreakBtn"); if (st0) st0.addEventListener("click", function () { if (sessionEl.hidden) streakSheet(); }); })();
+  (function () { var hh = $("#hHearts"); if (hh) hh.addEventListener("click", function () { if (sessionEl.hidden) heartSheet(); }); })();
+  (function () { var hc = $("#hCoinsBtn"); if (hc) hc.addEventListener("click", function () { if (sessionEl.hidden) coinSheet(); }); })();
   if (global.VTS2) global.VTS2.hooks.arcBeam = function (n) { renderHeader(); toast("🛸 Das UFO beamt dir " + n + " 🪙!"); };
 
   function seasonCard() {

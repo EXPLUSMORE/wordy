@@ -453,8 +453,8 @@
     $("#hStreak").textContent = st.streak.count;
     var fz = $("#hFz"); if (fz) { var si = S.streakInfo(); fz.textContent = "🛡️" + si.freezes; fz.className = "hfz" + (si.freezes ? "" : " none"); }
     var hEl = $("#hHearts");
-    if (!st.settings.hearts) { hEl.textContent = "∞"; hEl.title = "Ohne Herzen"; }
-    else { S.regenHearts(); hEl.setAttribute("data-n", st.hearts); hEl.innerHTML = "<span style='color:var(--bad)'>" + "♥".repeat(st.hearts) + "</span><span style='color:var(--line)'>" + "♥".repeat(5 - st.hearts) + "</span>"; }
+    if (!st.settings.hearts) { hEl.innerHTML = "❤️ <b>∞</b>"; hEl.title = "Ohne Herzen"; hEl.className = "stat hpill heart"; }
+    else { S.regenHearts(); hEl.setAttribute("data-n", st.hearts); hEl.innerHTML = "❤️ <b class='tnum'>" + st.hearts + "</b>"; hEl.className = "stat hpill heart" + (st.hearts <= 0 ? " zero" : st.hearts <= 2 ? " low" : ""); hEl.title = st.hearts + " von 5 Herzen"; }
     global.VTC.applyLook(st.profile, st.settings.themeMode, st.settings.design, seasonNow());
     ambientSync(); spiderSync();
     var hb = $("#hBoost");
@@ -1809,6 +1809,16 @@
       if (k === "go") { var r = S.boostStart(); ov.remove(); toast(r.error || "⚡ Booster läuft: 15 Minuten doppelte XP beim Üben."); renderHeader(); render(); }
     });
   }
+  /* Herzen-Fenster (v2.187): Tipp auf ❤️ in der Kopfzeile */
+  function heartSheet() {
+    if (document.querySelector(".srmd")) return; var st = S.state, on = st.settings.hearts, n = st.hearts, ms = S.heartsIn(), mm = Math.floor(ms / 60000), ss = ("0" + Math.floor(ms / 1000 % 60)).slice(-2), row = "";
+    for (var k = 0; k < 5; k++) row += '<span class="fzs' + (on && k < n ? " on" : "") + '">❤️</span>';
+    var ov = document.createElement("div"); ov.className = "srmd"; ov.id = "heartSheet";
+    ov.innerHTML = '<div class="dsh" style="text-align:center"><div class="dshg"></div><div class="eyebrow">Herzen</div><h3>' + (on ? "❤️ " + n + " von 5" : "Herzen sind aus") + '</h3>' + (on ? '<div class="fzrow">' + row + '</div>' : '') +
+      '<p class="small muted" style="margin:6px 0 10px;text-align:left">' + (on ? 'Jeder Fehler beim Üben kostet ein Herz. Sind alle weg, pausiert das Üben, bis wieder ein Herz da ist. Alle 8 Minuten kommt eins zurück.' + (n < 5 ? ' <b>Das nächste Herz in ' + mm + ':' + ss + '.</b>' : ' Du bist voll aufgeladen.') : 'Deine Eltern oder du habt die Herzen ausgeschaltet – Üben geht ohne Unterbrechung. Einschalten kannst du unter Profil › Optionen › Lernen.') + '</p>' +
+      '<button class="btn soft" data-hs="x">Alles klar</button></div>';
+    document.body.appendChild(ov); ov.addEventListener("click", function (e) { if (e.target === ov || (e.target.closest && e.target.closest("[data-hs]"))) ov.remove(); });
+  }
   /* Streakretter-Fenster (v2.184): Tipp auf die Serie in der Kopfzeile */
   function streakSheet() {
     if (document.querySelector(".srmd")) return; var i = S.streakInfo(), sh = "";
@@ -1976,8 +1986,9 @@
   }
   if (global.VTS2) hbHooks();
   (function () { var hb0 = $("#hBoost"); if (hb0) { hb0.setAttribute("role", "button"); hb0.addEventListener("click", function () { if (sessionEl.hidden) boostSheet(); }); } })();
-  (function () { var hs = $("#hStreak"); if (hs && hs.parentNode) { var st0 = hs.parentNode; st0.id = "hStreakBtn"; st0.setAttribute("role", "button"); st0.title = "Streak und Streakretter"; var fz0 = document.createElement("span"); fz0.id = "hFz"; fz0.className = "hfz"; st0.appendChild(fz0); st0.addEventListener("click", function () { if (sessionEl.hidden) streakSheet(); }); } })();
-  (function () { var hc = $("#hCoins"); if (hc && hc.parentNode) { hc.parentNode.id = "hCoinsBtn"; hc.parentNode.setAttribute("role", "button"); hc.parentNode.addEventListener("click", function () { if (sessionEl.hidden) coinSheet(); }); } })();
+  (function () { var st0 = $("#hStreakBtn"); if (st0) st0.addEventListener("click", function () { if (sessionEl.hidden) streakSheet(); }); })();
+  (function () { var hh = $("#hHearts"); if (hh) hh.addEventListener("click", function () { if (sessionEl.hidden) heartSheet(); }); })();
+  (function () { var hc = $("#hCoinsBtn"); if (hc) hc.addEventListener("click", function () { if (sessionEl.hidden) coinSheet(); }); })();
   if (global.VTS2) global.VTS2.hooks.arcBeam = function (n) { renderHeader(); toast("🛸 Das UFO beamt dir " + n + " 🪙!"); };
 
   function seasonCard() {
