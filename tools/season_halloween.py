@@ -24,7 +24,7 @@ def cta():
             "--cta-btn:linear-gradient(#FFA23C,#FF6A00);--cta-btn-ink:#2A0F00;--cta-btn-sh:#A83F00;--cta-box:rgba(255,255,255,.05);--cta-box-bd:rgba(255,138,31,.55);--cta-day:rgba(255,255,255,.06);--cta-day-ink:#C9AFA0;--cta-day-ok:rgba(255,138,31,.22);--cta-day-ok-ink:#FFD59A;--cta-day-now:#FF8A1F;")
 o = []
 a = o.append
-a(f"{S}{{color-scheme:dark;--paper:#0E0716;--card:#1C0F2E;--card-2:#271540;--ink:#FFF3E3;--ink-2:#EBD3B8;--ink-3:#B39AA6;--rule:#5B3066;--line:#3F2350;--accent:#FF8A1F;--accent-ink:#2A0F00;--accent-soft:#4D2411;--gold:#FFC857;--bar:linear-gradient(90deg,#FF5E00,#FFC857);--eyebrow:#FFB066;--btn-sh:#A83F00;--shadow:0 10px 30px rgba(0,0,0,.5);{cta()}}}")
+a(f"{S}{{color-scheme:dark;--good:#63C79A;--good-soft:#1F6B4C;--good-ink:#E6FFF2;--bad-ink:#FF9A93;--bad:#FF9A93;--bad-soft:#4A1C26;--paper:#0E0716;--card:#1C0F2E;--card-2:#271540;--ink:#FFF3E3;--ink-2:#EBD3B8;--ink-3:#B39AA6;--rule:#5B3066;--line:#3F2350;--accent:#FF8A1F;--accent-ink:#2A0F00;--accent-soft:#4D2411;--gold:#FFC857;--bar:linear-gradient(90deg,#FF5E00,#FFC857);--eyebrow:#FFB066;--btn-sh:#A83F00;--shadow:0 10px 30px rgba(0,0,0,.5);{cta()}}}")
 a(f"{S} body{{background:radial-gradient(circle at 86% 3%,rgba(255,236,190,.95) 0 20px,rgba(255,190,90,.38) 21px 56px,rgba(255,138,31,.14) 57px 140px,transparent 141px),radial-gradient(circle at 8% 100%,rgba(255,94,0,.18),transparent 46%),radial-gradient(circle at 70% 55%,rgba(155,93,229,.13),transparent 50%),linear-gradient(#1B0C2C,#0A0510)!important;background-attachment:fixed}}")
 # Kopfzeile: Rand, Spinne am Faden, Fledermaus
 a(f"{S} header#top{{position:relative;background:rgba(24,10,36,.9);border-bottom:2px solid #FF8A1F;box-shadow:0 4px 20px rgba(255,138,31,.3)}}")

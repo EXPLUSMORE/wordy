@@ -10,6 +10,10 @@ Die Nummer steht nur in `package.json` (`version`) und wird bei jeder ausgeliefe
 sie erscheint unten im Setup zusammen mit der Build-Kennung (wechselt bei jeder Codeänderung).
 
 
+## 2.187.1
+- **Grüner (und roter) Kontrast bei den Antworten**: In Halloween, Winter und Aquarium war die richtige Antwort hellgrün mit heller Schrift (Kontrast 1,1) – jetzt dunkelgrün mit heller Schrift (5,9). In den hellen Designs ist der Grün-Ton im Ergebnisfeld („Richtig“) dunkler (Kontrast 6,8 statt 4,4; im Design Sonnenschein 3,7 → 7,6), im Design Sonnenschein mit Dunkelmodus war er unleserlich (1,1) und ist behoben. Das Rot bei „Noch nicht“ ist in den hellen Designs ebenfalls kräftiger.
+- Richtig/falsch-Antworten haben einen 2 px Rand und ein ✓ bzw. ✗ am Rand (nicht nur Farbe), das Ergebnisfeld einen farbigen Balken links.
+
 ## 2.187.0
 - **Kopfzeile neu sortiert**: Münzen · Booster · Serie mit Schutz · Leben, jeweils als antippbare Pille. Tipp auf 🪙 = Münzen heute, auf ⚡ = Booster, auf 🔥 = Streakretter, auf ❤️ = Herzen.
 - **Ein Herz mit Zahl** statt fünf Herzen („❤️ 3“). Bei 1–2 Herzen pulsiert es rot, bei 0 ist es rot gefüllt. Neues Herzen-Fenster mit Erklärung und Zeit bis zum nächsten Herz. Ohne Herzen steht „❤️ ∞“.
