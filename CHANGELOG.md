@@ -10,6 +10,9 @@ Die Nummer steht nur in `package.json` (`version`) und wird bei jeder ausgeliefe
 sie erscheint unten im Setup zusammen mit der Build-Kennung (wechselt bei jeder Codeänderung).
 
 
+## 2.186.0
+- „Herbst“ ist unter Lernen nicht mehr wählbar (weder als Schuljahr/Stufe noch in der Einheitenliste oder im Fortschritt). Die Herbstwörter bleiben für den Herbst-Look (Igel, Ernte); eine frühere Auswahl wird still entfernt.
+
 ## 2.185.0
 - **XP-Booster sichtbar**: In der Kopfzeile steht ⚡ mit der Zahl der Booster im Vorrat (läuft einer, zeigt sie ⚡×2 mit Restzeit). Ein Tipp öffnet ein Fenster: Vorrat, „Jetzt starten“ und eine Liste, wie man Booster bekommt. Auf der Startseite erinnert ein Banner, wenn Booster bereitliegen (Starten ging bisher nur im Lernpfad).
 - **Booster nicht mehr nur Glück**: Boss-Truhen im Lernpfad geben weiter mit 1 von 10 einen Booster, aber spätestens die 5. Truhe ohne Fund bringt sicher einen. Das Fenster zeigt, wie viele Truhen noch fehlen.

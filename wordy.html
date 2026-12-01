@@ -1883,7 +1883,7 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
 </style>
 
 
-<script>window.WORDY_VERSION="2.185.0";window.WORDY_BUILD="c923d6e6bb";</script>
+<script>window.WORDY_VERSION="2.186.0";window.WORDY_BUILD="e5504ee71f";</script>
 </head>
 <body>
 <div id="app">
@@ -7609,6 +7609,7 @@ window.SENTENCES = (window.SENTENCES || []).concat([
   /* ---------- Auswahl & Sessionplanung ---------- */
   function groupsOf() {
     var s = state.settings, biz = s.track === "business", key = biz ? "bizGroups" : "klassen";
+    if (Array.isArray(s[key]) && s[key].indexOf("Herbst") >= 0) s[key] = s[key].filter(function (k) { return k !== "Herbst"; });   // seit 2.186 nicht mehr unter Lernen wählbar (die Wörter bleiben für den Herbst-Look)
     if (!Array.isArray(s[key]) || !s[key].length) s[key] = biz ? ["Basis"] : ["Headlight 2"];   // immer mindestens eine Auswahl
     return s[key];
   }
@@ -8317,7 +8318,7 @@ window.SENTENCES = (window.SENTENCES || []).concat([
       var h = (state.daily && state.daily.date === k) ? state.daily : state.history[k];
       d14.push({ date: k, label: ["So","Mo","Di","Mi","Do","Fr","Sa"][dt.getDay()], items: h ? h.items : 0, sec: h ? h.sec : 0, correct: h ? h.correct : 0 });
     }
-    var perUnit = units.filter(function (u) { return u.track === state.settings.track || u.track === "eigen"; }).map(function (u) {
+    var perUnit = units.filter(function (u) { return u.k !== "Herbst" && (u.track === state.settings.track || u.track === "eigen"); }).map(function (u) {
       var m = 0, s = 0, f = 0;
       u.words.forEach(function (w, i) { var l = levelOf(u.id + "#" + i); if (l === 4) m++; if (l >= 3) f++; if (l > 0) s++; });
       return { id: u.id, title: u.title, icon: u.icon || "📘", k: u.k, track: u.track, total: u.words.length, mastered: m, sure: f, seen: s };
@@ -14198,7 +14199,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
   function unitsHtml() {
     var st = S.state, stt = S.stats();
     var biz = st.settings.track === "business";
-    var groups = biz ? ["Basis", "Aufbau", "Profi", "Smalltalk", "Redewendungen", "Branchen", "Fachgebiete", "Jargon", "Sprüche", "Herbst"] : ["Headlight 2", 6, 7, 8, "Herbst"];
+    var groups = biz ? ["Basis", "Aufbau", "Profi", "Smalltalk", "Redewendungen", "Branchen", "Fachgebiete", "Jargon", "Sprüche"] : ["Headlight 2", 6, 7, 8];
     var sel = S.groupsOf();
     var html = '';
     var guided = S.steered();   // gesteuert: das Kind sieht nur die Einheiten, die für es vorgesehen sind (ohne Hinweis darauf)

@@ -742,6 +742,7 @@
   /* ---------- Auswahl & Sessionplanung ---------- */
   function groupsOf() {
     var s = state.settings, biz = s.track === "business", key = biz ? "bizGroups" : "klassen";
+    if (Array.isArray(s[key]) && s[key].indexOf("Herbst") >= 0) s[key] = s[key].filter(function (k) { return k !== "Herbst"; });   // seit 2.186 nicht mehr unter Lernen wählbar (die Wörter bleiben für den Herbst-Look)
     if (!Array.isArray(s[key]) || !s[key].length) s[key] = biz ? ["Basis"] : ["Headlight 2"];   // immer mindestens eine Auswahl
     return s[key];
   }
@@ -1450,7 +1451,7 @@
       var h = (state.daily && state.daily.date === k) ? state.daily : state.history[k];
       d14.push({ date: k, label: ["So","Mo","Di","Mi","Do","Fr","Sa"][dt.getDay()], items: h ? h.items : 0, sec: h ? h.sec : 0, correct: h ? h.correct : 0 });
     }
-    var perUnit = units.filter(function (u) { return u.track === state.settings.track || u.track === "eigen"; }).map(function (u) {
+    var perUnit = units.filter(function (u) { return u.k !== "Herbst" && (u.track === state.settings.track || u.track === "eigen"); }).map(function (u) {
       var m = 0, s = 0, f = 0;
       u.words.forEach(function (w, i) { var l = levelOf(u.id + "#" + i); if (l === 4) m++; if (l >= 3) f++; if (l > 0) s++; });
       return { id: u.id, title: u.title, icon: u.icon || "📘", k: u.k, track: u.track, total: u.words.length, mastered: m, sure: f, seen: s };
