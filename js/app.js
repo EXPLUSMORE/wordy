@@ -460,7 +460,8 @@
     var hb = $("#hBoost");
     if (hb) {
       var bs = st.path && st.path.boost, on = !!(bs && bs.on && bs.left > 0);
-      hb.hidden = !on; if (on) hb.textContent = "⚡×2 " + Math.floor(bs.left / 60) + ":" + ("0" + (bs.left % 60)).slice(-2);
+      var stock = (bs && bs.stock) || 0; hb.hidden = !on && stock < 1; hb.classList.toggle("ready", !on && stock > 0);
+      if (on) hb.textContent = "⚡×2 " + Math.floor(bs.left / 60) + ":" + ("0" + (bs.left % 60)).slice(-2); else if (stock > 0) hb.textContent = "⚡" + stock;
     }
     fitStickers();
   }
@@ -1215,7 +1216,7 @@
       '</div>' +
       '</section>';
 
-    html += adventTile() + herbstCard() + arcadeCard() + resumeCard() + planCard() + dayCard(pct);
+    var bi = S.boostInfo(); html += (bi.stock > 0 && !bi.on ? '<button class="boostbn" data-act="boostsheet"><span>⚡</span><div><b>' + bi.stock + ' XP-' + plural(bi.stock, "Booster", "Booster") + ' bereit</b><small>Tippen zum Starten: 15 Minuten doppelte XP</small></div></button>' : "") + adventTile() + herbstCard() + arcadeCard() + resumeCard() + planCard() + dayCard(pct);
 
     var wish = S.wish(), wpc = wish ? Math.min(100, Math.round(st.coins * 100 / Math.max(1, wish.cost))) : 0;
     html += '<section class="card"><div class="row" style="align-items:center;gap:8px"><div class="eyebrow" style="flex:1 1 auto">Tagesmissionen</div>' +
@@ -1789,6 +1790,25 @@
     var t = ai.phase === "pre" ? ["Wichtel-Kalender", "Noch " + ai.left + (ai.left === 1 ? " Tag" : " Tage") + " bis zum 1. Dezember"] : ["Türchen " + ai.day + " wartet!", "Gewinne das Spiel des Tages ✨"];
     return '<div class="newscloud"><i class="ncs s1">✨</i><i class="ncs s2">⭐</i><i class="ncs s3">✨</i><span class="ncnew">' + (ai.phase === "pre" ? "BALD" : "🎄") + '</span><button class="ncbody" data-act="advgo"><span class="nci">🎄</span><span class="nct"><b>' + esc(t[0]) + '</b><small>' + esc(t[1]) + '</small></span></button></div>';
   }
+  /* XP-Booster-Fenster (v2.185): Tipp auf ⚡ in der Kopfzeile oder auf das Banner der Startseite */
+  function boostSheet() {
+    if (document.querySelector(".srmd")) return; var i = S.boostInfo(), mm = Math.floor(i.left / 60), ss = ("0" + (i.left % 60)).slice(-2);
+    var ov = document.createElement("div"); ov.className = "srmd"; ov.id = "boostSheet";
+    ov.innerHTML = '<div class="dsh" style="text-align:center"><div class="dshg"></div><div class="eyebrow">XP-Booster</div><h3>⚡ ' + (i.on ? "Booster läuft: " + mm + ":" + ss : i.stock + " " + plural(i.stock, "Booster", "Booster") + " im Vorrat") + '</h3>' +
+      '<p class="small" style="margin:4px 0 10px">Ein Booster macht <b>15 Minuten Üben</b> lang aus jeder XP <b>doppelte XP</b>. Die Zeit läuft nur, während du wirklich übst. Beim Boss gibt er außerdem doppelte Münzen aus der Truhe.</p>' +
+      (i.on ? '<p class="small muted" style="margin:0 0 10px">Bisher hat dir der Booster ' + i.extra + ' Extra-XP gebracht.</p>' : i.stock > 0 ? '<button class="btn" data-bs="go" style="margin-bottom:10px">⚡ Jetzt starten</button>' : '') +
+      '<div class="small" style="text-align:left;margin:0 0 10px"><b>So bekommst du Booster:</b><ul style="margin:6px 0 0;padding-left:18px;line-height:1.5">' +
+      '<li>🗺️ <b>Boss-Truhe im Lernpfad:</b> mit etwas Glück (1 von 10) – spätestens die ' + 5 + '. Truhe ohne Booster bringt sicher einen. Noch <b>' + i.bossIn + '</b> ' + plural(i.bossIn, "Truhe", "Truhen") + ' bis zum sicheren Fund.</li>' +
+      '<li>🎁 <b>Monatspass:</b> in einzelnen Wochen und im Finale liegt ein Booster in der Beute.</li>' +
+      '<li>🎄 <b>Wichtel-Kalender</b> im Advent: Türchen 7 und 16.</li></ul></div>' +
+      '<button class="btn soft" data-bs="x">Schließen</button></div>';
+    document.body.appendChild(ov);
+    ov.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("[data-bs]"), k = b && b.getAttribute("data-bs");
+      if (e.target === ov || k === "x") return ov.remove();
+      if (k === "go") { var r = S.boostStart(); ov.remove(); toast(r.error || "⚡ Booster läuft: 15 Minuten doppelte XP beim Üben."); renderHeader(); render(); }
+    });
+  }
   /* Streakretter-Fenster (v2.184): Tipp auf die Serie in der Kopfzeile */
   function streakSheet() {
     if (document.querySelector(".srmd")) return; var i = S.streakInfo(), sh = "";
@@ -1955,6 +1975,7 @@
     hbSheet('<div style="font-size:42px;line-height:1.1">🍄</div><div class="eyebrow">Pilzbuch</div><h3>' + Object.keys(h.book).length + ' von ' + h.shrooms.length + ' Sorten gefunden</h3><div class="row wrap" style="gap:10px;justify-content:center;margin-top:8px">' + cells + '</div><p class="small muted" style="margin:10px 0 0">Tippe auf der Startseite die Pilze im Hintergrund an. Höchstens 5 am Tag, keine XP, nur zum Sammeln.</p>');
   }
   if (global.VTS2) hbHooks();
+  (function () { var hb0 = $("#hBoost"); if (hb0) { hb0.setAttribute("role", "button"); hb0.addEventListener("click", function () { if (sessionEl.hidden) boostSheet(); }); } })();
   (function () { var hs = $("#hStreak"); if (hs && hs.parentNode) { var st0 = hs.parentNode; st0.id = "hStreakBtn"; st0.setAttribute("role", "button"); st0.title = "Streak und Streakretter"; var fz0 = document.createElement("span"); fz0.id = "hFz"; fz0.className = "hfz"; st0.appendChild(fz0); st0.addEventListener("click", function () { if (sessionEl.hidden) streakSheet(); }); } })();
   (function () { var hc = $("#hCoins"); if (hc && hc.parentNode) { hc.parentNode.id = "hCoinsBtn"; hc.parentNode.setAttribute("role", "button"); hc.parentNode.addEventListener("click", function () { if (sessionEl.hidden) coinSheet(); }); } })();
   if (global.VTS2) global.VTS2.hooks.arcBeam = function (n) { renderHeader(); toast("🛸 Das UFO beamt dir " + n + " 🪙!"); };
@@ -4146,6 +4167,7 @@
     else if (a === "pathfocus") { pathScroll = null; render(); }
     else if (a === "pathlocked") { act.classList.remove("shake"); void act.offsetWidth; act.classList.add("shake"); toast(act.classList.contains("pchest") ? (act.classList.contains("got") ? "Schon geplündert! Die nächste Truhe wartet nach dem nächsten Boss." : "Erst alle Stationen dieses Abschnitts schaffen, dann geht die Truhe auf.") : "Erst die Station davor schaffen."); if (act.classList.contains("got") && !global.matchMedia("(prefers-reduced-motion: reduce)").matches) dustPuff(act); }
     else if (a === "openchest") openChest();
+    else if (a === "boostsheet") boostSheet();
     else if (a === "boostgo") { var bg = S.boostStart(); toast(bg.error || "Booster läuft: 15 Minuten doppelte XP beim Üben."); renderHeader(); render(); }
     else if (a === "wfilter") { wFilter = act.getAttribute("data-f"); wMax = 40; render(); }
     else if (a === "wmore") { wMax += 40; $("#wList").innerHTML = wordListHtml(); }

@@ -10,6 +10,10 @@ Die Nummer steht nur in `package.json` (`version`) und wird bei jeder ausgeliefe
 sie erscheint unten im Setup zusammen mit der Build-Kennung (wechselt bei jeder Codeänderung).
 
 
+## 2.185.0
+- **XP-Booster sichtbar**: In der Kopfzeile steht ⚡ mit der Zahl der Booster im Vorrat (läuft einer, zeigt sie ⚡×2 mit Restzeit). Ein Tipp öffnet ein Fenster: Vorrat, „Jetzt starten“ und eine Liste, wie man Booster bekommt. Auf der Startseite erinnert ein Banner, wenn Booster bereitliegen (Starten ging bisher nur im Lernpfad).
+- **Booster nicht mehr nur Glück**: Boss-Truhen im Lernpfad geben weiter mit 1 von 10 einen Booster, aber spätestens die 5. Truhe ohne Fund bringt sicher einen. Das Fenster zeigt, wie viele Truhen noch fehlen.
+
 ## 2.184.0
 - **Streakretter sichtbar**: In der Kopfzeile steht neben der Serie 🔥 jetzt 🛡️ mit der Zahl der Retter. Ein Tipp darauf erklärt alles (wie viele, wie man neue bekommt, was bei einem verpassten Tag passiert).
 - Meldung, wenn ein Retter die Serie gerettet hat („🛡️ Streakretter eingesetzt – deine Serie lebt!“), und „+1 Streakretter“ auf der Ergebnisseite bei Serie 5, 10, 15 …

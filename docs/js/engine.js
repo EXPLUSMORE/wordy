@@ -1741,7 +1741,7 @@
     if (adv) {
       if (st.last && !p.chests[st.section]) {
         p.chests[st.section] = 1;
-        chest = { section: st.section, title: st.sectionTitle, coins: Math.min(50, boost(25 + Math.floor(Math.random() * 26))), boost: Math.random() < 0.1, x2: boostActive() };   // 25 bis 50 Münzen je Boss (Münzfaktor, höchstens 50); läuft beim Boss ein XP-Booster, verdoppelt er die Truhe
+        chest = { section: st.section, title: st.sectionTitle, coins: Math.min(50, boost(25 + Math.floor(Math.random() * 26))), boost: bossBoostRoll(p), x2: boostActive() };   // 25 bis 50 Münzen je Boss (Münzfaktor, höchstens 50); läuft beim Boss ein XP-Booster, verdoppelt er die Truhe
         p.pending.push(chest);
       }
     }
@@ -1867,6 +1867,12 @@
     }
     save(true); return c;
   }
+  /* Booster-Fund bei Boss-Truhen: 10 % Zufall, spätestens die 5. Truhe ohne Booster bringt sicher einen (v2.185) */
+  var BOSS_BOOST_PITY = 5;
+  function bossBoostRoll(p) {
+    var n = p.bossNoBoost || 0, hit = n + 1 >= BOSS_BOOST_PITY || Math.random() < 0.1;
+    p.bossNoBoost = hit ? 0 : n + 1; return hit;
+  }
   function boostStart() {
     var b = pathState().boost;
     if (b.on) return { error: "Ein Booster läuft schon." };
@@ -1877,7 +1883,7 @@
   /* Stand für das Dashboard: Vorrat, läuft gerade, wie oft benutzt, Mehr-XP durch Booster insgesamt */
   function boostInfo() {
     var b = (state.path && state.path.boost) || {};
-    return { stock: b.stock || 0, on: !!(b.on && b.left > 0), left: b.on ? Math.max(0, b.left || 0) : 0, used: b.used || 0, last: b.lastAt || 0, extra: Math.round(state.xpBoostExtra || 0) };
+    var p = state.path || {}; return { stock: b.stock || 0, on: !!(b.on && b.left > 0), left: b.on ? Math.max(0, b.left || 0) : 0, used: b.used || 0, last: b.lastAt || 0, extra: Math.round(state.xpBoostExtra || 0), bossIn: Math.max(1, BOSS_BOOST_PITY - (p.bossNoBoost || 0)) };
   }
 
   /* Wunsch: ein Shop-Eintrag, auf den gespart wird; die Startseite zeigt den Fortschritt dorthin */
