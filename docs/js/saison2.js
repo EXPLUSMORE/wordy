@@ -525,7 +525,7 @@
   function weather(id, on) {
     if (!on || !THEMES[id]) { if (WX) { WX.stop(); WX = null; } return; } if (WX && WX.id === id) return; if (WX) { WX.stop(); WX = null; }
     if (global.matchMedia && global.matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-    var W = global.innerWidth, H = global.innerHeight, dpr = Math.min(2, global.devicePixelRatio || 1), cv = el("canvas"); cv.id = "sxWeather"; cv.width = W * dpr; cv.height = H * dpr; cv.style.cssText = "position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:7"; document.body.appendChild(cv);
+    var W = global.innerWidth, H = global.innerHeight, dpr = Math.min(1.5, global.devicePixelRatio || 1), cv = el("canvas"); cv.id = "sxWeather"; cv.width = W * dpr; cv.height = H * dpr; cv.style.cssText = "position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0"; document.body.appendChild(cv);
     var c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0); var N = id === "winter" ? 110 : id === "xmas" ? 46 : id === "aqua" ? 44 : id === "herbst" ? 30 : 28, P = [], drops = [], stop = false, t0 = 0, raf = 0;
     for (var i = 0; i < N; i++) P.push({ x: Math.random() * W, y: Math.random() * H, z: Math.random(), ph: Math.random() * 6.28, c: Math.random(), r: Math.random() * 6.28 });
     var HCOL = ["#C1531F", "#E0A12E", "#8A3A14", "#B8442C", "#D9822B", "#7A8A2E"], showerAt = 40 + Math.random() * 30, flash = 0;
@@ -561,6 +561,6 @@
 
   global.VTS2 = {
     themes: function () { return THEMES; }, theme: function (id) { return THEMES[id] || null; }, mount: mount, tap: tap, whack: whack, home: home, weather: weather,
-    hooks: {}, pileUpdate: pileUpdate, storm: function (v) { STORM = Math.max(0, Math.min(1, v || 0)); if (WX && WX.cv) { WX.cv.style.zIndex = STORM > 0 ? 41 : 7; WX.cv.style.opacity = STORM > 0 ? 0.8 : 1; } }, shroomArt: shroomSvg, pileArt: pileSvg, leafArt: leafSvg, hogArt: hedgehogSvg, crowArt: crow, scareArt: scarecrowSvg, ambientStart: ambientStart, ambientStop: ambientStop, ambientOn: function () { return !!AMB; }, busy: function () { return running || whacking; }, whacking: function () { return whacking; }
+    hooks: {}, pileUpdate: pileUpdate, storm: function (v) { STORM = Math.max(0, Math.min(1, v || 0)); if (WX && WX.cv) { WX.cv.style.zIndex = STORM > 0 ? 41 : 0; WX.cv.style.opacity = STORM > 0 ? 0.8 : 1; } }, shroomArt: shroomSvg, pileArt: pileSvg, leafArt: leafSvg, hogArt: hedgehogSvg, crowArt: crow, scareArt: scarecrowSvg, ambientStart: ambientStart, ambientStop: ambientStop, ambientOn: function () { return !!AMB; }, busy: function () { return running || whacking; }, whacking: function () { return whacking; }
   };
 })(window);

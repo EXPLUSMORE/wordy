@@ -10,6 +10,11 @@ Die Nummer steht nur in `package.json` (`version`) und wird bei jeder ausgeliefe
 sie erscheint unten im Setup zusammen mit der Build-Kennung (wechselt bei jeder Codeänderung).
 
 
+## 2.187.2
+- **Knöpfe reagieren wieder**: In den Saison-Looks lagen die Dekorationen (Geschenke, Bäume, Lebkuchenmänner, fliegende Figuren) über dem Inhalt und fingen Antippen ab; der Knopf „Alle Spielmodi und Einheiten“ am Ende der Startseite war davon verdeckt. Jetzt hat die Startseite im Saison-Look unten Platz über der Dekoration, fliegende Figuren sind nicht mehr antippbar, und Konfetti/Schnee liegen hinter den Karten statt über dem Text.
+- **Leichter für das Handy**: Konfetti/Schnee mit geringerer Auflösung; während einer Übung laufen keine Dekorations-Animationen der Kopfzeile mehr; die Kopfzeile wird beim Antworten nicht mehr neu vermessen; Speichern etwas seltener gebündelt (900 ms), beim Schließen weiter sofort.
+- **Kontrast im Saison-Look** (Weihnachten, Frühling, Winter, Aquarium, Herbst, Halloween, Arcade): schwache Texte nachgezogen – Booster- und Herz-Pille in der Kopfzeile, Beschreibungen unter den Spielkacheln, „Weich“-Knöpfe, Abschnittskopf im Lernpfad, Pass-Beträge, „Neu“-Marke.
+
 ## 2.187.1
 - **Grüner (und roter) Kontrast bei den Antworten**: In Halloween, Winter und Aquarium war die richtige Antwort hellgrün mit heller Schrift (Kontrast 1,1) – jetzt dunkelgrün mit heller Schrift (5,9). In den hellen Designs ist der Grün-Ton im Ergebnisfeld („Richtig“) dunkler (Kontrast 6,8 statt 4,4; im Design Sonnenschein 3,7 → 7,6), im Design Sonnenschein mit Dunkelmodus war er unleserlich (1,1) und ist behoben. Das Rot bei „Noch nicht“ ist in den hellen Designs ebenfalls kräftiger.
 - Richtig/falsch-Antworten haben einen 2 px Rand und ein ✓ bzw. ✗ am Rand (nicht nur Farbe), das Ergebnisfeld einen farbigen Balken links.

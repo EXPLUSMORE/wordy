@@ -475,7 +475,7 @@
   function isFresh() { return !Object.keys(state.w).length && !(state.totals && state.totals.items); }
   function save(now) {
     if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
-    if (!now) { saveTimer = setTimeout(function () { save(true); }, 400); return; }
+    if (!now) { saveTimer = setTimeout(function () { save(true); }, 900); return; }   // Beim Schließen/Wechseln wird sofort gespeichert (flush)
     try {
       var json = JSON.stringify(state);
       global.localStorage.setItem(keyFor(profiles().active), json);

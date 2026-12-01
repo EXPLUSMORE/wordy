@@ -401,6 +401,7 @@
   /* Maskottchen in der Kopfzeile als echtes Element (antippbar): Dekoration per CSS, Effekt in saison.js (Halloween) bzw. saison2.js */
   function spiderSync() {
     var h = $("#top"), el = $("#hwSp"), t = seasonNow(), on = !!t, home = on && tab === "home" && sessionEl.hidden;
+    document.documentElement.classList.toggle("insess", !sessionEl.hidden);   // in Übungen laufen keine Dekorations-Animationen im Hintergrund
     var live = !calmMotion;   // „Bewegung reduzieren“: keine Szene, kein Wetter, keine Flieger
     if (global.VTS && global.VTS.home) global.VTS.home(t === "halloween" && home && live);
     if (global.VTS2) { global.VTS2.home(t && t !== "halloween" ? t : "", home && live); if (global.VTS2.pileUpdate) global.VTS2.pileUpdate(); global.VTS2.weather(t && t !== "halloween" ? t : "", on && sessionEl.hidden && live); }
@@ -463,7 +464,7 @@
       var stock = (bs && bs.stock) || 0; hb.hidden = !on && stock < 1; hb.classList.toggle("ready", !on && stock > 0);
       if (on) hb.textContent = "⚡×2 " + Math.floor(bs.left / 60) + ":" + ("0" + (bs.left % 60)).slice(-2); else if (stock > 0) hb.textContent = "⚡" + stock;
     }
-    fitStickers();
+    if (sessionEl.hidden) fitStickers();   // in einer Übung ist die Kopfzeile verdeckt: keine erzwungene Layout-Berechnung bei jeder Antwort
   }
 
   function trackSwitch() {
