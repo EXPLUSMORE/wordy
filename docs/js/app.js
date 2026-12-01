@@ -451,6 +451,7 @@
     var hs = $("#hStk"); if (hs) { var sh = S.stickers().length ? placedStickers(42, true) : ""; hs.innerHTML = sh; hs.hidden = !sh; }   // Sticker immer oben neben den XP
     $("#hCoins").textContent = st.coins;
     $("#hStreak").textContent = st.streak.count;
+    var fz = $("#hFz"); if (fz) { var si = S.streakInfo(); fz.textContent = "🛡️" + si.freezes; fz.className = "hfz" + (si.freezes ? "" : " none"); }
     var hEl = $("#hHearts");
     if (!st.settings.hearts) { hEl.textContent = "∞"; hEl.title = "Ohne Herzen"; }
     else { S.regenHearts(); hEl.setAttribute("data-n", st.hearts); hEl.innerHTML = "<span style='color:var(--bad)'>" + "♥".repeat(st.hearts) + "</span><span style='color:var(--line)'>" + "♥".repeat(5 - st.hearts) + "</span>"; }
@@ -1788,6 +1789,18 @@
     var t = ai.phase === "pre" ? ["Wichtel-Kalender", "Noch " + ai.left + (ai.left === 1 ? " Tag" : " Tage") + " bis zum 1. Dezember"] : ["Türchen " + ai.day + " wartet!", "Gewinne das Spiel des Tages ✨"];
     return '<div class="newscloud"><i class="ncs s1">✨</i><i class="ncs s2">⭐</i><i class="ncs s3">✨</i><span class="ncnew">' + (ai.phase === "pre" ? "BALD" : "🎄") + '</span><button class="ncbody" data-act="advgo"><span class="nci">🎄</span><span class="nct"><b>' + esc(t[0]) + '</b><small>' + esc(t[1]) + '</small></span></button></div>';
   }
+  /* Streakretter-Fenster (v2.184): Tipp auf die Serie in der Kopfzeile */
+  function streakSheet() {
+    if (document.querySelector(".srmd")) return; var i = S.streakInfo(), sh = "";
+    for (var k = 0; k < i.max; k++) sh += '<span class="fzs' + (k < i.freezes ? " on" : "") + '">🛡️</span>';
+    var ov = document.createElement("div"); ov.className = "srmd"; ov.id = "streakSheet";
+    ov.innerHTML = '<div class="dsh" style="text-align:center"><div class="dshg"></div><div class="eyebrow">Streakretter</div><h3>🔥 ' + i.count + ' ' + plural(i.count, "Tag", "Tage") + ' in Serie</h3>' +
+      '<div class="fzrow">' + sh + '</div><p style="margin:6px 0 2px"><b>' + i.freezes + ' von ' + i.max + '</b> Streakrettern</p>' +
+      '<p class="small muted" style="margin:6px 0 10px;text-align:left">Verpasst du einen Tag, verbraucht Wordy automatisch einen Retter – deine Serie läuft weiter. Ohne Retter fällt die Serie auf 0 zurück (dein Rekord von ' + i.best + ' bleibt). Freie Tage im Wochenplan kosten nichts.</p>' +
+      '<p class="small" style="margin:0 0 10px;text-align:left">' + (i.full ? "✅ Du hast schon die höchste Zahl (" + i.max + ")." : "➕ Nach <b>" + i.nextIn + " " + plural(i.nextIn, "Tag", "Tagen") + "</b> (Serie " + i.nextAt + ") bekommst du einen neuen Retter. Alle 5 Tage gibt es einen, bis zu " + i.max + ".") + '</p>' +
+      '<button class="btn soft" data-fz="x">Alles klar</button></div>';
+    document.body.appendChild(ov); ov.addEventListener("click", function (e) { if (e.target === ov || (e.target.closest && e.target.closest("[data-fz]"))) ov.remove(); });
+  }
   /* Münzen heute + „So verdienst du Münzen“ als Fenster (Tipp auf den Münzstand in der Kopfzeile oder im Pass) */
   function coinSheet(open) {
     if (document.querySelector(".srmd")) return;
@@ -1942,6 +1955,7 @@
     hbSheet('<div style="font-size:42px;line-height:1.1">🍄</div><div class="eyebrow">Pilzbuch</div><h3>' + Object.keys(h.book).length + ' von ' + h.shrooms.length + ' Sorten gefunden</h3><div class="row wrap" style="gap:10px;justify-content:center;margin-top:8px">' + cells + '</div><p class="small muted" style="margin:10px 0 0">Tippe auf der Startseite die Pilze im Hintergrund an. Höchstens 5 am Tag, keine XP, nur zum Sammeln.</p>');
   }
   if (global.VTS2) hbHooks();
+  (function () { var hs = $("#hStreak"); if (hs && hs.parentNode) { var st0 = hs.parentNode; st0.id = "hStreakBtn"; st0.setAttribute("role", "button"); st0.title = "Streak und Streakretter"; var fz0 = document.createElement("span"); fz0.id = "hFz"; fz0.className = "hfz"; st0.appendChild(fz0); st0.addEventListener("click", function () { if (sessionEl.hidden) streakSheet(); }); } })();
   (function () { var hc = $("#hCoins"); if (hc && hc.parentNode) { hc.parentNode.id = "hCoinsBtn"; hc.parentNode.setAttribute("role", "button"); hc.parentNode.addEventListener("click", function () { if (sessionEl.hidden) coinSheet(); }); } })();
   if (global.VTS2) global.VTS2.hooks.arcBeam = function (n) { renderHeader(); toast("🛸 Das UFO beamt dir " + n + " 🪙!"); };
 
@@ -3361,7 +3375,7 @@
     if (rw.extra) html += '<section class="card" style="border-color:var(--gold)"><div class="eyebrow" style="color:var(--gold)">🎁 Bonus-Runde</div><p style="margin:6px 0 0"><b>+' + rw.extra.coins + ' 🪙</b> für die Extra-Runde.' + (rw.extra.left ? ' Noch ' + rw.extra.left + (rw.extra.left === 1 ? ' Bonus-Runde' : ' Bonus-Runden') + ' heute.' : ' Das waren alle Bonus-Runden für heute.') + '</p></section>';
     if (rw.challenge) html += '<section class="card" style="border-color:var(--gold)"><div class="eyebrow" style="color:var(--gold)">🎁 Daily Challenge geschafft</div><p style="margin:6px 0 0">Tagesbonus: <b>+' + rw.challenge + ' 🪙</b>. Morgen wartet die nächste Challenge.' + (rw.challengeStreak ? '<br>🔥 <b>' + rw.challengeStreak.n + ' Tage in Folge!</b> Serienbonus +' + rw.challengeStreak.coins + ' 🪙' : '') + '</p></section>';
     if (rw.goalReached && rw.stamp) html += '<section class="card"><div class="eyebrow">🔖 Pass-Stempel</div><div class="stamps" style="margin-top:6px"><span class="stp ok new"><span class="stpi">' + passIcon({ title: rw.stamp.title }) + '</span></span></div><p style="margin:6px 0 0">' + esc(rw.stamp.title) + ', Woche ' + rw.stamp.n + ': <b>' + rw.stamp.cnt + ' von ' + rw.stamp.need + '</b> Tagen' + (rw.stamp.cnt >= rw.stamp.need ? ' – Wochen-Geschenk wartet im Pass! 🎁' : '') + '</p></section>';
-    if (rw.goalReached) html += '<section class="card"><div class="eyebrow" style="color:var(--good)">Tagesziel erreicht</div>' + (rw.streakUp ? '<div class="fin-flame">🔥</div>' : "") + '<p style="margin:6px 0 0">' + (rw.streakUp ? "Streak steht bei " + st.streak.count + " " + plural(st.streak.count, "Tag", "Tagen") + "." : "Schon erledigt heute.") + '</p></section>';
+    if (rw.goalReached) html += '<section class="card"><div class="eyebrow" style="color:var(--good)">Tagesziel erreicht</div>' + (rw.streakUp ? '<div class="fin-flame">🔥</div>' : "") + '<p style="margin:6px 0 0">' + (rw.streakUp ? "Streak steht bei " + st.streak.count + " " + plural(st.streak.count, "Tag", "Tagen") + "." : "Schon erledigt heute.") + (rw.freezeUp ? '<br><b>🛡️ +1 Streakretter!</b> Jetzt hast du ' + S.streakInfo().freezes + ' von ' + S.streakInfo().max + '.' : "") + '</p></section>';
     if (rw.missions.length) html += '<section class="card"><div class="eyebrow">Missionen erfüllt</div>' + rw.missions.map(function (m) { return '<div class="mission done"><div class="tick">✓</div><div class="txt small">' + esc(m.n) + '</div><span class="pill">🪙 ' + m.coins + '</span></div>'; }).join("") + '</section>';
     if (rw.badges.length) html += '<section class="card"><div class="eyebrow">Neue Abzeichen</div><div class="badges" style="margin-top:8px">' + rw.badges.map(function (b) { return '<div class="badge"><div class="g">🏅</div><b>' + esc(b.n) + '</b></div>'; }).join("") + '</div></section>';
     if (pr) html += '<section class="card"><div class="eyebrow">Lernpfad</div><p style="margin:6px 0 0"><b>Station geschafft</b> · ' + "★".repeat(stars) + "☆".repeat(3 - stars) + (pr.advanced ? "" : " (Wiederholung)") + '</p>' +
@@ -4498,6 +4512,7 @@
       tab = TABMAP[tab];
     }
     document.documentElement.setAttribute("data-tab", tab);   // für Saison-Looks (z. B. Spinne nur auf der Startseite)
+    if (sessionEl.hidden && S.streakInfo().savedNote) { var sv = S.streakNoteTake(); setTimeout(function () { toast("🛡️ Streakretter eingesetzt" + (sv > 1 ? " (" + sv + " Tage)" : "") + " – deine Serie lebt! Noch " + S.streakInfo().freezes + " übrig.", 5200); renderHeader(); }, 600); }
     spiderSync();
     $$("#tabs button").forEach(function (b) { b.setAttribute("aria-current", b.getAttribute("data-tab") === tab); });
     renderHeader();

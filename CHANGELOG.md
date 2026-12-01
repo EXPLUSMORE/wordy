@@ -10,6 +10,11 @@ Die Nummer steht nur in `package.json` (`version`) und wird bei jeder ausgeliefe
 sie erscheint unten im Setup zusammen mit der Build-Kennung (wechselt bei jeder Codeänderung).
 
 
+## 2.184.0
+- **Streakretter sichtbar**: In der Kopfzeile steht neben der Serie 🔥 jetzt 🛡️ mit der Zahl der Retter. Ein Tipp darauf erklärt alles (wie viele, wie man neue bekommt, was bei einem verpassten Tag passiert).
+- Meldung, wenn ein Retter die Serie gerettet hat („🛡️ Streakretter eingesetzt – deine Serie lebt!“), und „+1 Streakretter“ auf der Ergebnisseite bei Serie 5, 10, 15 …
+- Regeln unverändert: Start mit 2, höchstens 3, alle 5 Serientage +1, verbraucht pro verpasstem Tag.
+
 ## 2.183.0
 - **Outfits mit allen Details**: Hoodie hat jetzt Kapuze, Kordeln und Bauchtasche; Superheld Umhang, Kragen und Emblem; Raumanzug Helm, Rucksack mit Antenne und Bedienfeld; Polarjacke Fellkapuze; Rockstar Irokese und E-Gitarre; T-Shirt einen Aufdruck; alle Trikots Nummer 7 und Stirnband. Vorher änderte sich bei diesen nur die Jackenfarbe.
 - Im Laden, in der Umkleide und in der Sammlung steht bei jedem Outfit „Dabei: …“ – was alles dazugehört.

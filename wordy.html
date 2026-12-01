@@ -1034,6 +1034,8 @@ div.msr{cursor:default}.msr.done{opacity:.7}.msr .mst{flex:0 0 20px;height:20px;
 .segs .howto{flex:0 0 auto;min-width:0;padding-left:12px;padding-right:12px}
 .mdlad{margin:4px 0 12px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.14);text-align:left}.mdlad .mdnum{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}.mdlad .mdnum b{font-size:26px}.mdlad .mdnum span{font-size:13px;opacity:.85}.mdlad .bar{margin:0 0 6px;background:rgba(0,0,0,.25)}.mdlad .bar i{background:#fff}
 .lad .lbar .lparts{display:block;font-size:11px;line-height:1.25;margin-top:2px;opacity:.9;white-space:normal}.lad .lt .ltparts{font-size:9.5px;line-height:1.2;color:var(--ink-3);max-width:100%;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#hStreakBtn{cursor:pointer}.hfz{margin-left:4px;font-size:.82em;font-weight:800}.hfz.none{opacity:.45;filter:grayscale(1)}
+.fzrow{display:flex;gap:10px;justify-content:center;margin:8px 0 4px}.fzs{font-size:34px;filter:grayscale(1);opacity:.28}.fzs.on{filter:none;opacity:1;animation:fzp 2.4s ease-in-out infinite}@keyframes fzp{50%{transform:scale(1.12)}}
 /* ===== LADEN NEU (Anprobe-Bühne) ===== */
 .lad .lstage{position:sticky;top:0;z-index:8;height:178px;border-radius:22px;background:linear-gradient(#cfe9f3,#eaf5fa);border:2px solid var(--line);overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.14)}
 :root[data-theme="dark"] .lad .lstage{background:linear-gradient(#233a5e,#1a2742)}
@@ -1878,7 +1880,7 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
 </style>
 
 
-<script>window.WORDY_VERSION="2.183.0";window.WORDY_BUILD="f399394a93";</script>
+<script>window.WORDY_VERSION="2.184.0";window.WORDY_BUILD="9a4b0ef9ce";</script>
 </head>
 <body>
 <div id="app">
@@ -7371,6 +7373,13 @@ window.SENTENCES = (window.SENTENCES || []).concat([
   function goalMin(dateStr) { var m = planMin(dateStr); return m > 0 ? m : state.settings.goalMin; }   // freier Tag: wer übt, hat das normale Ziel
 
   /* ---------- Tageswechsel, Streak, Herzen ---------- */
+  /* Streakretter: Schilde, die einen verpassten Tag überbrücken. Start 2, höchstens 3, alle 5 Serientage +1 (v2.184: sichtbar in der Kopfzeile) */
+  var STREAK_FREEZE_MAX = 3;
+  function streakInfo() {
+    var s = state.streak, n = typeof s.freezes === "number" ? s.freezes : 0, c = s.count || 0, next = 5 - (c % 5);
+    return { count: c, best: s.best || 0, freezes: n, max: STREAK_FREEZE_MAX, full: n >= STREAK_FREEZE_MAX, nextIn: next, nextAt: c + next, savedN: s.savedN || 0, savedNote: !!s.savedNote };
+  }
+  function streakNoteTake() { var s = state.streak, v = s.savedNote ? s.savedN || 1 : 0; if (s.savedNote) { s.savedNote = 0; save(true); } return v; }
   function rollDay() {
     var t = today();
     if (!state.daily || state.daily.date !== t) {
@@ -7386,7 +7395,7 @@ window.SENTENCES = (window.SENTENCES || []).concat([
           var missed = gap - 1;
           for (var fd = 1; fd <= gap - 1; fd++) { if (freeDay(today(new Date(Date.parse(t + "T12:00:00") - fd * 86400000)))) missed--; }   // freie Tage im Wochenplan unterbrechen die Serie nicht
           if (missed <= 0) { /* nur freie Tage dazwischen */ }
-          else if (state.streak.freezes >= missed) { state.streak.freezes -= missed; state.streak.usedToday = true; }
+          else if (state.streak.freezes >= missed) { state.streak.freezes -= missed; state.streak.usedToday = true; state.streak.savedN = missed; state.streak.savedNote = 1; ev("streakfreeze", { used: missed, left: state.streak.freezes }); }
           else { state.streak.best = Math.max(state.streak.best, state.streak.count); state.streak.count = 0; }
         }
       }
@@ -8240,7 +8249,7 @@ window.SENTENCES = (window.SENTENCES || []).concat([
         state.streak.count += 1; state.streak.last = d.date;
         state.streak.best = Math.max(state.streak.best, state.streak.count);
         rewards.streakUp = true;
-        if (state.streak.count % 5 === 0) state.streak.freezes = Math.min(3, state.streak.freezes + 1);
+        if (state.streak.count % 5 === 0 && (state.streak.freezes || 0) < STREAK_FREEZE_MAX) { state.streak.freezes = (state.streak.freezes || 0) + 1; rewards.freezeUp = true; ev("streakfreeze", { got: 1, left: state.streak.freezes }); }
         var sb = STREAK_BONUS[state.streak.count];
         if (sb) logCoins("serie", sb, state.streak.count + " Tage am Stück!");
       }
@@ -8863,7 +8872,7 @@ window.SENTENCES = (window.SENTENCES || []).concat([
   function resumeHas(key) { return resumeList().some(function (x) { return x.key === key; }); }
 
   global.VT = {
-    rankCoins: rankCoins, LEVELS: LEVELS, enName: enName, ACC: ACC, ACC_SLOTS: ACC_SLOTS, accOf: accOf, stickerAcc: stickerAcc, lookInfo: lookInfo, accToggle: accToggle, accClear: accClear, medalGroups: medalGroups, medalList: medalList, RANKS: RANKS, AVATARS: AVATARS, SHOP: SHOP, BADGES: BADGES,
+    rankCoins: rankCoins, LEVELS: LEVELS, enName: enName, ACC: ACC, ACC_SLOTS: ACC_SLOTS, accOf: accOf, stickerAcc: stickerAcc, lookInfo: lookInfo, accToggle: accToggle, accClear: accClear, medalGroups: medalGroups, streakInfo: streakInfo, streakNoteTake: streakNoteTake, medalList: medalList, RANKS: RANKS, AVATARS: AVATARS, SHOP: SHOP, BADGES: BADGES,
     SEC_PER_ITEM: SEC_PER_ITEM, secPerItem: secPerItem, itemsFor: itemsFor, recordPace: recordPace,
     resumePack: resumePack, resumeUnpack: resumeUnpack, resumeList: resumeList, resumeSave: resumeSave, resumeTake: resumeTake, resumeHas: resumeHas,
     load: load, save: save, get state() { return state; },
@@ -12616,6 +12625,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     var hs = $("#hStk"); if (hs) { var sh = S.stickers().length ? placedStickers(42, true) : ""; hs.innerHTML = sh; hs.hidden = !sh; }   // Sticker immer oben neben den XP
     $("#hCoins").textContent = st.coins;
     $("#hStreak").textContent = st.streak.count;
+    var fz = $("#hFz"); if (fz) { var si = S.streakInfo(); fz.textContent = "🛡️" + si.freezes; fz.className = "hfz" + (si.freezes ? "" : " none"); }
     var hEl = $("#hHearts");
     if (!st.settings.hearts) { hEl.textContent = "∞"; hEl.title = "Ohne Herzen"; }
     else { S.regenHearts(); hEl.setAttribute("data-n", st.hearts); hEl.innerHTML = "<span style='color:var(--bad)'>" + "♥".repeat(st.hearts) + "</span><span style='color:var(--line)'>" + "♥".repeat(5 - st.hearts) + "</span>"; }
@@ -13953,6 +13963,18 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     var t = ai.phase === "pre" ? ["Wichtel-Kalender", "Noch " + ai.left + (ai.left === 1 ? " Tag" : " Tage") + " bis zum 1. Dezember"] : ["Türchen " + ai.day + " wartet!", "Gewinne das Spiel des Tages ✨"];
     return '<div class="newscloud"><i class="ncs s1">✨</i><i class="ncs s2">⭐</i><i class="ncs s3">✨</i><span class="ncnew">' + (ai.phase === "pre" ? "BALD" : "🎄") + '</span><button class="ncbody" data-act="advgo"><span class="nci">🎄</span><span class="nct"><b>' + esc(t[0]) + '</b><small>' + esc(t[1]) + '</small></span></button></div>';
   }
+  /* Streakretter-Fenster (v2.184): Tipp auf die Serie in der Kopfzeile */
+  function streakSheet() {
+    if (document.querySelector(".srmd")) return; var i = S.streakInfo(), sh = "";
+    for (var k = 0; k < i.max; k++) sh += '<span class="fzs' + (k < i.freezes ? " on" : "") + '">🛡️</span>';
+    var ov = document.createElement("div"); ov.className = "srmd"; ov.id = "streakSheet";
+    ov.innerHTML = '<div class="dsh" style="text-align:center"><div class="dshg"></div><div class="eyebrow">Streakretter</div><h3>🔥 ' + i.count + ' ' + plural(i.count, "Tag", "Tage") + ' in Serie</h3>' +
+      '<div class="fzrow">' + sh + '</div><p style="margin:6px 0 2px"><b>' + i.freezes + ' von ' + i.max + '</b> Streakrettern</p>' +
+      '<p class="small muted" style="margin:6px 0 10px;text-align:left">Verpasst du einen Tag, verbraucht Wordy automatisch einen Retter – deine Serie läuft weiter. Ohne Retter fällt die Serie auf 0 zurück (dein Rekord von ' + i.best + ' bleibt). Freie Tage im Wochenplan kosten nichts.</p>' +
+      '<p class="small" style="margin:0 0 10px;text-align:left">' + (i.full ? "✅ Du hast schon die höchste Zahl (" + i.max + ")." : "➕ Nach <b>" + i.nextIn + " " + plural(i.nextIn, "Tag", "Tagen") + "</b> (Serie " + i.nextAt + ") bekommst du einen neuen Retter. Alle 5 Tage gibt es einen, bis zu " + i.max + ".") + '</p>' +
+      '<button class="btn soft" data-fz="x">Alles klar</button></div>';
+    document.body.appendChild(ov); ov.addEventListener("click", function (e) { if (e.target === ov || (e.target.closest && e.target.closest("[data-fz]"))) ov.remove(); });
+  }
   /* Münzen heute + „So verdienst du Münzen“ als Fenster (Tipp auf den Münzstand in der Kopfzeile oder im Pass) */
   function coinSheet(open) {
     if (document.querySelector(".srmd")) return;
@@ -14107,6 +14129,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     hbSheet('<div style="font-size:42px;line-height:1.1">🍄</div><div class="eyebrow">Pilzbuch</div><h3>' + Object.keys(h.book).length + ' von ' + h.shrooms.length + ' Sorten gefunden</h3><div class="row wrap" style="gap:10px;justify-content:center;margin-top:8px">' + cells + '</div><p class="small muted" style="margin:10px 0 0">Tippe auf der Startseite die Pilze im Hintergrund an. Höchstens 5 am Tag, keine XP, nur zum Sammeln.</p>');
   }
   if (global.VTS2) hbHooks();
+  (function () { var hs = $("#hStreak"); if (hs && hs.parentNode) { var st0 = hs.parentNode; st0.id = "hStreakBtn"; st0.setAttribute("role", "button"); st0.title = "Streak und Streakretter"; var fz0 = document.createElement("span"); fz0.id = "hFz"; fz0.className = "hfz"; st0.appendChild(fz0); st0.addEventListener("click", function () { if (sessionEl.hidden) streakSheet(); }); } })();
   (function () { var hc = $("#hCoins"); if (hc && hc.parentNode) { hc.parentNode.id = "hCoinsBtn"; hc.parentNode.setAttribute("role", "button"); hc.parentNode.addEventListener("click", function () { if (sessionEl.hidden) coinSheet(); }); } })();
   if (global.VTS2) global.VTS2.hooks.arcBeam = function (n) { renderHeader(); toast("🛸 Das UFO beamt dir " + n + " 🪙!"); };
 
@@ -15526,7 +15549,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     if (rw.extra) html += '<section class="card" style="border-color:var(--gold)"><div class="eyebrow" style="color:var(--gold)">🎁 Bonus-Runde</div><p style="margin:6px 0 0"><b>+' + rw.extra.coins + ' 🪙</b> für die Extra-Runde.' + (rw.extra.left ? ' Noch ' + rw.extra.left + (rw.extra.left === 1 ? ' Bonus-Runde' : ' Bonus-Runden') + ' heute.' : ' Das waren alle Bonus-Runden für heute.') + '</p></section>';
     if (rw.challenge) html += '<section class="card" style="border-color:var(--gold)"><div class="eyebrow" style="color:var(--gold)">🎁 Daily Challenge geschafft</div><p style="margin:6px 0 0">Tagesbonus: <b>+' + rw.challenge + ' 🪙</b>. Morgen wartet die nächste Challenge.' + (rw.challengeStreak ? '<br>🔥 <b>' + rw.challengeStreak.n + ' Tage in Folge!</b> Serienbonus +' + rw.challengeStreak.coins + ' 🪙' : '') + '</p></section>';
     if (rw.goalReached && rw.stamp) html += '<section class="card"><div class="eyebrow">🔖 Pass-Stempel</div><div class="stamps" style="margin-top:6px"><span class="stp ok new"><span class="stpi">' + passIcon({ title: rw.stamp.title }) + '</span></span></div><p style="margin:6px 0 0">' + esc(rw.stamp.title) + ', Woche ' + rw.stamp.n + ': <b>' + rw.stamp.cnt + ' von ' + rw.stamp.need + '</b> Tagen' + (rw.stamp.cnt >= rw.stamp.need ? ' – Wochen-Geschenk wartet im Pass! 🎁' : '') + '</p></section>';
-    if (rw.goalReached) html += '<section class="card"><div class="eyebrow" style="color:var(--good)">Tagesziel erreicht</div>' + (rw.streakUp ? '<div class="fin-flame">🔥</div>' : "") + '<p style="margin:6px 0 0">' + (rw.streakUp ? "Streak steht bei " + st.streak.count + " " + plural(st.streak.count, "Tag", "Tagen") + "." : "Schon erledigt heute.") + '</p></section>';
+    if (rw.goalReached) html += '<section class="card"><div class="eyebrow" style="color:var(--good)">Tagesziel erreicht</div>' + (rw.streakUp ? '<div class="fin-flame">🔥</div>' : "") + '<p style="margin:6px 0 0">' + (rw.streakUp ? "Streak steht bei " + st.streak.count + " " + plural(st.streak.count, "Tag", "Tagen") + "." : "Schon erledigt heute.") + (rw.freezeUp ? '<br><b>🛡️ +1 Streakretter!</b> Jetzt hast du ' + S.streakInfo().freezes + ' von ' + S.streakInfo().max + '.' : "") + '</p></section>';
     if (rw.missions.length) html += '<section class="card"><div class="eyebrow">Missionen erfüllt</div>' + rw.missions.map(function (m) { return '<div class="mission done"><div class="tick">✓</div><div class="txt small">' + esc(m.n) + '</div><span class="pill">🪙 ' + m.coins + '</span></div>'; }).join("") + '</section>';
     if (rw.badges.length) html += '<section class="card"><div class="eyebrow">Neue Abzeichen</div><div class="badges" style="margin-top:8px">' + rw.badges.map(function (b) { return '<div class="badge"><div class="g">🏅</div><b>' + esc(b.n) + '</b></div>'; }).join("") + '</div></section>';
     if (pr) html += '<section class="card"><div class="eyebrow">Lernpfad</div><p style="margin:6px 0 0"><b>Station geschafft</b> · ' + "★".repeat(stars) + "☆".repeat(3 - stars) + (pr.advanced ? "" : " (Wiederholung)") + '</p>' +
@@ -16663,6 +16686,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
       tab = TABMAP[tab];
     }
     document.documentElement.setAttribute("data-tab", tab);   // für Saison-Looks (z. B. Spinne nur auf der Startseite)
+    if (sessionEl.hidden && S.streakInfo().savedNote) { var sv = S.streakNoteTake(); setTimeout(function () { toast("🛡️ Streakretter eingesetzt" + (sv > 1 ? " (" + sv + " Tage)" : "") + " – deine Serie lebt! Noch " + S.streakInfo().freezes + " übrig.", 5200); renderHeader(); }, 600); }
     spiderSync();
     $$("#tabs button").forEach(function (b) { b.setAttribute("aria-current", b.getAttribute("data-tab") === tab); });
     renderHeader();

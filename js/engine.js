@@ -509,6 +509,13 @@
   function goalMin(dateStr) { var m = planMin(dateStr); return m > 0 ? m : state.settings.goalMin; }   // freier Tag: wer übt, hat das normale Ziel
 
   /* ---------- Tageswechsel, Streak, Herzen ---------- */
+  /* Streakretter: Schilde, die einen verpassten Tag überbrücken. Start 2, höchstens 3, alle 5 Serientage +1 (v2.184: sichtbar in der Kopfzeile) */
+  var STREAK_FREEZE_MAX = 3;
+  function streakInfo() {
+    var s = state.streak, n = typeof s.freezes === "number" ? s.freezes : 0, c = s.count || 0, next = 5 - (c % 5);
+    return { count: c, best: s.best || 0, freezes: n, max: STREAK_FREEZE_MAX, full: n >= STREAK_FREEZE_MAX, nextIn: next, nextAt: c + next, savedN: s.savedN || 0, savedNote: !!s.savedNote };
+  }
+  function streakNoteTake() { var s = state.streak, v = s.savedNote ? s.savedN || 1 : 0; if (s.savedNote) { s.savedNote = 0; save(true); } return v; }
   function rollDay() {
     var t = today();
     if (!state.daily || state.daily.date !== t) {
@@ -524,7 +531,7 @@
           var missed = gap - 1;
           for (var fd = 1; fd <= gap - 1; fd++) { if (freeDay(today(new Date(Date.parse(t + "T12:00:00") - fd * 86400000)))) missed--; }   // freie Tage im Wochenplan unterbrechen die Serie nicht
           if (missed <= 0) { /* nur freie Tage dazwischen */ }
-          else if (state.streak.freezes >= missed) { state.streak.freezes -= missed; state.streak.usedToday = true; }
+          else if (state.streak.freezes >= missed) { state.streak.freezes -= missed; state.streak.usedToday = true; state.streak.savedN = missed; state.streak.savedNote = 1; ev("streakfreeze", { used: missed, left: state.streak.freezes }); }
           else { state.streak.best = Math.max(state.streak.best, state.streak.count); state.streak.count = 0; }
         }
       }
@@ -1378,7 +1385,7 @@
         state.streak.count += 1; state.streak.last = d.date;
         state.streak.best = Math.max(state.streak.best, state.streak.count);
         rewards.streakUp = true;
-        if (state.streak.count % 5 === 0) state.streak.freezes = Math.min(3, state.streak.freezes + 1);
+        if (state.streak.count % 5 === 0 && (state.streak.freezes || 0) < STREAK_FREEZE_MAX) { state.streak.freezes = (state.streak.freezes || 0) + 1; rewards.freezeUp = true; ev("streakfreeze", { got: 1, left: state.streak.freezes }); }
         var sb = STREAK_BONUS[state.streak.count];
         if (sb) logCoins("serie", sb, state.streak.count + " Tage am Stück!");
       }
@@ -2001,7 +2008,7 @@
   function resumeHas(key) { return resumeList().some(function (x) { return x.key === key; }); }
 
   global.VT = {
-    rankCoins: rankCoins, LEVELS: LEVELS, enName: enName, ACC: ACC, ACC_SLOTS: ACC_SLOTS, accOf: accOf, stickerAcc: stickerAcc, lookInfo: lookInfo, accToggle: accToggle, accClear: accClear, medalGroups: medalGroups, medalList: medalList, RANKS: RANKS, AVATARS: AVATARS, SHOP: SHOP, BADGES: BADGES,
+    rankCoins: rankCoins, LEVELS: LEVELS, enName: enName, ACC: ACC, ACC_SLOTS: ACC_SLOTS, accOf: accOf, stickerAcc: stickerAcc, lookInfo: lookInfo, accToggle: accToggle, accClear: accClear, medalGroups: medalGroups, streakInfo: streakInfo, streakNoteTake: streakNoteTake, medalList: medalList, RANKS: RANKS, AVATARS: AVATARS, SHOP: SHOP, BADGES: BADGES,
     SEC_PER_ITEM: SEC_PER_ITEM, secPerItem: secPerItem, itemsFor: itemsFor, recordPace: recordPace,
     resumePack: resumePack, resumeUnpack: resumeUnpack, resumeList: resumeList, resumeSave: resumeSave, resumeTake: resumeTake, resumeHas: resumeHas,
     load: load, save: save, get state() { return state; },
