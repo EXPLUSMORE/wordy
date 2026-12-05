@@ -202,6 +202,13 @@ html.mal-lock,html.mal-lock body{overflow:hidden!important;overscroll-behavior:n
 .mal-act{display:grid;gap:10px;margin-top:22px}
 .mal-rw{margin-top:14px;font-size:20px;font-weight:800;color:var(--accent)}
 .mal-eq span{color:var(--accent)}.mal-yn{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mal-yn button{height:clamp(64px,11vh,84px);font-size:22px;font-weight:800;border-radius:16px;border:0;cursor:pointer;color:#fff}.mal-yn .mal-yes{background:var(--good)}.mal-yn .mal-no{background:var(--bad)}.mal-yn button:active{transform:scale(.97)}
+/* KOPFRECHNEN + MATHE-WISSEN (v2.188) */
+.kp-pad button{height:clamp(44px,7vh,58px)}.kp-q{font-size:clamp(28px,8.5vw,46px);line-height:1.2;padding-left:6px;padding-right:6px;word-break:break-word}
+.kp-ch button{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 2px 0 var(--line);height:auto;min-height:clamp(54px,9vh,70px);padding:10px 8px;font-size:clamp(17px,4.6vw,22px);line-height:1.2}.kp-wg .mal-yn{grid-template-columns:1fr}.kp-wg .mal-yn button{font-size:clamp(14px,4vw,18px)}
+.kwis{border:1px solid var(--line);border-radius:14px;margin:0 0 8px;background:var(--card);overflow:hidden}.kwis summary{display:flex;gap:10px;align-items:center;padding:12px 14px;cursor:pointer;list-style:none}.kwis summary::-webkit-details-marker{display:none}
+.kwis summary::after{content:"\25be";margin-left:auto;color:var(--ink-3);transition:transform .15s}.kwis[open] summary::after{transform:rotate(180deg)}.kwi{font-size:22px}
+.kwb{padding:0 14px 14px}.kwb p{margin:0 0 10px;line-height:1.5}.kwx{display:grid;gap:6px;margin-bottom:10px}.kwx>div{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:space-between;background:var(--card-2);border-radius:10px;padding:8px 10px}.kwx span{font-weight:700}.kwx i{font-style:normal;color:var(--ink-2)}
+.kwb .kwm{background:var(--gold-soft,var(--card-2));border-radius:10px;padding:8px 10px;font-weight:700;color:var(--ink)}
 .mal-cards{display:grid;gap:10px}.mal-card{display:flex;flex-direction:column;gap:2px;text-align:left;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card-2);color:var(--ink);cursor:pointer;font:inherit}.mal-card b{font-size:17px}.mal-ic{font-size:26px}
 .stk-row{display:inline-flex;gap:0;align-items:center}
 .stk-row .stk+.stk{margin-left:-14px}
@@ -1956,6 +1963,7 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
 <script src="js/loot.js"></script>
 <script src="js/film.js"></script>
 <script src="js/einmaleins.js"></script>
+<script src="js/kopf.js"></script>
 <script src="js/app.js"></script>
 <script src="js/arena.js"></script>
 <script src="js/spiele.js"></script>

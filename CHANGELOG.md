@@ -10,6 +10,11 @@ Die Nummer steht nur in `package.json` (`version`) und wird bei jeder ausgeliefe
 sie erscheint unten im Setup zusammen mit der Build-Kennung (wechselt bei jeder Codeänderung).
 
 
+## 2.188.0
+- **Kopfrechnen** (Spielen › Einmaleins & Kopfrechnen): Stufen Klasse 5, 6, 7, 8 und Profi (gemischt). Klasse 5: Plus/Minus bis 1.000, Mal, Geteilt, 10er-Schritte. Klasse 6: große Zahlen, zweistellig mal, Dezimalzahlen, Punkt vor Strich, Klammern. Klasse 7: negative Zahlen, Brüche (Auswahl), Bruchteile, Prozent im Kopf, Dezimal mal/geteilt. Klasse 8: Quadrate und Wurzeln, Potenzen, Prozent und Preise, Terme, Binomi-Tricks, Pythagoras, lineare Funktionen. Vier Übungen: Kopf-Blitz, Stimmt's?, Kopf-Match (8 Paare) und Rechenweg (clevere Wege wie 99 = 100 − 1). Mit und ohne Zeit, Rekorde je Stufe, Schwächen je Aufgabenart kommen häufiger (antippen zum Üben).
+- **Mathe-Wissen** (Lernen › Mathe, nur mit Mathe-Training an): Erklärbereich mit den wichtigsten Themen für Klasse 6, 7 und 8 (Regel, Beispiele, Merksatz, passende Übung).
+- Der Schalter „Einmaleins-Training“ heißt jetzt „Mathe-Training“ und gilt für alles. XP/Münzen laufen über dasselbe Mathe-Tageslimit wie das Einmaleins.
+
 ## 2.187.3
 - Richtige Antworten (auch bei „Wie heißt das auf Englisch?“) sind in dunklen Designs und Saison-Looks jetzt hellgrün mit dunkler Schrift statt dunkelgrün (Kontrast ≥ 7); Lückentext-Treffer nutzt das kräftige Grün.
 

@@ -1111,6 +1111,7 @@
   /* Neuheiten-Wolke auf der Startseite: kündigt ein neues Spiel an. Neues Spiel = Eintrag in NEWS (id = Spiel-ID aus VTG.GAMES, date = Datum der Veröffentlichung).
      Sie verschwindet nach dem ersten Spielen, nach ✕, nach dem Antippen oder nach 14 Tagen (pro Profil in profile.cloudSeen). */
   var NEWS = [{ id: "muenzen", icon: "🪙", title: "Mehr Münzen!", sub: "Zeit-/Wochen-Bonus, Münzen pro Rang", date: "2026-10-27", go: "verdienst" },
+    { id: "kopfrechnen", icon: "🧠", title: "Neu: Kopfrechnen Klasse 5–8!", sub: "Blitz, Stimmt's?, Match und clevere Rechenwege – dazu Erklärungen unter Lernen › Mathe", date: "2026-12-05", go: "mal" },
     { id: "einmaleins", icon: "✖️", title: "Neu: 1 × 1 üben!", sub: "Blitz, Stimmt's? und Match – mit und ohne Zeit", date: "2026-10-25", go: "mal" },
     { id: "zubehoer", icon: "🎩", title: "Zubehör ist da!", sub: "Für Figuren & Sticker, mit Anprobe", date: "2026-10-24", shop: "acc" },
     { id: "dropzauber", icon: "🔮", title: "Zauber-Drop!", sub: "Zauber-Eule, Sternenstaub & mehr", date: "2026-10-19", shop: "avatar" },
@@ -1271,7 +1272,7 @@
       (few ? '<p class="small muted" style="margin:6px 0 0">Für die Spiele brauchst du mindestens acht Wörter im gewählten Bereich. Schalte unter Lernen ein weiteres Schuljahr dazu.</p>' : '') + lastT +
       '<div class="arsec">⚡ Schnell <small>60–90 Sekunden</small></div><div class="tiles">' + modes.map(function (m) { return gtile(m, "arena"); }).join("") + '</div>' +
       (global.VTG ? '<div class="arsec">🧩 Knobeln &amp; Action</div><div class="tiles">' + global.VTG.GAMES.map(function (m) { return gtile(m, "wgame"); }).join("") + '</div>' : "") +
-      (einmalOn() ? '<div class="arsec">✖️ Mathe</div><div class="tiles">' + tile("✖️", "Einmaleins", "Blitz, Stimmt\'s? und Match", 'data-act="seg" data-g="spielen" data-v="mal"') + '</div>' : "") +
+      (einmalOn() ? '<div class="arsec">✖️ Mathe</div><div class="tiles">' + tile("✖️", "Einmaleins & Kopfrechnen", "Blitz, Stimmt\'s?, Match, Rechenwege", 'data-act="seg" data-g="spielen" data-v="mal"') + '</div>' : "") +
       '<details style="margin-top:12px"><summary class="small" style="cursor:pointer;font-weight:700">Wie die Spiele zählen</summary>' +
       '<p class="small muted" style="margin:8px 0 0">Ein Treffer unter Zeitdruck wird als sichere, aber flache Wiederholung gewertet. Er schiebt ein Wort eine Stufe weiter, ersetzt aber nicht das ruhige Training. Ein Fehlgriff landet sofort in der Fehlerkartei. Die Zeit läuft aufs Tagesziel.' + (plays ? ' Bisher ' + plays + ' ' + plural(plays, "Spiel", "Spiele") + ' gespielt.' : '') + '</p></details></section>';
     if (part === "spiel") return playCard;
@@ -1542,11 +1543,13 @@
     if (lernSeg === "mal") { lernSeg = "units"; if (einmalOn()) { tab = "spielen"; spielSeg = "mal"; return render(); } }
     var seg = detailUnit ? "units" : lernSeg;
     if (seg === "pfad" && !pfadOn) seg = "units";
-    var top = segBar("lernen", seg === "gram" ? "units" : seg, (pfadOn ? [["pfad", "🗺️ Pfad"]] : []).concat([["units", "📚 Einheiten"], ["stats", "📈 Fortschritt"]]));
+    if (seg === "mathe" && !einmalOn()) seg = "units";
+    var top = segBar("lernen", seg === "gram" ? "units" : seg, (pfadOn ? [["pfad", "🗺️ Pfad"]] : []).concat([["units", "📚 Einheiten"], ["stats", "📈 Fortschritt"]], einmalOn() && global.VTK ? [["mathe", "🧮 Mathe"]] : []));
     if (detailUnit === "__verbs") return viewVerbList();
     if (detailUnit) return viewUnitDetail(detailUnit);
     if (seg === "stats") viewStats();
     else if (seg === "pfad") view.innerHTML = '<div class="stack">' + pathCard() + '</div>';
+    else if (seg === "mathe") view.innerHTML = '<div class="stack"><button class="backb" data-act="seg" data-g="spielen" data-v="mal">🧠 Zum Üben: Kopfrechnen</button>' + global.VTK.wissen() + '</div>';
     else if (seg === "gram") view.innerHTML = '<div class="stack"><button class="backb" data-act="seg" data-g="lernen" data-v="units">← Zurück</button>' + gramHtml() + '</div>';
     else {
       view.innerHTML = '<div class="stack">' + unitsHtml() + '</div>';
@@ -1618,7 +1621,7 @@
     var sg = [["arena", "🕹️ Arena"]]; if (ai.phase !== "off") sg.push(["advent", "🎄 Advent"]); sg.push(["freunde", "👥 Freunde"]);
     var top = segBar("spielen", isSoc ? "freunde" : spielSeg === "mal" ? "arena" : spielSeg, sg);
     if (spielSeg === "advent") { viewAdvent(ai, top); return; }
-    if (spielSeg === "mal") { view.innerHTML = '<div class="stack">' + top + '<button class="backb" data-act="seg" data-g="spielen" data-v="arena">← Zurück</button>' + global.VTM.panel() + '</div>'; return; }
+    if (spielSeg === "mal") { view.innerHTML = '<div class="stack">' + top + '<button class="backb" data-act="seg" data-g="spielen" data-v="arena">← Zurück</button>' + global.VTM.panel() + (global.VTK ? global.VTK.panel() : "") + '</div>'; return; }
     if (isSoc) {   // Freunde, Crew und Liga wohnen unter einem Reiter; ohne Server-Verbindung nur eine Erklärkarte
       var gate = socGate(), sub = gate ? "" : segBar("spielen", spielSeg, [["freunde", "⚔️ Duelle"], ["crew", "🛡️ Crew"], ["rang", "🥇 Liga"]]).replace(/<button class="howto"[^>]*>[^<]*<\/button>/, "");
       view.innerHTML = '<div class="stack">' + top + (gate ? (socOn() ? gate : '<section class="card" style="text-align:center"><div style="font-size:44px">👥</div><h2 style="margin:4px 0 6px">Freunde, Crew &amp; Liga</h2><p class="small muted" style="margin:0 0 12px">Fordere Freunde zum Duell, sammelt als Crew Wochenziele und steigt in der Liga auf. Dafür muss Wordy mit dem Server verbunden sein – das richten deine Eltern ein.</p><button class="btn" data-act="gosync">Verbinden</button></section>') : sub + (spielSeg === "crew" ? crewHtml() : spielSeg === "rang" ? boardHtml() : friendsHtml())) + '</div>';
@@ -3098,7 +3101,7 @@
       '<select id="setVForms" style="width:auto"><option value="all"' + (!vPastOnly() ? " selected" : "") + '>Alle drei Formen</option><option value="past"' + (vPastOnly() ? " selected" : "") + '>Nur Simple Past</option></select></label>' +
       '<label class="row" style="margin-top:10px"><span style="flex:1 1 auto">Pause nach der Antwort<br><span class="small muted">Die Lösung bleibt kurz stehen. Bei Fehlern wird sie vorgelesen und das Wort einmal abgeschrieben</span></span>' +
       '<input type="checkbox" id="setPause" ' + (st.settings.pause !== false ? "checked" : "") + ' style="width:auto"></label>' +
-      '<label class="row" style="margin-top:10px"><span style="flex:1 1 auto">Einmaleins-Training<br><span class="small muted">Zeigt unter Lernen den Reiter „Einmaleins“ (Blitz und Match). Gehört nicht zum Wortschatz, zählt nicht für XP</span></span>' +
+      '<label class="row" style="margin-top:10px"><span style="flex:1 1 auto">Mathe-Training<br><span class="small muted">Einmaleins und Kopfrechnen (Klasse 5–8) unter Spielen, Erklärungen zu Klasse 6–8 unter Lernen › Mathe. Gehört nicht zum Wortschatz, zählt nicht als Lernzeit</span></span>' +
       '<input type="checkbox" id="setMal" ' + (st.settings.einmaleins === true ? "checked" : "") + ' style="width:auto"></label>' +
       '<label class="row" style="margin-top:10px"><span style="flex:1 1 auto">Lernpfad auf dem Start-Tab<br><span class="small muted">Stationen und Truhen. Aus = nur die Empfehlung</span></span>' +
       '<input type="checkbox" id="setPathOn" ' + (st.settings.pathOn !== false ? "checked" : "") + ' style="width:auto"></label>' +
@@ -3172,7 +3175,7 @@
     pushInit();
     $("#setCloud").onclick = function () { var pf2 = st.profile; pf2.cloudSeen = {}; pf2.cloudForce = {}; NEWS.forEach(function (n) { pf2.cloudForce[n.id] = 1; }); S.save(true); toast("Die Wolke erscheint wieder auf der Startseite."); };
     $("#setWake").onchange = function () { st.settings.wake = this.checked; S.save(true); wakeSync(); };
-    if ($("#setMal")) $("#setMal").onchange = function () { st.settings.einmaleins = this.checked; if (!this.checked && lernSeg === "mal") lernSeg = "ueben"; S.save(true); };
+    if ($("#setMal")) $("#setMal").onchange = function () { st.settings.einmaleins = this.checked; if (!this.checked && (lernSeg === "mal" || lernSeg === "mathe")) lernSeg = "units"; S.save(true); };
     if ($("#setPathOn")) $("#setPathOn").onchange = function () { st.settings.pathOn = this.checked; S.save(true); };
     if ($("#setArenaM")) $("#setArenaM").onchange = function () { st.settings.arenaMissions = this.checked; S.save(true); };
     if ($("#setPause")) $("#setPause").onchange = function () { st.settings.pause = this.checked; S.save(true); };
@@ -4166,6 +4169,10 @@
     else if (a === "malmax") { global.VTM.setMax(act.getAttribute("data-v")); var syX = view.scrollTop; render(); view.scrollTop = syX; }
     else if (a === "maltimed") { global.VTM.setTimed(act.getAttribute("data-v") === "1"); var syT = view.scrollTop; render(); view.scrollTop = syT; }
     else if (a === "malrow") { global.VTM.toggleRow(+act.getAttribute("data-v")); var syR = view.scrollTop; render(); view.scrollTop = syR; }
+    else if (a === "kopflevel") { global.VTK.setLevel(act.getAttribute("data-v")); var syK = view.scrollTop; render(); view.scrollTop = syK; }
+    else if (a === "kopfcls") { global.VTK.setWissCls(act.getAttribute("data-v")); var syW = view.scrollTop; render(); view.scrollTop = syW; }
+    else if (a === "gomathe") { tab = "lernen"; lernSeg = "mathe"; detailUnit = null; render(); view.scrollTop = 0; }
+    else if (a === "kopfgo") { global.VTK.start(act.getAttribute("data-v"), { only: act.getAttribute("data-only") || undefined, sfx: feedback, refresh: renderHeader, onClose: function () { if (tab === "lernen" || tab === "spielen") render(); } }); }
     else if (a === "malgo") { global.VTM.start(act.getAttribute("data-v"), { sfx: feedback, refresh: renderHeader, onClose: function () { if (tab === "lernen" || tab === "spielen") render(); } }); }
     else if (a === "verblist") { detailUnit = "__verbs"; tab = "ueben"; uebenSeg = "units"; render(); view.scrollTop = 0; }
     else if (a === "seg") {
