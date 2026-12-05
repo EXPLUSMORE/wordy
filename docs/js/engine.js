@@ -1696,7 +1696,7 @@
     var ul = pathUnitList(), bf = bossFactor(), key = state.settings.track + ":" + bf + ":" + ul.map(function (u) { return u.id; }).join(",");
     if (pathCache && pathCacheKey === key) return pathCache;
     var out = [], secCount = 0, verbSec = 0, verbOrder = verbs.map(function (v, i) { return { id: v.id, l: v.lvl, i: i }; }).sort(function (a, b) { return (a.l - b.l) || (a.i - b.i); }).map(function (x) { return x.id; });
-    ul.forEach(function (u) {
+    ul.forEach(function (u, ui) {
       var ids = u.words.map(function (w, i) { return u.id + "#" + i; }), n = ids.length;
       if (n < 4) return;
       var ns = Math.max(1, Math.round(n / STATION_WORDS)), parts = Math.ceil(ns / 5), per = Math.ceil(ns / parts), chunk = Math.ceil(n / ns), k = 0;
@@ -1718,6 +1718,11 @@
         if (state.settings.track !== "business" && part === parts - 1) {   // Grammatik-Stationen (data/grammatik.js, Feld unit) vor der Boss-Runde dieser Einheit
           (global.GRAMMAR || []).forEach(function (t) { if (!t.soon && t.unit === u.id) sec.splice(sec.length - 1, 0, { id: "G" + t.id, unit: u.id, section: secId, sectionTitle: sec[0].sectionTitle, words: [], gram: t.id, gtitle: t.title, last: false }); });
           sec.forEach(function (s, ix) { s.n = ix + 1; s.of = sec.length; });
+        }
+        if (part === 0 && ui >= 1 && state.settings.track !== "business") {   // 🔁 Wiederholung (v2.193): Rückblick auf die Einheit davor und drei davor, vor den Stationen des Kapitels
+          var ru = [ul[ui - 1].id]; if (ui >= 3) ru.push(ul[ui - 3].id);
+          sec.unshift({ id: "R" + u.id, unit: u.id, section: secId, sectionTitle: sec[0].sectionTitle, words: [], review: true, reviewUnits: ru, last: false });
+          sec.forEach(function (s2, ix) { s2.n = ix + 1; s2.of = sec.length; });
         }
         out = out.concat(sec);
       }
@@ -1753,15 +1758,22 @@
   function bossLog() { return pathState().bossLog.slice(-30); }
   function pathProgress() { var p = pathState(), st = pathStations(), d = st.filter(function (s) { return p.stars[s.id]; }).length; return { done: d, total: st.length }; }
   /* Stationen, deren Wörter schon alle „sitzen“, werden übersprungen (Magnus hat Stoff ja schon gelernt) */
+  /* Wiederholungs-Station: die schwächsten (schon gesehenen) Wörter der Rückblick-Einheiten, höchstens 10 */
+  function reviewWords(st) {
+    var ids = [];
+    (st.reviewUnits || []).forEach(function (uid) { var u = byUnit(uid); if (u) u.words.forEach(function (w, i) { var id = uid + "#" + i; if (state.w[id]) ids.push(id); }); });
+    return ids.map(function (id, i) { return { id: id, i: i, l: levelOf(id) }; }).sort(function (a, b) { return (a.l - b.l) || (a.i - b.i); }).slice(0, 10).map(function (x) { return x.id; });
+  }
+  function stWords(s) { return s.review ? reviewWords(s) : s.last ? s.reviewWords : s.words; }
   function pathSync() {
     var p = pathState(), st = pathStations(), pos = 0, moved = false;
     function laterDone(i) { for (var j = i + 1; j < st.length; j++) if (p.stars[st[j].id]) return true; return false; }
-    function gramAuto(i) { if (st[i].gram && !p.stars[st[i].id] && laterDone(i)) { p.stars[st[i].id] = 1; p.auto = (p.auto || 0) + 1; moved = true; } return !!p.stars[st[i].id]; }   // neue Grammatik-Station in schon geschafftem Abschnitt: nicht zurückwerfen
+    function gramAuto(i) { if ((st[i].gram || st[i].review) && !p.stars[st[i].id] && laterDone(i)) { p.stars[st[i].id] = 1; p.auto = (p.auto || 0) + 1; moved = true; } return !!p.stars[st[i].id]; }   // neue Grammatik-Station in schon geschafftem Abschnitt: nicht zurückwerfen
     while (pos < st.length && (p.stars[st[pos].id] || gramAuto(pos))) pos++;   // Reihenfolge streng: die erste Station ohne Sterne ist dran
     while (pos < st.length) {
       if (st[pos].gram) break;   // Grammatik wird nie übersprungen
       if (p.run && p.run.id === st[pos].id && Date.now() - p.run.t < 7200000) break;   // Station läuft gerade: nicht mitten in der Runde als „schon gekonnt“ überspringen (sonst keine Truhe)
-      var s = st[pos], all = (s.last ? s.reviewWords : s.words).concat(s.verbIds || []).every(function (id) { return levelOf(id) >= 3; });
+      var s = st[pos], all = stWords(s).concat(s.verbIds || []).every(function (id) { return levelOf(id) >= 3; });
       if (!all) break;
       p.stars[s.id] = Math.max(p.stars[s.id] || 0, 3); p.auto = (p.auto || 0) + 1;
       if (s.last) p.chests[s.section] = 1;   // übersprungener Abschnitt: keine Truhe
@@ -2070,7 +2082,7 @@
     srec: srec, groupsOf: groupsOf, setTrack: setTrack,
     newBlocked: newBlocked, crewReward: crewReward, crewJoined: crewJoined, duelDone: duelDone, chalInfo: chalInfo, challengeDone: function () { return !!(state.daily && state.daily.date === today() && state.daily.chal); }, rankOf: rankOf, shopSoon: shopSoon, shopIsNew: shopIsNew, rankPicks: rankPicks, rankPickable: rankPickable, rankPickClaim: rankPickClaim, RANK_SLOTS: RANK_SLOTS, addXp: addXp, addCoins: addCoins, finishSession: finishSession,
     stats: stats, today: today, shuffle: shuffle, regenHearts: regenHearts, heartsIn: heartsIn,
-    rollDay: rollDay, mathCfg: mathCfg, mathPathInfo: mathPathInfo, mathInfo: mathInfo, mathGoalMin: mathGoalMin, mathSecOf: mathSecOf, mathMode: mathMode, malReward: malReward, malInfo: malInfo, verbs: function () { return verbs; }, verbPools: verbPools, planVerbs: planVerbs, verbStats: verbStats, parseCsv: parseCsv, removeCustom: removeCustom,
+    rollDay: rollDay, mathCfg: mathCfg, reviewWords: reviewWords, mathPathInfo: mathPathInfo, mathInfo: mathInfo, mathGoalMin: mathGoalMin, mathSecOf: mathSecOf, mathMode: mathMode, malReward: malReward, malInfo: malInfo, verbs: function () { return verbs; }, verbPools: verbPools, planVerbs: planVerbs, verbStats: verbStats, parseCsv: parseCsv, removeCustom: removeCustom,
     restoreState: restoreState, isFresh: isFresh, backupInfo: backupInfo, restoreBackup: restoreBackup, keepStorage: keepStorage, isPersisted: function () { return persisted; },
     profiles: profiles, addProfile: addProfile, switchProfile: switchProfile, renameProfile: renameProfile, deleteProfile: deleteProfile,
     exportProgress: exportProgress, importProgress: importProgress, exportCsv: exportCsv,

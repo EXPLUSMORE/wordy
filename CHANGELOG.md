@@ -10,6 +10,11 @@ Die Nummer steht nur in `package.json` (`version`) und wird bei jeder ausgeliefe
 sie erscheint unten im Setup zusammen mit der Build-Kennung (wechselt bei jeder Codeänderung).
 
 
+## 2.193.0 – Englischer Pfad: Wiederholungs-Stationen und Kapitelleiste
+- **🔁 Wiederholungs-Station** zu Beginn jedes Kapitels ab Unit 2 (direkt nach der Truhe des Kapitels davor): die schwächsten schon gesehenen Wörter (höchstens 10) aus der Unit davor und der Unit drei davor. Sind alle sicher (Stufe 3+) oder noch nichts gelernt, wird sie automatisch übersprungen. In schon geschafften Kapiteln wird sie still abgehakt (wie die Grammatik). Nur Schul-Spur.
+- **Kapitelleiste** im Lernpfad: alle Einheiten mit Haken und aktuellem Kapitel.
+- Technik: `pathStations()` (`review`, `reviewUnits`), `reviewWords(st)`, `stWords(s)`, `unitStrip()`; Station-ID `R<Einheit>`.
+
 ## 2.192.1 – Medienvertrag zum Nachlesen
 - Fenster „📜 Medienvertrag“ in der App (Startseite: Mathe-Karte und „Dein Tag“; Lernen › Mathe › Pfad): Regeln mit den echten Minuten (Englisch, Mathe), „erfüllt“, Serie, Bonus – dazu der **Wortlaut der Eltern**.
 - Dashboard (Spieler › Einstellungen › Mathe im Medienvertrag): Textfeld „Medienvertrag zum Nachlesen“ (`math.text`, max. 3000 Zeichen). **Server-Update nötig** für den Wortlaut; die Regeln erscheinen auch ohne.

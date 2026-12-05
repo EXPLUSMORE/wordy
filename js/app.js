@@ -896,10 +896,10 @@
       '<path d="' + dDone + '" fill="none" stroke="#2e7d4f" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 12" vector-effect="non-scaling-stroke"/></svg>';
     sec.forEach(function (s, k) {
       var pt = pts[k], state = s.index < p.pos ? "done" : s.index === p.pos ? "cur" : "lock", stars = p.stars[s.id] || 0;
-      var tip = (s.last ? "Boss-Runde: " + BOSS_NAMES[s.bossMode] + " (Ziel " + s.bossNeed + " richtig)" : s.gram ? "Grammatik: " + s.gtitle : "Station " + s.n + " von " + s.of + (s.verbIds ? " (mit unregelmäßigen Verben)" : "")) + " · " + s.sectionTitle +
+      var tip = (s.last ? "Boss-Runde: " + BOSS_NAMES[s.bossMode] + " (Ziel " + s.bossNeed + " richtig)" : s.gram ? "Grammatik: " + s.gtitle : s.review ? "Wiederholung: Rückblick auf frühere Kapitel" : "Station " + s.n + " von " + s.of + (s.verbIds ? " (mit unregelmäßigen Verben)" : "")) + " · " + s.sectionTitle +
         (state === "done" ? " · " + "★".repeat(stars) + "☆".repeat(3 - stars) + " · antippen zum Wiederholen" : state === "cur" ? " · jetzt dran" : " · noch gesperrt");
       h += '<button class="pnode ' + state + (s.last ? " boss" : "") + '" style="left:' + pt.x + '%;top:' + pt.y + 'px" data-tip="' + esc(tip) + '" title="' + esc(tip) + '" data-act="' + (state === "lock" ? "pathlocked" : state === "cur" ? "pathgo" : "pathreplay") + '" data-id="' + esc(s.id) + '" aria-label="' + esc(tip) + '">' +
-        (state === "done" ? "✓" : state === "cur" ? (s.last ? "⚔️" : s.gram ? "✏️" : "▶") : s.last ? "⚔️" : "🔒") + '</button>';
+        (state === "done" ? "✓" : state === "cur" ? (s.last ? "⚔️" : s.gram ? "✏️" : s.review ? "🔁" : "▶") : s.last ? "⚔️" : s.review ? "🔁" : "🔒") + '</button>';
       if (state === "done") h += '<span class="pstars" style="left:' + pt.x + '%;top:' + pt.y + 'px">' + "★".repeat(stars) + "☆".repeat(3 - stars) + '</span>';
     });
     var cp = pts[n], ctip = pend ? "Truhe wartet: antippen zum Öffnen" : p.chests[first.section] ? "Schon geplündert – die nächste Truhe wartet nach dem nächsten Boss" : "Truhe nach der Boss-Runde";
@@ -912,6 +912,17 @@
     /* „Mitlesen“ gehört an den Anfang des Pfads (die Karte läuft von unten nach oben, Station 1 steht unten) */
     return { html: h + '</div><div class="pread"><button class="chip" data-act="mitlesen" data-sec="' + esc(first.section) + '">🗣️ Mitlesen (optional) – vor Station 1</button></div></div>', pts: pts, curIdx: curIdx, H: H };
   }
+  /* Kapitelleiste: alle Einheiten des Pfads mit Haken und aktueller Einheit */
+  function unitStrip(all, p) {
+    var order = [], st = {};
+    all.forEach(function (s) { if (!st[s.unit]) { st[s.unit] = { done: 0, n: 0 }; order.push(s.unit); } st[s.unit].n++; if (s.index < p.pos) st[s.unit].done++; });
+    if (order.length < 2) return "";
+    var cur = null; order.forEach(function (u) { if (cur === null && st[u].done < st[u].n) cur = u; });
+    return '<div class="row" style="flex-wrap:wrap;gap:5px;margin:8px 0 2px" aria-label="Kapitel">' + order.map(function (u, i) {
+      var ok = st[u].done >= st[u].n, now = u === cur;
+      return '<i style="font-style:normal;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:700;background:' + (ok ? "var(--good)" : now ? "var(--accent)" : "var(--line,#eee)") + ';color:' + (ok || now ? "#fff" : "inherit") + '" title="Kapitel ' + (i + 1) + (ok ? " geschafft" : "") + '">' + (i + 1) + '</i>';
+    }).join("") + '</div>';
+  }
   function pathCard() {
     var st = S.state; if (st.settings.pathOn === false) return "";
     var p = S.pathSync(), all = S.pathStations(); if (!all.length) return "";
@@ -923,7 +934,7 @@
     var cur = all[Math.min(p.pos, all.length - 1)], finished = p.pos >= all.length, curNo = secIds.indexOf(cur.section) + 1;
     var h = '<section class="card path"><div class="eyebrow">Dein Lernpfad · Abschnitt ' + curNo + ' von ' + secIds.length + '</div>' +
       '<h2 style="margin:4px 0 2px">' + (finished ? "🏆 Alle Abschnitte geschafft!" : esc(cur.sectionTitle)) + '</h2>' +
-      '<div class="small muted">' + (finished ? "Du kannst jede Station und jeden Boss noch einmal spielen." : "Station " + cur.n + " von " + cur.of + (cur.last ? " · Boss-Runde: " + BOSS_NAMES[cur.bossMode] : cur.gram ? " · Grammatik: " + esc(cur.gtitle) : "")) + '</div>';
+      '<div class="small muted">' + (finished ? "Du kannst jede Station und jeden Boss noch einmal spielen." : "Station " + cur.n + " von " + cur.of + (cur.last ? " · Boss-Runde: " + BOSS_NAMES[cur.bossMode] : cur.gram ? " · Grammatik: " + esc(cur.gtitle) : cur.review ? " · Wiederholung" : "")) + '</div>' + unitStrip(all, p);
     // alle Abschnitte, der erste unten, der aktuelle wird in den Blick gescrollt
     var blocks = "", coords = null;
     for (var k = secIds.length - 1; k >= 0; k--) {
@@ -933,7 +944,7 @@
     }
     h += '<div class="pscroll" id="pscroll" tabindex="0" aria-label="Lernpfad, scrollbar">' + blocks + '</div>';
     if (p.pending.length) h += '<button class="btn wide lg" data-act="openchest" style="background:var(--gold,#f2b33d);color:#2b1d00;margin-bottom:8px">💰 Truhe öffnen' + (p.pending.length > 1 ? ' (' + p.pending.length + ')' : '') + '</button>';
-    if (!finished) h += '<button class="btn wide lg" data-act="pathgo" data-id="' + esc(cur.id) + '">' + (cur.last ? "Boss-Runde starten ⚔️" : cur.gram ? "Grammatik-Station starten ✏️" : "Los geht’s – Station " + cur.n + " ▶") + '</button>' +
+    if (!finished) h += '<button class="btn wide lg" data-act="pathgo" data-id="' + esc(cur.id) + '">' + (cur.last ? "Boss-Runde starten ⚔️" : cur.gram ? "Grammatik-Station starten ✏️" : cur.review ? "Wiederholung starten 🔁" : "Los geht’s – Station " + cur.n + " ▶") + '</button>' +
       '<div class="row" style="justify-content:center;margin-top:8px"><button class="chip" data-act="pathfocus">↧ zur aktuellen Station</button></div>';
     h += bar + '</section>';
     if (pathShown && pathShown.pos !== p.pos) pathScroll = null;   // nach einem Fortschritt wieder zur aktuellen Station
@@ -990,7 +1001,7 @@
   }
   var STEP_NAMES = ["Kennenlernen", "Tippen", "Hören & finden", "Zuordnen", "Unregelmäßige Verben"];
   function pathTasks(st) {
-    var ids = st.last ? st.reviewWords.slice() : st.words, ws = ids.map(function (id) { return S.byId(id); }).filter(Boolean);
+    var ids = st.review ? S.reviewWords(st) : st.last ? st.reviewWords.slice() : st.words, ws = ids.map(function (id) { return S.byId(id); }).filter(Boolean);
     if (st.last && ws.length > 12) ws = ws.sort(function (a, b) { return S.levelOf(a.id) - S.levelOf(b.id); }).slice(0, 12);
     ws = S.shuffle(ws);
     var t = [], pick = function (a, n) { return S.shuffle(a.slice()).slice(0, n); }, long = function (w) { return w.en.replace(/^to\s+/, "").length > 24; };
