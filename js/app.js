@@ -598,9 +598,9 @@
 
   /* ---------- Segment-Umschalter und Kacheln ---------- */
   function segBar(group, cur, items) {
-    return '<div class="segs">' + items.map(function (x) {
+    return '<div class="segs' + (items.length > 3 ? " s4" : "") + '">' + items.map(function (x) {
       return '<button data-act="seg" data-g="' + group + '" data-v="' + x[0] + '" aria-pressed="' + (cur === x[0]) + '">' + x[1] + '</button>';
-    }).join("") + (global.VTFILM && (group === "lernen" || group === "spielen") ? '<button class="howto" data-act="howto" aria-label="How-to: Erklärfilme" title="Kurz erklärt">❓</button>' : "") + '</div>';
+    }).join("") + (global.VTFILM && (group === "lernfach" || ((group === "lernen" || group === "spielen") && items.length < 4)) ? '<button class="howto" data-act="howto" aria-label="How-to: Erklärfilme" title="Kurz erklärt">❓</button>' : "") + '</div>';
   }
   /* How-to: die Erklärfilme liegen hinter einem eigenen Knopf, damit sie das Üben nicht stören */
   function howtoSheet() {
@@ -1069,8 +1069,8 @@
     return h + '</div>' + (all ? '<p class="small" style="text-align:center;margin:6px 0 0">🎉 Plan geschafft! Alles Weitere ist Bonus.</p>' : "") + '</section>';
   }
   /* „Dein Tag“: feste Reihenfolge der Dinge, die heute dran sind (Daily Challenge, Pfad, Lernplan/Klassenaufgabe, Tagesziel) */
-  var MATH_TXT = { blitz: "Rechen-Blitz", weg: "Trick: der clevere Rechenweg", match: "Gedächtnis-Match" };
-  function mathTxt(k) { var t = MATH_TXT[k]; if (k !== "weg" && global.VTK && global.VTK.dayPool) { try { t += " · heute: " + global.VTK.dayPool().label.replace("Grundrechenarten + ", "+−×÷ und "); } catch (e) {} } return t; }
+  var MATH_TXT = { blitz: "Rechen-Blitz", weg: "Trick: der clevere Rechenweg", match: "Gedächtnis-Match", boss: "👑 Mathe-Boss: alle Themen der Woche" };
+  function mathTxt(k) { var t = MATH_TXT[k]; if (k !== "weg" && k !== "boss" && global.VTK && global.VTK.dayPool) { try { t += " · heute: " + global.VTK.dayPool().label.replace("Grundrechenarten + ", "+−×÷ und "); } catch (e) {} } return t; }
   function mathCard() {
     var mi = global.VTK && S.mathInfo ? S.mathInfo() : null; if (!mi) return "";
     return '<section class="card"><div class="row" style="align-items:center;gap:12px"><div style="width:56px;height:56px;flex:0 0 auto;border-radius:50%;background:conic-gradient(var(--accent) ' + mi.pct + '%,var(--line,#ddd) 0);display:grid;place-items:center"><b class="tnum" style="width:44px;height:44px;border-radius:50%;background:var(--card,#fff);color:var(--ink,#222);display:grid;place-items:center;font-size:13px">' + mi.pct + '%</b></div><div style="flex:1 1 auto"><div class="eyebrow">Mathe · Medienvertrag</div><b>' + (mi.done ? 'Mathe geschafft ✓' : mathTxt(mi.next)) + '</b><div class="small muted">' + fmtMin(Math.min(mi.sec, mi.min * 60)) + ' von ' + mi.min + ' Min. · Serie zählt, wenn Englisch und Mathe fertig sind</div></div><button class="' + (mi.done ? 'chip' : 'btn') + '" data-act="mathgo">' + (mi.done ? 'Zusatz' : 'Los ▶') + '</button></div></section>';
@@ -1544,20 +1544,57 @@
   }
   /* Einmaleins-Training (nicht Teil des Wortschatzes): im Profil ein-/ausblendbar, Standard aus */
   function einmalOn() { if (!global.VTM) return false; var m = S.mathMode(); return m === "on" ? true : m === "off" ? false : S.state.settings.einmaleins === true; }
+  var WDN = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"], WDK = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+  function mpfadHtml() {
+    var pi = S.mathPathInfo(), mi = S.mathInfo(), K = global.VTK, h = '<section class="card"><div class="eyebrow">Mathe-Pfad · diese Woche</div><h2 style="margin:4px 0 6px">Jeden Tag etwas anderes</h2><p class="small muted" style="margin:0">+ − × ÷ kommen täglich dran, dazu jeden Tag ein neues Thema. Samstag wartet der Mathe-Boss.</p><div class="row" style="justify-content:space-between;margin-top:10px">';
+    pi.days.forEach(function (d) {
+      var bg = d.done ? "var(--good)" : d.today ? "var(--accent)" : d.boss ? "var(--gold,#FFC93C)" : "var(--line,#ddd)", fg = d.done || d.today ? "#fff" : "inherit";
+      h += '<div style="text-align:center;font-size:11px"><div style="width:36px;height:36px;border-radius:50%;background:' + bg + ';color:' + fg + ';display:grid;place-items:center;margin:0 auto 2px;font-size:15px' + (d.today ? ';box-shadow:0 0 0 4px var(--accent-soft,#E5254A33)' : '') + '">' + (d.done ? "✓" : d.boss ? "👑" : d.today ? "🧮" : "·") + '</div>' + WDK[d.wd] + '</div>';
+    });
+    h += '</div></section><section class="card">';
+    pi.days.forEach(function (d, i) {
+      var foc = d.boss ? "Mathe-Boss" : K.dayPool(d.date).focusName, sub = d.boss ? (pi.bossDone ? "geschafft ✓ · Truhe geholt" : "Mindestens " + pi.bossMin + " richtig · Truhe 🪙 " + pi.bossCoins) : d.done ? "+−×÷ · " + "⭐⭐⭐".slice(0, d.stars) : d.today ? "Blitz · Trick · Merken" : d.future ? "Vorschau" : (S.mathCfg() && S.mathCfg().since && d.date < S.mathCfg().since ? "noch nicht dabei" : "nicht gemacht");
+      var done = d.done || (d.boss && pi.bossDone);
+      h += '<div class="row" style="gap:12px;align-items:center;' + (i ? 'margin-top:12px;' : '') + (d.future && !d.today ? 'opacity:.6' : '') + '"><div style="width:44px;height:44px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;font-size:19px;background:' + (done ? "var(--good)" : d.today ? "var(--accent)" : d.boss ? "var(--gold,#FFC93C)" : "var(--line,#ddd)") + ';color:' + (done || d.today ? "#fff" : "inherit") + '">' + (done ? "✓" : d.boss ? "👑" : d.today ? "🧮" : "·") + '</div>' +
+        '<div style="flex:1 1 auto"><b>' + (d.today ? "Heute" : WDN[d.wd]) + ' · ' + esc(foc) + '</b><div class="small muted">' + sub + '</div></div>' +
+        (d.today && mi ? '<button class="btn" data-act="mathgo">' + (mi.done && !(d.boss && !pi.bossDone) ? "Zusatz" : "Los ▶") + '</button>' : '') + '</div>';
+    });
+    return h + '</section>';
+  }
+  function mstatsHtml() {
+    var K = global.VTK, o = K.opStats(), names = [["add", "➕ Plus"], ["sub", "➖ Minus"], ["mul", "✖️ Mal"], ["div", "➗ Geteilt"]], today = S.today(), h = '<section class="card"><div class="eyebrow">Grundrechenarten · wie sicher?</div>';
+    names.forEach(function (n) {
+      var v = o[n[0]];
+      h += '<div class="row" style="gap:8px;margin:7px 0;align-items:center"><span style="width:84px">' + n[1] + '</span><div style="flex:1 1 auto;height:9px;border-radius:6px;background:var(--line,#eee);overflow:hidden"><i style="display:block;height:100%;width:' + (v == null ? 0 : v) + '%;background:var(--good)"></i></div><span class="small tnum" style="width:70px;text-align:right">' + (v == null ? "noch offen" : v + " %") + '</span></div>';
+    });
+    h += '<p class="small muted" style="margin:6px 0 0">Schwächere Rechenarten kommen in der Mathe-Station öfter dran. Ab 5 gelösten Aufgaben wird gezählt.</p></section>';
+    var g = S.mathGoalMin() || 5, tot = 0; h += '<section class="card"><div class="eyebrow">Mathe-Zeit · letzte 7 Tage</div>';
+    for (var i = 6; i >= 0; i--) {
+      var k = new Date(Date.parse(today + "T12:00:00Z") - i * 86400000).toISOString().slice(0, 10), sec = S.mathSecOf(k); tot += sec;
+      h += '<div class="row" style="gap:8px;margin:6px 0;align-items:center"><span class="small" style="width:84px">' + (i === 0 ? "Heute" : WDK[(new Date(k + "T12:00:00Z").getUTCDay() + 6) % 7]) + '</span><div style="flex:1 1 auto;height:9px;border-radius:6px;background:var(--line,#eee);overflow:hidden"><i style="display:block;height:100%;width:' + Math.min(100, Math.round(sec * 100 / (g * 60))) + '%;background:' + (sec >= g * 60 ? "var(--good)" : "var(--accent)") + '"></i></div><span class="small tnum" style="width:70px;text-align:right">' + fmtMin(sec) + '</span></div>';
+    }
+    return h + '<p class="small muted" style="margin:6px 0 0">Ziel: ' + g + ' Min. am Tag · zusammen ' + fmtMin(tot) + '</p></section>';
+  }
   function viewLernen() {
     var pfadOn = S.state.settings.pathOn !== false && S.pathStations().length > 0;
     if (lernSeg === "start") lernSeg = pfadOn ? "pfad" : "units";   // erster Besuch: der Pfad, wenn es einen gibt
     if (lernSeg === "ueben") lernSeg = "units";                      // „Üben“ wohnt seit 2.182 in „Einheiten“
-    if (lernSeg === "mal") lernSeg = einmalOn() ? "mathe" : "units";   // Einmaleins wohnt seit 2.190 in „Mathe“
-    var seg = detailUnit ? "units" : lernSeg;
+    var mathOn = einmalOn() && !!global.VTK, contract = S.mathMode() === "on", MS = { mpfad: 1, mueben: 1, mwis: 1, mstats: 1 };
+    if (lernSeg === "mal" || lernSeg === "mathe") lernSeg = mathOn ? (contract ? "mpfad" : "mueben") : "units";   // Einmaleins wohnt seit 2.190 in „Mathe“
+    if (MS[lernSeg] && (!mathOn || (lernSeg === "mpfad" && !contract))) lernSeg = mathOn ? "mueben" : "units";
+    var seg = detailUnit ? "units" : lernSeg, fach = MS[seg] ? "mathe" : "englisch";
     if (seg === "pfad" && !pfadOn) seg = "units";
-    if (seg === "mathe" && !einmalOn()) seg = "units";
-    var top = segBar("lernen", seg === "gram" ? "units" : seg, (pfadOn ? [["pfad", "🗺️ Pfad"]] : []).concat([["units", "📚 Einheiten"], ["stats", "📈 Fortschritt"]], einmalOn() && global.VTK ? [["mathe", "🧮 Mathe"]] : []));
+    var sub = fach === "mathe" ? (contract ? [["mpfad", "🗺️ Pfad"]] : []).concat([["mueben", "✖️ Üben"], ["mwis", "💡 Wissen"], ["mstats", "📈 Fortschritt"]])
+      : (pfadOn ? [["pfad", "🗺️ Pfad"]] : []).concat([["units", "📚 Einheiten"], ["stats", "📈 Fortschritt"]]);
+    var top = (mathOn ? segBar("lernfach", fach === "mathe" ? "fm" : "fe", [["fe", "🇬🇧 Englisch"], ["fm", "🧮 Mathe"]]) : "") + (mathOn ? segBar("lernen", seg === "gram" ? "units" : seg, sub).replace(/<button class="howto"[^>]*>[^<]*<\/button>/, "") : segBar("lernen", seg === "gram" ? "units" : seg, sub));
     if (detailUnit === "__verbs") return viewVerbList();
     if (detailUnit) return viewUnitDetail(detailUnit);
     if (seg === "stats") viewStats();
     else if (seg === "pfad") view.innerHTML = '<div class="stack">' + pathCard() + '</div>';
-    else if (seg === "mathe") view.innerHTML = '<div class="stack">' + global.VTM.panel() + global.VTK.panel() + '<div id="mathWis">' + global.VTK.wissen() + '</div></div>';
+    else if (seg === "mpfad") view.innerHTML = '<div class="stack">' + mpfadHtml() + '</div>';
+    else if (seg === "mueben") view.innerHTML = '<div class="stack">' + global.VTM.panel() + global.VTK.panel() + '</div>';
+    else if (seg === "mwis") view.innerHTML = '<div class="stack"><div id="mathWis">' + global.VTK.wissen() + '</div></div>';
+    else if (seg === "mstats") view.innerHTML = '<div class="stack">' + mstatsHtml() + '</div>';
     else if (seg === "gram") view.innerHTML = '<div class="stack"><button class="backb" data-act="seg" data-g="lernen" data-v="units">← Zurück</button>' + gramHtml() + '</div>';
     else {
       view.innerHTML = '<div class="stack">' + unitsHtml() + '</div>';
@@ -4181,7 +4218,7 @@
     else if (a === "malrow") { global.VTM.toggleRow(+act.getAttribute("data-v")); var syR = view.scrollTop; render(); view.scrollTop = syR; }
     else if (a === "kopflevel") { global.VTK.setLevel(act.getAttribute("data-v")); var syK = view.scrollTop; render(); view.scrollTop = syK; }
     else if (a === "kopfcls") { global.VTK.setWissCls(act.getAttribute("data-v")); var syW = view.scrollTop; render(); view.scrollTop = syW; }
-    else if (a === "gomathe") { var wis = act.getAttribute("data-v") === "wis"; tab = "lernen"; lernSeg = "mathe"; detailUnit = null; render(); view.scrollTop = 0; if (wis) { var we = $("#mathWis"); if (we && we.scrollIntoView) we.scrollIntoView({ block: "start" }); } }
+    else if (a === "gomathe") { var wis = act.getAttribute("data-v") === "wis"; tab = "lernen"; lernSeg = wis ? "mwis" : "mathe"; detailUnit = null; render(); view.scrollTop = 0; if (wis) { var we = $("#mathWis"); if (we && we.scrollIntoView) we.scrollIntoView({ block: "start" }); } }
     else if (a === "mathgo") { var mi = S.mathInfo(); if (mi && global.VTK) global.VTK.start(mi.next, { daily: true, sfx: feedback, refresh: renderHeader, onClose: function () { render(); } }); }
     else if (a === "kopfgo") { global.VTK.start(act.getAttribute("data-v"), { only: act.getAttribute("data-only") || undefined, sfx: feedback, refresh: renderHeader, onClose: function () { if (tab === "lernen" || tab === "spielen") render(); } }); }
     else if (a === "malgo") { global.VTM.start(act.getAttribute("data-v"), { sfx: feedback, refresh: renderHeader, onClose: function () { if (tab === "lernen" || tab === "spielen") render(); } }); }
@@ -4189,6 +4226,7 @@
     else if (a === "seg") {
       var sg = act.getAttribute("data-g"), sv = act.getAttribute("data-v");
       if (sg === "ueben") uebenSeg = sv; else if (sg === "stats") statsSeg = sv; else if (sg === "shop") shopSeg = sv;
+      else if (sg === "lernfach") { lernSeg = sv === "fm" ? "mathe" : "start"; detailUnit = null; }
       else if (sg === "lernen") { lernSeg = sv; uebenSeg = sv === "units" ? "units" : "modi"; detailUnit = null; } else if (sg === "spielen") spielSeg = sv; else if (sg === "beute") beuteSeg = sv; else if (sg === "prof") profSeg = sv;
       render(); view.scrollTop = 0;
     }

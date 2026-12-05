@@ -1028,16 +1028,39 @@
     if (sb) logCoins("serie", sb, state.streak.count + " Tage am Stück!");
     return true;
   }
+  /* Mathe-Pfad (v2.191): Woche Mo–So, jeder Tag = Tagesstation, Samstag Mathe-Boss mit Truhe; Sterne je Tag nach Fehlerquote. state.mpath = {days:{datum:{stars}}, boss:{montag:1}} */
+  var MATH_BOSS_MIN = 10, MATH_BOSS_COINS = 30;
+  function mpath() { if (!state.mpath) state.mpath = { days: {}, boss: {} }; return state.mpath; }
+  function mathStarsSave() {
+    var d = state.daily, g = mathGoalMin(); if (!d || !g || (d.mathSec || 0) < g * 60) return;
+    var right = d.mathRight || 0, wrong = d.mathWrong || 0, tot = Math.max(1, right + wrong), e = wrong / tot;
+    mpath().days[d.date] = { stars: e <= 0.1 ? 3 : e <= 0.25 ? 2 : 1 };
+  }
+  function mathBossWin() {
+    var m = mpath(), mon = weekMon(today()); if (m.boss[mon]) return;
+    m.boss[mon] = 1; var c = boost(MATH_BOSS_COINS); addCoins(c); state.daily.mathBossCoins = c;
+  }
+  function mathPathInfo() {
+    var m = mpath(), t = today(), mon = weekMon(t), days = [], i, k, cur = mathInfo();
+    for (i = 0; i < 7; i++) {
+      k = dayAdd(mon, i); var rec = m.days[k], isT = k === t;
+      days.push({ date: k, wd: i, today: isT, future: k > t, done: !!rec || (isT && !!cur && cur.done), stars: rec ? rec.stars : 0, boss: i === 5 });
+    }
+    return { mon: mon, days: days, bossDone: !!m.boss[mon], bossCoins: boost(MATH_BOSS_COINS), bossMin: MATH_BOSS_MIN, saturday: wdIndex(t) === 5, on: mathContract() };
+  }
   var MATH_STEPS = ["blitz", "weg", "match"];   // Tagesstation: 1 Grundrechenarten-Blitz, 2 Trick/Rechenweg, 3 Gedächtnis (Match)
   function mathInfo() {
     if (!mathContract()) return null;
     rollDay(); var d = state.daily, g = mathGoalMin(), sec = d.mathSec || 0, kinds = d.mathKinds || [];
     var next = MATH_STEPS.filter(function (k) { return kinds.indexOf(k) < 0; })[0] || "blitz";
+    if (wdIndex(today()) === 5 && !(state.mpath && state.mpath.boss && state.mpath.boss[weekMon(today())])) next = "boss";
     return { min: g, sec: sec, pct: Math.min(100, Math.round(sec * 100 / (g * 60))), done: sec >= g * 60, next: next, kinds: kinds, steps: MATH_STEPS };
   }
   function malReward(r) {
     var xp = 0, coins = 0, capped = false;
-    if (r && r.sec > 0) { rollDay(); state.daily.mathSec = (state.daily.mathSec || 0) + Math.min(1800, Math.round(r.sec)); if (r.complete) { var mk = state.daily.mathKinds = state.daily.mathKinds || []; if (mk.indexOf(r.kind) < 0) mk.push(r.kind); } if (streakTick()) save(true); }   // Mathe-Zeit getrennt von der Englisch-Lernzeit (Medienvertrag)
+    if (r && r.sec > 0) { rollDay(); state.daily.mathSec = (state.daily.mathSec || 0) + Math.min(1800, Math.round(r.sec)); state.daily.mathRight = (state.daily.mathRight || 0) + (r.score || 0); state.daily.mathWrong = (state.daily.mathWrong || 0) + (r.errors || 0);
+      if (r.complete) { var mk = state.daily.mathKinds = state.daily.mathKinds || []; if (mk.indexOf(r.kind) < 0) mk.push(r.kind); } if (r.boss && r.complete && r.score >= MATH_BOSS_MIN) mathBossWin();
+      mathStarsSave(); if (streakTick()) save(true); }   // Mathe-Zeit getrennt von der Englisch-Lernzeit (Medienvertrag)
     if (r && r.complete && r.score > 0) {
       rollDay(); var d = state.daily;
       if (r.kind === "match") { xp = r.errors === 0 ? 25 : 15; coins = r.errors === 0 ? 8 : 4; }
@@ -2047,7 +2070,7 @@
     srec: srec, groupsOf: groupsOf, setTrack: setTrack,
     newBlocked: newBlocked, crewReward: crewReward, crewJoined: crewJoined, duelDone: duelDone, chalInfo: chalInfo, challengeDone: function () { return !!(state.daily && state.daily.date === today() && state.daily.chal); }, rankOf: rankOf, shopSoon: shopSoon, shopIsNew: shopIsNew, rankPicks: rankPicks, rankPickable: rankPickable, rankPickClaim: rankPickClaim, RANK_SLOTS: RANK_SLOTS, addXp: addXp, addCoins: addCoins, finishSession: finishSession,
     stats: stats, today: today, shuffle: shuffle, regenHearts: regenHearts, heartsIn: heartsIn,
-    rollDay: rollDay, mathCfg: mathCfg, mathInfo: mathInfo, mathGoalMin: mathGoalMin, mathSecOf: mathSecOf, mathMode: mathMode, malReward: malReward, malInfo: malInfo, verbs: function () { return verbs; }, verbPools: verbPools, planVerbs: planVerbs, verbStats: verbStats, parseCsv: parseCsv, removeCustom: removeCustom,
+    rollDay: rollDay, mathCfg: mathCfg, mathPathInfo: mathPathInfo, mathInfo: mathInfo, mathGoalMin: mathGoalMin, mathSecOf: mathSecOf, mathMode: mathMode, malReward: malReward, malInfo: malInfo, verbs: function () { return verbs; }, verbPools: verbPools, planVerbs: planVerbs, verbStats: verbStats, parseCsv: parseCsv, removeCustom: removeCustom,
     restoreState: restoreState, isFresh: isFresh, backupInfo: backupInfo, restoreBackup: restoreBackup, keepStorage: keepStorage, isPersisted: function () { return persisted; },
     profiles: profiles, addProfile: addProfile, switchProfile: switchProfile, renameProfile: renameProfile, deleteProfile: deleteProfile,
     exportProgress: exportProgress, importProgress: importProgress, exportCsv: exportCsv,

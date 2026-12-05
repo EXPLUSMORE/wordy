@@ -1685,7 +1685,7 @@ body.sxShake2{animation:sxShake2 .32s cubic-bezier(.36,.07,.19,.97)}@keyframes s
 /* LADEN: Chip-Zeilen zum seitlichen Wischen statt Umbruch (v2.159) */
 .hscroll{display:flex;gap:6px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;margin:0 -2px 6px;padding:2px}
 .hscroll::-webkit-scrollbar{display:none}
-.segs.s4 button{padding-left:8px;padding-right:8px;font-size:13px;white-space:nowrap}
+.segs.s4{flex-wrap:nowrap;gap:4px}.segs.s4 button{padding-left:4px;padding-right:4px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hscroll .chip{flex:0 0 auto;white-space:nowrap}
 /* WICHTEL-KALENDER (Advent, v2.160) */
 .bub{background:#fff;color:#1b2440;border-radius:16px;padding:10px 12px;font-size:14px;line-height:1.4;text-align:left}.bub .muted{color:#5a6b99}

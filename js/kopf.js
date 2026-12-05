@@ -378,7 +378,7 @@
       over = true; clearInterval(tick); tick = null;
       var b = st().best, key = "blitz-" + (only ? "x-" + only : lv), had = !!b[key], rec0 = !free && !only && (!b[key] || score > b[key]);
       if (rec0 && score > 0) b[key] = score; save();
-      var rw = pay(o, { kind: "blitz", lv: only ? "x" : lv, score: score, errors: miss, sec: free ? Math.round((Date.now() - t0) / 1000) : 60, timed: !free, n: asked, record: rec0 && had, complete: true });
+      var rw = pay(o, { kind: "blitz", boss: !!o.boss, lv: only ? "x" : lv, score: score, errors: miss, sec: free ? Math.round((Date.now() - t0) / 1000) : 60, timed: !free, n: asked, record: rec0 && had, complete: true });
       var ml = Object.keys(missed).map(function (k) { return '<span class="mal-chip">' + k + " = " + ansTxt(missed[k]) + "</span>"; }).join("");
       ov.querySelector(".mal-in").innerHTML = '<div class="mal-res"><div class="mal-big">' + score + '</div><div class="mal-sub">' + (free ? "von " + NQ + " richtig, ohne Zeit" : "richtig in 60 Sekunden") + (miss ? " · " + miss + " Fehler" : "") + '</div>' +
         (free || only ? "" : rec0 && score > 0 ? '<div class="mal-rec">🏆 Neuer Rekord!</div>' : (b[key] ? '<div class="mal-sub">Rekord: ' + b[key] + '</div>' : "")) + rwLine(rw) +
@@ -522,14 +522,35 @@
   }
 
   /* Tagesmix (Medienvertrag): immer die vier Grundrechenarten zum Wiederholen (+ − × ÷), dazu jeden Tag ein anderes Thema der Stufe */
-  function dayPool() {
-    var lv = level(), core = lv === 5 ? ["add", "sub", "mul", "div"] : ["add2", "sub2", "mul2", "div2"];
-    var all = lv === "p" ? [].concat(LV[5].slice(4), LV[6].slice(4), LV[7], LV[8]) : (lv === 5 ? ["z10", "punkt", "klam", "dez"] : LV[lv].filter(function (t) { return core.indexOf(t) < 0; }));
-    var d = Math.floor(Date.parse(VT.today() + "T00:00:00Z") / 86400000), f = all[d % all.length];
-    return { pool: core.concat([f, f, f]), focus: f, label: "Grundrechenarten + " + TN[f] };
+  function focusOf(ds) {
+    var lv = level(), all = lv === "p" ? [].concat(LV[5].slice(4), LV[6].slice(4), LV[7], LV[8]) : (lv === 5 ? ["z10", "punkt", "klam", "dez"] : LV[lv].filter(function (t) { return ["add2", "sub2", "mul2", "div2"].indexOf(t) < 0; }));
+    return all[Math.floor(Date.parse(ds + "T00:00:00Z") / 86400000) % all.length];
+  }
+  function coreOps() { return level() === 5 ? ["add", "sub", "mul", "div"] : ["add2", "sub2", "mul2", "div2"]; }
+  function dayPool(ds) {
+    ds = ds || VT.today(); var f = focusOf(ds);
+    return { pool: coreOps().concat([f, f, f]), focus: f, label: "Grundrechenarten + " + TN[f], focusName: TN[f] };
+  }
+  /* Mathe-Boss (Samstag): alle Themen der Woche gemischt */
+  function bossPool() {
+    var d = Date.parse(VT.today() + "T00:00:00Z"), wd = (new Date(d).getUTCDay() + 6) % 7, pool = coreOps().slice(), seen = {};
+    for (var i = 0; i <= 5; i++) { var f = focusOf(new Date(d + (i - wd) * 86400000).toISOString().slice(0, 10)); if (!seen[f]) { seen[f] = 1; pool.push(f, f); } }
+    return pool;
+  }
+  /* Sicherheit je Grundrechenart (Mathe › Fortschritt): Anteil richtiger Antworten, nur mit mindestens 5 Antworten */
+  function opStats() {
+    var f = (VT.state.kopf && VT.state.kopf.f) || {}, m = (VT.state.mal && VT.state.mal.f) || {};
+    var map = { add: ["add", "add2"], sub: ["sub", "sub2"], mul: ["mul", "mul2"], div: ["div", "div2"] }, out = {};
+    Object.keys(map).forEach(function (op) {
+      var ok = 0, no = 0; map[op].forEach(function (t) { if (f[t]) { ok += f[t].ok || 0; no += f[t].no || 0; } });
+      if (op === "mul") Object.keys(m).forEach(function (k) { ok += m[k].ok || 0; no += m[k].no || 0; });
+      out[op] = ok + no >= 5 ? Math.round(ok * 100 / (ok + no)) : null; out[op + "N"] = ok + no;
+    });
+    return out;
   }
   function start(kind, o) { o = o || {};
-    if (o.daily && kind !== "weg") { var dp = dayPool(); POOL = dp.pool; TN.pool = dp.label; o.only = "pool"; } if (kind === "match") match(o); else if (kind === "stimmts") stimmts(o); else if (kind === "weg") weg(o); else blitz(o); }
+    if (kind === "boss") { kind = "blitz"; o.boss = true; POOL = bossPool(); TN.pool = "Mathe-Boss"; o.only = "pool"; }
+    else if (o.daily && kind !== "weg") { var dp = dayPool(); POOL = dp.pool; TN.pool = dp.label; o.only = "pool"; } if (kind === "match") match(o); else if (kind === "stimmts") stimmts(o); else if (kind === "weg") weg(o); else blitz(o); }
 
   /* ---------- Übersicht (Spielen › Mathe) ---------- */
   function setLevel(v) { VT.state.settings.kopfLevel = v === "p" ? "p" : +v; VT.save(true); }
@@ -622,5 +643,5 @@
     return { best: k.best || {}, weak: weak };
   }
 
-  global.VTK = { panel: panel, dayPool: dayPool, wissen: wissen, start: start, setLevel: setLevel, setWissCls: setWissCls, close: close, info: info, _gen: GEN, _explain: explain, _tn: TN, _wis: WIS, _types: LV };
+  global.VTK = { panel: panel, dayPool: dayPool, opStats: opStats, wissen: wissen, start: start, setLevel: setLevel, setWissCls: setWissCls, close: close, info: info, _gen: GEN, _explain: explain, _tn: TN, _wis: WIS, _types: LV };
 })(window);

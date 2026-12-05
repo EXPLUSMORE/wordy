@@ -10,6 +10,12 @@ Die Nummer steht nur in `package.json` (`version`) und wird bei jeder ausgeliefe
 sie erscheint unten im Setup zusammen mit der Build-Kennung (wechselt bei jeder Codeänderung).
 
 
+## 2.191.0 – Lernen: Englisch und Mathe, Mathe-Pfad
+- **Lernen neu gegliedert:** oben 🇬🇧 Englisch | 🧮 Mathe (Mathe nur, wenn aktiv). Englisch: Pfad · Einheiten · Fortschritt. Mathe: Pfad · Üben · Wissen (Erklärungen) · Fortschritt.
+- **Mathe-Pfad** (nur bei Medienvertrag „an“): Woche Mo–So, jeder Tag eine Station mit Tagesthema (+ − × ÷ immer dabei), Sterne je Tag nach Fehlerquote (≤10 % = 3, ≤25 % = 2), kommende Tage als Vorschau, **Samstag Mathe-Boss** (60 s, alle Wochenthemen gemischt, ab 10 richtig = Truhe 🪙 30, einmal je Woche). Kein Nachholen verpasster Tage.
+- **Mathe-Fortschritt:** Sicherheit je Grundrechenart (Plus/Minus/Mal/Geteilt, ab 5 Aufgaben) und Mathe-Zeit der letzten 7 Tage.
+- Technik: `state.mpath`, `mathPathInfo()`, `VTK.dayPool(datum)`, `VTK.opStats()`, Start `VTK.start("boss")`, Lernen-Segmente `mpfad|mueben|mwis|mstats` (alt `mathe` leitet um), Gruppe `lernfach`.
+
 ## 2.190.1 – Mathe-Tagesstation: jeden Tag anders
 - Blitz und Match der Tagesstation mischen immer die vier Grundrechenarten (+ − × ÷, schwache Aufgaben häufiger) mit einem **täglich wechselnden Thema** der Stufe (z. B. Brüche, Prozent, Klammern). Rechenwege kommen weiter zufällig. Keine Rekorde im Tagesmix. `VTK.dayPool()`.
 
