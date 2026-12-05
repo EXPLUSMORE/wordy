@@ -107,11 +107,12 @@
     lin: function () { var m = pk([2, 3, 4, -1, -2, -3]), b = ri(-5, 9), x = ri(-3, 6), t = (m === 1 ? "" : m === -1 ? MINUS : fmt(m)) + "x" + (b ? (b < 0 ? " − " + Math.abs(b) : " + " + b) : ""); return { q: "y = " + t + ",  x = " + par(x) + "  →  y", a: m * x + b }; }
   };
   var TN = { add: "Plus", sub: "Minus", mul: "Mal", div: "Geteilt", z10: "Mal/Geteilt 10, 100, 1000", add2: "Plus (große Zahlen)", sub2: "Minus (große Zahlen)", mul2: "Mal (zweistellig)", div2: "Geteilt (größer)", dez: "Dezimalzahlen", punkt: "Punkt vor Strich", klam: "Klammern",
-    neg1: "Plus/Minus mit negativen Zahlen", neg2: "Mal/Geteilt mit negativen Zahlen", bruch: "Brüche", bvon: "Bruchteil von", proz: "Prozent im Kopf", dez2: "Dezimal mal/geteilt", quad: "Quadrat und Wurzel", pot: "Potenzen", proz2: "Prozent (Preis)", term: "Terme", binom: "Binomi-Tricks", pyth: "Pythagoras", lin: "Lineare Funktion", weg: "Rechenwege" };
+    neg1: "Plus/Minus mit negativen Zahlen", neg2: "Mal/Geteilt mit negativen Zahlen", bruch: "Brüche", bvon: "Bruchteil von", proz: "Prozent im Kopf", dez2: "Dezimal mal/geteilt", quad: "Quadrat und Wurzel", pot: "Potenzen", proz2: "Prozent (Preis)", term: "Terme", binom: "Binomi-Tricks", pyth: "Pythagoras", lin: "Lineare Funktion", weg: "Rechenwege", pool: "Tagesmix" };
   var LV = { 5: ["add", "sub", "mul", "div", "z10"], 6: ["add2", "sub2", "mul2", "div2", "dez", "punkt", "klam"], 7: ["neg1", "neg2", "bruch", "bvon", "proz", "dez2"], 8: ["quad", "pot", "proz2", "term", "binom", "pyth", "lin"] };
   var LVN = { 5: "Klasse 5", 6: "Klasse 6", 7: "Klasse 7", 8: "Klasse 8", p: "Profi" };
   function level() { var c = VT.mathCfg && VT.mathCfg(); var l = c && c.level ? c.level : VT.state.settings.kopfLevel; return l === "p" ? "p" : (+l >= 5 && +l <= 8 ? +l : 6); }
-  function types(lv, only) { if (only) return [only]; if (lv === "p") return [].concat(LV[5], LV[6], LV[7], LV[8]); return LV[lv]; }
+  var POOL = null;
+  function types(lv, only) { if (only === "pool" && POOL) return POOL; if (only) return [only]; if (lv === "p") return [].concat(LV[5], LV[6], LV[7], LV[8]); return LV[lv]; }
   function weight(t) { var f = st().f[t] || { ok: 0, no: 0 }; return Math.max(0.4, 1 + 1.5 * Math.min(f.no, 4) - 0.4 * Math.min(f.ok, 5)); }
   function make(lv, only, notQ) {
     var l = types(lv, only), sum = 0, t, r, task, i, tries = 0;
@@ -520,7 +521,15 @@
     next();
   }
 
-  function start(kind, o) { o = o || {}; if (kind === "match") match(o); else if (kind === "stimmts") stimmts(o); else if (kind === "weg") weg(o); else blitz(o); }
+  /* Tagesmix (Medienvertrag): immer die vier Grundrechenarten zum Wiederholen (+ − × ÷), dazu jeden Tag ein anderes Thema der Stufe */
+  function dayPool() {
+    var lv = level(), core = lv === 5 ? ["add", "sub", "mul", "div"] : ["add2", "sub2", "mul2", "div2"];
+    var all = lv === "p" ? [].concat(LV[5].slice(4), LV[6].slice(4), LV[7], LV[8]) : (lv === 5 ? ["z10", "punkt", "klam", "dez"] : LV[lv].filter(function (t) { return core.indexOf(t) < 0; }));
+    var d = Math.floor(Date.parse(VT.today() + "T00:00:00Z") / 86400000), f = all[d % all.length];
+    return { pool: core.concat([f, f, f]), focus: f, label: "Grundrechenarten + " + TN[f] };
+  }
+  function start(kind, o) { o = o || {};
+    if (o.daily && kind !== "weg") { var dp = dayPool(); POOL = dp.pool; TN.pool = dp.label; o.only = "pool"; } if (kind === "match") match(o); else if (kind === "stimmts") stimmts(o); else if (kind === "weg") weg(o); else blitz(o); }
 
   /* ---------- Übersicht (Spielen › Mathe) ---------- */
   function setLevel(v) { VT.state.settings.kopfLevel = v === "p" ? "p" : +v; VT.save(true); }
@@ -613,5 +622,5 @@
     return { best: k.best || {}, weak: weak };
   }
 
-  global.VTK = { panel: panel, wissen: wissen, start: start, setLevel: setLevel, setWissCls: setWissCls, close: close, info: info, _gen: GEN, _explain: explain, _tn: TN, _wis: WIS, _types: LV };
+  global.VTK = { panel: panel, dayPool: dayPool, wissen: wissen, start: start, setLevel: setLevel, setWissCls: setWissCls, close: close, info: info, _gen: GEN, _explain: explain, _tn: TN, _wis: WIS, _types: LV };
 })(window);

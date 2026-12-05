@@ -1070,9 +1070,10 @@
   }
   /* „Dein Tag“: feste Reihenfolge der Dinge, die heute dran sind (Daily Challenge, Pfad, Lernplan/Klassenaufgabe, Tagesziel) */
   var MATH_TXT = { blitz: "Rechen-Blitz", weg: "Trick: der clevere Rechenweg", match: "Gedächtnis-Match" };
+  function mathTxt(k) { var t = MATH_TXT[k]; if (k !== "weg" && global.VTK && global.VTK.dayPool) { try { t += " · heute: " + global.VTK.dayPool().label.replace("Grundrechenarten + ", "+−×÷ und "); } catch (e) {} } return t; }
   function mathCard() {
     var mi = global.VTK && S.mathInfo ? S.mathInfo() : null; if (!mi) return "";
-    return '<section class="card"><div class="row" style="align-items:center;gap:12px"><div style="width:56px;height:56px;flex:0 0 auto;border-radius:50%;background:conic-gradient(var(--accent) ' + mi.pct + '%,var(--line,#ddd) 0);display:grid;place-items:center"><b class="tnum" style="width:44px;height:44px;border-radius:50%;background:var(--card,#fff);color:var(--ink,#222);display:grid;place-items:center;font-size:13px">' + mi.pct + '%</b></div><div style="flex:1 1 auto"><div class="eyebrow">Mathe · Medienvertrag</div><b>' + (mi.done ? 'Mathe geschafft ✓' : MATH_TXT[mi.next]) + '</b><div class="small muted">' + fmtMin(Math.min(mi.sec, mi.min * 60)) + ' von ' + mi.min + ' Min. · Serie zählt, wenn Englisch und Mathe fertig sind</div></div><button class="' + (mi.done ? 'chip' : 'btn') + '" data-act="mathgo">' + (mi.done ? 'Zusatz' : 'Los ▶') + '</button></div></section>';
+    return '<section class="card"><div class="row" style="align-items:center;gap:12px"><div style="width:56px;height:56px;flex:0 0 auto;border-radius:50%;background:conic-gradient(var(--accent) ' + mi.pct + '%,var(--line,#ddd) 0);display:grid;place-items:center"><b class="tnum" style="width:44px;height:44px;border-radius:50%;background:var(--card,#fff);color:var(--ink,#222);display:grid;place-items:center;font-size:13px">' + mi.pct + '%</b></div><div style="flex:1 1 auto"><div class="eyebrow">Mathe · Medienvertrag</div><b>' + (mi.done ? 'Mathe geschafft ✓' : mathTxt(mi.next)) + '</b><div class="small muted">' + fmtMin(Math.min(mi.sec, mi.min * 60)) + ' von ' + mi.min + ' Min. · Serie zählt, wenn Englisch und Mathe fertig sind</div></div><button class="' + (mi.done ? 'chip' : 'btn') + '" data-act="mathgo">' + (mi.done ? 'Zusatz' : 'Los ▶') + '</button></div></section>';
   }
   function daySteps(pct) {
     var st = S.state, W = window.WordySync, steps = [], goalSec = S.goalMin() * 60, d = st.daily || {};
@@ -1093,7 +1094,7 @@
         go: 'data-act="startplan" data-id="' + esc(pl.id) + '"', btn: "Üben" });
     });
     var mi = global.VTK && S.mathInfo ? S.mathInfo() : null;
-    if (mi) steps.push({ icon: "🧮", t: "Mathe-Station", sub: mi.done ? "geschafft · mehr ist Bonus" : MATH_TXT[mi.next] + " · noch " + fmtMin(Math.max(0, mi.min * 60 - mi.sec)), done: mi.done, go: 'data-act="mathgo"', btn: mi.done ? "Zusatz" : "Los ▶" });
+    if (mi) steps.push({ icon: "🧮", t: "Mathe-Station", sub: mi.done ? "geschafft · mehr ist Bonus" : mathTxt(mi.next) + " · noch " + fmtMin(Math.max(0, mi.min * 60 - mi.sec)), done: mi.done, go: 'data-act="mathgo"', btn: mi.done ? "Zusatz" : "Los ▶" });
     var goalDone = pct >= 100;
     steps.push({ icon: "🎯", t: "Tagesziel " + S.goalMin() + " Min.", sub: goalDone ? "geschafft · alles Weitere ist Bonus" : "noch " + fmtMin(Math.max(0, goalSec - (d.sec || 0))), done: goalDone,
       go: 'data-act="start" data-mode="mix" data-min="' + Math.max(5, Math.min(15, Math.ceil(Math.max(0, goalSec - (d.sec || 0)) / 60))) + '"', btn: "Los ▶" });
@@ -4181,7 +4182,7 @@
     else if (a === "kopflevel") { global.VTK.setLevel(act.getAttribute("data-v")); var syK = view.scrollTop; render(); view.scrollTop = syK; }
     else if (a === "kopfcls") { global.VTK.setWissCls(act.getAttribute("data-v")); var syW = view.scrollTop; render(); view.scrollTop = syW; }
     else if (a === "gomathe") { var wis = act.getAttribute("data-v") === "wis"; tab = "lernen"; lernSeg = "mathe"; detailUnit = null; render(); view.scrollTop = 0; if (wis) { var we = $("#mathWis"); if (we && we.scrollIntoView) we.scrollIntoView({ block: "start" }); } }
-    else if (a === "mathgo") { var mi = S.mathInfo(); if (mi && global.VTK) global.VTK.start(mi.next, { sfx: feedback, refresh: renderHeader, onClose: function () { render(); } }); }
+    else if (a === "mathgo") { var mi = S.mathInfo(); if (mi && global.VTK) global.VTK.start(mi.next, { daily: true, sfx: feedback, refresh: renderHeader, onClose: function () { render(); } }); }
     else if (a === "kopfgo") { global.VTK.start(act.getAttribute("data-v"), { only: act.getAttribute("data-only") || undefined, sfx: feedback, refresh: renderHeader, onClose: function () { if (tab === "lernen" || tab === "spielen") render(); } }); }
     else if (a === "malgo") { global.VTM.start(act.getAttribute("data-v"), { sfx: feedback, refresh: renderHeader, onClose: function () { if (tab === "lernen" || tab === "spielen") render(); } }); }
     else if (a === "verblist") { detailUnit = "__verbs"; tab = "ueben"; uebenSeg = "units"; render(); view.scrollTop = 0; }

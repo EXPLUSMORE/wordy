@@ -10,6 +10,9 @@ Die Nummer steht nur in `package.json` (`version`) und wird bei jeder ausgeliefe
 sie erscheint unten im Setup zusammen mit der Build-Kennung (wechselt bei jeder Codeänderung).
 
 
+## 2.190.1 – Mathe-Tagesstation: jeden Tag anders
+- Blitz und Match der Tagesstation mischen immer die vier Grundrechenarten (+ − × ÷, schwache Aufgaben häufiger) mit einem **täglich wechselnden Thema** der Stufe (z. B. Brüche, Prozent, Klammern). Rechenwege kommen weiter zufällig. Keine Rekorde im Tagesmix. `VTK.dayPool()`.
+
 ## 2.190.0 – Mathe im Medienvertrag, Dashboard-gesteuert
 - **Mathe unter Lernen › Mathe:** Einmaleins, Kopfrechnen und Erklärungen an einem Ort (Spielen zeigt nur noch eine Kachel dorthin); Profil-Schalter heißt „Mathe“.
 - **Dashboard steuert Mathe je Kind** (Spieler › Einstellungen › „Mathe im Medienvertrag“): an / aus (= nur Englisch) / automatisch (Schalter im Profil), Minuten je Tag (Standard 5), Stufe. Bei „an“ oder „aus“ ist der Profil-Schalter ausgeblendet. Server: `math:<pid>`, `/api/admin|fam/players/:id/math`, `math` in `/api/sync`. **Server-Update nötig.**
