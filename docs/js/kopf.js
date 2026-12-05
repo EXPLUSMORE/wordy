@@ -137,6 +137,137 @@
   }
   function shownQ(t, shown) { return t.q + " = <span>" + (t.s !== undefined ? shown : fmt(shown)) + "</span>"; }
 
+  /* ---------- Rechenwege bei Fehlern: Schritt-für-Schritt-Erklärung je Aufgabenart (liest die Aufgabe aus dem Text) ---------- */
+  function pn(s) { return parseFloat(String(s).replace(MINUS, "-").replace(",", ".")); }
+  function places(n) { var s = String(n), l = [], i, d; for (i = 0; i < s.length; i++) { d = +s[i]; if (d) l.push(d * Math.pow(10, s.length - 1 - i)); } return l; }
+  function chain(a, b, op) {   // a ± b in Stellenwerten: a + 300 = …, … + 40 = …
+    var cur = a, l = [], w = op === "+" ? "+" : MINUS;
+    places(b).forEach(function (x) { var nx = op === "+" ? cur + x : cur - x; l.push(cur + " " + w + " " + x + " = " + nx); cur = nx; });
+    return l;
+  }
+  function mulSteps(a, b) {   // a × b durch Zerlegen der größeren Zahl
+    var big = Math.max(a, b), sm = Math.min(a, b), p = places(big), l = [], sum = 0, parts = [];
+    if (big >= 11 && p.length === 1 && big % 10 === 0) return [(big / 10) + " × " + sm + " = " + (big / 10 * sm) + ", dann eine Null anhängen: " + (big * sm)];
+    if (big >= 11) {
+      l.push(big + " = " + p.join(" + "));
+      p.forEach(function (x) { l.push(x + " × " + sm + " = " + (x * sm)); parts.push(x * sm); sum += x * sm; });
+      l.push(parts.join(" + ") + " = " + sum); return l;
+    }
+    if (sm === 9 || big === 9) { var o = sm === 9 ? big : sm; return ["9 × " + o + " = 10 × " + o + " " + MINUS + " " + o + " = " + (10 * o) + " " + MINUS + " " + o + " = " + (9 * o)]; }
+    if (sm === 5 || big === 5) { var q = sm === 5 ? big : sm; return ["5 × " + q + " = 10 × " + q + " : 2 = " + (10 * q) + " : 2 = " + (5 * q)]; }
+    if (sm <= 3) { var s2 = [], i; for (i = 0; i < sm; i++) s2.push(big); return [big + " × " + sm + " = " + s2.join(" + ") + " = " + (big * sm)]; }
+    return [big + " = 5 + " + (big - 5), "5 × " + sm + " = " + (5 * sm) + " und " + (big - 5) + " × " + sm + " = " + ((big - 5) * sm), (5 * sm) + " + " + ((big - 5) * sm) + " = " + (big * sm)];
+  }
+  function sq(n) { return n * n; }
+  var EXPL = {
+    add: function (m) { var a = +m[1], b = +m[2]; return ["Zerlege die zweite Zahl in Stellenwerte und addiere nacheinander:"].concat(chain(a, b, "+")); },
+    sub: function (m) { var a = +m[1], b = +m[2]; return ["Zerlege die zweite Zahl in Stellenwerte und ziehe nacheinander ab:"].concat(chain(a, b, "-")); },
+    mul: function (m) { return ["Zerlege die größere Zahl in leichte Teile:"].concat(mulSteps(+m[1], +m[2])); },
+    div: function (m) { var a = +m[1], b = +m[2], c = a / b; return ["Frage dich: Wie oft passt " + b + " in " + a + "? Denke an die Mal-Aufgabe:", c + " × " + b + " = " + a + ", also " + a + " : " + b + " = " + c]; },
+    z10: function (m, t) { var k = String(m[2]).length - 1; return m[0].indexOf("×") > 0 ? ["Mal " + m[2] + ": Hänge " + k + (k === 1 ? " Null" : " Nullen") + " an die Zahl an.", m[1] + " × " + m[2] + " = " + (+m[1] * +m[2])] : ["Geteilt durch " + m[2] + ": Streiche " + k + (k === 1 ? " Null" : " Nullen") + " am Ende.", m[1] + " : " + m[2] + " = " + (+m[1] / +m[2])]; },
+    dez: function (m) {
+      var x = pn(m[1]), y = pn(m[3]), op = m[2];
+      if (op === "×") { var xi = Math.round(x * 10); return ["Rechne ohne Komma (in Zehnteln) und setze das Komma dann wieder:", xi + " × " + y + " = " + (xi * y) + " Zehntel", "also " + fmt(x * y)]; }
+      var xi2 = Math.round(x * 10), yi = Math.round(y * 10), r = op === "+" ? xi2 + yi : xi2 - yi;
+      return ["Rechne ohne Komma (in Zehnteln) und setze das Komma dann wieder:", xi2 + " " + (op === "+" ? "+" : MINUS) + " " + yi + " = " + r + " Zehntel", "also " + fmt(r / 10)];
+    },
+    punkt: function (m, t) {
+      var n1 = +m[1], o1 = m[2], n2 = +m[3], o2 = m[4], n3 = +m[5], p, w;
+      if (o1 === "×") { p = n1 * n2; return ["Punkt vor Strich: Zuerst das Mal.", n1 + " × " + n2 + " = " + p, p + " + " + n3 + " = " + (p + n3)]; }
+      p = n2 * n3; w = o1 === "+" ? n1 + p : n1 - p;
+      return ["Punkt vor Strich: Zuerst das Mal.", n2 + " × " + n3 + " = " + p, n1 + " " + (o1 === "+" ? "+" : MINUS) + " " + p + " = " + w];
+    },
+    klam: function (m, t) {
+      var q = t.q, r;
+      if (q.charAt(0) === "(") { r = q.match(/^\((\d+) ([+−]) (\d+)\) × (\d+)$/); var s = r[2] === "+" ? +r[1] + +r[3] : +r[1] - +r[3]; return ["Die Klammer rechnest du zuerst.", r[1] + " " + r[2] + " " + r[3] + " = " + s, s + " × " + r[4] + " = " + (s * +r[4])]; }
+      r = q.match(/^(\d+) × \((\d+) \+ (\d+)\)$/); var s2 = +r[2] + +r[3]; return ["Die Klammer rechnest du zuerst.", r[2] + " + " + r[3] + " = " + s2, r[1] + " × " + s2 + " = " + (s2 * +r[1])];
+    },
+    neg1: function (m, t) {
+      var q = t.q, r;
+      if ((r = q.match(/^−(\d+) \+ (\d+)$/))) return ["Starte bei " + MINUS + r[1] + " und gehe " + r[2] + " Schritte nach rechts auf dem Zahlenstrahl.", r[2] + " " + MINUS + " " + r[1] + " = " + fmt(t.a)];
+      if ((r = q.match(/^(\d+) − (\d+)$/))) return ["Du ziehst mehr ab, als da ist – du landest unter null. Rechne den Unterschied und setze ein Minus davor:", r[2] + " " + MINUS + " " + r[1] + " = " + (+r[2] - +r[1]) + ", also " + MINUS + (+r[2] - +r[1])];
+      if ((r = q.match(/^−(\d+) − (\d+)$/))) return ["Von " + MINUS + r[1] + " geht es noch " + r[2] + " weiter nach links: beide Beträge zusammenzählen, Minus bleibt.", r[1] + " + " + r[2] + " = " + (+r[1] + +r[2]) + ", also " + MINUS + (+r[1] + +r[2])];
+      if ((r = q.match(/^(\d+) − \(−(\d+)\)$/))) return ["Minus mal Minus ergibt Plus: Das Minus vor der Klammer und das Minus in der Klammer heben sich auf.", r[1] + " − (" + MINUS + r[2] + ") = " + r[1] + " + " + r[2] + " = " + (+r[1] + +r[2])];
+      r = q.match(/^−(\d+) − \(−(\d+)\)$/); return ["Minus mal Minus ergibt Plus: " + MINUS + "(" + MINUS + r[2] + ") wird zu + " + r[2] + ".", MINUS + r[1] + " + " + r[2] + " = " + fmt(t.a)];
+    },
+    neg2: function (m, t) {
+      var q = t.q, r;
+      if ((r = q.match(/^−(\d+) × \(−(\d+)\)$/))) return ["Minus mal Minus ergibt Plus. Rechne erst ohne Vorzeichen:", r[1] + " × " + r[2] + " = " + (+r[1] * +r[2])];
+      if ((r = q.match(/^−(\d+) × (\d+)$/))) return ["Minus mal Plus ergibt Minus. Rechne erst ohne Vorzeichen:", r[1] + " × " + r[2] + " = " + (+r[1] * +r[2]) + ", also " + MINUS + (+r[1] * +r[2])];
+      if ((r = q.match(/^−(\d+) : \(−(\d+)\)$/))) return ["Minus durch Minus ergibt Plus. Rechne erst ohne Vorzeichen:", r[1] + " : " + r[2] + " = " + (+r[1] / +r[2])];
+      r = q.match(/^−(\d+) : (\d+)$/); return ["Minus durch Plus ergibt Minus. Rechne erst ohne Vorzeichen:", r[1] + " : " + r[2] + " = " + (+r[1] / +r[2]) + ", also " + MINUS + (+r[1] / +r[2])];
+    },
+    bruch: function (m, t) {
+      var r = t.q.match(/^(\d+)\/(\d+) ([+−]) (\d+)\/(\d+)$/), a = +r[1], b = +r[2], c = +r[4], d = +r[5], sub = r[3] !== "+", n = sub ? a * d - c * b : a * d + c * b;
+      return ["Mache die Brüche gleichnamig (Hauptnenner " + (b * d) + " = " + b + " × " + d + "):", a + "/" + b + " = " + (a * d) + "/" + (b * d) + "  und  " + c + "/" + d + " = " + (c * b) + "/" + (b * d),
+        (a * d) + " " + (sub ? MINUS : "+") + " " + (c * b) + " = " + n + " → " + n + "/" + (b * d), "Kürzen: " + (t.s !== undefined ? t.s : t.fs)];
+    },
+    bvon: function (m, t) { var r = t.q.match(/^(\d+)\/(\d+) von (\d+)$/), x = +r[3] / +r[2]; return ["Erst durch den Nenner teilen, dann mal den Zähler:", r[3] + " : " + r[2] + " = " + x, x + " × " + r[1] + " = " + fmt(t.a)]; },
+    proz: function (m, t) {
+      var r = t.q.match(/^(\d+) % von (\d+)$/), p = +r[1], g = +r[2], z = g / 10;
+      if (p === 50) return ["50 % ist die Hälfte.", g + " : 2 = " + fmt(t.a)];
+      if (p === 25) return ["25 % ist ein Viertel.", g + " : 4 = " + fmt(t.a)];
+      if (p === 75) return ["75 % sind drei Viertel.", g + " : 4 = " + (g / 4) + ", dann × 3 = " + fmt(t.a)];
+      if (p === 10) return ["10 % bekommst du, wenn du durch 10 teilst.", g + " : 10 = " + fmt(t.a)];
+      if (p === 20) return ["10 % bekommst du durch 10 teilen, 20 % sind doppelt so viel.", g + " : 10 = " + z + ", × 2 = " + fmt(t.a)];
+      return ["10 % bekommst du durch 10 teilen, 5 % ist davon die Hälfte.", g + " : 10 = " + z + ", " + z + " : 2 = " + fmt(t.a)];
+    },
+    dez2: function (m, t) {
+      var r = t.q.match(/^([\d,]+) ([×:]) ([\d,]+)$/), x = pn(r[1]), y = pn(r[3]), xi = Math.round(x * 10), yi = Math.round(y * 10);
+      if (r[2] === "×") return ["Rechne ohne Komma, danach setzt du es wieder ein (zwei Stellen nach dem Komma):", xi + " × " + yi + " = " + (xi * yi), "also " + fmt(t.a)];
+      return ["Erweitere beide Zahlen mit 10, damit das Komma verschwindet:", xi + " : " + yi + " = " + fmt(t.a)];
+    },
+    quad: function (m, t) {
+      var r = t.q.match(/^(\d+)²$/);
+      if (r) return ["Quadrat heißt: die Zahl mal sich selbst."].concat(mulSteps(+r[1], +r[1]));
+      r = t.q.match(/^√(\d+)$/); return ["Die Wurzel fragt: Welche Zahl mal sich selbst ergibt " + r[1] + "?", t.a + " × " + t.a + " = " + r[1] + ", also √" + r[1] + " = " + t.a];
+    },
+    pot: function (m, t) {
+      var sp = "⁰¹²³⁴⁵⁶⁷⁸⁹", q = t.q, i = 0, b = "", e = ""; while (i < q.length && sp.indexOf(q[i]) < 0) b += q[i++]; for (; i < q.length; i++) e += sp.indexOf(q[i]); b = +b; e = +e;
+      if (b === 10) return ["Eine Zehnerpotenz ist eine 1 mit so vielen Nullen, wie der Exponent angibt (" + e + " Nullen).", "10" + sup(e) + " = " + fmt(t.a)];
+      var l = [], cur = b, k; for (k = 2; k <= e; k++) { l.push(cur + " × " + b + " = " + (cur * b)); cur *= b; }
+      return ["Der Exponent sagt, wie oft die Basis " + b + " mit sich selbst malgenommen wird (" + e + " Mal):"].concat(l);
+    },
+    proz2: function (m, t) {
+      var q = t.q, r;
+      if ((r = q.match(/^(\d+) % von (\d+)$/))) { var one = +r[2] / 100; return ["1 % von " + r[2] + " ist " + r[2] + " : 100 = " + fmt(one) + ".", r[1] + " × " + fmt(one) + " = " + fmt(t.a)]; }
+      r = q.match(/^(\d+) € ([+−]) (\d+) %$/); var y = +r[1] * +r[3] / 100;
+      return [r[3] + " % von " + r[1] + " sind " + fmt(y) + " €.", r[1] + " " + (r[2] === "+" ? "+" : MINUS) + " " + fmt(y) + " = " + fmt(t.a) + " €"];
+    },
+    term: function (m, t) {
+      var q = t.q, r;
+      if ((r = q.match(/^(\d+) × \((\d+) − (\d+)\)²$/))) { var k = +r[2] - +r[3]; return ["Reihenfolge: Klammer, Potenz, dann Mal.", r[2] + " " + MINUS + " " + r[3] + " = " + k, k + "² = " + sq(k), r[1] + " × " + sq(k) + " = " + fmt(t.a)]; }
+      if ((r = q.match(/^\(−(\d+)\)² − (\d+)$/))) return ["Potenz zuerst. Minus mal Minus ergibt Plus: (" + MINUS + r[1] + ")² = " + sq(+r[1]), sq(+r[1]) + " " + MINUS + " " + r[2] + " = " + fmt(t.a)];
+      if ((r = q.match(/^(\d+) − (\d+) × (\d+)²$/))) { var p = +r[2] * sq(+r[3]); return ["Reihenfolge: Potenz, dann Mal, zuletzt Minus.", r[3] + "² = " + sq(+r[3]), r[2] + " × " + sq(+r[3]) + " = " + p, r[1] + " " + MINUS + " " + p + " = " + fmt(t.a)]; }
+      r = q.match(/^(\d+) × \(−(\d+)\)³$/); var c3 = Math.pow(+r[2], 3);
+      return ["Potenz zuerst. Drei Minus-Faktoren ergeben Minus: (" + MINUS + r[2] + ")³ = " + MINUS + c3, r[1] + " × (" + MINUS + c3 + ") = " + fmt(t.a)];
+    },
+    binom: function (m, t) {
+      var r = t.q.match(/^(\d+)²$/), e, base;
+      if (r) { var v = +r[1]; e = v % 10; base = e === 1 ? v - 1 : v + 1;
+        return ["Trick mit der binomischen Formel: Gehe zur nächsten runden Zahl " + base + ".", "(" + base + (e === 1 ? " + 1" : " " + MINUS + " 1") + ")² = " + base + "² " + (e === 1 ? "+" : MINUS) + " 2 × " + base + " + 1", sq(base) + " " + (e === 1 ? "+" : MINUS) + " " + (2 * base) + " + 1 = " + fmt(t.a)]; }
+      r = t.q.match(/^(\d+) × (\d+)$/); var lo = +r[1], hi = +r[2], mid = (lo + hi) / 2, d = (hi - lo) / 2;
+      return ["Die Zahlen liegen gleich weit von " + mid + " entfernt (je " + d + "). Dann gilt: (a − b) × (a + b) = a² − b².", mid + "² = " + sq(mid) + " und " + d + "² = " + sq(d), sq(mid) + " " + MINUS + " " + sq(d) + " = " + fmt(t.a)];
+    },
+    pyth: function (m, t) {
+      var r = t.q.match(/^Katheten (\d+) und (\d+)/), x = +r[1], y = +r[2];
+      return ["Pythagoras: a² + b² = c². Die Hypotenuse ist c.", x + "² + " + y + "² = " + sq(x) + " + " + sq(y) + " = " + (sq(x) + sq(y)), "√" + (sq(x) + sq(y)) + " = " + fmt(t.a)];
+    },
+    lin: function (m, t) {
+      var r = t.q.match(/^y = (−?)(\d*)x(?: ([+−]) (\d+))?,\s+x = \(?(−?\d+)\)?/), mm = (r[1] ? -1 : 1) * (r[2] ? +r[2] : 1), b = r[4] ? (r[3] === "+" ? +r[4] : -r[4]) : 0, x = pn(r[5]), p = mm * x;
+      return ["Setze x = " + par(x) + " in die Gleichung ein und rechne Schritt für Schritt:", par(mm) + " × " + par(x) + " = " + fmt(p) + (b ? "  (Minus mal Minus ergibt Plus, Plus mal Minus ergibt Minus)" : ""), b ? fmt(p) + " " + (b > 0 ? "+" : MINUS) + " " + Math.abs(b) + " = " + fmt(t.a) : "y = " + fmt(t.a)];
+    }
+  };
+  var EXPAT = { add: /^(\d+) \+ (\d+)$/, sub: /^(\d+) − (\d+)$/, mul: /^(\d+) × (\d+)$/, div: /^(\d+) : (\d+)$/, z10: /^(\d+) [×:] (\d+)$/, dez: /^([\d,]+) ([+−×]) ([\d,]+)$/, punkt: /^(\d+) ([+−×]) (\d+) ([+−×]) (\d+)$/ };
+  EXPAT.add2 = EXPAT.add; EXPAT.sub2 = EXPAT.sub; EXPAT.mul2 = EXPAT.mul; EXPAT.div2 = EXPAT.div;
+  EXPL.add2 = EXPL.add; EXPL.sub2 = EXPL.sub; EXPL.mul2 = EXPL.mul; EXPL.div2 = EXPL.div;
+  function explain(t) {   // HTML der Erklärung (Zeilen als Absätze)
+    var lines;
+    try { var m = EXPAT[t.t] ? t.q.match(EXPAT[t.t]) : [t.q]; lines = EXPL[t.t](m || [t.q], t); } catch (e) { lines = null; }
+    if (!lines) lines = ["Rechne Schritt für Schritt – das Ergebnis ist " + ansTxt(t) + "."];
+    return lines.map(function (l, i) { return '<p' + (i ? ' class="kp-st"' : '') + '>' + l + '</p>'; }).join("");
+  }
+
   /* ---------- Rechenwege ---------- */
   function wegTask() {
     var r = ri(1, 8), x, a, d, g, q, good, bad, val;
@@ -163,10 +294,23 @@
 
   /* ---------- Fenster ---------- */
   function close() {
+    exOn = false; exFn = null;
     if (tick) { clearInterval(tick); tick = null; }
     if (keyH) { document.removeEventListener("keydown", keyH); keyH = null; }
     if (ov) { ov.remove(); ov = null; }
     document.documentElement.classList.remove("mal-lock");
+  }
+  var exOn = false, exFn = null;   // Erklär-Pause nach einem Fehler (die Uhr steht dabei still)
+  function ans2(t) { return t.fs !== undefined ? t.fs : ansTxt(t); }
+  function exPause(t, hide, done) {
+    var host = ov.querySelector(".mal-in") || ov, ps = Date.now(), box = document.createElement("div");
+    exOn = true;
+    hide.forEach(function (q) { ov.querySelectorAll(q).forEach(function (e) { e.classList.add("kp-hide"); }); });
+    box.className = "kp-ex";
+    box.innerHTML = '<b>So rechnest du\'s</b>' + explain(t) + '<p class="kp-exr">' + t.q + ' = ' + ans2(t) + '</p><button class="btn" data-m="exok">Verstanden \u2013 weiter</button>';
+    host.appendChild(box);
+    exFn = function () { if (!exOn) return; exOn = false; exFn = null; box.remove(); hide.forEach(function (q) { ov.querySelectorAll(q).forEach(function (e) { e.classList.remove("kp-hide"); }); }); done(Date.now() - ps); };
+    try { box.scrollIntoView({ block: "nearest" }); } catch (e) {}
   }
   function open(inner) {
     close(); ov = document.createElement("div"); ov.className = "mal-ov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Kopfrechnen");
@@ -216,7 +360,7 @@
       locked = true; asked++; rec(cur.t, ok); vib(ok); if (o && o.sfx) o.sfx(ok);
       var a = ov.querySelector("#malA");
       if (ok) { score++; a.textContent = ansTxt(cur) + " ✓"; a.className = "mal-a ok"; after(free ? 380 : 220); }
-      else { miss++; missed[cur.q] = cur; a.textContent = (given ? given + " ✗  " : "") + ansTxt(cur); a.className = "mal-a no"; after(free ? 1800 : 1300); }
+      else { miss++; missed[cur.q] = cur; a.textContent = (given ? given + " ✗  " : "") + ansTxt(cur); a.className = "mal-a no"; exPause(cur, ["#kpIn"], function (ms) { t0 += ms; if (over) return; if (free && asked >= NQ) end(); else next(); }); }
     }
     function submit() { if (locked || over || !typed || typed === "-" || typed === ",") return; judge(same(cur, typed.replace("-", MINUS)), typed.replace("-", MINUS)); }
     function press(d) {
@@ -242,16 +386,17 @@
     }
     ov.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return; var m = b.getAttribute("data-m"), d = b.getAttribute("data-d"), c = b.getAttribute("data-c");
+      if (m === "exok") { if (exFn) exFn(); return; }
       if (m === "close") { over = true; closeBtn(o)(); } else if (m === "again") blitz(o); else if (d !== null) press(d);
       else if (c !== null && !locked && !over) { var ans = cur.ch[+c]; judge(ans === cur.s, ans); }
     });
-    keyH = function (e) {
+    keyH = function (e) { if (exOn && e.key !== "Escape") { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (exFn) exFn(); } return; }
       if (/^[0-9]$/.test(e.key)) press(e.key); else if (e.key === "Backspace") press("back"); else if (e.key === "Enter") press("ok"); else if (e.key === "-") press("-"); else if (e.key === ",") press(",");
       else if (e.key === "Escape") { over = true; closeBtn(o)(); }
     };
     document.addEventListener("keydown", keyH);
     if (!free) tick = setInterval(function () {
-      var left = Math.max(0, DUR - (Date.now() - t0)), bar = ov && ov.querySelector("#malBar"); if (!bar) return;
+      if (exOn) return; var left = Math.max(0, DUR - (Date.now() - t0)), bar = ov && ov.querySelector("#malBar"); if (!bar) return;
       bar.style.width = (left / DUR * 100) + "%"; bar.parentNode.className = "mal-bar" + (left < 10000 ? " low" : "");
       if (left <= 0 && !over) end();
     }, 100); else ov.querySelector("#malBar").style.width = "0%";
@@ -276,7 +421,8 @@
       var right = cur.s !== undefined ? shown === cur.s : Math.abs(shown - cur.a) < 1e-9, ok = yes === right, a = ov.querySelector("#malA");
       rec(cur.t, ok); vib(ok); if (o && o.sfx) o.sfx(ok);
       if (ok) { score++; a.textContent = "✓ Richtig"; a.className = "mal-a ok"; } else { miss++; missed[cur.q] = cur; a.textContent = "✗ Es sind " + ansTxt(cur); a.className = "mal-a no"; }
-      setTimeout(function () { if (over) return; if (free && asked >= NQ) end(); else next(); }, ok ? (free ? 380 : 220) : (free ? 1800 : 1300));
+      if (ok) setTimeout(function () { if (over) return; if (free && asked >= NQ) end(); else next(); }, free ? 380 : 220);
+      else exPause(cur, [".mal-yn"], function (ms) { t0 += ms; if (over) return; if (free && asked >= NQ) end(); else next(); });
     }
     function end() {
       over = true; clearInterval(tick); tick = null;
@@ -291,12 +437,13 @@
     }
     ov.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return; var m = b.getAttribute("data-m"), y = b.getAttribute("data-y");
+      if (m === "exok") { if (exFn) exFn(); return; }
       if (m === "close") { over = true; closeBtn(o)(); } else if (m === "again") stimmts(o); else if (y !== null) answer(y === "1");
     });
-    keyH = function (e) { if (e.key === "ArrowRight" || e.key === "j" || e.key === "J") answer(true); else if (e.key === "ArrowLeft" || e.key === "n" || e.key === "N") answer(false); else if (e.key === "Escape") { over = true; closeBtn(o)(); } };
+    keyH = function (e) { if (exOn && e.key !== "Escape") { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (exFn) exFn(); } return; } if (e.key === "ArrowRight" || e.key === "j" || e.key === "J") answer(true); else if (e.key === "ArrowLeft" || e.key === "n" || e.key === "N") answer(false); else if (e.key === "Escape") { over = true; closeBtn(o)(); } };
     document.addEventListener("keydown", keyH);
     if (!free) tick = setInterval(function () {
-      var left = Math.max(0, DUR - (Date.now() - t0)), bar = ov && ov.querySelector("#malBar"); if (!bar) return;
+      if (exOn) return; var left = Math.max(0, DUR - (Date.now() - t0)), bar = ov && ov.querySelector("#malBar"); if (!bar) return;
       bar.style.width = (left / DUR * 100) + "%"; bar.parentNode.className = "mal-bar" + (left < 10000 ? " low" : "");
       if (left <= 0 && !over) end();
     }, 100); else ov.querySelector("#malBar").style.width = "0%";
@@ -306,7 +453,7 @@
   /* Match: 8 Aufgaben und 8 Ergebnisse (alle verschieden), Fehler kosten 2 Sekunden (ohne Zeit: keine Uhr, keine Strafe) */
   function match(o) {
     var lv = level(), only = o && o.only, free = !timed(), N = 8, tasks = [], seen = {}, tries = 0, errs = 0, done = 0, sel = null, over = false, t0 = Date.now(), t;
-    while (tasks.length < N && tries++ < 200) { t = make(only ? "x" : lv, only, ""); var key = ansTxt(t); if (seen[key] || seen[t.q]) continue; if (t.ch) { t = { q: t.q, a: frv(t.s), s: undefined, t: t.t, k: t.k }; key = fmt(t.a); if (seen[key]) continue; } seen[key] = 1; seen[t.q] = 1; t.r = fmt(t.a); t.i = tasks.length; tasks.push(t); }
+    while (tasks.length < N && tries++ < 200) { t = make(only ? "x" : lv, only, ""); var key = ansTxt(t); if (seen[key] || seen[t.q]) continue; if (t.ch) { t = { q: t.q, a: frv(t.s), s: undefined, fs: t.s, t: t.t, k: t.k }; key = fmt(t.a); if (seen[key]) continue; } seen[key] = 1; seen[t.q] = 1; t.r = fmt(t.a); t.i = tasks.length; tasks.push(t); }
     function elapsed() { return Date.now() - t0 + errs * 2000; }
     open('<div class="mal-top"><button class="mal-x" data-m="close" aria-label="Schließen">✕</button><b>🔗 Kopf-Match · ' + (only ? TN[only] : LVN[lv]) + '</b><span class="mal-sc" id="malSc">' + (free ? "0/" + N : "0:00,0") + '</span></div>' +
       '<div class="mal-sub" style="margin-top:8px">Tippe eine Aufgabe, dann ihr Ergebnis.' + (free ? " Ohne Uhr." : " Fehler kosten 2 Sekunden.") + '</div>' +
@@ -321,18 +468,19 @@
     }
     ov.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b || b.disabled) return; var m = b.getAttribute("data-m");
+      if (m === "exok") { if (exFn) exFn(); return; }
       if (m === "close") { over = true; return closeBtn(o)(); } if (m === "again") return match(o); if (over) return;
       var tt = b.getAttribute("data-t"), r = b.getAttribute("data-r");
       if (tt !== null) { L.querySelectorAll("button").forEach(function (x) { x.classList.remove("sel"); }); b.classList.add("sel"); sel = { i: tt, el: b }; return; }
       if (r !== null && sel) {
         var ok = sel.i === r, selEl = sel.el, tk = tasks[+sel.i]; sel = null;
         if (ok) { rec(tk.t, true); vib(true); if (o && o.sfx) o.sfx(true); b.classList.add("ok"); selEl.classList.remove("sel"); selEl.classList.add("ok"); b.disabled = true; selEl.disabled = true; done++; ov.querySelector("#malSc").textContent = free ? done + "/" + N : fmtT(elapsed()); if (done >= N) setTimeout(function () { if (!over && ov) end(); }, 350); }
-        else { errs++; rec(tk.t, false); vib(false); if (o && o.sfx) o.sfx(false); b.classList.add("no"); setTimeout(function () { b.classList.remove("no"); }, 450); selEl.classList.remove("sel"); }
+        else { errs++; rec(tk.t, false); vib(false); if (o && o.sfx) o.sfx(false); b.classList.add("no"); setTimeout(function () { b.classList.remove("no"); }, 450); selEl.classList.remove("sel"); exPause(tk, [".mal-grid"], function (ms) { t0 += ms; }); }
       }
     });
-    keyH = function (e) { if (e.key === "Escape") { over = true; closeBtn(o)(); } };
+    keyH = function (e) { if (exOn && e.key !== "Escape") { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (exFn) exFn(); } return; } if (e.key === "Escape") { over = true; closeBtn(o)(); } };
     document.addEventListener("keydown", keyH);
-    if (!free) tick = setInterval(function () { var s = ov && ov.querySelector("#malSc"); if (s && !over) s.textContent = fmtT(elapsed()); }, 100);
+    if (!free) tick = setInterval(function () { var s = ov && ov.querySelector("#malSc"); if (s && !over && !exOn) s.textContent = fmtT(elapsed()); }, 100);
   }
 
   /* Rechenweg: 10 Aufgaben, den cleveren Weg wählen */
@@ -367,7 +515,7 @@
       var b = e.target.closest("button"); if (!b) return; var m = b.getAttribute("data-m"), c = b.getAttribute("data-c");
       if (m === "close") { over = true; closeBtn(o)(); } else if (m === "again") weg(o); else if (m === "weiter") { if (over) return; if (asked >= N) end(); else next(); } else if (c !== null) judge(+c);
     });
-    keyH = function (e) { if (e.key === "Escape") { over = true; closeBtn(o)(); } };
+    keyH = function (e) { if (exOn && e.key !== "Escape") { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (exFn) exFn(); } return; } if (e.key === "Escape") { over = true; closeBtn(o)(); } };
     document.addEventListener("keydown", keyH);
     next();
   }
@@ -465,5 +613,5 @@
     return { best: k.best || {}, weak: weak };
   }
 
-  global.VTK = { panel: panel, wissen: wissen, start: start, setLevel: setLevel, setWissCls: setWissCls, close: close, info: info, _gen: GEN, _wis: WIS, _types: LV };
+  global.VTK = { panel: panel, wissen: wissen, start: start, setLevel: setLevel, setWissCls: setWissCls, close: close, info: info, _gen: GEN, _explain: explain, _tn: TN, _wis: WIS, _types: LV };
 })(window);

@@ -10,6 +10,9 @@ Die Nummer steht nur in `package.json` (`version`) und wird bei jeder ausgeliefe
 sie erscheint unten im Setup zusammen mit der Build-Kennung (wechselt bei jeder Codeänderung).
 
 
+## 2.189.0
+- Alle Mathe-Übungen (Einmaleins und Kopfrechnen: Blitz, Stimmt's?, Match) erklären bei einem Fehler den Rechenweg Schritt für Schritt („So rechnest du's“, z. B. Zerlegen, Stellenwerte, Klammer zuerst, Vorzeichenregeln, Brüche gleichnamig machen). Mit „Verstanden – weiter“ geht es weiter; die Uhr steht während der Erklärung still.
+
 ## 2.188.2
 - Advent-Look: Auswahl-Chips (z. B. Kleines/Großes Einmaleins, Reihen) – gewählt = kräftig rot mit Schatten, nicht gewählt = weiß mit deutlichem roten Rand; Unterschied jetzt klar erkennbar.
 

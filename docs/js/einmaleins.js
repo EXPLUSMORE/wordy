@@ -29,7 +29,36 @@
   function term(x) { return x.a + " × " + x.b; }
   function fmtT(ms) { var s = ms / 1000, m = Math.floor(s / 60); return m + ":" + (s - m * 60 < 10 ? "0" : "") + (s - m * 60).toFixed(1).replace(".", ","); }
 
+  /* ---------- Rechenweg bei Fehlern: kurze Erklärung, die Uhr steht still ---------- */
+  var exOn = false, exFn = null;
+  function places(n) { var q = String(n), l = [], i, d; for (i = 0; i < q.length; i++) { d = +q[i]; if (d) l.push(d * Math.pow(10, q.length - 1 - i)); } return l; }
+  function mulSteps(a, b) {
+    var big = Math.max(a, b), sm = Math.min(a, b), p = places(big), l = [], sum = 0, parts = [], MN = "\u2212";
+    if (big >= 11 && p.length === 1 && big % 10 === 0) return [(big / 10) + " × " + sm + " = " + (big / 10 * sm) + ", dann eine Null anhängen: " + (big * sm)];
+    if (big >= 11) {
+      l.push(big + " = " + p.join(" + "));
+      p.forEach(function (x) { l.push(x + " × " + sm + " = " + (x * sm)); parts.push(x * sm); sum += x * sm; });
+      l.push(parts.join(" + ") + " = " + sum); return l;
+    }
+    if (sm === 0 || sm === 1) return [big + " × " + sm + " = " + (big * sm) + (sm ? " (mal 1 bleibt gleich)" : " (mal 0 ist immer 0)")];
+    if (big === 10) return ["Mal 10: Hänge eine Null an die " + sm + " an: " + (10 * sm)];
+    if (sm === 9 || big === 9) { var o = sm === 9 ? big : sm; return ["9 × " + o + " = 10 × " + o + " " + MN + " " + o + " = " + (10 * o) + " " + MN + " " + o + " = " + (9 * o)]; }
+    if (sm === 5 || big === 5) { var q = sm === 5 ? big : sm; return ["5 × " + q + " = 10 × " + q + " : 2 = " + (10 * q) + " : 2 = " + (5 * q)]; }
+    if (sm <= 3) { var s2 = [], i; for (i = 0; i < sm; i++) s2.push(big); return [big + " × " + sm + " = " + s2.join(" + ") + " = " + (big * sm)]; }
+    return [big + " = 5 + " + (big - 5), "5 × " + sm + " = " + (5 * sm) + " und " + (big - 5) + " × " + sm + " = " + ((big - 5) * sm), (5 * sm) + " + " + ((big - 5) * sm) + " = " + (big * sm)];
+  }
+  function exPause(x, hide, done) {
+    var host = ov.querySelector(".mal-in") || ov, ps = Date.now(), box = document.createElement("div"), lines = mulSteps(x.a, x.b);
+    exOn = true;
+    hide.forEach(function (q) { ov.querySelectorAll(q).forEach(function (e) { e.classList.add("kp-hide"); }); });
+    box.className = "kp-ex";
+    box.innerHTML = '<b>So rechnest du\'s</b>' + (x.a >= 11 || x.b >= 11 ? '<p>Zerlege die größere Zahl in leichte Teile:</p>' : '') + lines.map(function (l) { return '<p class="kp-st">' + l + '</p>'; }).join("") + '<p class="kp-exr">' + term(x) + ' = ' + x.p + '</p><button class="btn" data-m="exok">Verstanden \u2013 weiter</button>';
+    host.appendChild(box);
+    exFn = function () { if (!exOn) return; exOn = false; exFn = null; box.remove(); hide.forEach(function (q) { ov.querySelectorAll(q).forEach(function (e) { e.classList.remove("kp-hide"); }); }); done(Date.now() - ps); };
+    try { box.scrollIntoView({ block: "nearest" }); } catch (e) {}
+  }
   function close() {
+    exOn = false; exFn = null;
     if (tick) { clearInterval(tick); tick = null; }
     if (keyH) { document.removeEventListener("keydown", keyH); keyH = null; }
     if (ov) { ov.remove(); ov = null; }
@@ -77,7 +106,7 @@
       if (locked || over || !typed) return;
       var ok = +typed === cur.p; locked = true; asked++; rec(cur.k, ok); vib(ok); if (o && o.sfx) o.sfx(ok);
       if (ok) { score++; paint("ok"); after(free ? 380 : 220); }
-      else { miss++; missed[cur.k] = cur; var a = ov.querySelector("#malA"); a.textContent = typed + " ✗  " + cur.p; a.className = "mal-a no"; after(free ? 1800 : 1300); }
+      else { miss++; missed[cur.k] = cur; var a = ov.querySelector("#malA"); a.textContent = typed + " ✗  " + cur.p; a.className = "mal-a no"; exPause(cur, [".mal-pad"], function (ms) { t0 += ms; if (over) return; if (free && asked >= NQ) end(); else next(); }); }
     }
     function press(d) {
       if (locked || over) return;
@@ -98,12 +127,13 @@
     }
     ov.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return; var m = b.getAttribute("data-m"), d = b.getAttribute("data-d");
+      if (m === "exok") { if (exFn) exFn(); return; }
       if (m === "close") { over = true; close(); save(); if (o && o.onClose) o.onClose(); } else if (m === "again") blitz(o); else if (d) press(d);
     });
-    keyH = function (e) { if (/^[0-9]$/.test(e.key)) press(e.key); else if (e.key === "Backspace") press("back"); else if (e.key === "Enter") press("ok"); else if (e.key === "Escape") { over = true; close(); save(); if (o && o.onClose) o.onClose(); } };
+    keyH = function (e) { if (exOn && e.key !== "Escape") { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (exFn) exFn(); } return; } if (/^[0-9]$/.test(e.key)) press(e.key); else if (e.key === "Backspace") press("back"); else if (e.key === "Enter") press("ok"); else if (e.key === "Escape") { over = true; close(); save(); if (o && o.onClose) o.onClose(); } };
     document.addEventListener("keydown", keyH);
     if (!free) tick = setInterval(function () {
-      var left = Math.max(0, DUR - (Date.now() - t0)), bar = ov && ov.querySelector("#malBar"); if (!bar) return;
+      if (exOn) return; var left = Math.max(0, DUR - (Date.now() - t0)), bar = ov && ov.querySelector("#malBar"); if (!bar) return;
       bar.style.width = (left / DUR * 100) + "%"; bar.parentNode.className = "mal-bar" + (left < 10000 ? " low" : "");
       if (left <= 0 && !over) end();
     }, 100);
@@ -131,7 +161,7 @@
       var after = function (ms) { setTimeout(function () { if (over) return; if (free && asked >= NQ) end(); else next(); }, ms); };
       if (free) ov.querySelector("#malBar").style.width = (asked / NQ * 100) + "%";
       if (ok) { score++; a.textContent = "✓"; a.className = "mal-a ok"; ov.querySelector("#malSc").textContent = scTxt(); after(free ? 420 : 260); }
-      else { miss++; missed[cur.k] = cur; a.textContent = "✗  " + term(cur) + " = " + cur.p; a.className = "mal-a no"; ov.querySelector("#malSc").textContent = scTxt(); after(free ? 2000 : 1400); }
+      else { miss++; missed[cur.k] = cur; a.textContent = "✗  " + term(cur) + " = " + cur.p; a.className = "mal-a no"; ov.querySelector("#malSc").textContent = scTxt(); exPause(cur, [".mal-yn"], function (ms) { t0 += ms; if (over) return; if (free && asked >= NQ) end(); else next(); }); }
     }
     function end() {
       over = true; clearInterval(tick); tick = null; var b = st().best, key = "stimmts-" + rk(c), had = !!b[key], rec0 = !free && (!b[key] || score > b[key]);
@@ -145,12 +175,13 @@
     }
     ov.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return; var m = b.getAttribute("data-m"), yn = b.getAttribute("data-yn");
+      if (m === "exok") { if (exFn) exFn(); return; }
       if (m === "close") { over = true; close(); save(); if (o && o.onClose) o.onClose(); } else if (m === "again") stimmts(o); else if (yn) answer(yn === "yes");
     });
-    keyH = function (e) { if (e.key === "ArrowRight" || e.key === "j" || e.key === "J") answer(true); else if (e.key === "ArrowLeft" || e.key === "n" || e.key === "N") answer(false); else if (e.key === "Escape") { over = true; close(); save(); if (o && o.onClose) o.onClose(); } };
+    keyH = function (e) { if (exOn && e.key !== "Escape") { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (exFn) exFn(); } return; } if (e.key === "ArrowRight" || e.key === "j" || e.key === "J") answer(true); else if (e.key === "ArrowLeft" || e.key === "n" || e.key === "N") answer(false); else if (e.key === "Escape") { over = true; close(); save(); if (o && o.onClose) o.onClose(); } };
     document.addEventListener("keydown", keyH);
     if (!free) tick = setInterval(function () {
-      var left = Math.max(0, DUR - (Date.now() - t0)), bar = ov && ov.querySelector("#malBar"); if (!bar) return;
+      if (exOn) return; var left = Math.max(0, DUR - (Date.now() - t0)), bar = ov && ov.querySelector("#malBar"); if (!bar) return;
       bar.style.width = (left / DUR * 100) + "%"; bar.parentNode.className = "mal-bar" + (left < 10000 ? " low" : "");
       if (left <= 0 && !over) end();
     }, 100);
@@ -196,6 +227,7 @@
     }
     ov.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b || over && !b.getAttribute("data-m")) return; var m = b.getAttribute("data-m");
+      if (m === "exok") { if (exFn) exFn(); return; }
       if (m === "close") { over = true; close(); save(); if (o && o.onClose) o.onClose(); return; }
       if (m === "again") return match(o);
       if (b.disabled) return;
@@ -211,12 +243,12 @@
             if (done >= TOTAL) return end();
             if (done + Object.keys(active).length < TOTAL) addFact(nextFact());
           }, 320);
-        } else { errs++; if (f) rec(f.k, false); vib(false); if (o && o.sfx) o.sfx(false); b.classList.add("no"); setTimeout(function () { b.classList.remove("no"); }, 450); selEl.classList.remove("sel"); }
+        } else { errs++; if (f) rec(f.k, false); vib(false); if (o && o.sfx) o.sfx(false); b.classList.add("no"); setTimeout(function () { b.classList.remove("no"); }, 450); selEl.classList.remove("sel"); if (f) exPause(f, [".mal-grid", "#malRound"], function (ms) { t0 += ms; }); }
       }
     });
-    keyH = function (e) { if (e.key === "Escape") { over = true; close(); save(); if (o && o.onClose) o.onClose(); } };
+    keyH = function (e) { if (exOn && e.key !== "Escape") { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (exFn) exFn(); } return; } if (e.key === "Escape") { over = true; close(); save(); if (o && o.onClose) o.onClose(); } };
     document.addEventListener("keydown", keyH);
-    if (!free) tick = setInterval(function () { var s = ov && ov.querySelector("#malSc"); if (s && !over) s.textContent = fmtT(elapsed()); }, 100);
+    if (!free) tick = setInterval(function () { var s = ov && ov.querySelector("#malSc"); if (s && !over && !exOn) s.textContent = fmtT(elapsed()); }, 100);
     for (var n = 0; n < SHOWN; n++) addFact(nextFact());
     addDecoy(0); addDecoy(1); label();
   }
