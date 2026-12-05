@@ -10,6 +10,9 @@ Die Nummer steht nur in `package.json` (`version`) und wird bei jeder ausgeliefe
 sie erscheint unten im Setup zusammen mit der Build-Kennung (wechselt bei jeder Codeänderung).
 
 
+## 2.188.2
+- Advent-Look: Auswahl-Chips (z. B. Kleines/Großes Einmaleins, Reihen) – gewählt = kräftig rot mit Schatten, nicht gewählt = weiß mit deutlichem roten Rand; Unterschied jetzt klar erkennbar.
+
 ## 2.188.1
 - Advent-Look: Antwortfarben (falsch = hellrosa mit dunkelrotem Text, richtig = hellgrün) sind jetzt auch im dunklen Gerätemodus gut lesbar; Einmaleins und Kopfrechnen eingeschlossen.
 - Ausgewählte Stufen-Chips (Stufe, Spielweise) sind in Advent-, Frühlings-, Aquarium- und Herbst-Look wieder lesbar.

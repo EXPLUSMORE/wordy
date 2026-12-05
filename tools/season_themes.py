@@ -120,7 +120,7 @@ def xmas():
     o.append(".sxm{bottom:14px;width:var(--w);height:var(--h);animation:sxDance 1.2s ease-in-out infinite alternate;animation-delay:var(--dl)}.sxm svg{width:100%;height:100%;display:block}@keyframes sxDance{from{transform:rotate(-7deg) translateY(0)}to{transform:rotate(7deg) translateY(-5px)}}.sxm.act{animation:sxHop 1s ease-out}@keyframes sxHop{0%{transform:none}25%{transform:translateY(-40px) rotate(-14deg)}50%{transform:translateY(0) scale(1.12,.86)}75%{transform:translateY(-14px) rotate(9deg)}100%{transform:none}}")
     o.append(".sxk{bottom:12px;width:var(--w);height:var(--h);transform-origin:50% 100%;animation:sxCane 4s ease-in-out infinite alternate}.sxk svg{width:100%;height:100%;display:block}@keyframes sxCane{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}.sxk.act{animation:sxWob 1s ease-out}")
     o.append(".sxf-xmas{width:96px;height:42px}.sxf-xmas .bd{width:100%;height:100%;animation:sxBob2 1.6s ease-in-out infinite alternate;filter:drop-shadow(0 0 8px rgba(255,211,77,.8))}@keyframes sxBob2{from{transform:translateY(-3px) rotate(-3deg)}to{transform:translateY(3px) rotate(3deg)}}")
-    o.append(f"{S} .btn.soft,{S} .chip{{color:#A50C2B}}{S} .ncnew{{background:#C70F37}}{S} .chip[aria-pressed='true']{{color:var(--accent-ink,#fff)}}")
+    o.append(f"{S} .btn.soft,{S} .chip{{color:#A50C2B}}{S} .ncnew{{background:#C70F37}}{S} .chip[aria-pressed='false']{{background:#fff;border:2px solid #E8607F;color:#8F1230}}{S} .chip[aria-pressed='true']{{border:2px solid #9E0C2C;box-shadow:0 3px 0 #9E0C2C;color:var(--accent-ink,#fff)}}")
     OUT["XMAS"] = "\n".join(o)
 
 # ---------------- SPRING BREAK ----------------
