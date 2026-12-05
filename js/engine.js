@@ -1029,7 +1029,7 @@
     return true;
   }
   /* Mathe-Pfad (v2.191): Woche Mo–So, jeder Tag = Tagesstation, Samstag Mathe-Boss mit Truhe; Sterne je Tag nach Fehlerquote. state.mpath = {days:{datum:{stars}}, boss:{montag:1}} */
-  var MATH_BOSS_MIN = 10, MATH_BOSS_COINS = 30;
+  var MATH_BOSS_MIN = 6, MATH_BOSS_COINS = 30;
   function mpath() { if (!state.mpath) state.mpath = { days: {}, boss: {} }; return state.mpath; }
   function mathStarsSave() {
     var d = state.daily, g = mathGoalMin(); if (!d || !g || (d.mathSec || 0) < g * 60) return;

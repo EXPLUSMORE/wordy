@@ -10,6 +10,9 @@ Die Nummer steht nur in `package.json` (`version`) und wird bei jeder ausgeliefe
 sie erscheint unten im Setup zusammen mit der Build-Kennung (wechselt bei jeder Codeänderung).
 
 
+## 2.194.1 – Mathe-Boss leichter
+- Der Samstags-Boss ist ab **6 richtigen** geschafft (vorher 10); Anzeige in Pfad und Karte folgt der Zahl.
+
 ## 2.194.0 – Medienvertrag in Dashboard und Wochenmail
 - Server: `report().mv` (`mvOf()`): je Tag (letzte 14) Englisch-Minuten gegen Tagesziel, Mathe-Minuten gegen Mathe-Ziel, „erfüllt“ nur bei beidem; zählt ab dem Startdatum von Mathe „an“. Woche (ab Montag) und 14-Tage-Summe.
 - Dashboard (Spieler › Einstellungen › Mathe im Medienvertrag): Zeile „Medienvertrag diese Woche: x von y Tagen erfüllt“ und Tabelle der letzten 14 Tage.
