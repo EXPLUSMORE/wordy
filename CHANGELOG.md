@@ -10,6 +10,11 @@ Die Nummer steht nur in `package.json` (`version`) und wird bei jeder ausgeliefe
 sie erscheint unten im Setup zusammen mit der Build-Kennung (wechselt bei jeder Codeänderung).
 
 
+## 2.194.0 – Medienvertrag in Dashboard und Wochenmail
+- Server: `report().mv` (`mvOf()`): je Tag (letzte 14) Englisch-Minuten gegen Tagesziel, Mathe-Minuten gegen Mathe-Ziel, „erfüllt“ nur bei beidem; zählt ab dem Startdatum von Mathe „an“. Woche (ab Montag) und 14-Tage-Summe.
+- Dashboard (Spieler › Einstellungen › Mathe im Medienvertrag): Zeile „Medienvertrag diese Woche: x von y Tagen erfüllt“ und Tabelle der letzten 14 Tage.
+- Wochenmail (Text und HTML): Zeile „Medienvertrag: x von y Tagen erfüllt (Englisch …, Mathe …)“ nur bei Mathe „an“. **Server-Update nötig.**
+
 ## 2.193.0 – Englischer Pfad: Wiederholungs-Stationen und Kapitelleiste
 - **🔁 Wiederholungs-Station** zu Beginn jedes Kapitels ab Unit 2 (direkt nach der Truhe des Kapitels davor): die schwächsten schon gesehenen Wörter (höchstens 10) aus der Unit davor und der Unit drei davor. Sind alle sicher (Stufe 3+) oder noch nichts gelernt, wird sie automatisch übersprungen. In schon geschafften Kapiteln wird sie still abgehakt (wie die Grammatik). Nur Schul-Spur.
 - **Kapitelleiste** im Lernpfad: alle Einheiten mit Haken und aktuellem Kapitel.

@@ -348,6 +348,21 @@ function apiSnapshot(pid, body) {
 /* ---------- Eltern-Auswertung ---------- */
 function snap(pid, key) { const r = q.snap.get(pid, key); return r ? { ts: r.ts, d: JSON.parse(r.d) } : null; }
 
+/* Medienvertrag (v2.194): je Tag Englisch-Minuten gegen Tagesziel, Mathe-Minuten gegen Mathe-Ziel; erfüllt = beides. Zählt erst ab „since“. */
+function mvOf(pid, dayList, meta) {
+  const m = mathOf(pid); if (m.on !== "on") return { on: m.on, min: m.min };
+  const goalE = Math.round((meta && meta.d && meta.d.goalMin) || 10), today = dayOf(Date.now()), by = {};
+  (dayList || []).forEach(d => { by[d.date] = d; });
+  const days = [];
+  for (let i = 13; i >= 0; i--) {
+    const date = ymdAdd(today, -i), d = by[date] || {}, eng = d.sec || 0, math = d.malSec || 0, counted = !m.since || date >= m.since;
+    const eo = eng >= goalE * 60, mo = math >= m.min * 60;
+    days.push({ date, eng, math, eo, mo, ok: counted && eo && mo, counted });
+  }
+  const mon = mondayOf(today), wk = days.filter(d => d.date >= mon && d.counted);
+  return { on: "on", min: m.min, goalE, since: m.since, days, week: { n: wk.length, ok: wk.filter(d => d.ok).length, eng: wk.reduce((a, d) => a + d.eng, 0), math: wk.reduce((a, d) => a + d.math, 0) },
+    ok14: days.filter(d => d.ok).length, n14: days.filter(d => d.counted).length };
+}
 function report(pid, days) {
   const now = Date.now(), from = now - days * 86400000;
   const evs = q.events.all(pid, now - Math.max(days, 15) * 86400000).map(r => ({ ts: r.ts, k: r.k, d: JSON.parse(r.d) }));
@@ -430,7 +445,7 @@ function report(pid, days) {
     mal: (() => { const t = dayOf(now), w7 = dayOf(now - 6 * 86400000), sm = f => malRuns.reduce((a, r) => a + f(r), 0), td = malRuns.filter(r => dayOf(r.ts) >= t), wk = malRuns.filter(r => dayOf(r.ts) >= w7);
       return { total: { runs: malRuns.length, sec: sm(r => r.sec), xp: sm(r => r.xp), coins: sm(r => r.coins) }, today: { runs: td.length, sec: td.reduce((a, r) => a + r.sec, 0), xp: td.reduce((a, r) => a + r.xp, 0), coins: td.reduce((a, r) => a + r.coins, 0) },
         week: { runs: wk.length, sec: wk.reduce((a, r) => a + r.sec, 0), xp: wk.reduce((a, r) => a + r.xp, 0), coins: wk.reduce((a, r) => a + r.coins, 0), days: new Set(wk.map(r => dayOf(r.ts))).size }, last: malRuns.slice(-10).reverse() }; })(),
-    days: dayList, today: todayInfo, calWeek: weekInfo, units, unitEarn, wordEarn, problems: badList, sessions: sessions.slice(-25).reverse(), buys: buys.slice(-20).reverse(), meta: meta ? meta.d : null,
+    mv: mvOf(pid, dayList, meta), days: dayList, today: todayInfo, calWeek: weekInfo, units, unitEarn, wordEarn, problems: badList, sessions: sessions.slice(-25).reverse(), buys: buys.slice(-20).reverse(), meta: meta ? meta.d : null,
     metaTs: meta ? meta.ts : null,
     totals: { sec: sum(x => x.sec), items: sum(x => x.items), correct: sum(x => x.correct), neu: sum(x => x.neu), xp: sum(x => x.xp), coins: sum(x => x.coins), activeDays: dayList.filter(x => x.items > 0).length },
     week: { sec: last7.reduce((a, x) => a + x.sec, 0), items: last7.reduce((a, x) => a + x.items, 0), correct: last7.reduce((a, x) => a + x.correct, 0), activeDays: last7.filter(x => x.items > 0).length },
@@ -899,6 +914,7 @@ function weeklyData(pid) {
   return {
     mon, sec: sum(wk, d => d.sec), items: sum(wk, d => d.items), correct: sum(wk, d => d.correct), neu: sum(wk, d => d.neu),
     mal: { runs: sum(wk, d => d.malRuns || 0), sec: sum(wk, d => d.malSec || 0), xp: sum(wk, d => d.malXp || 0), coins: sum(wk, d => d.malCoins || 0), days: wk.filter(d => d.malRuns).length },
+    mv: r.mv && r.mv.on === "on" ? r.mv : null,
     active: wk.filter(d => d.sec >= 300).length, prevSec: sum(pw, d => d.sec), prevItems: sum(pw, d => d.items),
     goals: r.goals.filter(g => g.current), plans: r.plans, problems: r.problems.slice(0, 5), meta: r.meta
   };
@@ -913,6 +929,7 @@ function mailContent(list, link) {
     const probs = d.problems.map(x => x.en + " (" + x.n + "×)");
     texts.push([p.name, "  Übungszeit: " + fmtMin(d.sec) + (trend ? " (" + trend + ")" : ""), "  Aktive Tage (mind. 5 Min.): " + d.active + " von 7",
       "  Aufgaben: " + d.items + ", richtig: " + pctOf(d.correct, d.items), "  Neue Wörter: " + d.neu,
+      ...(d.mv ? ["  Medienvertrag: " + d.mv.week.ok + " von " + d.mv.week.n + " Tagen erfüllt (Englisch " + fmtMin(d.mv.week.eng) + ", Mathe " + fmtMin(d.mv.week.math) + "; Ziel täglich " + d.mv.goalE + " + " + d.mv.min + " Min.)"] : []),
       ...(d.mal.runs ? ["  Einmaleins: " + d.mal.runs + " Runde" + (d.mal.runs === 1 ? "" : "n") + " an " + d.mal.days + " Tag" + (d.mal.days === 1 ? "" : "en") + ", " + fmtMin(d.mal.sec) + " (zählt nicht zur Übungszeit)"] : []), ...(goals.length ? ["  Wochenziele:", ...goals.map(x => "    " + x)] : []), ...(plans.length ? ["  Lernplan:", ...plans.map(x => "    " + x)] : []),
       ...(probs.length ? ["  Schwierige Wörter: " + probs.join(", ")] : []), ...(idle ? ["  Diese Woche wurde noch nicht gelernt."] : [])].join("\n"));
     parts.push('<h2 style="margin:22px 0 6px;font-size:18px">' + esc(p.name) + "</h2>" +
@@ -921,6 +938,7 @@ function mailContent(list, link) {
       '<tr><td style="padding:3px 14px 3px 0;color:#555">Aktive Tage</td><td><b>' + d.active + " von 7</b> (mind. 5 Min.)</td></tr>" +
       '<tr><td style="padding:3px 14px 3px 0;color:#555">Aufgaben</td><td><b>' + d.items + "</b>, richtig " + pctOf(d.correct, d.items) + "</td></tr>" +
       '<tr><td style="padding:3px 14px 3px 0;color:#555">Neue Wörter</td><td><b>' + d.neu + "</b></td></tr>" +
+      (d.mv ? '<tr><td style="padding:3px 14px 3px 0;color:#555">Medienvertrag</td><td><b>' + d.mv.week.ok + " von " + d.mv.week.n + " Tagen erfüllt</b> (Englisch " + esc(fmtMin(d.mv.week.eng)) + ", Mathe " + esc(fmtMin(d.mv.week.math)) + ")</td></tr>" : "") +
       (d.mal.runs ? '<tr><td style="padding:3px 14px 3px 0;color:#555">Einmaleins</td><td><b>' + d.mal.runs + " Runde" + (d.mal.runs === 1 ? "" : "n") + "</b> an " + d.mal.days + " Tag" + (d.mal.days === 1 ? "" : "en") + ", " + esc(fmtMin(d.mal.sec)) + "</td></tr>" : "") + "</table>" +
       (goals.length ? '<p style="margin:12px 0 4px"><b>Wochenziele</b></p><ul style="margin:0;padding-left:20px">' + goals.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "") +
       (plans.length ? '<p style="margin:12px 0 4px"><b>Lernplan</b></p><ul style="margin:0;padding-left:20px">' + plans.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "") +

@@ -688,7 +688,13 @@ const J = (p, o) => fetch(base + p, o).then(async r => ({ s: r.status, j: await 
       assert.equal(rp.totals.sec, pre.totals.sec, "Einmaleins zählt nicht als Übungszeit"); assert.equal(rp.totals.items, pre.totals.items, "und nicht als Aufgaben");
       assert.equal(rp.totals.xp, pre.totals.xp + 39, "aber die echten XP zählen mit"); assert.equal(rp.meta.mal.weak[0].k, "7x8", "Schwäche im Dashboard");
       const dm = rp.days.reduce((a, d) => ({ r: a.r + (d.malRuns || 0), s: a.s + (d.malSec || 0) }), { r: 0, s: 0 }); assert.equal(dm.r, 2, "Einmaleins-Runden je Tag"); assert.equal(dm.s, 100, "Einmaleins-Sekunden je Tag");
-      mailGot = ""; assert.equal((await J("/api/admin/mail/test", { method: "POST", headers: H })).j.ok, true); assert.ok(/Einmaleins: 2 Runden/.test(mailGot.split(/--wordy-[0-9a-f]+/).filter(x => /text\/plain/.test(x)).map(x => Buffer.from(x.split(/\r?\n\r?\n/)[1].replace(/\s/g, ""), "base64").toString()).join("")), "Wochenmail nennt Einmaleins"); }
+      assert.equal(rp.mv.on, "auto", "Medienvertrag: ohne Mathe-Einstellung keine Auswertung");
+      await J("/api/admin/players/" + mm.j.id + "/math", { method: "POST", headers: H, body: JSON.stringify({ on: "on", min: 1 }) });
+      const rmv = (await J("/api/admin/players/" + mm.j.id + "/report?days=14", { headers: H })).j.mv;
+      assert.equal(rmv.on, "on", "Medienvertrag aktiv"); assert.equal(rmv.days.length, 14, "14 Tage"); const tdy = rmv.days[13];
+      assert.equal(tdy.math, 100, "Mathe-Sekunden heute"); assert.equal(tdy.mo, true, "Mathe-Ziel erreicht"); assert.equal(tdy.eo, false, "Englisch-Ziel nicht erreicht"); assert.equal(tdy.ok, false, "Vertrag nicht erfüllt (nur Mathe)");
+      assert.ok(rmv.week.n >= 1 && rmv.week.ok === 0, "Woche: 0 erfüllt");
+      mailGot = ""; assert.equal((await J("/api/admin/mail/test", { method: "POST", headers: H })).j.ok, true); assert.ok(/Einmaleins: 2 Runden/.test(mailGot.split(/--wordy-[0-9a-f]+/).filter(x => /text\/plain/.test(x)).map(x => Buffer.from(x.split(/\r?\n\r?\n/)[1].replace(/\s/g, ""), "base64").toString()).join("")), "Wochenmail nennt Einmaleins"); assert.ok(/Medienvertrag: 0 von \d+ Tagen erfüllt/.test(mailGot.split(/--wordy-[0-9a-f]+/).filter(x => /text\/plain/.test(x)).map(x => Buffer.from(x.split(/\r?\n\r?\n/)[1].replace(/\s/g, ""), "base64").toString()).join("")), "Wochenmail nennt den Medienvertrag"); }
     { const mm = await J("/api/admin/players", { method: "POST", headers: H, body: JSON.stringify({ name: "Zwei-Geraete" }) }); assert.equal(mm.s, 200);
       const pm = await J("/api/pair", { method: "POST", body: JSON.stringify({ code: mm.j.invite.code.toLowerCase(), device: "G1" }) }); assert.equal(pm.s, 200);
       const T = { Authorization: "Bearer " + pm.j.token, "Content-Type": "application/json" }, w = { "H2-1a#0": { reps: 1, ok: 1 } };
