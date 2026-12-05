@@ -10,6 +10,9 @@ Die Nummer steht nur in `package.json` (`version`) und wird bei jeder ausgeliefe
 sie erscheint unten im Setup zusammen mit der Build-Kennung (wechselt bei jeder Codeänderung).
 
 
+## 2.194.2 – Startseite aufgeräumt
+- Die Mathe-Pfad-Karte über dem XP-Booster ist von der Startseite entfernt (Mathe-Pfad bleibt unter Lernen › Mathe, Mathe-Ring bleibt).
+
 ## 2.194.1 – Mathe-Boss leichter
 - Der Samstags-Boss ist ab **6 richtigen** geschafft (vorher 10); Anzeige in Pfad und Karte folgt der Zahl.
 

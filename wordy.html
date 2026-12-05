@@ -1919,7 +1919,7 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
 </style>
 
 
-<script>window.WORDY_VERSION="2.194.1";window.WORDY_BUILD="9560986e55";</script>
+<script>window.WORDY_VERSION="2.194.2";window.WORDY_BUILD="54eda4e544";</script>
 </head>
 <body>
 <div id="app">
@@ -14213,7 +14213,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
       '</div>' +
       '</section>';
 
-    var bi = S.boostInfo(); html += mathCard() + (bi.stock > 0 && !bi.on ? '<button class="boostbn" data-act="boostsheet"><span>⚡</span><div><b>' + bi.stock + ' XP-' + plural(bi.stock, "Booster", "Booster") + ' bereit</b><small>Tippen zum Starten: 15 Minuten doppelte XP</small></div></button>' : "") + adventTile() + herbstCard() + arcadeCard() + resumeCard() + planCard() + dayCard(pct);
+    var bi = S.boostInfo(); html += (bi.stock > 0 && !bi.on ? '<button class="boostbn" data-act="boostsheet"><span>⚡</span><div><b>' + bi.stock + ' XP-' + plural(bi.stock, "Booster", "Booster") + ' bereit</b><small>Tippen zum Starten: 15 Minuten doppelte XP</small></div></button>' : "") + adventTile() + herbstCard() + arcadeCard() + resumeCard() + planCard() + dayCard(pct);
 
     var wish = S.wish(), wpc = wish ? Math.min(100, Math.round(st.coins * 100 / Math.max(1, wish.cost))) : 0;
     html += '<section class="card"><div class="row" style="align-items:center;gap:8px"><div class="eyebrow" style="flex:1 1 auto">Tagesmissionen</div>' +
