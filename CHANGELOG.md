@@ -10,6 +10,10 @@ Die Nummer steht nur in `package.json` (`version`) und wird bei jeder ausgeliefe
 sie erscheint unten im Setup zusammen mit der Build-Kennung (wechselt bei jeder Codeänderung).
 
 
+## 2.192.1 – Medienvertrag zum Nachlesen
+- Fenster „📜 Medienvertrag“ in der App (Startseite: Mathe-Karte und „Dein Tag“; Lernen › Mathe › Pfad): Regeln mit den echten Minuten (Englisch, Mathe), „erfüllt“, Serie, Bonus – dazu der **Wortlaut der Eltern**.
+- Dashboard (Spieler › Einstellungen › Mathe im Medienvertrag): Textfeld „Medienvertrag zum Nachlesen“ (`math.text`, max. 3000 Zeichen). **Server-Update nötig** für den Wortlaut; die Regeln erscheinen auch ohne.
+
 ## 2.192.0 – Medienvertrag auf der Startseite
 - **Zwei Ringe** im Kopfbereich: Englisch (Tagesziel) und Mathe (Minuten gegen das Ziel), jeder startet den nächsten Schritt seines Fachs. Nur bei Mathe „an“.
 - **Karte „Mathe-Pfad · Wochentag“** mit heutigem Thema, Fortschritt der drei Schritte (Blitz · Trick · Merken), Samstag Mathe-Boss.

@@ -788,7 +788,7 @@ function mathOf(pid) {
   const r = q.kvGet.get("math:" + pid); let o = {};
   try { o = r && r.val ? JSON.parse(r.val) : {}; } catch (e) { o = {}; }
   const lv = o.level === "p" ? "p" : ([5, 6, 7, 8].includes(+o.level) ? +o.level : "");
-  return { on: ["auto", "on", "off"].includes(o.on) ? o.on : "auto", min: Number.isFinite(+o.min) && +o.min >= 1 && +o.min <= 60 ? Math.round(+o.min) : 5, level: lv, since: /^\d{4}-\d{2}-\d{2}$/.test(o.since || "") ? o.since : "" };
+  return { on: ["auto", "on", "off"].includes(o.on) ? o.on : "auto", min: Number.isFinite(+o.min) && +o.min >= 1 && +o.min <= 60 ? Math.round(+o.min) : 5, level: lv, since: /^\d{4}-\d{2}-\d{2}$/.test(o.since || "") ? o.since : "", text: typeof o.text === "string" ? o.text.slice(0, 3000) : "" };
 }
 function setMath(pid, body) {
   const o = mathOf(pid), b = body || {};
@@ -796,6 +796,7 @@ function setMath(pid, body) {
   if (b.min != null) { const m = Math.round(+b.min); if (m >= 1 && m <= 60) o.min = m; }
   if (b.level !== undefined) o.level = b.level === "p" ? "p" : ([5, 6, 7, 8].includes(+b.level) ? +b.level : "");
   if (typeof b.since === "string" && /^\d{4}-\d{2}-\d{2}$/.test(b.since)) o.since = b.since;
+  if (typeof b.text === "string") o.text = b.text.slice(0, 3000);
   q.kvSet.run("math:" + pid, JSON.stringify(o)); return [200, Object.assign({ ok: true }, o)];
 }
 /* Wichtel-Kalender je Spieler (v2.161, zum Testen): on = auto (Dezember) | on (Test, mit Testdatum) | off; date = Testdatum (JJJJ-MM-TT), reset = Zeitstempel „Kalender zurücksetzen“ */
