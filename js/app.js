@@ -1073,7 +1073,12 @@
   function mathTxt(k) { var t = MATH_TXT[k]; if (k !== "weg" && k !== "boss" && global.VTK && global.VTK.dayPool) { try { t += " · heute: " + global.VTK.dayPool().label.replace("Grundrechenarten + ", "+−×÷ und "); } catch (e) {} } return t; }
   function mathCard() {
     var mi = global.VTK && S.mathInfo ? S.mathInfo() : null; if (!mi) return "";
-    return '<section class="card"><div class="row" style="align-items:center;gap:12px"><div style="width:56px;height:56px;flex:0 0 auto;border-radius:50%;background:conic-gradient(var(--accent) ' + mi.pct + '%,var(--line,#ddd) 0);display:grid;place-items:center"><b class="tnum" style="width:44px;height:44px;border-radius:50%;background:var(--card,#fff);color:var(--ink,#222);display:grid;place-items:center;font-size:13px">' + mi.pct + '%</b></div><div style="flex:1 1 auto"><div class="eyebrow">Mathe · Medienvertrag</div><b>' + (mi.done ? 'Mathe geschafft ✓' : mathTxt(mi.next)) + '</b><div class="small muted">' + fmtMin(Math.min(mi.sec, mi.min * 60)) + ' von ' + mi.min + ' Min. · Serie zählt, wenn Englisch und Mathe fertig sind</div></div><button class="' + (mi.done ? 'chip' : 'btn') + '" data-act="mathgo">' + (mi.done ? 'Zusatz' : 'Los ▶') + '</button></div></section>';
+    var pi = S.mathPathInfo(), t = pi.days.filter(function (d) { return d.today; })[0], boss = t && t.boss && !pi.bossDone;
+    var title = boss ? "👑 Mathe-Boss" : esc(global.VTK.dayPool().focusName) + " + − × ÷";
+    var parts = mi.steps.map(function (k) { return (mi.kinds.indexOf(k) >= 0 ? "✓ " : "") + ({ blitz: "Blitz", weg: "Trick", match: "Merken" })[k]; }).join(" · ");
+    return '<section class="card"><div class="row" style="align-items:center;gap:12px"><div style="width:48px;height:48px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;font-size:22px;background:var(--accent);color:var(--accent-ink,#fff)">🧮</div>' +
+      '<div style="flex:1 1 auto"><div class="eyebrow">Mathe-Pfad · ' + WDN[(t || { wd: 0 }).wd] + '</div><b>' + title + '</b><div class="small muted">' + (mi.done && !boss ? "Heute geschafft ✓ · mehr ist Bonus" : boss ? "Alle Themen der Woche · ab " + pi.bossMin + " richtig Truhe 🪙 " + pi.bossCoins : parts + " · " + fmtMin(Math.min(mi.sec, mi.min * 60)) + " von " + mi.min + " Min.") + '</div></div>' +
+      '<button class="' + (mi.done && !boss ? 'chip' : 'btn') + '" data-act="mathgo">' + (mi.done && !boss ? 'Zusatz' : (mi.sec > 0 ? 'Weiter ▶' : 'Los ▶')) + '</button></div></section>';
   }
   function daySteps(pct) {
     var st = S.state, W = window.WordySync, steps = [], goalSec = S.goalMin() * 60, d = st.daily || {};
@@ -1094,14 +1099,15 @@
         go: 'data-act="startplan" data-id="' + esc(pl.id) + '"', btn: "Üben" });
     });
     var mi = global.VTK && S.mathInfo ? S.mathInfo() : null;
-    if (mi) steps.push({ icon: "🧮", t: "Mathe-Station", sub: mi.done ? "geschafft · mehr ist Bonus" : mathTxt(mi.next) + " · noch " + fmtMin(Math.max(0, mi.min * 60 - mi.sec)), done: mi.done, go: 'data-act="mathgo"', btn: mi.done ? "Zusatz" : "Los ▶" });
-    var goalDone = pct >= 100;
-    steps.push({ icon: "🎯", t: "Tagesziel " + S.goalMin() + " Min.", sub: goalDone ? "geschafft · alles Weitere ist Bonus" : "noch " + fmtMin(Math.max(0, goalSec - (d.sec || 0))), done: goalDone,
-      go: 'data-act="start" data-mode="mix" data-min="' + Math.max(5, Math.min(15, Math.ceil(Math.max(0, goalSec - (d.sec || 0)) / 60))) + '"', btn: "Los ▶" });
+    if (mi) steps.push({ icon: "🧮", t: "Mathe-Station", sub: mi.done ? "geschafft · mehr ist Bonus" : mathTxt(mi.next) + " · noch " + fmtMin(Math.max(0, mi.min * 60 - mi.sec)), done: mi.done, m: true, go: 'data-act="mathgo"', btn: mi.done ? "Zusatz" : "Los ▶" });
+    var goalDone = pct >= 100, leftE = Math.max(0, goalSec - (d.sec || 0)), goE = 'data-act="start" data-mode="mix" data-min="' + Math.max(5, Math.min(15, Math.ceil(leftE / 60))) + '"';
+    if (mi) steps.push({ icon: "🎯", t: "Medienvertrag erfüllt", sub: "Englisch " + (goalDone ? "✓" : "noch " + fmtMin(leftE)) + " · Mathe " + (mi.done ? "✓" : "noch " + fmtMin(Math.max(0, mi.min * 60 - mi.sec))), done: goalDone && mi.done, c: true,
+      go: goalDone ? 'data-act="mathgo"' : goE, btn: "Los ▶" });
+    else steps.push({ icon: "🎯", t: "Tagesziel " + S.goalMin() + " Min.", sub: goalDone ? "geschafft · alles Weitere ist Bonus" : "noch " + fmtMin(leftE), done: goalDone, go: goE, btn: "Los ▶" });
     steps.hasPath = all.length > 0; return steps;
   }
   /* Nächster offener Schritt des Tages (für den Tagesziel-Ring und den Hauptknopf) */
-  function dayNext(pct) { var s = daySteps(pct); return s.filter(function (x) { return !x.done; })[0] || s[0]; }
+  function dayNext(pct, eng) { var s = daySteps(pct); if (eng) s = s.filter(function (x) { return !x.m; }); return s.filter(function (x) { return !x.done; })[0] || s[0]; }
   function dayCard(pct) {
     var steps = daySteps(pct), all = { length: steps.hasPath ? 1 : 0 };
     var nowIx = -1; steps.forEach(function (s, i) { if (nowIx < 0 && !s.done) nowIx = i; });
@@ -1215,11 +1221,13 @@
     var pf = S.state.profile, sky = hour >= 5 && hour < 11 ? "m" : hour < 17 ? "d" : hour < 21 ? "e" : "n";
     var cheer = pct >= 100 ? "Tagesziel geschafft! 🎉" : biz ? "Bereit für die nächste Runde?" : (seasonNow() === "halloween" ? "Tipp mich – Spinne weg! 🕷️" : seasonTheme() ? seasonTheme().hint : "Tipp mich an – ich tanze!");
     var rn = r.rank ? r.rank.n : "", xpPct = r.next ? Math.min(100, Math.round(r.into * 100 / Math.max(1, r.span))) : 100;
+    var mathHero = global.VTK && S.mathInfo ? S.mathInfo() : null;
     var html = '<div class="stack">';
-    html += '<section class="hh sky-' + sky + '"><div class="hhsky"><i class="hhsun"></i><i class="hhcl c1"></i><i class="hhcl c2"></i><i class="hhst"></i></div>' +
+    html += '<section class="hh sky-' + sky + (mathHero ? ' hhm' : '') + '"><div class="hhsky"><i class="hhsun"></i><i class="hhcl c1"></i><i class="hhcl c2"></i><i class="hhst"></i></div>' +
       '<div class="hhtop"><div class="hhdate">' + esc(S.today().split("-").reverse().join(".")) + ' · ' + (biz ? "Business English" : "Schule") + '</div>' +
       '<h1>' + greet + '</h1><p class="hhtip">' + esc(tip) + '</p></div>' +
-      '<button class="hhgoal" ' + dayNext(pct).go + ' aria-label="Tagesziel: jetzt weiterlernen"><div class="hhring ' + global.VTC.frameClass(pf) + '" style="--p:' + pct + '"><b class="tnum">' + pct + '%</b></div><small>' + (pct >= 100 ? "Tagesziel ✓" : "▶ Weiter") + '</small></button>' +
+      '<button class="hhgoal" ' + dayNext(pct, true).go + ' aria-label="Tagesziel Englisch: jetzt weiterlernen"><div class="hhring ' + global.VTC.frameClass(pf) + '" style="--p:' + pct + '"><b class="tnum">' + pct + '%</b></div><small>' + (mathHero ? (pct >= 100 ? "Englisch ✓" : "▶ Englisch") : (pct >= 100 ? "Tagesziel ✓" : "▶ Weiter")) + '</small></button>' +
+      (mathHero ? '<button class="hhgoal hhmath" data-act="mathgo" aria-label="Mathe: jetzt weitermachen"><div class="hhring" style="--p:' + mathHero.pct + '"><b class="tnum">' + mathHero.pct + '%</b></div><small>' + (mathHero.done ? "Mathe ✓" : "▶ Mathe") + '</small></button>' : "") +
       (seasonCloud() || adventCloud() || newsCloud()) + duelCloud() + '<div class="hhbubble" id="hhBub">' + esc(cheer) + '</div>' +
       '<div class="hhpod"><i></i></div><button class="hhfig" id="hhFig" data-act="hhdance" aria-label="Figur antippen">' + heroHtml(pf.avatar, 0) + '</button>' +
       '<div class="hhbar"><div class="hhrank"><b>' + esc(rn) + '</b><div class="hhxp"><i style="width:' + xpPct + '%"></i></div><small class="tnum">' + (r.next ? toNext + ' XP bis ' + esc(r.next.n) : "Höchster Rang") + '</small></div>' +

@@ -10,6 +10,11 @@ Die Nummer steht nur in `package.json` (`version`) und wird bei jeder ausgeliefe
 sie erscheint unten im Setup zusammen mit der Build-Kennung (wechselt bei jeder Codeänderung).
 
 
+## 2.192.0 – Medienvertrag auf der Startseite
+- **Zwei Ringe** im Kopfbereich: Englisch (Tagesziel) und Mathe (Minuten gegen das Ziel), jeder startet den nächsten Schritt seines Fachs. Nur bei Mathe „an“.
+- **Karte „Mathe-Pfad · Wochentag“** mit heutigem Thema, Fortschritt der drei Schritte (Blitz · Trick · Merken), Samstag Mathe-Boss.
+- **„Dein Tag“:** Schritt „Mathe-Station“ und als letzter Schritt **„Medienvertrag erfüllt“** (Englisch ✓ / Mathe ✓, erst bei beiden abgehakt; sonst weiter „Tagesziel“).
+
 ## 2.191.0 – Lernen: Englisch und Mathe, Mathe-Pfad
 - **Lernen neu gegliedert:** oben 🇬🇧 Englisch | 🧮 Mathe (Mathe nur, wenn aktiv). Englisch: Pfad · Einheiten · Fortschritt. Mathe: Pfad · Üben · Wissen (Erklärungen) · Fortschritt.
 - **Mathe-Pfad** (nur bei Medienvertrag „an“): Woche Mo–So, jeder Tag eine Station mit Tagesthema (+ − × ÷ immer dabei), Sterne je Tag nach Fehlerquote (≤10 % = 3, ≤25 % = 2), kommende Tage als Vorschau, **Samstag Mathe-Boss** (60 s, alle Wochenthemen gemischt, ab 10 richtig = Truhe 🪙 30, einmal je Woche). Kein Nachholen verpasster Tage.
