@@ -104,6 +104,7 @@ def xmas():
     o.append(f"{S} .btn:not(.ghost):not(.soft){{background:linear-gradient(#FF4D6D,#E8123C);color:#fff;border-color:#E8123C;box-shadow:0 4px 0 #9E0C2C,0 0 16px rgba(232,18,60,.4),inset 0 2px 0 rgba(255,255,255,.35)}}")
     o.append(f"{S} .hh{{border-color:#fff;background:linear-gradient(#FF8FB8,#E8123C 70%,#9E0C2C 140%)!important;box-shadow:0 0 0 4px #E8123C,0 10px 24px rgba(232,18,60,.4)}}")
     o.append(f"{S} .hh::before{{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.1) 0 14px,transparent 14px 28px)}}")
+    o.append(f"{S}{{--good:#2C7A57;--good-soft:#D2EEDB;--good-ink:#1E5C3F;--bad:#B8403B;--bad-soft:#FFE0E0;--bad-ink:#8F1D1D}}")   # helle Antwortfarben auch bei dunklem Geräte-Modus
     o.append(f"{S} .eyebrow{{color:#C2185B}}")
     o.append(MASCOT.format(S=S, th="#C99A2E", gl="rgba(232,18,60,.6)"))
     o.append(".sx3-xmas .sx3g{background:linear-gradient(transparent,rgba(255,255,255,.95) 80%)}")
@@ -119,7 +120,7 @@ def xmas():
     o.append(".sxm{bottom:14px;width:var(--w);height:var(--h);animation:sxDance 1.2s ease-in-out infinite alternate;animation-delay:var(--dl)}.sxm svg{width:100%;height:100%;display:block}@keyframes sxDance{from{transform:rotate(-7deg) translateY(0)}to{transform:rotate(7deg) translateY(-5px)}}.sxm.act{animation:sxHop 1s ease-out}@keyframes sxHop{0%{transform:none}25%{transform:translateY(-40px) rotate(-14deg)}50%{transform:translateY(0) scale(1.12,.86)}75%{transform:translateY(-14px) rotate(9deg)}100%{transform:none}}")
     o.append(".sxk{bottom:12px;width:var(--w);height:var(--h);transform-origin:50% 100%;animation:sxCane 4s ease-in-out infinite alternate}.sxk svg{width:100%;height:100%;display:block}@keyframes sxCane{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}.sxk.act{animation:sxWob 1s ease-out}")
     o.append(".sxf-xmas{width:96px;height:42px}.sxf-xmas .bd{width:100%;height:100%;animation:sxBob2 1.6s ease-in-out infinite alternate;filter:drop-shadow(0 0 8px rgba(255,211,77,.8))}@keyframes sxBob2{from{transform:translateY(-3px) rotate(-3deg)}to{transform:translateY(3px) rotate(3deg)}}")
-    o.append(f"{S} .btn.soft,{S} .chip{{color:#A50C2B}}{S} .ncnew{{background:#C70F37}}")
+    o.append(f"{S} .btn.soft,{S} .chip{{color:#A50C2B}}{S} .ncnew{{background:#C70F37}}{S} .chip[aria-pressed='true']{{color:var(--accent-ink,#fff)}}")
     OUT["XMAS"] = "\n".join(o)
 
 # ---------------- SPRING BREAK ----------------
@@ -159,7 +160,7 @@ def spring():
     o.append(".sxf{bottom:12px;width:var(--w);height:var(--h);animation:sxBob 3s ease-in-out infinite alternate}@keyframes sxBob{to{transform:translateY(-5px) rotate(3deg)}}.sxf svg{width:100%;height:100%;display:block}.sxf.act{animation:sxSpinF 1s ease-in-out}@keyframes sxSpinF{to{transform:rotateY(720deg)}}")
     o.append(".sxw{bottom:10px;width:var(--w);height:var(--h);transform-origin:50% 100%;transform:rotate(-8deg);animation:sxBoard 3.5s ease-in-out infinite alternate;animation-delay:var(--dl)}@keyframes sxBoard{to{transform:rotate(7deg)}}.sxw i{position:absolute;inset:0;border-radius:50% 50% 40% 40%/18% 18% 12% 12%;background:linear-gradient(90deg,#FF5E7A,#FFD23F 50%,#00D1C1);box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}")
     o.append(".sxf-spring{width:54px;height:30px}.sxf-spring .bd{width:100%;height:100%;transform-origin:50% 60%;animation:flapG .3s ease-in-out infinite alternate}@keyframes flapG{from{transform:scaleY(1)}to{transform:scaleY(.55)}}")
-    o.append(f"{S} .btn.soft,{S} .chip{{color:#8A1F38}}")
+    o.append(f"{S} .btn.soft,{S} .chip{{color:#8A1F38}}{S} .chip[aria-pressed='true']{{color:var(--accent-ink,#fff)}}")
     OUT["SPRING"] = "\n".join(o)
 
 # ---------------- AQUARIUM ----------------
@@ -212,7 +213,7 @@ def aqua():
     A(".sxch .ld2{position:absolute;left:0;right:0;top:0;height:46%;border:2px solid #4A2F14;border-radius:16px 16px 2px 2px;background:linear-gradient(#B5824B,#8B5A2B);transform-origin:6% 100%;animation:sxChestI 6s ease-in-out infinite;animation-delay:var(--dl)}.sxch .gl{position:absolute;left:14%;right:14%;top:26%;height:36%;background:radial-gradient(#FFF3B0,#FFD34D 40%,transparent 70%);filter:blur(2px);opacity:0;animation:sxChestG 6s ease-in-out infinite;animation-delay:var(--dl)}")
     A("@keyframes sxChestI{0%,80%{transform:rotate(0)}86%,94%{transform:rotate(-24deg)}100%{transform:rotate(0)}}@keyframes sxChestG{0%,80%{opacity:0}86%,94%{opacity:.95}100%{opacity:0}}.sxch.act .ld2{animation:sxChestA 1.2s ease-out}.sxch.act .gl{animation:sxChestGA 1.2s ease-out}@keyframes sxChestA{0%{transform:rotate(0)}25%,75%{transform:rotate(-40deg)}100%{transform:rotate(0)}}@keyframes sxChestGA{0%{opacity:0}25%,75%{opacity:1}100%{opacity:0}}")
     A(".sxf-aqua{width:64px;height:40px}.sxf-aqua .bd{width:100%;height:100%;transform-origin:25% 50%;animation:sxFishT .34s ease-in-out infinite alternate;filter:drop-shadow(0 0 6px rgba(100,220,255,.55))}@keyframes sxFishT{from{transform:skewX(0) scaleX(1)}to{transform:skewX(-7deg) scaleX(.93)}}")
-    A(f"{S} .btn.soft,{S} .chip{{color:#FFB561}}")
+    A(f"{S} .btn.soft,{S} .chip{{color:#FFB561}}{S} .chip[aria-pressed='true']{{color:var(--accent-ink,#fff)}}")
     OUT["AQUA"] = "\n".join(o)
 
 # ---------------- HERBST ----------------
@@ -264,7 +265,7 @@ def herbst():
     A(".opt.gone{opacity:.28;text-decoration:line-through;pointer-events:none}")
     A(".hbfruit{display:flex;gap:2px;flex-wrap:wrap;font-size:17px;line-height:1.2}.hbfruit i{font-style:normal;filter:grayscale(1) opacity(.35)}.hbfruit i.on{filter:none}")
     A(".sxf-herbst{width:54px;height:34px}.sxf-herbst .bd{width:100%;height:100%;filter:drop-shadow(0 3px 3px rgba(40,10,0,.4))}")
-    A(f"{S} .btn.soft,{S} .chip{{color:#8A3A14}}")
+    A(f"{S} .btn.soft,{S} .chip{{color:#8A3A14}}{S} .chip[aria-pressed='true']{{color:var(--accent-ink,#fff)}}")
     OUT["HERBST"] = "\n".join(o)
 
 # ---------------- ARCADE 3000 (Neon-Spielhalle, v2.180) ----------------

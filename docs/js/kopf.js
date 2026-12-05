@@ -148,7 +148,17 @@
     else if (r === 6) { g = pk([40, 60, 80, 120, 200, 360]); q = "15 % von " + g; good = "10 % von " + g + " plus die Hälfte davon"; bad = ["10 % von " + g + " plus 10 % von " + g, "10 % von " + g + " minus die Hälfte davon", "1,5 × " + g]; val = g * 0.15; }
     else if (r === 7) { x = ri(6, 48); q = x + " : 0,5"; good = x + " × 2"; bad = [x + " : 2", x + " × 5", x + " : 5"]; val = x * 2; }
     else { x = ri(12, 49); q = "12 × " + x; good = "10 × " + x + " + 2 × " + x; bad = ["10 × " + x + " + 2", "12 + " + x, "10 × " + x + " − 2 × " + x]; val = 12 * x; }
-    return { q: q, s: good, ch: shuffle([good].concat(bad)), v: fmt(val), t: "weg" };
+    var EX = {
+      1: "99 ist nur 1 weniger als 100. Rechne erst mal 100 (das ist leicht) und nimm dann das " + x + " einmal wieder weg, weil du es einmal zu oft genommen hast.",
+      2: "9 ist 1 weniger als 10. Rechne mal 10 (Null anhängen) und ziehe dann die Zahl " + x + " einmal ab.",
+      3: "Mal 5 ist das Gleiche wie mal 10 und dann halbieren, denn 5 ist die Hälfte von 10. Mal 10 geht ganz leicht, die Hälfte davon ist das Ergebnis.",
+      4: "25 passt viermal in 100. Teile " + x + " durch 4 und hänge zwei Nullen an (mal 100). Das ist viel leichter als 25 mal " + x + ".",
+      5: "Die Zahl ist nur " + d + " unter 300. Addiere erst die runde 300 und nimm danach die " + d + " wieder weg, die du zu viel genommen hast.",
+      6: "15 % sind 10 % und noch 5 % dazu. 10 % bekommst du durch 10 teilen, 5 % ist davon die Hälfte. Beides zusammen ergibt 15 %.",
+      7: "Durch 0,5 teilen heißt: Wie oft passt eine halbe Einheit hinein? Zweimal pro Ganzes. Also einfach mal 2 rechnen.",
+      8: "12 ist 10 + 2. Rechne mal 10 (leicht) und mal 2 (leicht) und zähle beides zusammen."
+    };
+    return { q: q, s: good, ch: shuffle([good].concat(bad)), v: fmt(val), t: "weg", ex: EX[r] };
   }
 
   /* ---------- Fenster ---------- */
@@ -252,7 +262,7 @@
     var lv = level(), only = o && o.only, free = !timed(), NQ = 20, DUR = 60000, score = 0, miss = 0, asked = 0, cur = null, shown, locked = false, over = false, last = "", missed = {}, t0 = Date.now();
     open('<div class="mal-top"><button class="mal-x" data-m="close" aria-label="Schließen">✕</button><b>🤔 Stimmt\'s? · ' + (only ? TN[only] : LVN[lv]) + (free ? " · ohne Zeit" : "") + '</b><span class="mal-sc" id="malSc">0</span></div>' +
       '<div class="mal-bar"><i id="malBar"></i></div><div class="mal-q mal-eq kp-q" id="malQ"></div><div class="mal-a" id="malA" aria-live="polite">&nbsp;</div>' +
-      '<div class="mal-yn"><button data-y="0" class="no">✗ Falsch</button><button data-y="1" class="ok">✓ Stimmt</button></div>');
+      '<div class="mal-yn"><button data-y="0" class="mal-no">✗ Falsch</button><button data-y="1" class="mal-yes">✓ Stimmt</button></div>');
     function next() {
       cur = make(only ? "x" : lv, only, last); last = cur.q; locked = false;
       shown = Math.random() < 0.5 ? (cur.s !== undefined ? cur.s : cur.a) : fake(cur, lv);
@@ -336,10 +346,14 @@
       ov.querySelector("#kpIn").innerHTML = chHtml(cur); ov.querySelector("#malBar").style.width = (asked / N * 100) + "%"; ov.querySelector("#malSc").textContent = score + "/" + N;
     }
     function judge(i) {
-      if (locked || over) return; locked = true; asked++; var ok = cur.ch[i] === cur.s, a = ov.querySelector("#malA");
+      if (locked || over) return; locked = true; asked++; var ok = cur.ch[i] === cur.s, a = ov.querySelector("#malA"), btns = ov.querySelectorAll("#kpIn button");
       rec("weg", ok); vib(ok); if (o && o.sfx) o.sfx(ok);
-      if (ok) { score++; a.textContent = "✓ " + cur.q + " = " + cur.v; a.className = "mal-a ok"; } else { missed[cur.q] = cur; a.textContent = "✗ Besser: " + cur.s + " → " + cur.v; a.className = "mal-a no"; }
-      setTimeout(function () { if (over) return; if (asked >= N) end(); else next(); }, ok ? 900 : 2200);
+      btns.forEach(function (bt, k) { if (cur.ch[k] === cur.s) bt.classList.add("kp-good"); else if (k === i) bt.classList.add("kp-bad"); });
+      if (ok) { score++; a.textContent = "\u2713 " + cur.q + " = " + cur.v; a.className = "mal-a ok"; setTimeout(function () { if (over) return; if (asked >= N) end(); else next(); }, 900); return; }
+      missed[cur.q] = cur; a.textContent = "\u2717 Besser: " + cur.s; a.className = "mal-a no";
+      var box = document.createElement("div"); box.className = "kp-ex";
+      box.innerHTML = '<b>So geht\'s leichter</b><p>' + cur.ex + '</p><p class="kp-exr">' + cur.q + ' = ' + cur.v + '</p><button class="btn" data-m="weiter">Verstanden \u2013 weiter</button>';
+      ov.querySelector("#kpIn").appendChild(box); try { box.scrollIntoView({ block: "nearest" }); } catch (e) {}
     }
     function end() {
       over = true; save();
@@ -351,7 +365,7 @@
     }
     ov.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return; var m = b.getAttribute("data-m"), c = b.getAttribute("data-c");
-      if (m === "close") { over = true; closeBtn(o)(); } else if (m === "again") weg(o); else if (c !== null) judge(+c);
+      if (m === "close") { over = true; closeBtn(o)(); } else if (m === "again") weg(o); else if (m === "weiter") { if (over) return; if (asked >= N) end(); else next(); } else if (c !== null) judge(+c);
     });
     keyH = function (e) { if (e.key === "Escape") { over = true; closeBtn(o)(); } };
     document.addEventListener("keydown", keyH);
