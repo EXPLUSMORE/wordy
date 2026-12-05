@@ -667,6 +667,7 @@ details.sg .sgb{padding:0 0 12px}details.sg .sgb>.card{box-shadow:none;border:0;
       sg("stoff", "🧭", "Lernstoff steuern", "Pfad-Einheiten · „Kind wählt selbst“ · Lernplan · Wochenziele · Boss", '<div class="card" id="pathCard"></div><div class="card" id="plansCard"></div><div class="card" id="goalsCard"></div>', true) +
       sg("ziel", "⏱️", "Tagesziel &amp; Wochenzeitplan", "Minuten je Tag · freie Tage", '<div class="card" id="wpCard"></div>', false) +
       sg("push", "🔔", "Erinnerung", "Zeitfenster · Abstand · An / Aus · Geräte", '<div class="card" id="pushCard"></div>', false) +
+      sg("mathe", "🧮", "Mathe im Medienvertrag", "An / Aus (nur Englisch) · Minuten je Tag · Stufe · Verlauf", '<div class="card" id="mathCard"></div>', false) +
       sg("advent", "🎄", "Wichtel-Kalender", "Ein-/Ausblenden · Testdatum · zurücksetzen", '<div class="card" id="advCard"></div>', false) +
       sg("look", "✨", "Saison-Look", "Look erzwingen (zum Testen) · Zeitfenster der Looks", '<div class="card" id="lookCard"></div><div class="card" id="seasonPlanCard"></div>', false) +
       sg("belohn", "🎁", "Belohnungen", (window.WF ? "Extramünzen · Pass · vorübergehend für Eltern freigeschaltet" : "Extramünzen · Pass · für Eltern freischaltbar"), '<div class="card" id="giftCard"></div><div class="card" id="passCard"></div>', false) +
@@ -689,7 +690,7 @@ details.sg .sgb{padding:0 0 12px}details.sg .sgb>.card{box-shadow:none;border:0;
     document.getElementById("rev").onclick = function () { if (confirm("Alle verbundenen Geräte von " + p.name + " trennen? Neu verbinden geht mit einem neuen Code.")) post("/api/admin/players/" + p.id + "/revoke").then(function () { loadPlayers(p.id); }); };
     document.getElementById("del").onclick = function () { if (confirm(p.name + " und alle gespeicherten Lerndaten endgültig löschen?")) api("/api/admin/players/" + p.id, { method: "DELETE" }).then(function () { cur = null; loadPlayers(); }); };
     wirePair("pairKid", p.id, "");
-    drawLook(p); drawAdvent(p); drawSeasonPlan(); drawPush(p); drawFriends(p); drawClass(p); drawGifts(p, r); drawPass(p, r); drawWeekPlan(p, r); drawPath(p, r); drawGoals(p, r); drawPlans(p, r); drawBackups(p, r);
+    drawLook(p); drawMath(p, r); drawAdvent(p); drawSeasonPlan(); drawPush(p); drawFriends(p); drawClass(p); drawGifts(p, r); drawPass(p, r); drawWeekPlan(p, r); drawPath(p, r); drawGoals(p, r); drawPlans(p, r); drawBackups(p, r);
     function pane() { if (mainTab === "dash" && subTab === "plan" && document.getElementById("planGen") && !document.getElementById("planGen").firstChild) drawPlanGen(p, r); if (mainTab === "dash" && subTab === "ana" && document.getElementById("anaBox") && !document.getElementById("anaBox").firstChild) drawAna(p); document.getElementById("paneDash").hidden = mainTab !== "dash"; document.getElementById("paneSet").hidden = mainTab !== "set"; document.getElementById("paneFb").hidden = mainTab !== "fb"; if (mainTab === "fb") drawFeedback(document.getElementById("paneFb")); Array.prototype.forEach.call(view.querySelectorAll("#mainTabs button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-mt") === mainTab)); }); Array.prototype.forEach.call(view.querySelectorAll("#subTabs button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-st") === subTab)); }); Array.prototype.forEach.call(view.querySelectorAll("[data-sp]"), function (e) { e.hidden = e.getAttribute("data-sp") !== subTab; }); }
     Array.prototype.forEach.call(view.querySelectorAll("#mainTabs button"), function (b) { b.onclick = function () { mainTab = b.getAttribute("data-mt"); pane(); }; });
     Array.prototype.forEach.call(view.querySelectorAll("#subTabs button"), function (b) { b.onclick = function () { subTab = b.getAttribute("data-st"); pane(); }; });
@@ -1122,6 +1123,31 @@ details.sg .sgb{padding:0 0 12px}details.sg .sgb>.card{box-shadow:none;border:0;
     }).catch(function (e) { el.innerHTML = "<p class='small err'>" + esc(e.message) + "</p>"; });
   }
   /* Wichtel-Kalender je Spieler: automatisch (Dezember), Test (mit Testdatum) oder aus; Kalender zurücksetzen */
+  /* Mathe im Medienvertrag: komplett vom Dashboard gesteuert (an = Mathe-Pfad, Mathe-Ziel und Training in der App; aus = nur Englisch) */
+  function drawMath(p, r) {
+    var el = document.getElementById("mathCard"); if (!el) return;
+    api("/api/admin/players/" + p.id + "/math").then(function (x) {
+      function save(body, msg) { post("/api/admin/players/" + p.id + "/math", body).then(function (y) { x = y; paint(msg || "Gespeichert. Die App übernimmt es beim nächsten Abgleich (App neu öffnen)."); }).catch(function (e) { paint(e.message, true); }); }
+      function paint(msg, err) {
+        var days = (r && r.days || []).slice(-7).reverse(), goalE = Math.round(((r && r.meta && r.meta.goalMin) || 10)), on = x.on === "on";
+        el.innerHTML = '<h2>Mathe für ' + esc(p.name) + '</h2><p class="small muted" style="margin:0 0 8px">Englisch und Mathe sind getrennt: Englisch hat sein Tagesziel (siehe „Tagesziel &amp; Wochenzeitplan“), Mathe die Minuten hier. Ein Tag zählt für Serie 🔥 und Tagesbonus nur, wenn <b>beides</b> geschafft ist. <b>Aus</b> = Mathe ist in der App komplett ausgeblendet, nur Englisch.</p>' +
+          '<div class="row" style="gap:8px;align-items:center;flex-wrap:wrap"><label>Mathe:&nbsp;<select id="mathOn"><option value="auto">Nicht gesetzt (Schalter im Profil der App)</option><option value="on">An – Mathe-Pfad und Mathe-Ziel</option><option value="off">Aus – nur Englisch</option></select></label>' +
+          '<label>Minuten je Tag:&nbsp;<select id="mathMin">' + [3, 5, 8, 10, 15, 20].map(function (m) { return '<option value="' + m + '">' + m + '</option>'; }).join("") + '</select></label>' +
+          '<label>Stufe:&nbsp;<select id="mathLv"><option value="">Kind wählt selbst</option><option value="5">Klasse 5</option><option value="6">Klasse 6</option><option value="7">Klasse 7</option><option value="8">Klasse 8</option><option value="p">Profi (alles gemischt)</option></select></label></div>' +
+          (x.since && on ? '<p class="small muted" style="margin:8px 0 0">Mathe zählt ab ' + esc(dLong(x.since)) + ' für den Tag.</p>' : '') +
+          (on && days.length ? '<table style="margin-top:10px"><tr><th>Tag</th><th class="n">Englisch</th><th class="n">Mathe (Soll ' + x.min + ' Min.)</th><th>Vertrag</th></tr>' + days.map(function (d) {
+            var eo = d.sec >= goalE * 60, mo = (d.malSec || 0) >= x.min * 60, cnt = x.since && d.date < x.since;
+            return '<tr><td>' + esc(dLong(d.date)) + '</td><td class="n">' + fmtMin(d.sec) + '</td><td class="n">' + fmtMin(d.malSec || 0) + '</td><td>' + (cnt ? '<span class="muted">vor Mathe</span>' : (eo && mo ? "✅" : (eo ? "Mathe fehlt" : (mo ? "Englisch fehlt" : "❌")))) + '</td></tr>';
+          }).join("") + '</table>' : '') +
+          '<p class="small' + (err ? ' err' : '') + '" id="mathMsg" style="margin:6px 0 0">' + esc(msg || "") + '</p>';
+        el.querySelector("#mathOn").value = x.on; el.querySelector("#mathMin").value = String(x.min); el.querySelector("#mathLv").value = String(x.level);
+        el.querySelector("#mathOn").onchange = function () { save({ on: this.value }); };
+        el.querySelector("#mathMin").onchange = function () { save({ min: +this.value }); };
+        el.querySelector("#mathLv").onchange = function () { save({ level: this.value }); };
+      }
+      paint("");
+    }).catch(function () { el.remove(); });
+  }
   function drawAdvent(p) {
     var el = document.getElementById("advCard"); if (!el) return;
     api("/api/admin/players/" + p.id + "/advent").then(function (x) {

@@ -110,7 +110,7 @@
     neg1: "Plus/Minus mit negativen Zahlen", neg2: "Mal/Geteilt mit negativen Zahlen", bruch: "Brüche", bvon: "Bruchteil von", proz: "Prozent im Kopf", dez2: "Dezimal mal/geteilt", quad: "Quadrat und Wurzel", pot: "Potenzen", proz2: "Prozent (Preis)", term: "Terme", binom: "Binomi-Tricks", pyth: "Pythagoras", lin: "Lineare Funktion", weg: "Rechenwege" };
   var LV = { 5: ["add", "sub", "mul", "div", "z10"], 6: ["add2", "sub2", "mul2", "div2", "dez", "punkt", "klam"], 7: ["neg1", "neg2", "bruch", "bvon", "proz", "dez2"], 8: ["quad", "pot", "proz2", "term", "binom", "pyth", "lin"] };
   var LVN = { 5: "Klasse 5", 6: "Klasse 6", 7: "Klasse 7", 8: "Klasse 8", p: "Profi" };
-  function level() { var l = VT.state.settings.kopfLevel; return l === "p" ? "p" : (+l >= 5 && +l <= 8 ? +l : 6); }
+  function level() { var c = VT.mathCfg && VT.mathCfg(); var l = c && c.level ? c.level : VT.state.settings.kopfLevel; return l === "p" ? "p" : (+l >= 5 && +l <= 8 ? +l : 6); }
   function types(lv, only) { if (only) return [only]; if (lv === "p") return [].concat(LV[5], LV[6], LV[7], LV[8]); return LV[lv]; }
   function weight(t) { var f = st().f[t] || { ok: 0, no: 0 }; return Math.max(0.4, 1 + 1.5 * Math.min(f.no, 4) - 0.4 * Math.min(f.ok, 5)); }
   function make(lv, only, notQ) {
@@ -538,7 +538,7 @@
       '<button class="mal-card" data-act="kopfgo" data-v="match"><span class="mal-ic">🔗</span><b>Kopf-Match</b><span class="small muted">8 Aufgaben und 8 Ergebnisse verbinden' + (tm ? "; Fehler kosten 2 Sekunden" : ", ohne Uhr") + (bm && tm ? " · Bestzeit " + fmtT(bm) : "") + '</span></button>' +
       '<button class="mal-card" data-act="kopfgo" data-v="weg"><span class="mal-ic">🧠</span><b>Rechenweg</b><span class="small muted">10 Aufgaben: Welcher Weg ist im Kopf am leichtesten? (99 = 100 − 1 und andere Tricks)</span></button></div>' +
       (weak.length ? '<div class="small muted" style="margin:14px 0 4px">Hier hakt es noch (tippen zum Üben):</div><div class="mal-chips">' + weak.filter(function (t) { return t !== "weg"; }).map(function (t) { return '<button class="mal-chip" data-act="kopfgo" data-v="blitz" data-only="' + t + '">' + TN[t] + '</button>'; }).join("") + '</div>' : "") +
-      '<button class="btn soft" data-act="gomathe" style="margin-top:12px;width:100%">📘 Erklärungen zu Klasse 6 bis 8 ansehen</button></section>';
+      '<button class="btn soft" data-act="gomathe" data-v="wis" style="margin-top:12px;width:100%">📘 Erklärungen zu Klasse 6 bis 8 ansehen</button></section>';
   }
 
   /* ---------- Erklärbereich (Lernen › Mathe) ---------- */

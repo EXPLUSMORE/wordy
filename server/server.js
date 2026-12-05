@@ -724,6 +724,7 @@ function apiSync(pid) {
     seasonPlan: seasonPlan(),
     lookForce: lookForceOf(pid),
     advent: adventOf(pid),
+    math: mathOf(pid),
     coinFactor: coinFactorOf(pid),
     gifts: giftsOf(pid).slice(-20),
     season: seasonOf(pid),
@@ -780,6 +781,22 @@ function lookForceOf(pid) { const r = q.kvGet.get("look:" + pid); return r && (S
 function setLookForce(pid, body) {
   const v = body && (SEASON_IDS.includes(body.look) || body.look === "off") ? body.look : "";
   q.kvSet.run("look:" + pid, v); return [200, { ok: true, look: v }];
+}
+/* Mathe im Medienvertrag (v2.190): vom Dashboard gesteuert. on: "auto" (noch nicht gesetzt, Schalter im Profil gilt) | "on" (Mathe-Pfad, Mathe-Ziel, Training) | "off" (nur Englisch);
+   min = Minuten Mathe je Tag (Ziel), level = "" (Kind wählt) | 5 | 6 | 7 | 8 | "p"; since = Tag, ab dem Mathe zählt (damit alte Serien nicht reißen) */
+function mathOf(pid) {
+  const r = q.kvGet.get("math:" + pid); let o = {};
+  try { o = r && r.val ? JSON.parse(r.val) : {}; } catch (e) { o = {}; }
+  const lv = o.level === "p" ? "p" : ([5, 6, 7, 8].includes(+o.level) ? +o.level : "");
+  return { on: ["auto", "on", "off"].includes(o.on) ? o.on : "auto", min: Number.isFinite(+o.min) && +o.min >= 1 && +o.min <= 60 ? Math.round(+o.min) : 5, level: lv, since: /^\d{4}-\d{2}-\d{2}$/.test(o.since || "") ? o.since : "" };
+}
+function setMath(pid, body) {
+  const o = mathOf(pid), b = body || {};
+  if (["auto", "on", "off"].includes(b.on)) { if (b.on === "on" && o.on !== "on") o.since = dayOf(Date.now()); o.on = b.on; }
+  if (b.min != null) { const m = Math.round(+b.min); if (m >= 1 && m <= 60) o.min = m; }
+  if (b.level !== undefined) o.level = b.level === "p" ? "p" : ([5, 6, 7, 8].includes(+b.level) ? +b.level : "");
+  if (typeof b.since === "string" && /^\d{4}-\d{2}-\d{2}$/.test(b.since)) o.since = b.since;
+  q.kvSet.run("math:" + pid, JSON.stringify(o)); return [200, Object.assign({ ok: true }, o)];
 }
 /* Wichtel-Kalender je Spieler (v2.161, zum Testen): on = auto (Dezember) | on (Test, mit Testdatum) | off; date = Testdatum (JJJJ-MM-TT), reset = Zeitstempel „Kalender zurücksetzen“ */
 function adventOf(pid) {
@@ -2020,6 +2037,8 @@ const server = http.createServer(async (req, res) => {
         if (m[2] === "coinfactor" && req.method === "POST") { const [c, b] = setCoinFactor(pid, await readJson(req)); return send(res, c, b); }
         if (m[2] === "selfchoose" && req.method === "GET") return send(res, 200, { on: selfChooseOf(pid) });
         if (m[2] === "selfchoose" && req.method === "POST") { const [c, b] = setSelfChoose(pid, await readJson(req)); return send(res, c, b); }
+        if (m[2] === "math" && req.method === "GET") return send(res, 200, mathOf(pid));
+        if (m[2] === "math" && req.method === "POST") { const [c, b] = setMath(pid, await readJson(req)); return send(res, c, b); }
         if (m[2] === "advent" && req.method === "GET") return send(res, 200, adventOf(pid));
         if (m[2] === "advent" && req.method === "POST") { const [c, b] = setAdvent(pid, await readJson(req)); return send(res, c, b); }
         if (m[2] === "look" && scope) return send(res, 403, { error: "Die Look-Vorgabe ist dem Betreiber vorbehalten." });

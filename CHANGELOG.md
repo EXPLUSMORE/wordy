@@ -10,6 +10,13 @@ Die Nummer steht nur in `package.json` (`version`) und wird bei jeder ausgeliefe
 sie erscheint unten im Setup zusammen mit der Build-Kennung (wechselt bei jeder Codeänderung).
 
 
+## 2.190.0 – Mathe im Medienvertrag, Dashboard-gesteuert
+- **Mathe unter Lernen › Mathe:** Einmaleins, Kopfrechnen und Erklärungen an einem Ort (Spielen zeigt nur noch eine Kachel dorthin); Profil-Schalter heißt „Mathe“.
+- **Dashboard steuert Mathe je Kind** (Spieler › Einstellungen › „Mathe im Medienvertrag“): an / aus (= nur Englisch) / automatisch (Schalter im Profil), Minuten je Tag (Standard 5), Stufe. Bei „an“ oder „aus“ ist der Profil-Schalter ausgeblendet. Server: `math:<pid>`, `/api/admin|fam/players/:id/math`, `math` in `/api/sync`. **Server-Update nötig.**
+- **Mathe-Zeit getrennt erfasst** (`daily.mathSec`, im Verlauf, Dashboard-Tabelle der letzten 7 Tage).
+- **Startseite:** Karte „Mathe · Medienvertrag“ (Fortschritt x von y Min.) und Schritt „Mathe-Station“ in „Dein Tag“: Rechen-Blitz → Trick (Rechenweg) → Gedächtnis-Match, danach Bonus.
+- **Serie 🔥 und Wochenpass-Stempel zählen nur, wenn Englisch UND Mathe geschafft sind** (nur bei Mathe „an“, ab Startdatum).
+
 ## 2.189.0
 - Alle Mathe-Übungen (Einmaleins und Kopfrechnen: Blitz, Stimmt's?, Match) erklären bei einem Fehler den Rechenweg Schritt für Schritt („So rechnest du's“, z. B. Zerlegen, Stellenwerte, Klammer zuerst, Vorzeichenregeln, Brüche gleichnamig machen). Mit „Verstanden – weiter“ geht es weiter; die Uhr steht während der Erklärung still.
 

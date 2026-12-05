@@ -1069,6 +1069,11 @@
     return h + '</div>' + (all ? '<p class="small" style="text-align:center;margin:6px 0 0">🎉 Plan geschafft! Alles Weitere ist Bonus.</p>' : "") + '</section>';
   }
   /* „Dein Tag“: feste Reihenfolge der Dinge, die heute dran sind (Daily Challenge, Pfad, Lernplan/Klassenaufgabe, Tagesziel) */
+  var MATH_TXT = { blitz: "Rechen-Blitz", weg: "Trick: der clevere Rechenweg", match: "Gedächtnis-Match" };
+  function mathCard() {
+    var mi = global.VTK && S.mathInfo ? S.mathInfo() : null; if (!mi) return "";
+    return '<section class="card"><div class="row" style="align-items:center;gap:12px"><div style="width:56px;height:56px;flex:0 0 auto;border-radius:50%;background:conic-gradient(var(--accent) ' + mi.pct + '%,var(--line,#ddd) 0);display:grid;place-items:center"><b class="tnum" style="width:44px;height:44px;border-radius:50%;background:var(--card,#fff);color:var(--ink,#222);display:grid;place-items:center;font-size:13px">' + mi.pct + '%</b></div><div style="flex:1 1 auto"><div class="eyebrow">Mathe · Medienvertrag</div><b>' + (mi.done ? 'Mathe geschafft ✓' : MATH_TXT[mi.next]) + '</b><div class="small muted">' + fmtMin(Math.min(mi.sec, mi.min * 60)) + ' von ' + mi.min + ' Min. · Serie zählt, wenn Englisch und Mathe fertig sind</div></div><button class="' + (mi.done ? 'chip' : 'btn') + '" data-act="mathgo">' + (mi.done ? 'Zusatz' : 'Los ▶') + '</button></div></section>';
+  }
   function daySteps(pct) {
     var st = S.state, W = window.WordySync, steps = [], goalSec = S.goalMin() * 60, d = st.daily || {};
     steps.push({ icon: "🏆", t: "Daily Challenge", sub: S.challengeDone() ? "geschafft · Zusatz-Runden sind Bonus" : "Bunte Runde aus allem, was dran ist · 🪙 10", done: S.challengeDone(),
@@ -1087,6 +1092,8 @@
       steps.push({ icon: pl.cls ? "🏫" : "📅", t: (pl.cls ? "Klassenaufgabe: " : "Lernplan: ") + esc(pl.title), sub: (pl.cls ? "Ende " : "Arbeit ") + when + " · " + i.pct + " % sicher" + (left ? " · heute " + left + " neue" : "") + (!pl.cls && (pl.coins || pl.item) ? " · Bonus: " + (pl.coins ? "🪙 " + pl.coins : "") + (pl.coins && pl.item ? " + " : "") + (pl.item ? "🎁 " + esc(itemLabel(pl.item)) : "") : ""), done: left === 0 && i.pct >= 1,
         go: 'data-act="startplan" data-id="' + esc(pl.id) + '"', btn: "Üben" });
     });
+    var mi = global.VTK && S.mathInfo ? S.mathInfo() : null;
+    if (mi) steps.push({ icon: "🧮", t: "Mathe-Station", sub: mi.done ? "geschafft · mehr ist Bonus" : MATH_TXT[mi.next] + " · noch " + fmtMin(Math.max(0, mi.min * 60 - mi.sec)), done: mi.done, go: 'data-act="mathgo"', btn: mi.done ? "Zusatz" : "Los ▶" });
     var goalDone = pct >= 100;
     steps.push({ icon: "🎯", t: "Tagesziel " + S.goalMin() + " Min.", sub: goalDone ? "geschafft · alles Weitere ist Bonus" : "noch " + fmtMin(Math.max(0, goalSec - (d.sec || 0))), done: goalDone,
       go: 'data-act="start" data-mode="mix" data-min="' + Math.max(5, Math.min(15, Math.ceil(Math.max(0, goalSec - (d.sec || 0)) / 60))) + '"', btn: "Los ▶" });
@@ -1218,7 +1225,7 @@
       '</div>' +
       '</section>';
 
-    var bi = S.boostInfo(); html += (bi.stock > 0 && !bi.on ? '<button class="boostbn" data-act="boostsheet"><span>⚡</span><div><b>' + bi.stock + ' XP-' + plural(bi.stock, "Booster", "Booster") + ' bereit</b><small>Tippen zum Starten: 15 Minuten doppelte XP</small></div></button>' : "") + adventTile() + herbstCard() + arcadeCard() + resumeCard() + planCard() + dayCard(pct);
+    var bi = S.boostInfo(); html += mathCard() + (bi.stock > 0 && !bi.on ? '<button class="boostbn" data-act="boostsheet"><span>⚡</span><div><b>' + bi.stock + ' XP-' + plural(bi.stock, "Booster", "Booster") + ' bereit</b><small>Tippen zum Starten: 15 Minuten doppelte XP</small></div></button>' : "") + adventTile() + herbstCard() + arcadeCard() + resumeCard() + planCard() + dayCard(pct);
 
     var wish = S.wish(), wpc = wish ? Math.min(100, Math.round(st.coins * 100 / Math.max(1, wish.cost))) : 0;
     html += '<section class="card"><div class="row" style="align-items:center;gap:8px"><div class="eyebrow" style="flex:1 1 auto">Tagesmissionen</div>' +
@@ -1272,7 +1279,7 @@
       (few ? '<p class="small muted" style="margin:6px 0 0">Für die Spiele brauchst du mindestens acht Wörter im gewählten Bereich. Schalte unter Lernen ein weiteres Schuljahr dazu.</p>' : '') + lastT +
       '<div class="arsec">⚡ Schnell <small>60–90 Sekunden</small></div><div class="tiles">' + modes.map(function (m) { return gtile(m, "arena"); }).join("") + '</div>' +
       (global.VTG ? '<div class="arsec">🧩 Knobeln &amp; Action</div><div class="tiles">' + global.VTG.GAMES.map(function (m) { return gtile(m, "wgame"); }).join("") + '</div>' : "") +
-      (einmalOn() ? '<div class="arsec">✖️ Mathe</div><div class="tiles">' + tile("✖️", "Einmaleins & Kopfrechnen", "Blitz, Stimmt\'s?, Match, Rechenwege", 'data-act="seg" data-g="spielen" data-v="mal"') + '</div>' : "") +
+      (einmalOn() ? '<div class="arsec">🧮 Mathe</div><div class="tiles">' + tile("🧮", "Einmaleins & Kopfrechnen", "Üben und Erklärungen unter Lernen › Mathe", 'data-act="gomathe"') + '</div>' : "") +
       '<details style="margin-top:12px"><summary class="small" style="cursor:pointer;font-weight:700">Wie die Spiele zählen</summary>' +
       '<p class="small muted" style="margin:8px 0 0">Ein Treffer unter Zeitdruck wird als sichere, aber flache Wiederholung gewertet. Er schiebt ein Wort eine Stufe weiter, ersetzt aber nicht das ruhige Training. Ein Fehlgriff landet sofort in der Fehlerkartei. Die Zeit läuft aufs Tagesziel.' + (plays ? ' Bisher ' + plays + ' ' + plural(plays, "Spiel", "Spiele") + ' gespielt.' : '') + '</p></details></section>';
     if (part === "spiel") return playCard;
@@ -1535,12 +1542,12 @@
     return h;
   }
   /* Einmaleins-Training (nicht Teil des Wortschatzes): im Profil ein-/ausblendbar, Standard aus */
-  function einmalOn() { return !!global.VTM && S.state.settings.einmaleins === true; }
+  function einmalOn() { if (!global.VTM) return false; var m = S.mathMode(); return m === "on" ? true : m === "off" ? false : S.state.settings.einmaleins === true; }
   function viewLernen() {
     var pfadOn = S.state.settings.pathOn !== false && S.pathStations().length > 0;
     if (lernSeg === "start") lernSeg = pfadOn ? "pfad" : "units";   // erster Besuch: der Pfad, wenn es einen gibt
     if (lernSeg === "ueben") lernSeg = "units";                      // „Üben“ wohnt seit 2.182 in „Einheiten“
-    if (lernSeg === "mal") { lernSeg = "units"; if (einmalOn()) { tab = "spielen"; spielSeg = "mal"; return render(); } }
+    if (lernSeg === "mal") lernSeg = einmalOn() ? "mathe" : "units";   // Einmaleins wohnt seit 2.190 in „Mathe“
     var seg = detailUnit ? "units" : lernSeg;
     if (seg === "pfad" && !pfadOn) seg = "units";
     if (seg === "mathe" && !einmalOn()) seg = "units";
@@ -1549,7 +1556,7 @@
     if (detailUnit) return viewUnitDetail(detailUnit);
     if (seg === "stats") viewStats();
     else if (seg === "pfad") view.innerHTML = '<div class="stack">' + pathCard() + '</div>';
-    else if (seg === "mathe") view.innerHTML = '<div class="stack"><button class="backb" data-act="seg" data-g="spielen" data-v="mal">🧠 Zum Üben: Kopfrechnen</button>' + global.VTK.wissen() + '</div>';
+    else if (seg === "mathe") view.innerHTML = '<div class="stack">' + global.VTM.panel() + global.VTK.panel() + '<div id="mathWis">' + global.VTK.wissen() + '</div></div>';
     else if (seg === "gram") view.innerHTML = '<div class="stack"><button class="backb" data-act="seg" data-g="lernen" data-v="units">← Zurück</button>' + gramHtml() + '</div>';
     else {
       view.innerHTML = '<div class="stack">' + unitsHtml() + '</div>';
@@ -1617,6 +1624,7 @@
   }
   function viewSpielen() {
     var ai = S.adventInfo(), SOCS = ["freunde", "crew", "rang"], isSoc = SOCS.indexOf(spielSeg) >= 0;
+    if (spielSeg === "mal") { spielSeg = "arena"; if (einmalOn()) { tab = "lernen"; lernSeg = "mathe"; return render(); } }
     if (spielSeg === "challenge" || (spielSeg === "advent" && ai.phase === "off") || (spielSeg === "mal" && !einmalOn())) spielSeg = "arena";
     var sg = [["arena", "🕹️ Arena"]]; if (ai.phase !== "off") sg.push(["advent", "🎄 Advent"]); sg.push(["freunde", "👥 Freunde"]);
     var top = segBar("spielen", isSoc ? "freunde" : spielSeg === "mal" ? "arena" : spielSeg, sg);
@@ -3101,8 +3109,9 @@
       '<select id="setVForms" style="width:auto"><option value="all"' + (!vPastOnly() ? " selected" : "") + '>Alle drei Formen</option><option value="past"' + (vPastOnly() ? " selected" : "") + '>Nur Simple Past</option></select></label>' +
       '<label class="row" style="margin-top:10px"><span style="flex:1 1 auto">Pause nach der Antwort<br><span class="small muted">Die Lösung bleibt kurz stehen. Bei Fehlern wird sie vorgelesen und das Wort einmal abgeschrieben</span></span>' +
       '<input type="checkbox" id="setPause" ' + (st.settings.pause !== false ? "checked" : "") + ' style="width:auto"></label>' +
-      '<label class="row" style="margin-top:10px"><span style="flex:1 1 auto">Mathe-Training<br><span class="small muted">Einmaleins und Kopfrechnen (Klasse 5–8) unter Spielen, Erklärungen zu Klasse 6–8 unter Lernen › Mathe. Gehört nicht zum Wortschatz, zählt nicht als Lernzeit</span></span>' +
-      '<input type="checkbox" id="setMal" ' + (st.settings.einmaleins === true ? "checked" : "") + ' style="width:auto"></label>' +
+      (S.mathMode() !== "auto" ? '<div class="row small muted" style="margin-top:10px">Mathe: ' + (S.mathMode() === "on" ? "an (von den Eltern festgelegt)" : "aus (von den Eltern festgelegt)") + '</div>' :
+      '<label class="row" style="margin-top:10px"><span style="flex:1 1 auto">Mathe<br><span class="small muted">Einmaleins, Kopfrechnen (Klasse 5–8) und Erklärungen zu Klasse 6–8 unter Lernen › Mathe. Gehört nicht zum Wortschatz, zählt nicht als Lernzeit</span></span>' +
+      '<input type="checkbox" id="setMal" ' + (st.settings.einmaleins === true ? "checked" : "") + ' style="width:auto"></label>') +
       '<label class="row" style="margin-top:10px"><span style="flex:1 1 auto">Lernpfad auf dem Start-Tab<br><span class="small muted">Stationen und Truhen. Aus = nur die Empfehlung</span></span>' +
       '<input type="checkbox" id="setPathOn" ' + (st.settings.pathOn !== false ? "checked" : "") + ' style="width:auto"></label>' +
       '<label class="row" style="margin-top:10px"><span style="flex:1 1 auto">Arena als Tagesmission<br><span class="small muted">Ab und zu ist eine Arena-Runde eine der drei Tagesmissionen</span></span>' +
@@ -4171,7 +4180,8 @@
     else if (a === "malrow") { global.VTM.toggleRow(+act.getAttribute("data-v")); var syR = view.scrollTop; render(); view.scrollTop = syR; }
     else if (a === "kopflevel") { global.VTK.setLevel(act.getAttribute("data-v")); var syK = view.scrollTop; render(); view.scrollTop = syK; }
     else if (a === "kopfcls") { global.VTK.setWissCls(act.getAttribute("data-v")); var syW = view.scrollTop; render(); view.scrollTop = syW; }
-    else if (a === "gomathe") { tab = "lernen"; lernSeg = "mathe"; detailUnit = null; render(); view.scrollTop = 0; }
+    else if (a === "gomathe") { var wis = act.getAttribute("data-v") === "wis"; tab = "lernen"; lernSeg = "mathe"; detailUnit = null; render(); view.scrollTop = 0; if (wis) { var we = $("#mathWis"); if (we && we.scrollIntoView) we.scrollIntoView({ block: "start" }); } }
+    else if (a === "mathgo") { var mi = S.mathInfo(); if (mi && global.VTK) global.VTK.start(mi.next, { sfx: feedback, refresh: renderHeader, onClose: function () { render(); } }); }
     else if (a === "kopfgo") { global.VTK.start(act.getAttribute("data-v"), { only: act.getAttribute("data-only") || undefined, sfx: feedback, refresh: renderHeader, onClose: function () { if (tab === "lernen" || tab === "spielen") render(); } }); }
     else if (a === "malgo") { global.VTM.start(act.getAttribute("data-v"), { sfx: feedback, refresh: renderHeader, onClose: function () { if (tab === "lernen" || tab === "spielen") render(); } }); }
     else if (a === "verblist") { detailUnit = "__verbs"; tab = "ueben"; uebenSeg = "units"; render(); view.scrollTop = 0; }
@@ -4380,7 +4390,7 @@
       var cl = act.closest(".newscloud"); if (cl) cl.remove();
       var nn = NEWS.filter(function (x) { return x.id === nid; })[0];
       if (a === "newscloud" && nn && nn.go === "verdienst") { render(); coinSheet(true); }
-      else if (a === "newscloud" && nn && nn.go === "mal") { tab = "spielen"; spielSeg = "mal"; render(); view.scrollTop = 0; }
+      else if (a === "newscloud" && nn && nn.go === "mal") { tab = "lernen"; lernSeg = "mathe"; render(); view.scrollTop = 0; }
       else if (a === "newscloud" && nn && nn.shop) { tab = "beute"; beuteSeg = "shop"; shopTab = nn.shop; render(); view.scrollTop = 0; }
       else if (a === "newscloud" && global.VTG) global.VTG.start(nid);
     }

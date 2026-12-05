@@ -161,6 +161,13 @@ const J = (p, o) => fetch(base + p, o).then(async r => ({ s: r.status, j: await 
     await J("/api/admin/players/" + mk.j.id + "/advent", { method: "POST", headers: H, body: JSON.stringify({ all: true }) });
     assert.equal((await J("/api/sync", { headers: T })).j.advent.all, true, "Wichtel-Kalender: alle Türchen frei (Test)");
     await J("/api/admin/players/" + mk.j.id + "/advent", { method: "POST", headers: H, body: JSON.stringify({ all: false }) });
+    const mt0 = (await J("/api/sync", { headers: T })).j.math; assert.equal(mt0.on, "auto", "Mathe: Standard automatisch"); assert.equal(mt0.min, 5, "Mathe: Standard 5 Minuten");
+    await J("/api/admin/players/" + mk.j.id + "/math", { method: "POST", headers: H, body: JSON.stringify({ on: "on", min: 8, level: 7 }) });
+    const mt1 = (await J("/api/sync", { headers: T })).j.math; assert.equal(mt1.on, "on", "Mathe: an"); assert.equal(mt1.min, 8, "Mathe: Minuten"); assert.equal(String(mt1.level), "7", "Mathe: Stufe"); assert.ok(mt1.since, "Mathe: Startdatum gesetzt");
+    await J("/api/admin/players/" + mk.j.id + "/math", { method: "POST", headers: H, body: JSON.stringify({ on: "quatsch", min: 999 }) });
+    const mt2 = (await J("/api/sync", { headers: T })).j.math; assert.equal(mt2.on, "on", "Mathe: ungültiger Modus bleibt"); assert.equal(mt2.min, 8, "Mathe: ungültige Minuten bleiben");
+    await J("/api/admin/players/" + mk.j.id + "/math", { method: "POST", headers: H, body: JSON.stringify({ on: "off" }) });
+    assert.equal((await J("/api/sync", { headers: T })).j.math.on, "off", "Mathe: aus = nur Englisch");
     await J("/api/admin/players/" + mk.j.id + "/advent", { method: "POST", headers: H, body: JSON.stringify({ on: "auto", date: "" }) });
     assert.equal((await J("/api/admin/players/" + mk.j.id + "/season", { headers: H })).j, null, "Pass: Standard leer");
     assert.equal((await J("/api/admin/players/" + mk.j.id + "/season", { method: "POST", headers: H, body: JSON.stringify({ weeks: [] }) })).s, 400, "Pass braucht Wochen");

@@ -519,8 +519,8 @@
   function rollDay() {
     var t = today();
     if (!state.daily || state.daily.date !== t) {
-      if (state.daily && state.daily.items > 0) state.history[state.daily.date] = {
-        items: state.daily.items, correct: state.daily.correct, sec: state.daily.sec, xp: state.daily.xp, newSeen: state.daily.newSeen || 0, deep: state.daily.deep || 0
+      if (state.daily && (state.daily.items > 0 || state.daily.mathSec > 0)) state.history[state.daily.date] = {
+        items: state.daily.items, correct: state.daily.correct, sec: state.daily.sec, mathSec: state.daily.mathSec || 0, xp: state.daily.xp, newSeen: state.daily.newSeen || 0, deep: state.daily.deep || 0
       };
       state.daily = { date: t, items: 0, correct: 0, sec: 0, xp: 0, newSeen: 0, missions: makeMissions(), done: false };
       state.streak.usedToday = false;
@@ -1013,8 +1013,31 @@
       .sort(function (a, b) { return (b.no - b.ok * 0.5) - (a.no - a.ok * 0.5); }).slice(0, 8);
     return { best: m.best || {}, weak: weak, on: state.settings.einmaleins === true };
   }
+  /* Medienvertrag: Serie + Tagesbonus zählen erst, wenn Englisch-Ziel UND (bei aktivem Mathe) das Mathe-Ziel geschafft sind */
+  function mathContract() { return mathMode() === "on"; }
+  function mathGoalMin() { var c = mathCfg(); return mathContract() ? Math.max(1, Math.min(60, +(c && c.min) || 5)) : 0; }
+  function mathDoneToday() { var g = mathGoalMin(); return g === 0 || ((state.daily && state.daily.mathSec) || 0) >= g * 60; }
+  function streakTick(rewards) {
+    var d = state.daily; rewards = rewards || {};
+    if (!d || !d.done || !mathDoneToday() || state.streak.last === d.date) return false;
+    state.streak.count += 1; state.streak.last = d.date;
+    state.streak.best = Math.max(state.streak.best, state.streak.count);
+    rewards.streakUp = true;
+    if (state.streak.count % 5 === 0 && (state.streak.freezes || 0) < STREAK_FREEZE_MAX) { state.streak.freezes = (state.streak.freezes || 0) + 1; rewards.freezeUp = true; ev("streakfreeze", { got: 1, left: state.streak.freezes }); }
+    var sb = STREAK_BONUS[state.streak.count];
+    if (sb) logCoins("serie", sb, state.streak.count + " Tage am Stück!");
+    return true;
+  }
+  var MATH_STEPS = ["blitz", "weg", "match"];   // Tagesstation: 1 Grundrechenarten-Blitz, 2 Trick/Rechenweg, 3 Gedächtnis (Match)
+  function mathInfo() {
+    if (!mathContract()) return null;
+    rollDay(); var d = state.daily, g = mathGoalMin(), sec = d.mathSec || 0, kinds = d.mathKinds || [];
+    var next = MATH_STEPS.filter(function (k) { return kinds.indexOf(k) < 0; })[0] || "blitz";
+    return { min: g, sec: sec, pct: Math.min(100, Math.round(sec * 100 / (g * 60))), done: sec >= g * 60, next: next, kinds: kinds, steps: MATH_STEPS };
+  }
   function malReward(r) {
     var xp = 0, coins = 0, capped = false;
+    if (r && r.sec > 0) { rollDay(); state.daily.mathSec = (state.daily.mathSec || 0) + Math.min(1800, Math.round(r.sec)); if (r.complete) { var mk = state.daily.mathKinds = state.daily.mathKinds || []; if (mk.indexOf(r.kind) < 0) mk.push(r.kind); } if (streakTick()) save(true); }   // Mathe-Zeit getrennt von der Englisch-Lernzeit (Medienvertrag)
     if (r && r.complete && r.score > 0) {
       rollDay(); var d = state.daily;
       if (r.kind === "match") { xp = r.errors === 0 ? 25 : 15; coins = r.errors === 0 ? 8 : 4; }
@@ -1093,8 +1116,9 @@
     return p;
   }
   function dayAdd(k, n) { var d = new Date(k + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+  function mathSecOf(k) { return k === today() ? ((state.daily && state.daily.mathSec) || 0) : ((state.history[k] && state.history[k].mathSec) || 0); }
   function daySecOf(k) { return k === today() ? ((state.daily && state.daily.sec) || 0) : ((state.history[k] && state.history[k].sec) || 0); }
-  function dayDone(k) { return k <= today() && (planMin(k) === 0 || daySecOf(k) >= goalMin(k) * 60); }
+  function dayDone(k) { var c = mathCfg(); return k <= today() && (planMin(k) === 0 || daySecOf(k) >= goalMin(k) * 60) && (!mathContract() || !c || !c.since || k < c.since || mathSecOf(k) >= mathGoalMin() * 60); }
   var PASS_CREW = 10;   // Crew-Bonus: mit der Crew ein Wochenziel geholt
   var PASS_MOTTO = ["Wochenthema: Auf die Plätze, los!", "Wochenthema: Dranbleiben zahlt sich aus", "Wochenthema: Halbzeit, jetzt Vollgas", "Wochenthema: Das große Finale naht"];
   var PASS_TIERS = [{ k: "bronze", d: 3, c: 5 }, { k: "silber", d: 5, c: 10 }, { k: "gold", d: 7, c: 20 }];   // Wochenstufen: kleine Münzen, damit auch 3 bis 4 Tage etwas bringen
@@ -1382,14 +1406,7 @@
     if (d.sec >= goalSec && !d.done) {
       d.done = true; rewards.goalReached = true; rewards.stamp = passStamp(); var zc = boost(GOAL_COINS); addCoins(zc); addCl("ziel", zc); rewards.coins += zc;
       rewards.missions = rewards.missions.concat(bumpMission("goal", 1));
-      if (state.streak.last !== d.date) {
-        state.streak.count += 1; state.streak.last = d.date;
-        state.streak.best = Math.max(state.streak.best, state.streak.count);
-        rewards.streakUp = true;
-        if (state.streak.count % 5 === 0 && (state.streak.freezes || 0) < STREAK_FREEZE_MAX) { state.streak.freezes = (state.streak.freezes || 0) + 1; rewards.freezeUp = true; ev("streakfreeze", { got: 1, left: state.streak.freezes }); }
-        var sb = STREAK_BONUS[state.streak.count];
-        if (sb) logCoins("serie", sb, state.streak.count + " Tage am Stück!");
-      }
+      streakTick(rewards);
     }
     var complete = res.complete !== false;
     var tt = state.totals; tt.rounds = (tt.rounds || 0) + 1;   // Zähler für Abzeichen (ab v2.138)
@@ -1787,6 +1804,8 @@
   };
   var ADV_MODES = ["blitz", "match", "survival"];
   function advNeed(d) { return 6 + Math.floor((d - 1) / 8); }   // 6, 7, 8 richtige Antworten
+  function mathCfg() { var r = global.WordySync && global.WordySync.remote ? global.WordySync.remote() : null; return (r && r.math) || null; }   // Dashboard: on auto|on|off, min, level, since
+  function mathMode() { var c = mathCfg(); return c && (c.on === "on" || c.on === "off") ? c.on : "auto"; }   // on/off = vom Dashboard festgelegt
   function advCfg() { var r = global.WordySync && global.WordySync.remote ? global.WordySync.remote() : null; return (r && r.advent) || null; }   // Dashboard: auto | on (Test) | off, Testdatum, Zurücksetzen
   function advNow() {   // wo wir im Kalender stehen: phase off | pre | run | over, day 1..24
     var cfg = advCfg(), t = state && state.settings && state.settings.adventPreview || "";
@@ -2028,7 +2047,7 @@
     srec: srec, groupsOf: groupsOf, setTrack: setTrack,
     newBlocked: newBlocked, crewReward: crewReward, crewJoined: crewJoined, duelDone: duelDone, chalInfo: chalInfo, challengeDone: function () { return !!(state.daily && state.daily.date === today() && state.daily.chal); }, rankOf: rankOf, shopSoon: shopSoon, shopIsNew: shopIsNew, rankPicks: rankPicks, rankPickable: rankPickable, rankPickClaim: rankPickClaim, RANK_SLOTS: RANK_SLOTS, addXp: addXp, addCoins: addCoins, finishSession: finishSession,
     stats: stats, today: today, shuffle: shuffle, regenHearts: regenHearts, heartsIn: heartsIn,
-    rollDay: rollDay, malReward: malReward, malInfo: malInfo, verbs: function () { return verbs; }, verbPools: verbPools, planVerbs: planVerbs, verbStats: verbStats, parseCsv: parseCsv, removeCustom: removeCustom,
+    rollDay: rollDay, mathCfg: mathCfg, mathInfo: mathInfo, mathGoalMin: mathGoalMin, mathSecOf: mathSecOf, mathMode: mathMode, malReward: malReward, malInfo: malInfo, verbs: function () { return verbs; }, verbPools: verbPools, planVerbs: planVerbs, verbStats: verbStats, parseCsv: parseCsv, removeCustom: removeCustom,
     restoreState: restoreState, isFresh: isFresh, backupInfo: backupInfo, restoreBackup: restoreBackup, keepStorage: keepStorage, isPersisted: function () { return persisted; },
     profiles: profiles, addProfile: addProfile, switchProfile: switchProfile, renameProfile: renameProfile, deleteProfile: deleteProfile,
     exportProgress: exportProgress, importProgress: importProgress, exportCsv: exportCsv,
