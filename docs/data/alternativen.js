@@ -4,6 +4,8 @@
 window.ALTS = {
   /* Verzögerung: delay oder lag (Betreiber, v2.183) */
   "lag": ["delay"],
+  /* sicher: secure und safe (v2.195.1) */
+  "secure": ["safe"], "safe": ["secure"],
   /* britisch / amerikanisch */
   "autumn": ["fall"], "flat": ["apartment"], "lift": ["elevator"], "lorry": ["truck"], "rubbish": ["trash", "garbage"], "bin": ["trash can", "garbage can", "dustbin"],
   "queue": ["line"], "holiday": ["vacation"], "football": ["soccer"], "film": ["movie"], "cinema": ["movie theater", "movie theatre", "movies"],

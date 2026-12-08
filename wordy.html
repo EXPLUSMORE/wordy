@@ -1919,7 +1919,7 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
 </style>
 
 
-<script>window.WORDY_VERSION="2.195.0";window.WORDY_BUILD="e1e76b2902";</script>
+<script>window.WORDY_VERSION="2.195.1";window.WORDY_BUILD="d3fe859204";</script>
 </head>
 <body>
 <div id="app">
@@ -4217,6 +4217,8 @@ window.GRAMMAR = [
 window.ALTS = {
   /* Verzögerung: delay oder lag (Betreiber, v2.183) */
   "lag": ["delay"],
+  /* sicher: secure und safe (v2.195.1) */
+  "secure": ["safe"], "safe": ["secure"],
   /* britisch / amerikanisch */
   "autumn": ["fall"], "flat": ["apartment"], "lift": ["elevator"], "lorry": ["truck"], "rubbish": ["trash", "garbage"], "bin": ["trash can", "garbage can", "dustbin"],
   "queue": ["line"], "holiday": ["vacation"], "football": ["soccer"], "film": ["movie"], "cinema": ["movie theater", "movie theatre", "movies"],
@@ -6363,7 +6365,7 @@ window.VOCAB_UNITS = (window.VOCAB_UNITS || []).concat([
 ["all-inclusive","pauschal",2,"",{"pos":"adj","src":"wikt","lic":"CC-BY-SA-4.0","ref":"all-inclusive"}],
 ["half board","Halbpension",2,"",{"pos":"noun","src":"wikt","lic":"CC-BY-SA-4.0","ref":"half board"}],
 ["full board","die Vollpension",2,"",{"pos":"noun","src":"wikt","lic":"CC-BY-SA-4.0","ref":"full board"}],
-["resort","der Kurort / der Resort",2,"to have resort to violence",{"pos":"noun","ex":{"src":"wikt","lic":"CC-BY-SA-4.0"},"src":"wikt","lic":"CC-BY-SA-4.0","ref":"resort"}],
+["resort","der Kurort / der Resort",2,"We booked a week at a beach resort.",{"pos":"noun","ex":{"src":"own","lic":"CC-BY-SA-4.0"},"src":"own","lic":"CC-BY-SA-4.0"}],
 ["hotel","das Hotel / der Gasthof",2,"",{"pos":"noun","src":"wikt","lic":"CC-BY-SA-4.0","ref":"hotel"}],
 ["hostel","die Herberge / das Wohnheim",2,"a rundown hostel",{"pos":"noun","ex":{"src":"wikt","lic":"CC-BY-SA-4.0"},"src":"wikt","lic":"CC-BY-SA-4.0","ref":"hostel"}],
 ["campsite","der Campingplatz / das Camping",2,"",{"pos":"noun","src":"wikt","lic":"CC-BY-SA-4.0","ref":"campsite"}],
@@ -6585,8 +6587,8 @@ window.VOCAB_UNITS = (window.VOCAB_UNITS || []).concat([
 ["to set up","aufbauen / für den Einsatz vorbereiten",1,"We set up the sprinkler.",{"pos":"verb","ex":{"src":"wikt","lic":"CC-BY-SA-4.0"},"src":"wikt","lic":"CC-BY-SA-4.0","ref":"set up"}],
 ["to step down","zurücktreten",2,"to step down carefully from a train",{"pos":"verb","ex":{"src":"wikt","lic":"CC-BY-SA-4.0"},"src":"wikt","lic":"CC-BY-SA-4.0","ref":"step down"}],
 ["to run through","durchgehen",2,"Let me run through today's meeting for those who missed it.",{"pos":"verb","ex":{"src":"wikt","lic":"CC-BY-SA-4.0"},"src":"wikt","lic":"CC-BY-SA-4.0","ref":"run through"}],
-["to call off","absagen",2,"If you want me to call off the dog, then get off my land.",{"pos":"verb","ex":{"src":"wikt","lic":"CC-BY-SA-4.0"},"src":"wikt","lic":"CC-BY-SA-4.0","ref":"call off"}],
-["to turn down","ablehnen / absagen",2,"He turned down all our offers of help.",{"pos":"verb","ex":{"src":"wikt","lic":"CC-BY-SA-4.0"},"src":"wikt","lic":"CC-BY-SA-4.0","ref":"turn down"}],
+["to call off","absagen",2,"They had to call off the meeting because of the storm.",{"pos":"verb","ex":{"src":"own","lic":"CC-BY-SA-4.0"},"src":"own","lic":"CC-BY-SA-4.0"}],
+["to turn down","ablehnen",2,"He turned down all our offers of help.",{"pos":"verb","ex":{"src":"wikt","lic":"CC-BY-SA-4.0"},"src":"wikt","lic":"CC-BY-SA-4.0","ref":"turn down"}],
 ["to sort out","klären",2,"It's a bit confused at the moment, I'll try to sort it out later.",{"pos":"verb","ex":{"src":"wikt","lic":"CC-BY-SA-4.0"},"src":"wikt","lic":"CC-BY-SA-4.0","ref":"sort out"}],
 ["to take over","übernehmen",2,"He will take over the job permanently when the accountant retires.",{"pos":"verb","ex":{"src":"wikt","lic":"CC-BY-SA-4.0"},"src":"wikt","lic":"CC-BY-SA-4.0","ref":"take over"}],
 ["to go ahead","vorausgehen",2,"I went ahead with my plan.",{"pos":"verb","ex":{"src":"wikt","lic":"CC-BY-SA-4.0"},"src":"wikt","lic":"CC-BY-SA-4.0","ref":"go ahead"}],
@@ -6682,10 +6684,10 @@ window.VOCAB_UNITS = (window.VOCAB_UNITS || []).concat([
 ["to mistake","verwechseln",2,"Sorry, I mistook you for my brother. You look very similar.",{"pos":"verb","ex":{"src":"wikt","lic":"CC-BY-SA-4.0"},"src":"wikt","lic":"CC-BY-SA-4.0","ref":"mistake"}],
 ["obstacle","das Hindernis / die Hürde",2,"",{"pos":"noun","src":"wikt","lic":"CC-BY-SA-4.0","ref":"obstacle"}],
 ["remedy","das Gegenmittel",2,"",{"pos":"noun","src":"wikt","lic":"CC-BY-SA-4.0","ref":"remedy"}],
-["tackle","Angel",2,"",{"pos":"noun","src":"wikt","lic":"CC-BY-SA-4.0","ref":"tackle"}],
+["to tackle","angehen / in Angriff nehmen",2,"We need to tackle this problem today.",{"pos":"verb","ex":{"src":"own","lic":"CC-BY-SA-4.0"},"src":"own","lic":"CC-BY-SA-4.0"}],
 ["to cope with","verkraften / bewältigen",2,"She finds her mental illness very difficult to cope with.",{"pos":"verb","ex":{"src":"wikt","lic":"CC-BY-SA-4.0"},"src":"wikt","lic":"CC-BY-SA-4.0","ref":"cope with"}],
 ["to diagnose","diagnostizieren",2,"Flu was diagnosed.",{"pos":"verb","ex":{"src":"wikt","lic":"CC-BY-SA-4.0"},"src":"wikt","lic":"CC-BY-SA-4.0","ref":"diagnose"}],
-["to replace","zurückstellen",2,"When you've finished using the telephone, please replace the handset.",{"pos":"verb","ex":{"src":"wikt","lic":"CC-BY-SA-4.0"},"src":"wikt","lic":"CC-BY-SA-4.0","ref":"replace"}],
+["to replace","ersetzen",2,"Please replace the old battery with a new one.",{"pos":"verb","ex":{"src":"own","lic":"CC-BY-SA-4.0"},"src":"own","lic":"CC-BY-SA-4.0"}],
 ["to rectify","destillieren",2,"to rectify the crisis",{"pos":"verb","ex":{"src":"wikt","lic":"CC-BY-SA-4.0"},"src":"wikt","lic":"CC-BY-SA-4.0","ref":"rectify"}],
 ["correct","korrekt / richtig",2,"Your test was completely correct, you get 10 out of 10",{"pos":"adj","ex":{"src":"wikt","lic":"CC-BY-SA-4.0"},"src":"wikt","lic":"CC-BY-SA-4.0","ref":"correct"}],
 ["to improve","verbessern",2,"Painting the woodwork will improve this house.",{"pos":"verb","ex":{"src":"wikt","lic":"CC-BY-SA-4.0"},"src":"wikt","lic":"CC-BY-SA-4.0","ref":"improve"}],
@@ -7338,7 +7340,7 @@ window.SENTENCES = (window.SENTENCES || []).concat([
     buildCatalogue(state);
     priceMigrate();
     ivMigrate();
-    wordFix1();
+    wordFix1(); wordFix2();
     rankPickSkip();
     rollDay();
     regenHearts();
@@ -8270,6 +8272,13 @@ window.SENTENCES = (window.SENTENCES || []).concat([
     if (!state || state.wFix1) return;
     ["s-02#5", "s-02#6"].forEach(function (id) { if (state.w && state.w[id]) delete state.w[id]; });
     state.wFix1 = 1;
+  }
+  /* Einmalig (v2.195.1): Business-Wörter korrigiert (gleiche Plätze): b-62#3 call off (neuer Satz), b-62#4 turn down („ablehnen“), b-68#6 tackle → to tackle, b-68#9 replace → „ersetzen“, b-88#7 resort (neuer Satz).
+     Der Lernstand der geänderten Wörter (tackle, replace) wird gelöscht; bei den übrigen ändert sich nur Satz bzw. Übersetzung. */
+  function wordFix2() {
+    if (!state || state.wFix2) return;
+    ["b-68#6", "b-68#9"].forEach(function (id) { if (state.w && state.w[id]) delete state.w[id]; });
+    state.wFix2 = 1;
   }
   function ivMigrate() {
     if (!state || state.ivFix) return;

@@ -3583,13 +3583,12 @@
     "absagen",
     "verb",
     2,
-    "If you want me to call off the dog, then get off my land.",
-    "wikt",
-    "call off"
+    "They had to call off the meeting because of the storm.",
+    "own"
    ],
    [
     "to turn down",
-    "ablehnen / absagen",
+    "ablehnen",
     "verb",
     2,
     "He turned down all our offers of help.",
@@ -4440,13 +4439,12 @@
     "remedy"
    ],
    [
-    "tackle",
-    "Angel",
-    "noun",
+    "to tackle",
+    "angehen / in Angriff nehmen",
+    "verb",
     2,
-    "",
-    "wikt",
-    "tackle"
+    "We need to tackle this problem today.",
+    "own"
    ],
    [
     "to cope with",
@@ -4468,12 +4466,11 @@
    ],
    [
     "to replace",
-    "zurückstellen",
+    "ersetzen",
     "verb",
     2,
-    "When you've finished using the telephone, please replace the handset.",
-    "wikt",
-    "replace"
+    "Please replace the old battery with a new one.",
+    "own"
    ],
    [
     "to rectify",
@@ -7428,9 +7425,8 @@
     "der Kurort / der Resort",
     "noun",
     2,
-    "to have resort to violence",
-    "wikt",
-    "resort"
+    "We booked a week at a beach resort.",
+    "own"
    ],
    [
     "hotel",

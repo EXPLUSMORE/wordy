@@ -200,7 +200,7 @@ window.VOCAB_UNITS = (window.VOCAB_UNITS || []).concat([
 ["all-inclusive","pauschal",2,"",{"pos":"adj","src":"wikt","lic":"CC-BY-SA-4.0","ref":"all-inclusive"}],
 ["half board","Halbpension",2,"",{"pos":"noun","src":"wikt","lic":"CC-BY-SA-4.0","ref":"half board"}],
 ["full board","die Vollpension",2,"",{"pos":"noun","src":"wikt","lic":"CC-BY-SA-4.0","ref":"full board"}],
-["resort","der Kurort / der Resort",2,"to have resort to violence",{"pos":"noun","ex":{"src":"wikt","lic":"CC-BY-SA-4.0"},"src":"wikt","lic":"CC-BY-SA-4.0","ref":"resort"}],
+["resort","der Kurort / der Resort",2,"We booked a week at a beach resort.",{"pos":"noun","ex":{"src":"own","lic":"CC-BY-SA-4.0"},"src":"own","lic":"CC-BY-SA-4.0"}],
 ["hotel","das Hotel / der Gasthof",2,"",{"pos":"noun","src":"wikt","lic":"CC-BY-SA-4.0","ref":"hotel"}],
 ["hostel","die Herberge / das Wohnheim",2,"a rundown hostel",{"pos":"noun","ex":{"src":"wikt","lic":"CC-BY-SA-4.0"},"src":"wikt","lic":"CC-BY-SA-4.0","ref":"hostel"}],
 ["campsite","der Campingplatz / das Camping",2,"",{"pos":"noun","src":"wikt","lic":"CC-BY-SA-4.0","ref":"campsite"}],

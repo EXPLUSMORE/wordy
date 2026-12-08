@@ -10,6 +10,11 @@ Die Nummer steht nur in `package.json` (`version`) und wird bei jeder ausgeliefe
 sie erscheint unten im Setup zusammen mit der Build-Kennung (wechselt bei jeder Codeänderung).
 
 
+## 2.195.1 – Business-Wörter korrigiert
+- „to replace“ = ersetzen (neuer eigener Satz), „tackle“ → „to tackle“ = angehen / in Angriff nehmen, „to call off“ und „resort“ mit passenden eigenen Sätzen, „to turn down“ = ablehnen (nicht mehr doppelt zu „absagen“).
+- „secure“ ↔ „safe“ gelten beim Tippen beide als richtig (Auch richtig).
+- Lernstand von „to tackle“ und „to replace“ wird einmalig zurückgesetzt (`wordFix2()`).
+
 ## 2.195.0 – Serie vom Dashboard setzen
 - Dashboard › Spieler › Einstellungen › Mathe: „Serie korrigieren“ setzt die Serie auf einen Wert; die App übernimmt ihn einmal (Retter bleiben unverändert). **Server-Update nötig.**
 

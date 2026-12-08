@@ -66,7 +66,7 @@ Diese Einheiten haben **keine** `src`/`lic`-Angaben. Ihre Herkunft ist nicht bel
 | b-85 | 💊 Medizin & Pharma (1) | Branchen | 12 | wikt 12 | wikt 5 | Entwurf |
 | b-86 | 💊 Medizin & Pharma (2) | Branchen | 12 | wikt 12 | wikt 5 | Entwurf |
 | b-87 | 🎪 Handel, Tourismus & Veranstaltungen (1) | Branchen | 17 | wikt 17 | wikt 8 | Entwurf |
-| b-88 | 🎪 Handel, Tourismus & Veranstaltungen (2) | Branchen | 17 | wikt 17 | wikt 6 | Entwurf |
+| b-88 | 🎪 Handel, Tourismus & Veranstaltungen (2) | Branchen | 17 | own 1, wikt 16 | own 1, wikt 5 | Entwurf |
 | b-89 | 📰 Medien, PR & Presse | Branchen | 20 | wikt 20 | wikt 11 | Entwurf |
 | b-90 | 🔧 Handwerk & Installation | Branchen | 16 | wikt 16 | wikt 4 | Entwurf |
 | b-91 | 🏛️ Behörden & öffentlicher Dienst | Branchen | 16 | wikt 16 | wikt 11 | Entwurf |
@@ -79,13 +79,13 @@ Diese Einheiten haben **keine** `src`/`lic`-Angaben. Ihre Herkunft ist nicht bel
 | b-75 | ⚖️ Arbeitsrecht & Betriebsrat (2) | Fachgebiete | 13 | wikt 13 | wikt 3 | Entwurf |
 | b-76 | 📬 Mahnwesen & Forderungen | Fachgebiete | 13 | wikt 13 | wikt 3 | Entwurf |
 | b-61 | 🔤 Akronyme & Buzzwords | Jargon | 20 | wikt 20 | wikt 5 | Entwurf |
-| b-62 | ⚙️ Phrasal Verbs im Büro (1) | Jargon | 13 | wikt 13 | wikt 12 | Entwurf |
+| b-62 | ⚙️ Phrasal Verbs im Büro (1) | Jargon | 13 | own 1, wikt 12 | own 1, wikt 11 | Entwurf |
 | b-63 | ⚙️ Phrasal Verbs im Büro (2) | Jargon | 12 | wikt 12 | wikt 10 | Entwurf |
 | b-64 | 🔗 Wortpaare & Formulierungen | Jargon | 20 | wikt 20 | wikt 14 | Entwurf |
 | b-65 | 🗣️ Meeting-Sprache | Jargon | 12 | wikt 12 | wikt 8 | Entwurf |
 | b-66 | 🔢 Zahlen & Anteile (1) | Jargon | 16 | wikt 16 | wikt 10 | Entwurf |
 | b-67 | 🔢 Zahlen & Anteile (2) | Jargon | 15 | wikt 15 | wikt 12 | Entwurf |
-| b-68 | 🛠️ Probleme ansprechen & lösen | Jargon | 18 | wikt 18 | wikt 15 | Entwurf |
+| b-68 | 🛠️ Probleme ansprechen & lösen | Jargon | 18 | own 2, wikt 16 | own 2, wikt 14 | Entwurf |
 | b-60 | 🛰️ IT-Sicherheit im Alltag | Profi | 16 | own 16 | own 16 | Entwurf zur Prüfung: eigene Formulierung; Häufigkeit nicht gegen NGSL/BSL geprüft |
 | b-92 | 📜 Sprichwörter & Weisheiten | Sprüche | 20 | wikt 20 | - | Entwurf |
 | b-93 | 🏗️ Bauen, Farben & Zahlen (Redewendungen) (1) | Sprüche | 13 | wikt 13 | wikt 8 | Entwurf |

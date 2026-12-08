@@ -435,7 +435,7 @@
     buildCatalogue(state);
     priceMigrate();
     ivMigrate();
-    wordFix1();
+    wordFix1(); wordFix2();
     rankPickSkip();
     rollDay();
     regenHearts();
@@ -1367,6 +1367,13 @@
     if (!state || state.wFix1) return;
     ["s-02#5", "s-02#6"].forEach(function (id) { if (state.w && state.w[id]) delete state.w[id]; });
     state.wFix1 = 1;
+  }
+  /* Einmalig (v2.195.1): Business-Wörter korrigiert (gleiche Plätze): b-62#3 call off (neuer Satz), b-62#4 turn down („ablehnen“), b-68#6 tackle → to tackle, b-68#9 replace → „ersetzen“, b-88#7 resort (neuer Satz).
+     Der Lernstand der geänderten Wörter (tackle, replace) wird gelöscht; bei den übrigen ändert sich nur Satz bzw. Übersetzung. */
+  function wordFix2() {
+    if (!state || state.wFix2) return;
+    ["b-68#6", "b-68#9"].forEach(function (id) { if (state.w && state.w[id]) delete state.w[id]; });
+    state.wFix2 = 1;
   }
   function ivMigrate() {
     if (!state || state.ivFix) return;
