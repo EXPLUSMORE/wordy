@@ -511,7 +511,17 @@
   /* ---------- Tageswechsel, Streak, Herzen ---------- */
   /* Streakretter: Schilde, die einen verpassten Tag überbrücken. Start 2, höchstens 3, alle 5 Serientage +1 (v2.184: sichtbar in der Kopfzeile) */
   var STREAK_FREEZE_MAX = 3;
+  /* Serie setzen vom Dashboard (v2.195): einmal je Auftrag (id), Retter bleiben unverändert */
+  function streakFixApply() {
+    var r = global.WordySync && global.WordySync.remote ? global.WordySync.remote() : null, f = r && r.math && r.math.streakFix;
+    if (!f || !f.id || state.streakFixId === f.id || !state.streak || !state.daily) return;
+    var t = today(); state.streakFixId = f.id;
+    state.streak.count = f.count; state.streak.best = Math.max(state.streak.best || 0, f.count);
+    state.streak.last = state.daily.done ? t : today(new Date(Date.parse(t + "T12:00:00") - 86400000)); state.streak.usedToday = false;
+    ev("streakfix", { count: f.count }); save(true);
+  }
   function streakInfo() {
+    streakFixApply();
     var s = state.streak, n = typeof s.freezes === "number" ? s.freezes : 0, c = s.count || 0, next = 5 - (c % 5);
     return { count: c, best: s.best || 0, freezes: n, max: STREAK_FREEZE_MAX, full: n >= STREAK_FREEZE_MAX, nextIn: next, nextAt: c + next, savedN: s.savedN || 0, savedNote: !!s.savedNote };
   }

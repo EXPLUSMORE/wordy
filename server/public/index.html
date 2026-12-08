@@ -1140,12 +1140,14 @@ details.sg .sgb{padding:0 0 12px}details.sg .sgb>.card{box-shadow:none;border:0;
             var eo = d.sec >= goalE * 60, mo = (d.malSec || 0) >= x.min * 60, cnt = x.since && d.date < x.since;
             return '<tr><td>' + esc(dLong(d.date)) + '</td><td class="n">' + fmtMin(d.sec) + '</td><td class="n">' + fmtMin(d.malSec || 0) + '</td><td>' + (cnt ? '<span class="muted">vor Mathe</span>' : (eo && mo ? "✅" : (eo ? "Mathe fehlt" : (mo ? "Englisch fehlt" : "❌")))) + '</td></tr>';
           }).join("") + '</table>' : '') +
+          '<div class="row" style="gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px"><label class="small"><b>Serie korrigieren</b> (Tage am Stück):&nbsp;<input type="number" id="sfN" min="0" max="999" style="width:80px"></label><button class="ghost" id="sfSet">Serie setzen</button><span class="small muted">Die App übernimmt den Wert einmal beim nächsten Abgleich; Streakretter bleiben unverändert.</span></div>' +
           '<div style="margin-top:10px"><label class="small"><b>Medienvertrag zum Nachlesen</b> (Wortlaut, erscheint in der App unter „Medienvertrag“)<br>' + '<textarea id="mathTxt" rows="5" maxlength="3000" style="width:100%;margin-top:4px" placeholder="z. B. Täglich mindestens 10 Minuten Englisch und 5 Minuten Mathe, dann …">' + esc(x.text || '') + '</textarea></label>' + '<button class="btn soft" id="mathTxtSave" style="margin-top:6px">Text speichern</button></div>' +
           '<p class="small' + (err ? ' err' : '') + '" id="mathMsg" style="margin:6px 0 0">' + esc(msg || "") + '</p>';
         el.querySelector("#mathOn").value = x.on; el.querySelector("#mathMin").value = String(x.min); el.querySelector("#mathLv").value = String(x.level);
         el.querySelector("#mathOn").onchange = function () { save({ on: this.value }); };
         el.querySelector("#mathMin").onchange = function () { save({ min: +this.value }); };
         el.querySelector("#mathLv").onchange = function () { save({ level: this.value }); };
+        el.querySelector("#sfSet").onclick = function () { var n = parseInt(el.querySelector("#sfN").value, 10); if (isNaN(n) || n < 0) return paint("Bitte eine Zahl eingeben.", true); if (confirm("Serie von " + p.name + " auf " + n + " Tage setzen?")) save({ streakFix: { count: n } }, "Serie gesetzt (" + n + "). Die App übernimmt sie beim nächsten Abgleich."); };
         el.querySelector("#mathTxtSave").onclick = function () { save({ text: el.querySelector("#mathTxt").value }, "Text gespeichert."); };
       }
       paint("");

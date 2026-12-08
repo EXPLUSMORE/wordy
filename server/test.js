@@ -170,6 +170,8 @@ const J = (p, o) => fetch(base + p, o).then(async r => ({ s: r.status, j: await 
     assert.equal((await J("/api/sync", { headers: T })).j.math.on, "off", "Mathe: aus = nur Englisch");
     await J("/api/admin/players/" + mk.j.id + "/math", { method: "POST", headers: H, body: JSON.stringify({ text: "Täglich 10 Min. Englisch, 5 Min. Mathe." }) });
     assert.equal((await J("/api/sync", { headers: T })).j.math.text, "Täglich 10 Min. Englisch, 5 Min. Mathe.", "Mathe: Vertragstext kommt in der App an");
+    await J("/api/admin/players/" + mk.j.id + "/math", { method: "POST", headers: H, body: JSON.stringify({ streakFix: { count: 12 } }) });
+    const sf = (await J("/api/sync", { headers: T })).j.math.streakFix; assert.equal(sf.count, 12, "Serie setzen: Wert kommt an"); assert.ok(sf.id > 0, "Serie setzen: Auftrags-ID");
     await J("/api/admin/players/" + mk.j.id + "/advent", { method: "POST", headers: H, body: JSON.stringify({ on: "auto", date: "" }) });
     assert.equal((await J("/api/admin/players/" + mk.j.id + "/season", { headers: H })).j, null, "Pass: Standard leer");
     assert.equal((await J("/api/admin/players/" + mk.j.id + "/season", { method: "POST", headers: H, body: JSON.stringify({ weeks: [] }) })).s, 400, "Pass braucht Wochen");

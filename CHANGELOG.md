@@ -10,6 +10,9 @@ Die Nummer steht nur in `package.json` (`version`) und wird bei jeder ausgeliefe
 sie erscheint unten im Setup zusammen mit der Build-Kennung (wechselt bei jeder Codeänderung).
 
 
+## 2.195.0 – Serie vom Dashboard setzen
+- Dashboard › Spieler › Einstellungen › Mathe: „Serie korrigieren“ setzt die Serie auf einen Wert; die App übernimmt ihn einmal (Retter bleiben unverändert). **Server-Update nötig.**
+
 ## 2.194.2 – Startseite aufgeräumt
 - Die Mathe-Pfad-Karte über dem XP-Booster ist von der Startseite entfernt (Mathe-Pfad bleibt unter Lernen › Mathe, Mathe-Ring bleibt).
 
