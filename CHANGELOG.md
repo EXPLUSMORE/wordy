@@ -10,6 +10,9 @@ Die Nummer steht nur in `package.json` (`version`) und wird bei jeder ausgeliefe
 sie erscheint unten im Setup zusammen mit der Build-Kennung (wechselt bei jeder Codeänderung).
 
 
+## 2.195.4 – Mathe-Aufgaben nicht mehr ruckelig
+- Beim Üben im Mathe-Fenster (Einmaleins, Kopfrechnen) liefen die Saison-Dekoration (Schneefall-Wetter, Kopfzeilen-Animationen) im Hintergrund weiter und bremsten das Gerät. Jetzt werden sie wie in den Lernrunden angehalten, solange das Mathe-Fenster offen ist.
+
 ## 2.195.3 – Business-Wörter geprüft und korrigiert
 - Alle Business-Wörter durchgesehen: ca. 100 Einträge korrigiert (falsche Bedeutung wie tablet = Tablette, severance = Abfindung, black and white = schwarz-weiß, rectify = berichtigen; falsche Artikel wie „das Daten“; „to landlord“ → „landlord“).
 - Ungeeignete oder unpassende Beispielsätze aus Wiktionary durch kurze, kindgerechte eigene Sätze ersetzt (Herkunft own).

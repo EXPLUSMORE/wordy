@@ -399,12 +399,20 @@
     else if (want && t !== "halloween" && V2 && !V2.ambientOn()) V2.ambientStart(t);
   }
   /* Maskottchen in der Kopfzeile als echtes Element (antippbar): Dekoration per CSS, Effekt in saison.js (Halloween) bzw. saison2.js */
+  var malWatch = false;   // Mathe-Fenster (.mal-ov) auf- und zugehen: Dekoration sofort an-/ausschalten
+  function malObserve() {
+    if (malWatch || !global.MutationObserver) return; malWatch = true;
+    var had = false;
+    new MutationObserver(function () { var now = !!document.querySelector(".mal-ov"); if (now !== had) { had = now; spiderSync(); } }).observe(document.body, { childList: true });
+  }
   function spiderSync() {
-    var h = $("#top"), el = $("#hwSp"), t = seasonNow(), on = !!t, home = on && tab === "home" && sessionEl.hidden;
-    document.documentElement.classList.toggle("insess", !sessionEl.hidden);   // in Übungen laufen keine Dekorations-Animationen im Hintergrund
+    malObserve();
+    var busy = !sessionEl.hidden || !!document.querySelector(".mal-ov");   // Übung oder Mathe-Fenster (v2.195.4: Mathe-Fenster zählten nicht und liefen mit Wetter und Animationen im Hintergrund → ruckelig)
+    var h = $("#top"), el = $("#hwSp"), t = seasonNow(), on = !!t, home = on && tab === "home" && !busy;
+    document.documentElement.classList.toggle("insess", busy);   // in Übungen laufen keine Dekorations-Animationen im Hintergrund
     var live = !calmMotion;   // „Bewegung reduzieren“: keine Szene, kein Wetter, keine Flieger
     if (global.VTS && global.VTS.home) global.VTS.home(t === "halloween" && home && live);
-    if (global.VTS2) { global.VTS2.home(t && t !== "halloween" ? t : "", home && live); if (global.VTS2.pileUpdate) global.VTS2.pileUpdate(); global.VTS2.weather(t && t !== "halloween" ? t : "", on && sessionEl.hidden && live); }
+    if (global.VTS2) { global.VTS2.home(t && t !== "halloween" ? t : "", home && live); if (global.VTS2.pileUpdate) global.VTS2.pileUpdate(); global.VTS2.weather(t && t !== "halloween" ? t : "", on && !busy && live); }
     var fg = document.getElementById("hwFog"); if (t === "herbst" && live && !fg) { fg = document.createElement("div"); fg.id = "hwFog"; fg.className = "hfog"; document.body.appendChild(fg); } else if ((t !== "herbst" || !live) && fg) fg.remove();
     if (on && !lookForce()) seasonBadge(t);
     if (on && home && !lookForce()) seasonSheet(t);
