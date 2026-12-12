@@ -555,12 +555,13 @@
   /* ---------- Übersicht (Spielen › Mathe) ---------- */
   function setLevel(v) { VT.state.settings.kopfLevel = v === "p" ? "p" : +v; VT.save(true); }
   function panel() {
-    var lv = level(), b = st().best, f = st().f, tm = timed(), bl = b["blitz-" + lv], bm = b["match-" + lv], bs = b["stimmts-" + lv];
+    var mc = VT.mathCfg && VT.mathCfg(), fixed = !!(mc && mc.level), lv = level(), b = st().best, f = st().f, tm = timed(), bl = b["blitz-" + lv], bm = b["match-" + lv], bs = b["stimmts-" + lv];
     var weak = types(lv).concat(["weg"]).filter(function (t) { return f[t] && f[t].no > 0; }).sort(function (x, y) { return (f[y].no - f[y].ok * 0.5) - (f[x].no - f[x].ok * 0.5); }).slice(0, 4);
     var inLv = lv === "p" ? "alles aus Klasse 5 bis 8, gemischt" : (lv === 5 ? "Plus und Minus bis 1.000, Mal, Geteilt, 10er-Schritte" : lv === 6 ? "große Zahlen, zweistellig mal, Dezimalzahlen, Punkt vor Strich, Klammern" : lv === 7 ? "negative Zahlen, Brüche, Prozent im Kopf, Dezimal mal/geteilt" : "Quadrate und Wurzeln, Potenzen, Prozent und Preise, Terme, Tricks, Pythagoras, Geraden");
     return '<section class="card"><div class="eyebrow">Kopfrechnen</div><h2 style="margin:4px 0 6px">🧠 Kopfrechnen</h2>' +
       '<p class="small muted" style="margin:0 0 10px">Grundrechenarten und mehr, passend zu deiner Klasse. Es gibt XP und Münzen mit dem gemeinsamen Mathe-Tageslimit; Lernzeit zählt es nicht.</p>' +
-      '<div class="row wrap" style="gap:6px;margin-bottom:6px">' + [5, 6, 7, 8, "p"].map(function (x) { return '<button class="chip" data-act="kopflevel" data-v="' + x + '" aria-pressed="' + (lv === x) + '">' + (x === "p" ? "🔥 Profi" : "Klasse " + x) + '</button>'; }).join("") + '</div>' +
+      '<div class="row wrap" style="gap:6px;margin-bottom:6px">' + [5, 6, 7, 8, "p"].map(function (x) { return '<button class="chip" data-act="kopflevel" data-v="' + x + '" aria-pressed="' + (lv === x) + '"' + (fixed ? " disabled" : "") + '>' + (x === "p" ? "🔥 Profi" : "Klasse " + x) + '</button>'; }).join("") + '</div>' +
+      (fixed ? '<div class="small" style="margin-bottom:6px">🔒 Die Stufe ist im Dashboard festgelegt (Spieler › Einstellungen › Mathe › Stufe „Kind wählt selbst“ erlaubt die Wahl hier).</div>' : '') +
       '<div class="small muted" style="margin-bottom:10px">' + inLv + '</div>' +
       '<div class="row wrap" style="gap:6px;margin-bottom:10px"><span class="small muted">Spielweise:</span>' + [[1, "⏱ Mit Zeit"], [0, "🧘 Ohne Zeit"]].map(function (x) { return '<button class="chip" data-act="maltimed" data-v="' + x[0] + '" aria-pressed="' + ((x[0] === 1) === tm) + '">' + x[1] + '</button>'; }).join("") + '</div>' +
       '<div class="mal-cards"><button class="mal-card" data-act="kopfgo" data-v="blitz"><span class="mal-ic">⚡</span><b>Kopf-Blitz</b><span class="small muted">' + (tm ? "60 Sekunden, so viele richtig wie möglich" + (bl ? " · Rekord " + bl : "") : "20 Aufgaben in Ruhe, ohne Uhr") + '</span></button>' +

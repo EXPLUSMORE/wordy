@@ -10,6 +10,9 @@ Die Nummer steht nur in `package.json` (`version`) und wird bei jeder ausgeliefe
 sie erscheint unten im Setup zusammen mit der Build-Kennung (wechselt bei jeder Codeänderung).
 
 
+## 2.195.2 – Kopfrechnen: Stufe vom Dashboard sichtbar
+- Ist die Mathe-Stufe im Dashboard festgelegt, sind die Knöpfe „Klasse 5–8 / Profi“ jetzt ausgegraut mit Hinweis (vorher wirkten sie anklickbar, taten aber nichts). Mit „Kind wählt selbst“ im Dashboard lässt sich die Stufe in der App wählen.
+
 ## 2.195.1 – Business-Wörter korrigiert
 - „to replace“ = ersetzen (neuer eigener Satz), „tackle“ → „to tackle“ = angehen / in Angriff nehmen, „to call off“ und „resort“ mit passenden eigenen Sätzen, „to turn down“ = ablehnen (nicht mehr doppelt zu „absagen“).
 - „secure“ ↔ „safe“ gelten beim Tippen beide als richtig (Auch richtig).
