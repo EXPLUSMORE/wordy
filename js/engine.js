@@ -435,7 +435,7 @@
     buildCatalogue(state);
     priceMigrate();
     ivMigrate();
-    wordFix1(); wordFix2();
+    wordFix1(); wordFix2(); wordFix3();
     rankPickSkip();
     rollDay();
     regenHearts();
@@ -1374,6 +1374,12 @@
     if (!state || state.wFix2) return;
     ["b-68#6", "b-68#9"].forEach(function (id) { if (state.w && state.w[id]) delete state.w[id]; });
     state.wFix2 = 1;
+  }
+  /* Einmalig (v2.195.2): Business-Wörter, deren Bedeutung sich geändert hat (gleiche Plätze, IDs bleiben): alter Lernstand wird gelöscht. Reine Artikel-/Satzkorrekturen behalten ihren Lernstand. */
+  function wordFix3() {
+    if (!state || state.wFix3) return;
+    ["b-68#10","b-85#8","b-74#8","b-94#0","b-66#11","b-65#2","b-72#14","b-64#16","b-64#5","b-62#7","b-62#10","b-62#11","b-63#1","b-88#3","b-88#4","b-78#6","b-78#0","b-78#12","b-77#9","b-76#6","b-71#2","b-69#13","b-70#6","b-94#4","b-95#9","b-93#2","b-73#13","b-89#15","b-69#5"].forEach(function (id) { if (state.w && state.w[id]) delete state.w[id]; });
+    state.wFix3 = 1;
   }
   function ivMigrate() {
     if (!state || state.ivFix) return;

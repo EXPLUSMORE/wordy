@@ -2323,10 +2323,11 @@
    ],
    [
     "bestseller",
-    "der Bestseller, das Verkaufsschlager",
+    "der Bestseller, der Verkaufsschlager",
     "noun",
     3,
-    "It is our bestseller this year."
+    "It is our bestseller this year.",
+    "own"
    ],
    [
     "out of date",
@@ -3411,12 +3412,11 @@
    ],
    [
     "UK",
-    "das VK",
+    "das Vereinigte Königreich",
     "name",
     2,
     "",
-    "wikt",
-    "UK"
+    "own"
    ],
    [
     "EU",
@@ -3501,12 +3501,11 @@
    ],
    [
     "mindset",
-    "der Mindset / die Denkweise",
+    "das Mindset / die Denkweise",
     "noun",
     2,
-    "Earth Day is a way of propagating and celebrating the environmentalist mindset.",
-    "wikt",
-    "mindset"
+    "Her positive mindset helps the whole team.",
+    "own"
    ],
    [
     "downsizing",
@@ -3553,21 +3552,19 @@
   "words": [
    [
     "to set up",
-    "aufbauen / für den Einsatz vorbereiten",
+    "einrichten / aufbauen",
     "verb",
     1,
-    "We set up the sprinkler.",
-    "wikt",
-    "set up"
+    "We set up a new office in Berlin.",
+    "own"
    ],
    [
     "to step down",
     "zurücktreten",
     "verb",
     2,
-    "to step down carefully from a train",
-    "wikt",
-    "step down"
+    "The manager decided to step down.",
+    "own"
    ],
    [
     "to run through",
@@ -3615,12 +3612,11 @@
    ],
    [
     "to go ahead",
-    "vorausgehen",
+    "loslegen / weitermachen",
     "verb",
     2,
-    "I went ahead with my plan.",
-    "wikt",
-    "go ahead"
+    "You can go ahead and start the project.",
+    "own"
    ],
    [
     "to set out",
@@ -3642,21 +3638,19 @@
    ],
    [
     "to opt out",
-    "ablehnen",
+    "aussteigen / sich dagegen entscheiden",
     "verb",
     2,
-    "",
-    "wikt",
-    "opt out"
+    "You can opt out of the mailing list at any time.",
+    "own"
    ],
    [
     "to cut down",
-    "fällen",
+    "reduzieren / kürzen",
     "verb",
     2,
-    "They want to cut down several trees to make room for the parking lot.",
-    "wikt",
-    "cut down"
+    "We must cut down our costs this year.",
+    "own"
    ],
    [
     "to phase out",
@@ -3685,12 +3679,11 @@
    ],
    [
     "to build up",
-    "sich ansammeln / sich türmen",
+    "aufbauen / ansammeln",
     "verb",
     2,
-    "to build up a door",
-    "wikt",
-    "build up"
+    "She wants to build up her own company.",
+    "own"
    ],
    [
     "to come across",
@@ -3703,12 +3696,11 @@
    ],
    [
     "to deal with",
-    "behandeln",
+    "sich befassen mit / umgehen mit",
     "verb",
     2,
-    "This book deals with incest.",
-    "wikt",
-    "deal with"
+    "We deal with customer questions every day.",
+    "own"
    ],
    [
     "to hold on",
@@ -3721,12 +3713,11 @@
    ],
    [
     "to pull out",
-    "herausziehen",
+    "herausziehen / aussteigen",
     "verb",
     2,
-    "He pulled his gun out before she had a chance to scream.",
-    "wikt",
-    "pull out"
+    "The company decided to pull out of the deal.",
+    "own"
    ],
    [
     "to put forward",
@@ -3836,12 +3827,11 @@
    ],
    [
     "to make a mistake",
-    "versehen",
+    "einen Fehler machen",
     "verb",
     2,
-    "",
-    "wikt",
-    "make a mistake"
+    "Everyone can make a mistake.",
+    "own"
    ],
    [
     "to take a risk",
@@ -3899,12 +3889,11 @@
    ],
    [
     "yours faithfully",
-    "hochachtungsvoll",
+    "mit freundlichen Grüßen (förmlich)",
     "adj",
     2,
     "",
-    "wikt",
-    "yours faithfully"
+    "own"
    ],
    [
     "yours sincerely",
@@ -3917,12 +3906,11 @@
    ],
    [
     "regards",
-    "der Gruß / der Grüße",
+    "die Grüße",
     "noun",
     2,
     "Give my regards to your brother when you next see him.",
-    "wikt",
-    "regards"
+    "own"
    ],
    [
     "as per",
@@ -3935,12 +3923,11 @@
    ],
    [
     "enclosed",
-    "eingeschlossen",
+    "beigefügt / anbei",
     "adj",
     2,
-    "The gas is completely enclosed within the bottle.",
-    "wikt",
-    "enclosed"
+    "The signed form is enclosed with this letter.",
+    "own"
    ],
    [
     "inbox",
@@ -3978,12 +3965,11 @@
   "words": [
    [
     "chairperson",
-    "der Vorsitzender / die Vorsitzende",
+    "der Vorsitzende / die Vorsitzende",
     "noun",
     2,
     "She was the chairperson of the board and she presided over the meeting.",
-    "wikt",
-    "chairperson"
+    "own"
    ],
    [
     "quorum",
@@ -3996,12 +3982,11 @@
    ],
    [
     "motion",
-    "die Bewegung",
+    "der Antrag",
     "noun",
     2,
     "The motion to amend is now open for discussion.",
-    "wikt",
-    "motion"
+    "own"
    ],
    [
     "unanimous",
@@ -4023,12 +4008,11 @@
    ],
    [
     "round table",
-    "der runder Tisch",
+    "der runde Tisch",
     "noun",
     2,
     "",
-    "wikt",
-    "round table"
+    "own"
    ],
    [
     "to give the floor",
@@ -4102,12 +4086,11 @@
    ],
    [
     "to double",
-    "verdoppeln / doppeln",
+    "verdoppeln",
     "verb",
     2,
     "The company doubled their earnings per share over last quarter.",
-    "wikt",
-    "double"
+    "own"
    ],
    [
     "to round down",
@@ -4174,12 +4157,11 @@
    ],
    [
     "proportion",
-    "der Teil / die Proportion",
+    "der Anteil / das Verhältnis",
     "noun",
     2,
-    "the proportion of the parts of a building, or of the body",
-    "wikt",
-    "proportion"
+    "Only a small proportion of the students passed the test.",
+    "own"
    ],
    [
     "minority",
@@ -4192,12 +4174,11 @@
    ],
    [
     "median",
-    "die Seitenhalbierende",
+    "der Median / der Zentralwert",
     "noun",
     2,
     "",
-    "wikt",
-    "median"
+    "own"
    ],
    [
     "sum",
@@ -4219,12 +4200,11 @@
    ],
    [
     "around",
-    "um",
+    "ungefähr / um",
     "prep",
     2,
-    "She wore a gold chain around her neck.",
-    "wikt",
-    "around"
+    "Around 100 people came to the meeting.",
+    "own"
    ],
    [
     "nearly",
@@ -4307,12 +4287,11 @@
    ],
    [
     "thousand",
-    "das tausend",
+    "tausend",
     "num",
     2,
     "The company earned fifty thousand dollars last month.",
-    "wikt",
-    "thousand"
+    "own"
    ],
    [
     "million",
@@ -4386,12 +4365,11 @@
   "words": [
    [
     "setback",
-    "das Rückschlag / das Hindernis",
+    "der Rückschlag / das Hindernis",
     "noun",
     2,
     "After some initial setbacks, the expedition went safely on its way.",
-    "wikt",
-    "setback"
+    "own"
    ],
    [
     "to come up with",
@@ -4474,12 +4452,11 @@
    ],
    [
     "to rectify",
-    "destillieren",
+    "berichtigen / beheben",
     "verb",
     2,
-    "to rectify the crisis",
-    "wikt",
-    "rectify"
+    "We must rectify the error quickly.",
+    "own"
    ],
    [
     "correct",
@@ -4598,12 +4575,11 @@
    ],
    [
     "dilution",
-    "die Verdünnung",
+    "die Verwässerung",
     "noun",
     2,
     "",
-    "wikt",
-    "dilution"
+    "own"
    ],
    [
     "exit strategy",
@@ -4670,12 +4646,11 @@
    ],
    [
     "exit",
-    "der Abtritt / die Abwanderung",
+    "der Ausstieg / der Exit",
     "noun",
     3,
-    "He made his exit at the opportune time.",
-    "wikt",
-    "exit"
+    "The investors planned their exit after five years.",
+    "own"
    ]
   ],
   "sentences": []
@@ -4695,12 +4670,11 @@
    ],
    [
     "to drop",
-    "fallen",
+    "fallen / sinken",
     "verb",
     1,
-    "A single shot was fired and the bird dropped from the sky.",
-    "wikt",
-    "drop"
+    "Sales dropped by ten percent last month.",
+    "own"
    ],
    [
     "agile",
@@ -4740,12 +4714,11 @@
    ],
    [
     "waterfall",
-    "der Wasserfall / die Kaskade",
+    "das Wasserfallmodell",
     "noun",
     2,
-    "A waterfall of mist came from the open freezer.",
-    "wikt",
-    "waterfall"
+    "A waterfall plan finishes each step before the next one starts.",
+    "own"
    ],
    [
     "priority",
@@ -4797,9 +4770,8 @@
     "verfolgen",
     "verb",
     2,
-    "Agent Miles has been tracking the terrorist since Madrid.",
-    "wikt",
-    "track"
+    "We track every order with a number.",
+    "own"
    ]
   ],
   "sentences": []
@@ -4819,21 +4791,19 @@
    ],
    [
     "data",
-    "das Daten / die Informationseinheiten",
+    "die Daten",
     "noun",
     2,
     "Data can be sent through email.",
-    "wikt",
-    "data"
+    "own"
    ],
    [
     "target",
-    "die Zielscheibe / die Schießscheibe",
+    "das Ziel / die Zielvorgabe",
     "noun",
     2,
-    "Take careful aim at the target.",
-    "wikt",
-    "target"
+    "Our sales target for this year is high.",
+    "own"
    ],
    [
     "net profit",
@@ -4979,12 +4949,11 @@
    ],
    [
     "freelancer",
-    "der Freiberufler / der freier Mitarbeiter",
+    "der Freiberufler / der freie Mitarbeiter",
     "noun",
     2,
     "",
-    "wikt",
-    "freelancer"
+    "own"
    ],
    [
     "self-employed",
@@ -5051,21 +5020,19 @@
    ],
    [
     "recommendation",
-    "die Empfehlung / der Rekommandation",
+    "die Empfehlung",
     "noun",
     2,
-    "Your next employer may require a recommendation.",
-    "wikt",
-    "recommendation"
+    "My boss wrote a good recommendation for me.",
+    "own"
    ],
    [
     "presentation",
-    "die Darstellung / der Ausdruck",
+    "die Präsentation / der Vortrag",
     "noun",
     2,
-    "",
-    "wikt",
-    "presentation"
+    "She gave a short presentation to the team.",
+    "own"
    ],
    [
     "expertise",
@@ -5133,27 +5100,24 @@
     "die Piraterie / die Seeräuberei",
     "noun",
     2,
-    "How should the international community respond to Somali piracy?",
-    "wikt",
-    "piracy"
+    "Piracy of films and music is illegal.",
+    "own"
    ],
    [
     "logo",
     "das Logo",
     "noun",
     2,
-    "How many new logos did we close this quarter?",
-    "wikt",
-    "logo"
+    "Our company logo is blue and white.",
+    "own"
    ],
    [
     "permission",
     "die Erlaubnis / die Gestattung",
     "noun",
     2,
-    "Sire, do I have your permission to execute this traitor?",
-    "wikt",
-    "permission"
+    "Do you have permission to park here?",
+    "own"
    ],
    [
     "attribution",
@@ -5205,18 +5169,16 @@
     "das Gerichtsverfahren / der Rechtsstreit",
     "noun",
     2,
-    "My ex-fiancé filed a lawsuit against me for a false restraining order and defamation.",
-    "wikt",
-    "lawsuit"
+    "The company lost the lawsuit.",
+    "own"
    ],
    [
     "to cease and desist",
-    "hören Sie auf und verzichten Sie",
+    "unterlassen",
     "verb",
     2,
-    "We are told to cease and desist or we will cease to exist.",
-    "wikt",
-    "cease and desist"
+    "The company must cease and desist using our logo.",
+    "own"
    ],
    [
     "licensee",
@@ -5256,12 +5218,11 @@
    ],
    [
     "intellectual property",
-    "das geistiges Eigentum",
+    "das geistige Eigentum",
     "noun",
     3,
     "",
-    "wikt",
-    "intellectual property"
+    "own"
    ],
    [
     "counterfeit",
@@ -5284,9 +5245,8 @@
     "die Probezeit",
     "noun",
     2,
-    "He got two years probation for robbery.",
-    "wikt",
-    "probation"
+    "The probation period lasts three months.",
+    "own"
    ],
    [
     "sick pay",
@@ -5353,12 +5313,11 @@
    ],
    [
     "severance",
-    "die Scheidung / die Trennung",
+    "die Abfindung",
     "noun",
     2,
-    "",
-    "wikt",
-    "severance"
+    "She received a severance of three months’ pay.",
+    "own"
    ],
    [
     "maternity leave",
@@ -5462,9 +5421,8 @@
     "die Diskriminierung / die Unterscheidung",
     "noun",
     2,
-    "sexual or racial discrimination",
-    "wikt",
-    "discrimination"
+    "Discrimination at work is against the law.",
+    "own"
    ],
    [
     "harassment",
@@ -5486,12 +5444,11 @@
    ],
    [
     "fixed-term contract",
-    "der befristeter Vertrag",
+    "der befristete Vertrag",
     "noun",
     3,
     "",
-    "wikt",
-    "fixed-term contract"
+    "own"
    ],
    [
     "dismissal",
@@ -5516,9 +5473,8 @@
     "entlassen",
     "verb",
     3,
-    "Lay off the singing, will you! I'm trying to study.",
-    "wikt",
-    "lay off"
+    "The company had to lay off fifty workers.",
+    "own"
    ]
   ],
   "sentences": []
@@ -5556,21 +5512,19 @@
    ],
    [
     "receivership",
-    "Konkursverwaltung",
+    "die Zwangsverwaltung",
     "noun",
     2,
     "",
-    "wikt",
-    "receivership"
+    "own"
    ],
    [
     "credit score",
-    "Kreditscoring",
+    "der Kredit-Score / die Bonität",
     "noun",
     2,
     "",
-    "wikt",
-    "credit score"
+    "own"
    ],
    [
     "guarantor",
@@ -5583,12 +5537,11 @@
    ],
    [
     "lien",
-    "das Zurückbehaltungsrecht / das Retentionsrecht",
+    "das Pfandrecht",
     "noun",
     2,
     "",
-    "wikt",
-    "lien"
+    "own"
    ],
    [
     "debt collection",
@@ -5665,9 +5618,8 @@
     "der Hafen",
     "noun",
     1,
-    "Each eight has four ports and four starboards.",
-    "wikt",
-    "port"
+    "The ship arrived at the port in the morning.",
+    "own"
    ],
    [
     "to export",
@@ -5734,12 +5686,11 @@
    ],
    [
     "manifest",
-    "manifest",
-    "adj",
+    "das Ladungsverzeichnis",
+    "noun",
     2,
-    "",
-    "wikt",
-    "manifest"
+    "The ship’s manifest lists every container.",
+    "own"
    ],
    [
     "letter of credit",
@@ -5821,13 +5772,12 @@
   "note": "Alle Angaben (Stichwort, Wortart, deutsche Übersetzung, Beispielsatz) stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org); Auswahl der Stichwörter und Einteilung durch das Projekt; Häufigkeit nicht gegen NGSL/BSL geprüft",
   "words": [
    [
-    "to landlord",
+    "landlord",
     "der Vermieter / der Hauswirt",
-    "verb",
+    "noun",
     2,
-    "",
-    "wikt",
-    "landlord"
+    "The landlord lives on the ground floor.",
+    "own"
    ],
    [
     "tenant",
@@ -5876,21 +5826,19 @@
    ],
    [
     "lease",
-    "die Pacht",
+    "der Mietvertrag / die Pacht",
     "noun",
     2,
-    "",
-    "wikt",
-    "lease"
+    "We signed a two-year lease for the office.",
+    "own"
    ],
    [
     "real estate",
-    "die unbewegliche Sache / die Immobilie",
+    "die Immobilie",
     "noun",
     2,
     "",
-    "wikt",
-    "real estate"
+    "own"
    ],
    [
     "realtor",
@@ -5930,12 +5878,11 @@
    ],
    [
     "eviction",
-    "die Ausweisung / die Exmission",
+    "die Räumung",
     "noun",
     2,
-    "order of eviction",
-    "wikt",
-    "eviction"
+    "The tenant received an eviction notice.",
+    "own"
    ],
    [
     "basement",
@@ -6063,12 +6010,11 @@
    ],
    [
     "fossil fuel",
-    "der fossiler Brennstoff",
+    "der fossile Brennstoff",
     "noun",
     2,
     "",
-    "wikt",
-    "fossil fuel"
+    "own"
    ],
    [
     "electricity",
@@ -6187,12 +6133,11 @@
    ],
    [
     "meter",
-    "das Messgerät",
+    "der Zähler / das Messgerät",
     "noun",
     2,
-    "a labouring coal-meter",
-    "wikt",
-    "meter"
+    "The gas meter is in the basement.",
+    "own"
    ],
    [
     "consumer",
@@ -6223,12 +6168,11 @@
    ],
    [
     "sustainable",
-    "nachhaltig / aufrechterhaltbar",
+    "nachhaltig",
     "adj",
     2,
     "",
-    "wikt",
-    "sustainable"
+    "own"
    ],
    [
     "insulation",
@@ -6280,9 +6224,8 @@
     "der Stromausfall / der Blackout",
     "noun",
     3,
-    "the 2012 English Wikipedia blackout",
-    "wikt",
-    "blackout"
+    "The storm caused a blackout in the whole town.",
+    "own"
    ]
   ],
   "sentences": []
@@ -6323,9 +6266,8 @@
     "der Motor / das Triebwerk",
     "noun",
     1,
-    "a graphics engine",
-    "wikt",
-    "engine"
+    "The engine of this car is very quiet.",
+    "own"
    ],
    [
     "seat belt",
@@ -6341,18 +6283,16 @@
     "der Rückruf / die Rückrufaktion",
     "noun",
     2,
-    "precision and recall",
-    "wikt",
-    "recall"
+    "The car maker announced a recall of 10,000 cars.",
+    "own"
    ],
    [
     "spark plug",
     "die Zündkerze",
     "noun",
     2,
-    "Helen is a real spark plug. We're lucky she's on the team.",
-    "wikt",
-    "spark plug"
+    "The mechanic changed all four spark plugs.",
+    "own"
    ],
    [
     "exhaust",
@@ -6464,12 +6404,11 @@
    ],
    [
     "showroom",
-    "der Ausstellungsraum / die Showroom",
+    "der Showroom / der Ausstellungsraum",
     "noun",
     2,
     "",
-    "wikt",
-    "showroom"
+    "own"
    ]
   ],
   "sentences": []
@@ -6483,9 +6422,8 @@
     "biologisch / organisch",
     "adj",
     1,
-    "The writing of the script was an organic process.",
-    "wikt",
-    "organic"
+    "We only buy organic vegetables.",
+    "own"
    ],
    [
     "to prepare",
@@ -6546,18 +6484,16 @@
     "das Rezept / das Kochrezept",
     "noun",
     2,
-    "His new approach is definitely a recipe for success.",
-    "wikt",
-    "recipe"
+    "This is my grandmother’s recipe for apple pie.",
+    "own"
    ],
    [
     "portion",
-    "der Teil / Portion",
+    "die Portion / der Teil",
     "noun",
     2,
     "",
-    "wikt",
-    "portion"
+    "own"
    ],
    [
     "gluten-free",
@@ -6615,12 +6551,11 @@
    ],
    [
     "leftovers",
-    "der Essensrest / der Essensreste",
+    "die Essensreste",
     "noun",
     2,
     "I had leftovers from yesterday for dinner tonight.",
-    "wikt",
-    "leftovers"
+    "own"
    ],
    [
     "catering",
@@ -6688,9 +6623,8 @@
     "die Feldfrucht / das Erntegut",
     "noun",
     2,
-    "The decade produced a whole crop of ideas about space travel.",
-    "wikt",
-    "crop"
+    "Wheat is the main crop on this farm.",
+    "own"
    ],
    [
     "organic farming",
@@ -6751,27 +6685,24 @@
     "der Bauernhof / die Farm",
     "noun",
     2,
-    "antenna farm; fuel farm; solar farm; wind farm",
-    "wikt",
-    "farm"
+    "They run a small farm with cows and chickens.",
+    "own"
    ],
    [
     "farmer",
     "der Landwirt / die Landwirtin",
     "noun",
     2,
-    "a farmer of the revenues",
-    "wikt",
-    "farmer"
+    "The farmer gets up at five every morning.",
+    "own"
    ],
    [
     "wheat",
     "der Weizen",
     "noun",
     2,
-    "They debated the paint color options for the bathroom walls and settled on wheat.",
-    "wikt",
-    "wheat"
+    "The farmer grows wheat and barley.",
+    "own"
    ],
    [
     "barley",
@@ -6784,21 +6715,19 @@
    ],
    [
     "maize",
-    "der Mais / das Türkisch Korn",
+    "der Mais",
     "noun",
     2,
     "",
-    "wikt",
-    "maize"
+    "own"
    ],
    [
     "rice",
     "der Reis",
     "noun",
     2,
-    "This is my first rice!",
-    "wikt",
-    "rice"
+    "We eat rice with vegetables for dinner.",
+    "own"
    ],
    [
     "orchard",
@@ -6884,9 +6813,8 @@
     "die Flut / die Überflutung",
     "noun",
     2,
-    "a flood of complaints",
-    "wikt",
-    "flood"
+    "The heavy rain caused a flood in the village.",
+    "own"
    ],
    [
     "GMO",
@@ -7041,12 +6969,11 @@
    ],
    [
     "tablet",
-    "die Tafel",
+    "die Tablette",
     "noun",
     2,
-    "Many people take vitamin tablets as a food supplement.",
-    "wikt",
-    "tablet"
+    "Take one tablet after breakfast.",
+    "own"
    ],
    [
     "dose",
@@ -7062,9 +6989,8 @@
     "die Therapie",
     "noun",
     2,
-    "inclined bed therapy",
-    "wikt",
-    "therapy"
+    "The therapy helped him to walk again.",
+    "own"
    ],
    [
     "infection",
@@ -7229,9 +7155,8 @@
     "die Bühne",
     "noun",
     1,
-    "He is in the recovery stage of his illness.",
-    "wikt",
-    "stage"
+    "The band is playing on the stage.",
+    "own"
    ],
    [
     "brochure",
@@ -7386,30 +7311,27 @@
    ],
    [
     "cancellation",
-    "die Aufhebung / die Kündigung",
+    "die Stornierung / die Absage",
     "noun",
     2,
-    "",
-    "wikt",
-    "cancellation"
+    "The cancellation of the flight was announced late.",
+    "own"
    ],
    [
     "all-inclusive",
-    "pauschal",
+    "alles inklusive",
     "adj",
     2,
-    "",
-    "wikt",
-    "all-inclusive"
+    "Our hotel is all-inclusive, so drinks are free.",
+    "own"
    ],
    [
     "half board",
-    "Halbpension",
+    "die Halbpension",
     "noun",
     2,
     "",
-    "wikt",
-    "half board"
+    "own"
    ],
    [
     "full board",
@@ -7590,12 +7512,11 @@
    ],
    [
     "media",
-    "das Medien",
+    "die Medien",
     "noun",
     2,
     "Some celebrities dislike press conferences, where the media bombards them with questions.",
-    "wikt",
-    "media"
+    "own"
    ],
    [
     "blog",
@@ -7653,12 +7574,11 @@
    ],
    [
     "coverage",
-    "die Abdeckung",
+    "die Berichterstattung",
     "noun",
     2,
-    "Don't go to lunch if we don't have enough coverage for the help-desk phones.",
-    "wikt",
-    "coverage"
+    "The newspaper’s coverage of the election was fair.",
+    "own"
    ],
    [
     "to broadcast",
@@ -7689,12 +7609,11 @@
    ],
    [
     "to leak",
-    "durchsickern / durchstechen",
+    "durchsickern lassen / verraten",
     "verb",
     3,
-    "The faucet has been leaking since last month.",
-    "wikt",
-    "leak"
+    "Someone leaked the news to the press.",
+    "own"
    ]
   ],
   "sentences": []
@@ -7744,9 +7663,8 @@
     "das Schleifpapier / das Schmirgelpapier",
     "noun",
     2,
-    "I need a scraper and a sandpaper over here.",
-    "wikt",
-    "sandpaper"
+    "Rub the wood with sandpaper before you paint it.",
+    "own"
    ],
    [
     "plaster",
@@ -7759,12 +7677,11 @@
    ],
    [
     "apprentice",
-    "der Lehrling / der Auszubildender",
+    "der Lehrling / der Auszubildende",
     "noun",
     2,
     "",
-    "wikt",
-    "apprentice"
+    "own"
    ],
    [
     "carpenter",
@@ -7910,30 +7827,27 @@
    ],
    [
     "public sector",
-    "die öffentliche Hand / der öffentlicher Sektor",
+    "die öffentliche Hand / der öffentliche Sektor",
     "noun",
     2,
     "",
-    "wikt",
-    "public sector"
+    "own"
    ],
    [
     "council",
     "der Rat",
     "noun",
     2,
-    "the First Council of Nicaea",
-    "wikt",
-    "council"
+    "The town council meets on Tuesday.",
+    "own"
    ],
    [
     "official",
     "offiziell",
     "adj",
     2,
-    "The Official Strategy Guide",
-    "wikt",
-    "official"
+    "The official opening is on Monday.",
+    "own"
    ],
    [
     "town hall",
@@ -8212,21 +8126,19 @@
    ],
    [
     "to knock down",
-    "umwerfen / niederschlagen",
+    "abreißen / niederreißen",
     "verb",
     2,
     "We knocked down the garden shed when we moved.",
-    "wikt",
-    "knock down"
+    "own"
    ],
    [
     "to patch up",
-    "zusammenflicken / zusammenklittern",
+    "zusammenflicken",
     "verb",
     2,
     "I needed to patch up my trousers after ripping them on the brambles.",
-    "wikt",
-    "patch up"
+    "own"
    ],
    [
     "to rebuild",
@@ -8257,12 +8169,11 @@
    ],
    [
     "green light",
-    "das grünes Licht / das Grünlicht",
+    "das grüne Licht",
     "noun",
     2,
     "We have a green light on the project. Work starts today.",
-    "wikt",
-    "green light"
+    "own"
    ],
    [
     "grey area",
@@ -8275,12 +8186,11 @@
    ],
    [
     "black sheep",
-    "das schwarzes Schaf",
+    "das schwarze Schaf",
     "noun",
     2,
     "",
-    "wikt",
-    "black sheep"
+    "own"
    ],
    [
     "one-off",
@@ -8293,12 +8203,11 @@
    ],
    [
     "blue-collar",
-    "die Arbeiterklasse",
+    "Arbeiter- (körperlich arbeitend)",
     "adj",
     2,
     "Blue-collar workers represent a diminishing segment of society.",
-    "wikt",
-    "blue-collar"
+    "own"
    ],
    [
     "golden opportunity",
@@ -8318,12 +8227,11 @@
   "words": [
    [
     "black and white",
-    "Amerikaner",
+    "schwarz-weiß",
     "noun",
     2,
-    "",
-    "wikt",
-    "black and white"
+    "The old photo is black and white.",
+    "own"
    ],
    [
     "red flag",
@@ -8354,12 +8262,11 @@
    ],
    [
     "yellow-bellied",
-    "gelbbäuchig",
+    "feige",
     "adj",
     2,
-    "",
-    "wikt",
-    "yellow-bellied"
+    "He called him yellow-bellied because he ran away.",
+    "own"
    ],
    [
     "black market",
@@ -8381,12 +8288,11 @@
    ],
    [
     "blueprint",
-    "der Plan / das Blaupause",
+    "die Blaupause / der Plan",
     "noun",
     3,
     "",
-    "wikt",
-    "blueprint"
+    "own"
    ],
    [
     "cornerstone",
@@ -8460,12 +8366,11 @@
    ],
    [
     "sudden death",
-    "der plötzlicher Tod",
+    "das Sudden Death (nächstes Tor entscheidet)",
     "noun",
     2,
     "",
-    "wikt",
-    "sudden death"
+    "own"
    ],
    [
     "neck and neck",
@@ -8487,12 +8392,11 @@
    ],
    [
     "jackpot",
-    "das Hauptgewinn",
+    "der Hauptgewinn / der Jackpot",
     "noun",
     2,
     "",
-    "wikt",
-    "jackpot"
+    "own"
    ],
    [
     "gamble",
@@ -8523,12 +8427,11 @@
    ],
    [
     "to batten down the hatches",
-    "sich warm anziehen",
+    "sich wappnen / sich auf Schwierigkeiten vorbereiten",
     "verb",
     2,
-    "It's time to batten down the hatches and prepare for the coming challenge.",
-    "wikt",
-    "batten down the hatches"
+    "The company must batten down the hatches before the crisis.",
+    "own"
    ],
    [
     "to cut one's losses",
@@ -8577,12 +8480,11 @@
    ],
    [
     "sinking ship",
-    "das sinkendes Schiff",
+    "das sinkende Schiff",
     "noun",
     3,
     "",
-    "wikt",
-    "sinking ship"
+    "own"
    ],
    [
     "to keep one's head above water",
@@ -8629,12 +8531,11 @@
    ],
    [
     "sour grapes",
-    "die saure Traube / die unreife Traube",
+    "die sauren Trauben (aus Neid)",
     "noun",
     2,
     "",
-    "wikt",
-    "sour grapes"
+    "own"
    ],
    [
     "to take the cake",
@@ -8692,12 +8593,11 @@
    ],
    [
     "hot potato",
-    "das heißes Eisen",
+    "das heiße Eisen",
     "noun",
     3,
     "",
-    "wikt",
-    "hot potato"
+    "own"
    ],
    [
     "icing on the cake",

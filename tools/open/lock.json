@@ -957,7 +957,7 @@
     "consignee|noun",
     "broker|noun",
     "waybill|noun",
-    "manifest|adj",
+    "manifest|noun",
     "letter of credit|noun",
     "free trade|noun",
     "trade deficit|noun",
@@ -971,7 +971,7 @@
   },
   "b-78": {
    "words": [
-    "to landlord|verb",
+    "landlord|noun",
     "tenant|noun",
     "floor plan|noun",
     "furnished|adj",

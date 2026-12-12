@@ -52,7 +52,7 @@ window.VOCAB_UNITS = (window.VOCAB_UNITS || []).concat([
 ["invitation","die Einladung",1,"I sent the invitation this morning."],
 ["to accept","annehmen",2,"Please accept the invitation if it suits."],
 ["to decline","ablehnen",2,"I had to decline the second slot."],
-["slot","der Zeitfenster-Termin",2,"Is the nine o'clock slot still free?"],
+["slot","das Zeitfenster",2,"Is the nine o'clock slot still free?"],
 ["to block","blocken",2,"I will block two hours on Thursday."],
 ["clash","die Terminüberschneidung",3,"There is a clash with the board call."],
 ["recurring","wiederkehrend",3,"It is a recurring meeting every Monday."],

@@ -131,7 +131,7 @@ window.VOCAB_UNITS = (window.VOCAB_UNITS || []).concat([
 ["guarantee","die Garantie",2,"There is a two-year guarantee on all devices.",{"pos":"noun","ex":{"src":"own","lic":"CC-BY-SA-4.0"},"src":"own","lic":"CC-BY-SA-4.0"}],
 ["to demonstrate","vorführen",3,"Let me demonstrate how it works.",{"pos":"verb","ex":{"src":"own","lic":"CC-BY-SA-4.0"},"src":"own","lic":"CC-BY-SA-4.0"}],
 ["popular","beliebt",2,"This model is very popular.",{"pos":"adj","ex":{"src":"own","lic":"CC-BY-SA-4.0"},"src":"own","lic":"CC-BY-SA-4.0"}],
-["bestseller","der Bestseller, das Verkaufsschlager",3,"It is our bestseller this year.",{"pos":"noun","ex":{"src":"own","lic":"CC-BY-SA-4.0"},"src":"own","lic":"CC-BY-SA-4.0"}],
+["bestseller","der Bestseller, der Verkaufsschlager",3,"It is our bestseller this year.",{"pos":"noun","ex":{"src":"own","lic":"CC-BY-SA-4.0"},"src":"own","lic":"CC-BY-SA-4.0"}],
 ["out of date","veraltet, abgelaufen",2,"This version is out of date.",{"pos":"adj","ex":{"src":"own","lic":"CC-BY-SA-4.0"},"src":"own","lic":"CC-BY-SA-4.0"}],
 ["ingredients","die Zutaten, die Inhaltsstoffe",2,"Please check the list of ingredients.",{"pos":"noun","ex":{"src":"own","lic":"CC-BY-SA-4.0"},"src":"own","lic":"CC-BY-SA-4.0"}],
 ["shelf life","die Haltbarkeit",3,"The shelf life is six months.",{"pos":"noun","ex":{"src":"own","lic":"CC-BY-SA-4.0"},"src":"own","lic":"CC-BY-SA-4.0"}],
