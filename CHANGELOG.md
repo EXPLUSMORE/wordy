@@ -1,3 +1,7 @@
+## 2.199.3 – Drachenhort-Pass in Drachenfeuer-Farben
+
+- Pass-Karte des Drachenhorts: Glutrot mit orangem Goldrand und warmem Schein (gilt auch in Saison-Looks).
+
 ## 2.199.2 – Pass-Karte mit eigener Klasse je Pass
 
 - Die Pass-Karte trägt `pk-<passname>` (z. B. `pk-drachenhort`), damit jeder Pass ein eigenes Farbschema bekommen kann. Keine sichtbare Änderung.
