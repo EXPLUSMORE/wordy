@@ -1,3 +1,7 @@
+## 2.200.2 – Drachen-Wolke erscheint auch bei Dashboard-Pässen
+
+- Fehlerkorrektur: Das Dashboard vergibt beim Start eines Passes eine eigene ID („s…“), die Ankündigung suchte aber nach „drachenhort…“. Erkennung jetzt über Titel „Drachenhort“ oder das Aurex-Finale.
+
 ## 2.200.1 – Drachen-Wolke lesbar
 
 - Die Drachenhort-Wolke auf der Startseite ist wieder eine helle Wolke (dunkle Schrift) mit orangem Feuer-Schein, passt in die Breite und wird nicht mehr am Rand abgeschnitten.

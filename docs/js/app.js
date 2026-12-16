@@ -387,7 +387,7 @@
     });
   }
   /* Drachenhort-Ankündigung (v2.200): Wolke auf der Startseite + Vollbild-Intro (einmal je Pass) */
-  function dragonOn() { var i = S.passInfo(); return !!(i && i.season && /^drachenhort/.test(i.season.id) && i.started && !i.over); }
+  function dragonOn() { var i = S.passInfo(); var z = i && i.season, f = z && z.finale; return !!(z && (/^drachenhort/i.test(z.title || "") || (f && (f.items || []).indexOf("av:aurex") >= 0)) && i.started && !i.over); }   // Dashboard vergibt eigene IDs ("s…"), deshalb Erkennung über Titel/Finale
   function dragonCloud() {
     if (!dragonOn() || seasonSeen("dragon-cloud-" + S.passInfo().season.id)) return "";
     return '<div class="newscloud dragoncloud"><i class="ncs s1">🔥</i><i class="ncs s2">✨</i><i class="ncs s3">🔥</i><span class="ncnew">🐉 NEU</span><button class="ncbody" data-act="dragonintro"><span class="nci">🐉</span><span class="nct"><b>Der Drachenhort ruft!</b><small>Türchen war gestern – jetzt wird gekämpft!</small></span></button><button class="ncx" data-act="dragonx" aria-label="Ausblenden">✕</button></div>';
