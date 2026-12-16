@@ -469,8 +469,8 @@
     var hb = $("#hBoost");
     if (hb) {
       var bs = st.path && st.path.boost, on = !!(bs && bs.on && bs.left > 0);
-      var stock = (bs && bs.stock) || 0; hb.hidden = !on && stock < 1; hb.classList.toggle("ready", !on && stock > 0);
-      if (on) hb.textContent = "⚡×2 " + Math.floor(bs.left / 60) + ":" + ("0" + (bs.left % 60)).slice(-2); else if (stock > 0) hb.textContent = "⚡" + stock;
+      var stock = (bs && bs.stock) || 0, ru = S.realUnreal(); hb.hidden = !on && stock < 1 && !ru; hb.classList.toggle("ready", !on && stock > 0);
+      if (ru && !on && stock < 1) hb.textContent = "🪙×3"; else if (on) hb.textContent = "⚡×2 " + Math.floor(bs.left / 60) + ":" + ("0" + (bs.left % 60)).slice(-2); else if (stock > 0) hb.textContent = "⚡" + stock;
     }
     if (sessionEl.hidden) fitStickers();   // in einer Übung ist die Kopfzeile verdeckt: keine erzwungene Layout-Berechnung bei jeder Antwort
   }
@@ -1267,7 +1267,7 @@
       '</div>' +
       '</section>';
 
-    var bi = S.boostInfo(); html += (bi.stock > 0 && !bi.on ? '<button class="boostbn" data-act="boostsheet"><span>⚡</span><div><b>' + bi.stock + ' XP-' + plural(bi.stock, "Booster", "Booster") + ' bereit</b><small>Tippen zum Starten: 15 Minuten doppelte XP</small></div></button>' : "") + adventTile() + herbstCard() + arcadeCard() + resumeCard() + planCard() + dayCard(pct);
+    var bi = S.boostInfo(); html += (bi.stock > 0 && !bi.on && !S.realUnreal() ? '<button class="boostbn" data-act="boostsheet"><span>⚡</span><div><b>' + bi.stock + ' XP-' + plural(bi.stock, "Booster", "Booster") + ' bereit</b><small>Tippen zum Starten: 15 Minuten doppelte XP</small></div></button>' : "") + adventTile() + herbstCard() + arcadeCard() + resumeCard() + planCard() + dayCard(pct);
 
     var wish = S.wish(), wpc = wish ? Math.min(100, Math.round(st.coins * 100 / Math.max(1, wish.cost))) : 0;
     html += '<section class="card"><div class="row" style="align-items:center;gap:8px"><div class="eyebrow" style="flex:1 1 auto">Tagesmissionen</div>' +
@@ -1885,6 +1885,7 @@
   function boostSheet() {
     if (document.querySelector(".srmd")) return; var i = S.boostInfo(), mm = Math.floor(i.left / 60), ss = ("0" + (i.left % 60)).slice(-2);
     var ov = document.createElement("div"); ov.className = "srmd"; ov.id = "boostSheet";
+    if (S.realUnreal() && !i.on && i.stock < 1) { ov.innerHTML = '<div class="dsh" style="text-align:center"><div class="dshg"></div><div class="eyebrow">Münzbooster</div><h3>🪙×3 Münzen – für immer</h3><p class="small" style="margin:4px 0 10px">Du bist <b>The real Unreal</b>: Alles, was Münzen bringt (Üben, Missionen, Tagesziel, Serie, Spiele, Boss-Truhe), zahlt dir <b>dreifach</b>. Einen XP-Booster brauchst du nicht mehr.</p><button class="btn soft" data-bs="x">Super</button></div>'; document.body.appendChild(ov); ov.addEventListener("click", function (e) { if (e.target === ov || (e.target.closest && e.target.closest("[data-bs]"))) ov.remove(); }); return; }
     ov.innerHTML = '<div class="dsh" style="text-align:center"><div class="dshg"></div><div class="eyebrow">XP-Booster</div><h3>⚡ ' + (i.on ? "Booster läuft: " + mm + ":" + ss : i.stock + " " + plural(i.stock, "Booster", "Booster") + " im Vorrat") + '</h3>' +
       '<p class="small" style="margin:4px 0 10px">Ein Booster macht <b>15 Minuten Üben</b> lang aus jeder XP <b>doppelte XP</b>. Die Zeit läuft nur, während du wirklich übst. Beim Boss gibt er außerdem doppelte Münzen aus der Truhe.</p>' +
       (i.on ? '<p class="small muted" style="margin:0 0 10px">Bisher hat dir der Booster ' + i.extra + ' Extra-XP gebracht.</p>' : i.stock > 0 ? '<button class="btn" data-bs="go" style="margin-bottom:10px">⚡ Jetzt starten</button>' : '') +
@@ -2465,6 +2466,7 @@
       '<b style="display:block;margin-top:6px">Extras</b>' +
       '• Boss-Truhen <b>25 bis 50</b>, manchmal mit Überraschung · Pass-Geschenke<br>' +
       '• <b>Jeder Rangaufstieg</b> gibt Münzen, je höher der Rang, desto mehr (Bronze II <b>+25</b>, Gold I <b>+100</b>, Diamant I <b>+400</b>, Elite I <b>+600</b> … bis <b>+1.350</b>; die Liste siehst du unter Ränge) · dazu neue Shop-Artikel und manchmal eine Figur zur Wahl<br>' +
+      '• <b>The real Unreal: Münzbooster ×3</b> – dauerhaft dreifache Münzen (und kein XP-Booster nötig)<br>' +
       '• Erste Woche <b>×1,5</b> Münzen · jeden Tag ein <b>Tagesangebot</b> mit 20 % Rabatt · Unreal-Sachen kosten nur noch die Hälfte<br>' +
       '<span class="muted">Jedes Wort zahlt höchstens einmal pro Tag und nur, wenn es zur Wiederholung dran war. Immer dieselben Wörter zu üben bringt nichts – neue Einheiten und fällige Wörter schon. Missionen, Tagesziel und Serien werden am Ende der Runde gutgeschrieben.</span></div></details></section>';
   }

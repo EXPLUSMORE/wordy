@@ -752,6 +752,78 @@
    "title": "Essen & Kochen (Redewendungen)",
    "topics": [],
    "categories": []
+  },
+  {
+   "id": "b-97",
+   "k": "Profi",
+   "cefr": "B1",
+   "icon": "🍳",
+   "title": "Kochen & Küchentechnik",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-98",
+   "k": "Profi",
+   "cefr": "B1",
+   "icon": "🧹",
+   "title": "Haushalt & Putzen",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-99",
+   "k": "Profi",
+   "cefr": "B1",
+   "icon": "🔨",
+   "title": "Heimwerken & Reparieren",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-100",
+   "k": "Profi",
+   "cefr": "B1",
+   "icon": "🧶",
+   "title": "Handarbeiten",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-101",
+   "k": "Profi",
+   "cefr": "B1",
+   "icon": "🛋️",
+   "title": "Mobiliar & Einrichtung",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-102",
+   "k": "Profi",
+   "cefr": "B1",
+   "icon": "🌳",
+   "title": "Garten & Gartenarbeit",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-103",
+   "k": "Profi",
+   "cefr": "B1",
+   "icon": "🌿",
+   "title": "Pflanzen & Botanik",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-104",
+   "k": "Profi",
+   "cefr": "B1",
+   "icon": "🛒",
+   "title": "Lebensmittel & Zutaten",
+   "topics": [],
+   "categories": []
   }
  ]
 }

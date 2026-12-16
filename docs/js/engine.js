@@ -1011,8 +1011,12 @@
     if (state && state.created && Date.now() - state.created < 7 * 86400000) f *= 1.5;
     var r = global.WordySync && global.WordySync.remote ? (global.WordySync.remote() || {}).coinFactor : 1;
     if (typeof r === "number" && r > 0) f *= r;
+    if (realUnreal()) f *= REAL_COIN_X;
     return f;
   }
+  /* Münzbooster (v2.196): wer „The real Unreal“ ist, bekommt dauerhaft ×3 Münzen (gilt überall, wo boost() greift); der XP-Booster entfällt für diesen Rang */
+  var REAL_COIN_X = 3;
+  function realUnreal() { return !!(state && rankOf(state.xp || 0).rank.t === "real-unreal"); }
   function boost(c) { return c > 0 ? Math.max(1, Math.round(c * coinFactor())) : c; }
   /* Einmaleins-Training (js/einmaleins.js): XP und Münzen für Spaß und Abwechslung, mit eigenen Tageslimits (150 XP, 150 Münzen); zählt nicht als Übungszeit, Tagesziel oder Mission.
      r = { kind: "blitz" | "stimmts" | "match", score, errors, record, complete } */
@@ -1817,7 +1821,7 @@
     if (adv) {
       if (st.last && !p.chests[st.section]) {
         p.chests[st.section] = 1;
-        chest = { section: st.section, title: st.sectionTitle, coins: Math.min(50, boost(25 + Math.floor(Math.random() * 26))), boost: bossBoostRoll(p), x2: boostActive() };   // 25 bis 50 Münzen je Boss (Münzfaktor, höchstens 50); läuft beim Boss ein XP-Booster, verdoppelt er die Truhe
+        chest = { section: st.section, title: st.sectionTitle, coins: Math.min(realUnreal() ? 50 * REAL_COIN_X : 50, boost(25 + Math.floor(Math.random() * 26))), boost: realUnreal() ? false : bossBoostRoll(p), x2: boostActive() };   // 25 bis 50 Münzen je Boss (Münzfaktor, höchstens 50); läuft beim Boss ein XP-Booster, verdoppelt er die Truhe
         p.pending.push(chest);
       }
     }
@@ -1961,7 +1965,7 @@
   /* Stand für das Dashboard: Vorrat, läuft gerade, wie oft benutzt, Mehr-XP durch Booster insgesamt */
   function boostInfo() {
     var b = (state.path && state.path.boost) || {};
-    var p = state.path || {}; return { stock: b.stock || 0, on: !!(b.on && b.left > 0), left: b.on ? Math.max(0, b.left || 0) : 0, used: b.used || 0, last: b.lastAt || 0, extra: Math.round(state.xpBoostExtra || 0), bossIn: Math.max(1, BOSS_BOOST_PITY - (p.bossNoBoost || 0)) };
+    var p = state.path || {}; return { stock: b.stock || 0, on: !!(b.on && b.left > 0), left: b.on ? Math.max(0, b.left || 0) : 0, used: b.used || 0, last: b.lastAt || 0, extra: Math.round(state.xpBoostExtra || 0), bossIn: Math.max(1, BOSS_BOOST_PITY - (p.bossNoBoost || 0)), coinX: realUnreal() ? REAL_COIN_X : 1 };
   }
 
   /* Wunsch: ein Shop-Eintrag, auf den gespart wird; die Startseite zeigt den Fortschritt dorthin */
@@ -2110,6 +2114,6 @@
     profiles: profiles, addProfile: addProfile, switchProfile: switchProfile, renameProfile: renameProfile, deleteProfile: deleteProfile,
     exportProgress: exportProgress, importProgress: importProgress, exportCsv: exportCsv,
     hbHarvest: hbHarvest, hbShroom: hbShroom, hbMushLeft: hbMushLeft, hbPile: hbPile, hbHog: hbHog, hbLantern: hbLantern, hbInfo: hbInfo, arcHit: arcHit, arcBeam: arcBeam, arcInfo: arcInfo,
-    grantItem: function (id) { return passGrant({ items: [id] }); }, resetProgress: resetProgress, stampNew: stampNew, passStamp: passStamp, shopVisible: shopVisible, shopWeeks: shopWeeks, shopCatalog: shopCatalog, shopTeasers: shopTeasers, shopNow: shopNow, shopRel: shopRel, WELCOME: WELCOME, welcomeGrant: welcomeGrant, welcomeNeeded: welcomeNeeded, steered: steered, pathUnitList: pathUnitList, buy: buy, equip: equip, wish: wish, setWish: setWish, coinsToday: coinsToday, parentCoins: parentCoins, stickers: stickers, pathState: pathState, pathLock: pathLock, adventInfo: adventInfo, advPlan: advPlan, advCan: advCan, advWin: advWin, pathStations: pathStations, goalMin: goalMin, freeDay: freeDay, planMin: planMin, weekPlan: weekPlan, pathProgress: pathProgress, bossNeedFor: bossNeedFor, bossRecord: bossRecord, bossLog: bossLog, pathSections: pathSections, pathSync: pathSync, pathComplete: pathComplete, claimChest: claimChest, boostStart: boostStart, boostInfo: boostInfo, boostActive: boostActive, stickerSlots: stickerSlots, buySlot: buySlot, SLOT_COST: STICKER_SLOT_COST, owns: owns, isActive: isActive, boost: boost, coinFactor: coinFactor, avgCoins: avgCoins, dealItem: dealItem, priceOf: priceOf, passInfo: passInfo, favs: favs, toggleFav: toggleFav, collection: collection, findCollItem: findCollItem, CUP_TIERS: CUP_TIERS, claimPassWeek: claimPassWeek, claimPassTier: claimPassTier, claimPassCrew: claimPassCrew, claimPassFinale: claimPassFinale, passMeta: passMeta, rarityOf: rarityOf, shopList: shopList, activeSetDeal: activeSetDeal, buySet: buySet, takeNews: takeNews, SETS: SETS, itemById: itemById, minXp: minXp, defaultOf: defaultOf
+    grantItem: function (id) { return passGrant({ items: [id] }); }, resetProgress: resetProgress, stampNew: stampNew, passStamp: passStamp, shopVisible: shopVisible, shopWeeks: shopWeeks, shopCatalog: shopCatalog, shopTeasers: shopTeasers, shopNow: shopNow, shopRel: shopRel, WELCOME: WELCOME, welcomeGrant: welcomeGrant, welcomeNeeded: welcomeNeeded, steered: steered, pathUnitList: pathUnitList, buy: buy, equip: equip, wish: wish, setWish: setWish, coinsToday: coinsToday, parentCoins: parentCoins, stickers: stickers, pathState: pathState, pathLock: pathLock, adventInfo: adventInfo, advPlan: advPlan, advCan: advCan, advWin: advWin, pathStations: pathStations, goalMin: goalMin, freeDay: freeDay, planMin: planMin, weekPlan: weekPlan, pathProgress: pathProgress, bossNeedFor: bossNeedFor, bossRecord: bossRecord, bossLog: bossLog, pathSections: pathSections, pathSync: pathSync, pathComplete: pathComplete, claimChest: claimChest, boostStart: boostStart, boostInfo: boostInfo, boostActive: boostActive, stickerSlots: stickerSlots, buySlot: buySlot, SLOT_COST: STICKER_SLOT_COST, owns: owns, isActive: isActive, boost: boost, coinFactor: coinFactor, realUnreal: realUnreal, avgCoins: avgCoins, dealItem: dealItem, priceOf: priceOf, passInfo: passInfo, favs: favs, toggleFav: toggleFav, collection: collection, findCollItem: findCollItem, CUP_TIERS: CUP_TIERS, claimPassWeek: claimPassWeek, claimPassTier: claimPassTier, claimPassCrew: claimPassCrew, claimPassFinale: claimPassFinale, passMeta: passMeta, rarityOf: rarityOf, shopList: shopList, activeSetDeal: activeSetDeal, buySet: buySet, takeNews: takeNews, SETS: SETS, itemById: itemById, minXp: minXp, defaultOf: defaultOf
   };
 })(window);
