@@ -1,3 +1,7 @@
+## 2.199.2 – Pass-Karte mit eigener Klasse je Pass
+
+- Die Pass-Karte trägt `pk-<passname>` (z. B. `pk-drachenhort`), damit jeder Pass ein eigenes Farbschema bekommen kann. Keine sichtbare Änderung.
+
 ## 2.199.1 – Drachenhort: Symbol 🐉
 
 - Pass-Symbol und Wochen-Zeremonie zeigen beim Drachenhort 🐉 statt ❄️.
