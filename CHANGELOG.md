@@ -1,3 +1,7 @@
+## 2.200.1 – Drachen-Wolke lesbar
+
+- Die Drachenhort-Wolke auf der Startseite ist wieder eine helle Wolke (dunkle Schrift) mit orangem Feuer-Schein, passt in die Breite und wird nicht mehr am Rand abgeschnitten.
+
 ## 2.200.0 – Drachenhort-Ankündigung: „Der Kampf gegen die Drachen beginnt!“
 
 - Beim ersten Öffnen nach Start des Drachenhort-Passes: Vollbild-Intro mit Glut-Funken, drei Drachen-Silhouetten, Enthüllung von Aurex, den Belohnungen und „⚔️ Kampf annehmen“ (springt in Beute › Pass; „Später“ schließt). Einmal je Pass.

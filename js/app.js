@@ -390,7 +390,7 @@
   function dragonOn() { var i = S.passInfo(); return !!(i && i.season && /^drachenhort/.test(i.season.id) && i.started && !i.over); }
   function dragonCloud() {
     if (!dragonOn() || seasonSeen("dragon-cloud-" + S.passInfo().season.id)) return "";
-    return '<div class="newscloud dragoncloud"><i class="ncs s1">🔥</i><i class="ncs s2">✨</i><i class="ncs s3">🔥</i><span class="ncnew">🐉 NEU</span><button class="ncbody" data-act="dragonintro"><span class="nci">🐉</span><span class="nct"><b>Der Drachenhort ruft!</b><small>Türchen war gestern – jetzt wird gekämpft</small></span></button><button class="ncx" data-act="dragonx" aria-label="Ausblenden">✕</button></div>';
+    return '<div class="newscloud dragoncloud"><i class="ncs s1">🔥</i><i class="ncs s2">✨</i><i class="ncs s3">🔥</i><span class="ncnew">🐉 NEU</span><button class="ncbody" data-act="dragonintro"><span class="nci">🐉</span><span class="nct"><b>Der Drachenhort ruft!</b><small>Türchen war gestern – jetzt wird gekämpft!</small></span></button><button class="ncx" data-act="dragonx" aria-label="Ausblenden">✕</button></div>';
   }
   function dragonIntro(force) {
     if (!dragonOn() || document.querySelector(".srmd,.dgi") || S.welcomeNeeded()) return;
