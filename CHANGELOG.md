@@ -1,3 +1,7 @@
+## 2.199.1 – Drachenhort: Symbol 🐉
+
+- Pass-Symbol und Wochen-Zeremonie zeigen beim Drachenhort 🐉 statt ❄️.
+
 # Änderungsprotokoll
 
 Versionsnummer nach dem Schema **Hauptversion.Nebenversion.Fehlerkorrektur**:
