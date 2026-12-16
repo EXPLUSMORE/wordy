@@ -1920,7 +1920,7 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
 </style>
 
 
-<script>window.WORDY_VERSION="2.195.4";window.WORDY_BUILD="6f59348374";</script>
+<script>window.WORDY_VERSION="2.196.0";window.WORDY_BUILD="f0b956118b";</script>
 </head>
 <body>
 <div id="app">
@@ -8053,11 +8053,12 @@ window.SENTENCES = (window.SENTENCES || []).concat([
     if (state && state.created && Date.now() - state.created < 7 * 86400000) f *= 1.5;
     var r = global.WordySync && global.WordySync.remote ? (global.WordySync.remote() || {}).coinFactor : 1;
     if (typeof r === "number" && r > 0) f *= r;
-    if (realUnreal()) f *= REAL_COIN_X;
+    if (coinBoostOn()) f *= REAL_COIN_X;
     return f;
   }
   /* Münzbooster (v2.196): wer „The real Unreal“ ist, bekommt dauerhaft ×3 Münzen (gilt überall, wo boost() greift); der XP-Booster entfällt für diesen Rang */
   var REAL_COIN_X = 3;
+  function coinBoostOn() { var m = global.WordySync && global.WordySync.remote ? (global.WordySync.remote() || {}).realBooster : "auto"; return m === "on" ? true : m === "off" ? false : realUnreal(); }
   function realUnreal() { return !!(state && rankOf(state.xp || 0).rank.t === "real-unreal"); }
   function boost(c) { return c > 0 ? Math.max(1, Math.round(c * coinFactor())) : c; }
   /* Einmaleins-Training (js/einmaleins.js): XP und Münzen für Spaß und Abwechslung, mit eigenen Tageslimits (150 XP, 150 Münzen); zählt nicht als Übungszeit, Tagesziel oder Mission.
@@ -8863,7 +8864,7 @@ window.SENTENCES = (window.SENTENCES || []).concat([
     if (adv) {
       if (st.last && !p.chests[st.section]) {
         p.chests[st.section] = 1;
-        chest = { section: st.section, title: st.sectionTitle, coins: Math.min(realUnreal() ? 50 * REAL_COIN_X : 50, boost(25 + Math.floor(Math.random() * 26))), boost: realUnreal() ? false : bossBoostRoll(p), x2: boostActive() };   // 25 bis 50 Münzen je Boss (Münzfaktor, höchstens 50); läuft beim Boss ein XP-Booster, verdoppelt er die Truhe
+        chest = { section: st.section, title: st.sectionTitle, coins: Math.min(coinBoostOn() ? 50 * REAL_COIN_X : 50, boost(25 + Math.floor(Math.random() * 26))), boost: realUnreal() ? false : bossBoostRoll(p), x2: boostActive() };   // 25 bis 50 Münzen je Boss (Münzfaktor, höchstens 50); läuft beim Boss ein XP-Booster, verdoppelt er die Truhe
         p.pending.push(chest);
       }
     }
@@ -9007,7 +9008,7 @@ window.SENTENCES = (window.SENTENCES || []).concat([
   /* Stand für das Dashboard: Vorrat, läuft gerade, wie oft benutzt, Mehr-XP durch Booster insgesamt */
   function boostInfo() {
     var b = (state.path && state.path.boost) || {};
-    var p = state.path || {}; return { stock: b.stock || 0, on: !!(b.on && b.left > 0), left: b.on ? Math.max(0, b.left || 0) : 0, used: b.used || 0, last: b.lastAt || 0, extra: Math.round(state.xpBoostExtra || 0), bossIn: Math.max(1, BOSS_BOOST_PITY - (p.bossNoBoost || 0)), coinX: realUnreal() ? REAL_COIN_X : 1 };
+    var p = state.path || {}; return { stock: b.stock || 0, on: !!(b.on && b.left > 0), left: b.on ? Math.max(0, b.left || 0) : 0, used: b.used || 0, last: b.lastAt || 0, extra: Math.round(state.xpBoostExtra || 0), bossIn: Math.max(1, BOSS_BOOST_PITY - (p.bossNoBoost || 0)), coinX: coinBoostOn() ? REAL_COIN_X : 1 };
   }
 
   /* Wunsch: ein Shop-Eintrag, auf den gespart wird; die Startseite zeigt den Fortschritt dorthin */
@@ -9156,7 +9157,7 @@ window.SENTENCES = (window.SENTENCES || []).concat([
     profiles: profiles, addProfile: addProfile, switchProfile: switchProfile, renameProfile: renameProfile, deleteProfile: deleteProfile,
     exportProgress: exportProgress, importProgress: importProgress, exportCsv: exportCsv,
     hbHarvest: hbHarvest, hbShroom: hbShroom, hbMushLeft: hbMushLeft, hbPile: hbPile, hbHog: hbHog, hbLantern: hbLantern, hbInfo: hbInfo, arcHit: arcHit, arcBeam: arcBeam, arcInfo: arcInfo,
-    grantItem: function (id) { return passGrant({ items: [id] }); }, resetProgress: resetProgress, stampNew: stampNew, passStamp: passStamp, shopVisible: shopVisible, shopWeeks: shopWeeks, shopCatalog: shopCatalog, shopTeasers: shopTeasers, shopNow: shopNow, shopRel: shopRel, WELCOME: WELCOME, welcomeGrant: welcomeGrant, welcomeNeeded: welcomeNeeded, steered: steered, pathUnitList: pathUnitList, buy: buy, equip: equip, wish: wish, setWish: setWish, coinsToday: coinsToday, parentCoins: parentCoins, stickers: stickers, pathState: pathState, pathLock: pathLock, adventInfo: adventInfo, advPlan: advPlan, advCan: advCan, advWin: advWin, pathStations: pathStations, goalMin: goalMin, freeDay: freeDay, planMin: planMin, weekPlan: weekPlan, pathProgress: pathProgress, bossNeedFor: bossNeedFor, bossRecord: bossRecord, bossLog: bossLog, pathSections: pathSections, pathSync: pathSync, pathComplete: pathComplete, claimChest: claimChest, boostStart: boostStart, boostInfo: boostInfo, boostActive: boostActive, stickerSlots: stickerSlots, buySlot: buySlot, SLOT_COST: STICKER_SLOT_COST, owns: owns, isActive: isActive, boost: boost, coinFactor: coinFactor, realUnreal: realUnreal, avgCoins: avgCoins, dealItem: dealItem, priceOf: priceOf, passInfo: passInfo, favs: favs, toggleFav: toggleFav, collection: collection, findCollItem: findCollItem, CUP_TIERS: CUP_TIERS, claimPassWeek: claimPassWeek, claimPassTier: claimPassTier, claimPassCrew: claimPassCrew, claimPassFinale: claimPassFinale, passMeta: passMeta, rarityOf: rarityOf, shopList: shopList, activeSetDeal: activeSetDeal, buySet: buySet, takeNews: takeNews, SETS: SETS, itemById: itemById, minXp: minXp, defaultOf: defaultOf
+    grantItem: function (id) { return passGrant({ items: [id] }); }, resetProgress: resetProgress, stampNew: stampNew, passStamp: passStamp, shopVisible: shopVisible, shopWeeks: shopWeeks, shopCatalog: shopCatalog, shopTeasers: shopTeasers, shopNow: shopNow, shopRel: shopRel, WELCOME: WELCOME, welcomeGrant: welcomeGrant, welcomeNeeded: welcomeNeeded, steered: steered, pathUnitList: pathUnitList, buy: buy, equip: equip, wish: wish, setWish: setWish, coinsToday: coinsToday, parentCoins: parentCoins, stickers: stickers, pathState: pathState, pathLock: pathLock, adventInfo: adventInfo, advPlan: advPlan, advCan: advCan, advWin: advWin, pathStations: pathStations, goalMin: goalMin, freeDay: freeDay, planMin: planMin, weekPlan: weekPlan, pathProgress: pathProgress, bossNeedFor: bossNeedFor, bossRecord: bossRecord, bossLog: bossLog, pathSections: pathSections, pathSync: pathSync, pathComplete: pathComplete, claimChest: claimChest, boostStart: boostStart, boostInfo: boostInfo, boostActive: boostActive, stickerSlots: stickerSlots, buySlot: buySlot, SLOT_COST: STICKER_SLOT_COST, owns: owns, isActive: isActive, boost: boost, coinFactor: coinFactor, realUnreal: realUnreal, coinBoostOn: coinBoostOn, avgCoins: avgCoins, dealItem: dealItem, priceOf: priceOf, passInfo: passInfo, favs: favs, toggleFav: toggleFav, collection: collection, findCollItem: findCollItem, CUP_TIERS: CUP_TIERS, claimPassWeek: claimPassWeek, claimPassTier: claimPassTier, claimPassCrew: claimPassCrew, claimPassFinale: claimPassFinale, passMeta: passMeta, rarityOf: rarityOf, shopList: shopList, activeSetDeal: activeSetDeal, buySet: buySet, takeNews: takeNews, SETS: SETS, itemById: itemById, minXp: minXp, defaultOf: defaultOf
   };
 })(window);
 </script>
@@ -13590,7 +13591,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     var hb = $("#hBoost");
     if (hb) {
       var bs = st.path && st.path.boost, on = !!(bs && bs.on && bs.left > 0);
-      var stock = (bs && bs.stock) || 0, ru = S.realUnreal(); hb.hidden = !on && stock < 1 && !ru; hb.classList.toggle("ready", !on && stock > 0);
+      var stock = (bs && bs.stock) || 0, ru = S.coinBoostOn(); hb.hidden = !on && stock < 1 && !ru; hb.classList.toggle("ready", !on && stock > 0);
       if (ru && !on && stock < 1) hb.textContent = "🪙×3"; else if (on) hb.textContent = "⚡×2 " + Math.floor(bs.left / 60) + ":" + ("0" + (bs.left % 60)).slice(-2); else if (stock > 0) hb.textContent = "⚡" + stock;
     }
     if (sessionEl.hidden) fitStickers();   // in einer Übung ist die Kopfzeile verdeckt: keine erzwungene Layout-Berechnung bei jeder Antwort
@@ -15006,7 +15007,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
   function boostSheet() {
     if (document.querySelector(".srmd")) return; var i = S.boostInfo(), mm = Math.floor(i.left / 60), ss = ("0" + (i.left % 60)).slice(-2);
     var ov = document.createElement("div"); ov.className = "srmd"; ov.id = "boostSheet";
-    if (S.realUnreal() && !i.on && i.stock < 1) { ov.innerHTML = '<div class="dsh" style="text-align:center"><div class="dshg"></div><div class="eyebrow">Münzbooster</div><h3>🪙×3 Münzen – für immer</h3><p class="small" style="margin:4px 0 10px">Du bist <b>The real Unreal</b>: Alles, was Münzen bringt (Üben, Missionen, Tagesziel, Serie, Spiele, Boss-Truhe), zahlt dir <b>dreifach</b>. Einen XP-Booster brauchst du nicht mehr.</p><button class="btn soft" data-bs="x">Super</button></div>'; document.body.appendChild(ov); ov.addEventListener("click", function (e) { if (e.target === ov || (e.target.closest && e.target.closest("[data-bs]"))) ov.remove(); }); return; }
+    if (S.coinBoostOn() && !i.on && i.stock < 1) { ov.innerHTML = '<div class="dsh" style="text-align:center"><div class="dshg"></div><div class="eyebrow">Münzbooster</div><h3>🪙×3 Münzen – für immer</h3><p class="small" style="margin:4px 0 10px">Du hast den Münzbooster (ab Rang <b>The real Unreal</b>, oder von deinen Eltern freigeschaltet): Alles, was Münzen bringt (Üben, Missionen, Tagesziel, Serie, Spiele, Boss-Truhe), zahlt dir <b>dreifach</b>. Einen XP-Booster brauchst du nicht mehr.</p><button class="btn soft" data-bs="x">Super</button></div>'; document.body.appendChild(ov); ov.addEventListener("click", function (e) { if (e.target === ov || (e.target.closest && e.target.closest("[data-bs]"))) ov.remove(); }); return; }
     ov.innerHTML = '<div class="dsh" style="text-align:center"><div class="dshg"></div><div class="eyebrow">XP-Booster</div><h3>⚡ ' + (i.on ? "Booster läuft: " + mm + ":" + ss : i.stock + " " + plural(i.stock, "Booster", "Booster") + " im Vorrat") + '</h3>' +
       '<p class="small" style="margin:4px 0 10px">Ein Booster macht <b>15 Minuten Üben</b> lang aus jeder XP <b>doppelte XP</b>. Die Zeit läuft nur, während du wirklich übst. Beim Boss gibt er außerdem doppelte Münzen aus der Truhe.</p>' +
       (i.on ? '<p class="small muted" style="margin:0 0 10px">Bisher hat dir der Booster ' + i.extra + ' Extra-XP gebracht.</p>' : i.stock > 0 ? '<button class="btn" data-bs="go" style="margin-bottom:10px">⚡ Jetzt starten</button>' : '') +

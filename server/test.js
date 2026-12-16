@@ -190,6 +190,9 @@ const J = (p, o) => fetch(base + p, o).then(async r => ({ s: r.status, j: await 
     await J("/api/admin/players/" + mk.j.id + "/coinfactor", { method: "POST", headers: H, body: JSON.stringify({ factor: 1.5 }) });
     assert.equal((await J("/api/sync", { headers: T })).j.coinFactor, 1.5, "Münzfaktor kommt in der App an");
     await J("/api/admin/players/" + mk.j.id + "/coinfactor", { method: "POST", headers: H, body: JSON.stringify({ factor: 1.4 }) });
+    assert.equal((await J("/api/admin/players/" + mk.j.id + "/realbooster", { headers: H })).j.mode, "auto", "Münzbooster: Standard auto");
+    await J("/api/admin/players/" + mk.j.id + "/realbooster", { method: "POST", headers: H, body: JSON.stringify({ mode: "on" }) });
+    assert.equal((await J("/api/admin/players/" + mk.j.id + "/realbooster", { headers: H })).j.mode, "on", "Münzbooster: an");
     assert.equal((await J("/api/admin/players/" + mk.j.id + "/coinfactor", { headers: H })).j.factor, 1.4, "Münzfaktor 1,4 möglich");
     await J("/api/admin/players/" + mk.j.id + "/coinfactor", { method: "POST", headers: H, body: JSON.stringify({ factor: 7 }) });
     assert.equal((await J("/api/sync", { headers: T })).j.coinFactor, 1, "Münzfaktor: ungültig wird 1");

@@ -10,6 +10,10 @@ Die Nummer steht nur in `package.json` (`version`) und wird bei jeder ausgeliefe
 sie erscheint unten im Setup zusammen mit der Build-Kennung (wechselt bei jeder Codeänderung).
 
 
+## 2.197.0 – Münzbooster im Dashboard je Spieler schaltbar
+- Dashboard › Spieler › Einstellungen › Münzfaktor: neuer Schalter **Münzbooster ×3** (Automatisch = ab Rang The real Unreal · Immer an · Aus). So kann jede Person einzeln den Booster bekommen. Kv `realbooster:<pid>`, in `/api/sync` als `realBooster`, Endpunkt `/api/admin/players/:id/realbooster`, Client `coinBoostOn()` in engine.js. Wie der Münzfaktor nur beim Betreiber (Familien nur mit Belohnungsbereich).
+- **Server-Schritt nötig:** `server/` neu ausrollen.
+
 ## 2.196.0 – Münzbooster für „The real Unreal“ und acht neue Profi-Sets
 - **Münzbooster:** Wer den Rang „The real Unreal“ erreicht hat, bekommt dauerhaft **dreifache Münzen** (`REAL_COIN_X` 3 in `coinFactor()`, gilt überall, wo `boost()` greift; Boss-Truhen bis 150 statt 50). Der XP-Booster entfällt für diesen Rang (keine Booster-Funde mehr in Boss-Truhen, Startseiten-Banner weg). Kopfzeile zeigt „🪙×3“, Tipp öffnet ein Erklär-Fenster; Text in „So verdienst du Münzen“ ergänzt.
 - **Neue Profi-Wortsets (je 16 Wörter, eigene Formulierungen, Dublettenprüfung bestanden):** b-97 Kochen & Küchentechnik, b-98 Haushalt & Putzen, b-99 Heimwerken & Reparieren, b-100 Handarbeiten, b-101 Mobiliar & Einrichtung, b-102 Garten & Gartenarbeit, b-103 Pflanzen & Botanik, b-104 Lebensmittel & Zutaten.
