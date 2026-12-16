@@ -386,6 +386,35 @@
       else { var sp = $("#hwSp"); if (sp) setTimeout(function () { spiderPlay(sp); }, 300); }
     });
   }
+  /* Drachenhort-Ankündigung (v2.200): Wolke auf der Startseite + Vollbild-Intro (einmal je Pass) */
+  function dragonOn() { var i = S.passInfo(); return !!(i && i.season && /^drachenhort/.test(i.season.id) && i.started && !i.over); }
+  function dragonCloud() {
+    if (!dragonOn() || seasonSeen("dragon-cloud-" + S.passInfo().season.id)) return "";
+    return '<div class="newscloud dragoncloud"><i class="ncs s1">🔥</i><i class="ncs s2">✨</i><i class="ncs s3">🔥</i><span class="ncnew">🐉 NEU</span><button class="ncbody" data-act="dragonintro"><span class="nci">🐉</span><span class="nct"><b>Der Drachenhort ruft!</b><small>Türchen war gestern – jetzt wird gekämpft</small></span></button><button class="ncx" data-act="dragonx" aria-label="Ausblenden">✕</button></div>';
+  }
+  function dragonIntro(force) {
+    if (!dragonOn() || document.querySelector(".srmd,.dgi") || S.welcomeNeeded()) return;
+    var id = S.passInfo().season.id, k = "dragon-intro-" + id;
+    if (!force && (seasonSeen(k) || tab !== "home" || !sessionEl.hidden)) return;
+    seasonSeen(k, true);
+    var ov = document.createElement("div"); ov.className = "dgi"; ov.id = "dragonIntro";
+    var fig = function (v, c) { return '<div class="dgf ' + c + '">' + (global.VTA && global.VTA.has(v) ? global.VTA.full(v, {}) : avatarHtml(v)) + '</div>'; };
+    var sp = ""; for (var i = 0; i < 26; i++) sp += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;animation-delay:' + (Math.random() * 5).toFixed(2) + 's;animation-duration:' + (3 + Math.random() * 4).toFixed(2) + 's;font-size:' + (8 + Math.random() * 14 | 0) + 'px">' + (i % 3 ? "🔥" : "✨") + '</i>';
+    ov.innerHTML = '<div class="dgsp">' + sp + '</div><div class="dgfl"></div>' +
+      '<div class="dgin"><div class="dgey">🐉 NEUER PASS · 4 WOCHEN</div>' +
+      '<h2 class="dgti">Der Kampf gegen die Drachen beginnt!</h2>' +
+      '<p class="dgsub">Türchen öffnen? Das war gestern.<br>Jetzt wartet der <b>Drachenhort</b> auf dich.</p>' +
+      '<div class="dgst">' + fig("svg:funkendrache", "d1") + fig("svg:hortdrache", "d2") + fig("svg:aurex", "d3") + '</div>' +
+      '<div class="dgnm"><span>Woche 2<br><b>Funken-Drache</b></span><span>Finale<br><b>Aurex, der Weltendrache</b></span><span>Woche 4<br><b>Hortwächter</b></span></div>' +
+      '<div class="dgrw"><span>🪙 Münz-Booster</span><span>⚡ XP-Booster</span><span>🔥 Drachen-Rahmen</span><span>💃 Feuerwirbel</span></div>' +
+      '<p class="dgfin">Schaffe jede Woche dein Tagesziel – am Ende wartet der <b>legendäre Aurex</b>. Nur in diesem Pass!</p>' +
+      '<button class="btn wide lg dgbt" data-dg="go">⚔️ Kampf annehmen</button><button class="dgsk" data-dg="x">Später</button></div>';
+    document.body.appendChild(ov);
+    ov.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-dg]"); if (!b) return; ov.classList.add("out"); setTimeout(function () { ov.remove(); }, 350);
+      if (b.getAttribute("data-dg") === "go") { tab = "beute"; beuteSeg = "heute"; render(); view.scrollTop = 0; }
+    });
+  }
   /* Erlebte Saison-Looks als Abzeichen im Showroom (Jahr je Look) */
   function seasonBadge(t) { var pf = S.state.profile, k = t + "-" + new Date().getFullYear(), sb = pf.seasonBadge || (pf.seasonBadge = {}); if (!sb[k]) { sb[k] = 1; S.save(true); } }
   function seasonTheme() { var t = seasonNow(); return t && t !== "halloween" && global.VTS2 ? global.VTS2.theme(t) : null; }
@@ -465,7 +494,7 @@
     if (!st.settings.hearts) { hEl.innerHTML = "❤️ <b>∞</b>"; hEl.title = "Ohne Herzen"; hEl.className = "stat hpill heart"; }
     else { S.regenHearts(); hEl.setAttribute("data-n", st.hearts); hEl.innerHTML = "❤️ <b class='tnum'>" + st.hearts + "</b>"; hEl.className = "stat hpill heart" + (st.hearts <= 0 ? " zero" : st.hearts <= 2 ? " low" : ""); hEl.title = st.hearts + " von 5 Herzen"; }
     global.VTC.applyLook(st.profile, st.settings.themeMode, st.settings.design, seasonNow());
-    ambientSync(); spiderSync();
+    ambientSync(); spiderSync(); setTimeout(function () { dragonIntro(false); }, 700);
     var hb = $("#hBoost");
     if (hb) {
       var bs = st.path && st.path.boost, on = !!(bs && bs.on && bs.left > 0);
@@ -1261,7 +1290,7 @@
       '<h1>' + greet + '</h1><p class="hhtip">' + esc(tip) + '</p></div>' +
       '<button class="hhgoal" ' + dayNext(pct, true).go + ' aria-label="Tagesziel Englisch: jetzt weiterlernen"><div class="hhring ' + global.VTC.frameClass(pf) + '" style="--p:' + pct + '"><b class="tnum">' + pct + '%</b></div><small>' + (mathHero ? (pct >= 100 ? "Englisch ✓" : "▶ Englisch") : (pct >= 100 ? "Tagesziel ✓" : "▶ Weiter")) + '</small></button>' +
       (mathHero ? '<button class="hhgoal hhmath" data-act="mathgo" aria-label="Mathe: jetzt weitermachen"><div class="hhring" style="--p:' + mathHero.pct + '"><b class="tnum">' + mathHero.pct + '%</b></div><small>' + (mathHero.done ? "Mathe ✓" : "▶ Mathe") + '</small></button>' : "") +
-      (seasonCloud() || adventCloud() || newsCloud()) + duelCloud() + '<div class="hhbubble" id="hhBub">' + esc(cheer) + '</div>' +
+      (dragonCloud() || seasonCloud() || adventCloud() || newsCloud()) + duelCloud() + '<div class="hhbubble" id="hhBub">' + esc(cheer) + '</div>' +
       '<div class="hhpod"><i></i></div><button class="hhfig" id="hhFig" data-act="hhdance" aria-label="Figur antippen">' + heroHtml(pf.avatar, 0) + '</button>' +
       '<div class="hhbar"><div class="hhrank"><b>' + esc(rn) + '</b><div class="hhxp"><i style="width:' + xpPct + '%"></i></div><small class="tnum">' + (r.next ? toNext + ' XP bis ' + esc(r.next.n) : "Höchster Rang") + '</small></div>' +
       '</div>' +
@@ -4465,6 +4494,10 @@
       else if (dk2 === "res" || dk2 === "wait") { (pfd.duelSeen || (pfd.duelSeen = {}))[(dk2 === "wait" ? "w" : "") + did] = 1; S.save(true); if (a === "duelcloud") { tab = "spielen"; spielSeg = "freunde"; render(); } }
       else if (a === "duelx") duelHide[did] = 1;
       else { var dch = ((soc.inbox && soc.inbox.open) || []).filter(function (c) { return String(c.id) === did; })[0]; if (dch) acceptDuel(dch); else { tab = "spielen"; spielSeg = "freunde"; render(); } }
+    }
+    else if (a === "dragonintro" || a === "dragonx") {
+      seasonSeen("dragon-cloud-" + S.passInfo().season.id, true); var dcl2 = act.closest(".newscloud"); if (dcl2) dcl2.remove();
+      if (a === "dragonintro") dragonIntro(true);
     }
     else if (a === "seasoncloud" || a === "seasonx") {
       seasonSeen(act.getAttribute("data-id") + "-pre-" + new Date().getFullYear(), true); var scl = act.closest(".newscloud"); if (scl) scl.remove();

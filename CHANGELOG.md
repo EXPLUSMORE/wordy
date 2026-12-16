@@ -1,3 +1,9 @@
+## 2.200.0 – Drachenhort-Ankündigung: „Der Kampf gegen die Drachen beginnt!“
+
+- Beim ersten Öffnen nach Start des Drachenhort-Passes: Vollbild-Intro mit Glut-Funken, drei Drachen-Silhouetten, Enthüllung von Aurex, den Belohnungen und „⚔️ Kampf annehmen“ (springt in Beute › Pass; „Später“ schließt). Einmal je Pass.
+- Startseite: Wolke „Der Drachenhort ruft! Türchen war gestern – jetzt wird gekämpft“ (Vorrang vor Advent/Neuheiten), öffnet das Intro erneut; ✕ blendet aus.
+- Reduzierte Bewegung wird respektiert.
+
 ## 2.199.3 – Drachenhort-Pass in Drachenfeuer-Farben
 
 - Pass-Karte des Drachenhorts: Glutrot mit orangem Goldrand und warmem Schein (gilt auch in Saison-Looks).
