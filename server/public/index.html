@@ -730,6 +730,12 @@ details.sg .sgb{padding:0 0 12px}details.sg .sgb>.card{box-shadow:none;border:0;
   /* Vorlagen: je Saison 4 Wochen + Finale, 2 bis 3 Highlights (Woche 2, Woche 4, Finale), dazwischen nur Münzen und Booster */
   var SEASON_TPL = {
     eiswelt: DEF_SEASON,
+    drachenhort: { id: "drachenhort1", title: "Drachenhort", start: "", weeks: [
+      { title: "Das Ei", need: 4, items: ["fr:glut"], slot: 0, boost: 0, cmin: 30, cx: 2, coins: 40 },
+      { title: "Schlüpfling", need: 5, items: ["av:funkendrache"], slot: 0, boost: 1, cmin: 0, cx: 2, coins: 60 },
+      { title: "Schatzhöhle", need: 5, items: ["dn:feuerwirbel"], slot: 0, boost: 1, cmin: 60, cx: 2, coins: 90 },
+      { title: "Hortwächter", need: 6, items: ["av:hortdrache"], slot: 0, boost: 2, cmin: 120, cx: 2, coins: 140 }],
+      finale: { title: "Der Weltendrache", need: 1, items: ["av:aurex", "st:aurex", "fr:drachenschuppen", "fx:funkenregen"], slot: 0, boost: 3, cmin: 180, cx: 3, coins: 400 } },
     zauberwald: { id: "zauberwald1", title: "Zauberwald", start: "", weeks: [
       { title: "Funkelstart", need: 4, items: ["bg:stars"], slot: 0, boost: 0, coins: 20 }, { title: "Pummelkatze", need: 5, items: ["av:pkatze"], slot: 0, boost: 0, coins: 0 },
       { title: "Zaubertrank", need: 5, items: [], slot: 0, boost: 1, coins: 30 }, { title: "Regenbogenpummel", need: 6, items: ["av:pregen"], slot: 0, boost: 0, coins: 0 }],
@@ -743,7 +749,7 @@ details.sg .sgb{padding:0 0 12px}details.sg .sgb>.card{box-shadow:none;border:0;
       { title: "Mondlandung", need: 5, items: [], slot: 0, boost: 1, coins: 30 }, { title: "Galaxiepummel", need: 6, items: ["av:pgalaxie"], slot: 0, boost: 0, coins: 0 }],
       finale: { title: "Sternenregen", need: 1, items: ["fx:stars"], slot: 0, boost: 1, coins: 100 } }
   };
-  var SEASON_NAMES = { eiswelt: "Eiswelt (läuft)", zauberwald: "Zauberwald (Pummel-Reihe)", beute: "Beute-Insel (Fortnite-Reihe)", sterne: "Sternenreise (Weltall)" };
+  var SEASON_NAMES = { eiswelt: "Eiswelt (läuft)", zauberwald: "Zauberwald (Pummel-Reihe)", beute: "Beute-Insel (Fortnite-Reihe)", sterne: "Sternenreise (Weltall)", drachenhort: "Drachenhort (Drachen · mit Münz-Booster · Pass-Figur Aurex)" };
   var KIND_DE = { avatar: "Figuren", dance: "Tänze", outfit: "Outfits", kit: "Trikots", fx: "Effekte", frame: "Rahmen", title: "Titel", bg: "Hintergründe", snd: "Töne", theme: "Farbwelten" };
   function drawPass(p, r, ov) {
     var el = document.getElementById("passCard"); if (!el) return;
@@ -763,7 +769,7 @@ details.sg .sgb{padding:0 0 12px}details.sg .sgb>.card{box-shadow:none;border:0;
         return '<div class="goal" data-k="' + key + '" style="margin-bottom:8px"><div class="row" style="gap:8px;flex-wrap:wrap;align-items:center"><b style="min-width:70px">' + (isFin ? "Finale" : "Woche " + key.slice(1)) + '</b><input class="pt" value="' + esc(w.title || "") + '" maxlength="40" style="flex:1 1 140px" placeholder="Name">' +
           (isFin ? "" : '<label class="small">Aufgabe: <select class="pn">' + nSel.map(function (n) { return '<option' + (n === w.need ? " selected" : "") + ">" + n + "</option>"; }).join("") + '</select> Tage mit Tagesziel</label>') + '</div>' +
           '<div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px">' + it.map(function (x) { return '<select class="pi">' + opts(x) + "</select>"; }).join("") + '</div>' +
-          '<div class="row" style="gap:10px;align-items:center;margin-top:6px"><label class="small"><input type="checkbox" class="ps"' + (w.slot ? " checked" : "") + '> +1 Stickerplatz</label><label class="small">+<input type="number" class="pc" min="0" max="500" value="' + (w.coins || 0) + '" style="width:70px"> 🪙</label><label class="small">+<input type="number" class="pb" min="0" max="3" value="' + (w.boost || 0) + '" style="width:50px"> ⚡ XP-Booster</label></div></div>';
+          '<div class="row" style="gap:10px;align-items:center;margin-top:6px"><label class="small"><input type="checkbox" class="ps"' + (w.slot ? " checked" : "") + '> +1 Stickerplatz</label><label class="small">+<input type="number" class="pc" min="0" max="500" value="' + (w.coins || 0) + '" style="width:70px"> 🪙</label><label class="small">+<input type="number" class="pb" min="0" max="3" value="' + (w.boost || 0) + '" style="width:50px"> ⚡ XP-Booster</label><label class="small">🪙 Münz-Booster <input type="number" class="pcm" min="0" max="480" step="15" value="' + (w.cmin || 0) + '" style="width:60px"> Min. ×<select class="pcx"><option value="2"' + ((w.cx || 2) < 3 ? " selected" : "") + '>2</option><option value="3"' + (w.cx >= 3 ? " selected" : "") + '>3</option></select></label></div></div>';
       };
       var prog = ps ? '<p class="small" style="margin:0 0 8px">' + esc(p.name) + ': ' + ps.weeks.map(function (w) { return "Woche " + w.n + (w.c ? " ✅" : " " + w.cnt + "/" + w.need); }).join(" · ") + (ps.fin ? " · Finale ✅" : "") + '</p>' : "";
       el.innerHTML = "<h2>Pass: Wochen-Sets zusammenbauen</h2><p class='muted small' style='margin:0 0 8px'>Jede Woche bekommt " + esc(p.name) + " ein Set, wenn die Aufgabe geschafft ist. Sticker gehören nicht zum Pass, sie werden im Shop gekauft. Aufgabe = an so vielen Tagen der 7 Tage das Tagesziel schaffen.</p>" + prog +
@@ -772,7 +778,7 @@ details.sg .sgb{padding:0 0 12px}details.sg .sgb>.card{box-shadow:none;border:0;
         '<div class="row" style="gap:8px;margin-top:6px"><button id="psSave">Pass speichern</button><button class="ghost" id="psNew">Neuen Pass starten</button><button class="ghost" id="psClr">Zurück auf Standard</button><span id="psMsg" class="small"></span></div>';
       var msg = function (t, bad) { var e = document.getElementById("psMsg"); if (e) { e.className = "small" + (bad ? " err" : ""); e.textContent = t; } };
       var read = function (newId) {
-        var rd = function (b) { return { title: b.querySelector(".pt").value, need: b.querySelector(".pn") ? +b.querySelector(".pn").value : 1, items: Array.prototype.map.call(b.querySelectorAll(".pi"), function (x) { return x.value; }).filter(Boolean), slot: b.querySelector(".ps").checked ? 1 : 0, boost: +b.querySelector(".pb").value || 0, coins: +b.querySelector(".pc").value || 0 }; };
+        var rd = function (b) { return { title: b.querySelector(".pt").value, need: b.querySelector(".pn") ? +b.querySelector(".pn").value : 1, items: Array.prototype.map.call(b.querySelectorAll(".pi"), function (x) { return x.value; }).filter(Boolean), slot: b.querySelector(".ps").checked ? 1 : 0, boost: +b.querySelector(".pb").value || 0, cmin: +b.querySelector(".pcm").value || 0, cx: +b.querySelector(".pcx").value || 2, coins: +b.querySelector(".pc").value || 0 }; };
         var weeks = Array.prototype.map.call(el.querySelectorAll('.goal[data-k^="w"]'), rd), fin = rd(el.querySelector('.goal[data-k="fin"]'));
         return { id: s.id, title: document.getElementById("psT").value, start: document.getElementById("psS").value, weeks: weeks, finale: fin.items.length || fin.coins ? fin : null, newId: !!newId };
       };

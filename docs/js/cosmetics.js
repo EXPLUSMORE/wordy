@@ -208,6 +208,28 @@
       front: '<path d="M32 4l5 10-5 9-5-9z" fill="#BFF4FF" stroke="#5CB8E8" stroke-width="1.2" stroke-linejoin="round"/><path d="M28 14h8" stroke="#fff" stroke-width="1" opacity=".8"/><ellipse cx="32" cy="47" rx="11" ry="7" fill="#fff" opacity=".85"/><circle cx="29" cy="45" r="1" fill="#8F7DFF"/><circle cx="35" cy="45" r="1" fill="#8F7DFF"/>' + star(9, 22, 3, "#fff") + star(56, 24, 3, "#fff"),
       face: '<path d="M28 50q4 3 8 0" fill="none" stroke="#6D4FD8" stroke-width="1.6" stroke-linecap="round"/>'
     }),
+    funkendrache: pummel({
+      body: "#FF7A2E", shade: "#B8350F", eye: "#3A1200", pupil: "#fff",
+      behind: '<path d="M4 38Q-3 20 9 12Q11 25 20 32z" fill="#FFC25A" stroke="#B8350F" stroke-width="1"/><path d="M60 38Q67 20 55 12Q53 25 44 32z" fill="#FFC25A" stroke="#B8350F" stroke-width="1"/>',
+      ears: '<path d="M16 26L11 6l13 11z" fill="#FFE9B0" stroke="#B8350F" stroke-width="1" stroke-linejoin="round"/><path d="M48 26l5-20-13 11z" fill="#FFE9B0" stroke="#B8350F" stroke-width="1" stroke-linejoin="round"/>',
+      front: '<ellipse cx="32" cy="47" rx="11" ry="7" fill="#FFE2A8"/><path d="M26 14l3 6 3-8 3 8 3-6" fill="none" stroke="#FFC25A" stroke-width="1.6" stroke-linejoin="round"/>' + star(10, 30, 2.6, "#FFE27A") + star(55, 30, 2.6, "#FFE27A"),
+      face: '<path d="M28 50q4 3 8 0" fill="none" stroke="#7A1608" stroke-width="1.6" stroke-linecap="round"/>'
+    }),
+    hortdrache: pummel({
+      body: "#C2261A", shade: "#6E0E08", eye: "#FFD25A", pupil: "#2B0500",
+      behind: '<path d="M2 40Q-6 18 8 8Q10 24 20 32z" fill="#7A1210" stroke="#FFB02E" stroke-width="1.2"/><path d="M62 40Q70 18 56 8Q54 24 44 32z" fill="#7A1210" stroke="#FFB02E" stroke-width="1.2"/>',
+      ears: '<path d="M15 26L8 2l16 12z" fill="#FFD25A" stroke="#8A5A00" stroke-width="1" stroke-linejoin="round"/><path d="M49 26l7-24-16 12z" fill="#FFD25A" stroke="#8A5A00" stroke-width="1" stroke-linejoin="round"/>',
+      front: '<ellipse cx="32" cy="47" rx="11" ry="7" fill="#FFB02E"/><path d="M24 46h16M26 50h12" stroke="#C07A00" stroke-width="1" opacity=".8"/><path d="M24 15l4-7 4 5 4-5 4 7z" fill="#FFD25A" stroke="#8A5A00" stroke-width="1" stroke-linejoin="round"/><circle cx="32" cy="12" r="1.6" fill="#7DF0B0"/>',
+      face: '<path d="M28 50q4 3 8 0" fill="none" stroke="#2B0500" stroke-width="1.6" stroke-linecap="round"/>'
+    }),
+    aurex: pummel({
+      defs: '<linearGradient id="pmAu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".5" stop-color="#FF9A2E"/><stop offset="1" stop-color="#D42A14"/></linearGradient><radialGradient id="pmAg" cx=".5" cy=".5"><stop offset="0" stop-color="#FFF6B0"/><stop offset="1" stop-color="#FF7A1E" stop-opacity="0"/></radialGradient>',
+      body: "url(#pmAu)", shade: "#8A1408", eye: "#FFF6B0", pupil: "#C21A00",
+      behind: '<circle cx="32" cy="30" r="31" fill="url(#pmAg)"/><path d="M2 40Q-8 14 8 4Q10 22 20 32z" fill="#FF7A1E" stroke="#FFD25A" stroke-width="1.4"/><path d="M62 40Q72 14 56 4Q54 22 44 32z" fill="#FF7A1E" stroke="#FFD25A" stroke-width="1.4"/><path d="M6 36Q-2 22 8 14" fill="none" stroke="#FFE27A" stroke-width="1"/><path d="M58 36Q66 22 56 14" fill="none" stroke="#FFE27A" stroke-width="1"/>',
+      ears: '<path d="M14 26L6 0l17 13z" fill="#FFF1A8" stroke="#B5640A" stroke-width="1" stroke-linejoin="round"/><path d="M50 26l8-26-17 13z" fill="#FFF1A8" stroke="#B5640A" stroke-width="1" stroke-linejoin="round"/>',
+      front: '<ellipse cx="32" cy="47" rx="11" ry="7" fill="#FFF1A8"/><path d="M20 15l4-9 4 6 4-9 4 9 4-6 4 9z" fill="#FFD25A" stroke="#B5640A" stroke-width="1" stroke-linejoin="round"/><circle cx="32" cy="9" r="1.8" fill="#7DF0FF"/><circle cx="24" cy="11" r="1.3" fill="#FF5ADA"/><circle cx="40" cy="11" r="1.3" fill="#7DF0B0"/>' + star(8, 28, 3, "#FFF6B0") + star(57, 26, 3, "#FFF6B0") + star(10, 50, 2.4, "#FFE27A"),
+      face: '<path d="M27 50q5 4 10 0" fill="none" stroke="#7A1608" stroke-width="1.8" stroke-linecap="round"/>'
+    }),
     nebelwal: pummel({
       body: "#4F6CFF", shade: "#1B1F6B", eye: "#14213D", pupil: "#fff",
       behind: '<ellipse cx="5" cy="42" rx="7" ry="11" fill="#3B4FD0" transform="rotate(25 5 42)"/><ellipse cx="59" cy="42" rx="7" ry="11" fill="#3B4FD0" transform="rotate(-25 59 42)"/>',
@@ -397,13 +419,14 @@
     else if (kind === "snow") { css += "width:" + (size * .8) + "px;height:" + (size * .8) + "px;border-radius:50%;background:#fff;box-shadow:0 0 6px #bfe9ff;"; }
     else if (kind === "pixel") { var pc = ["#00F0FF", "#FF3DF0", "#7BFF7B", "#FFE27A"][Math.floor(Math.random() * 4)]; css += "width:" + (size * .8) + "px;height:" + (size * .8) + "px;background:" + pc + ";box-shadow:0 0 6px " + pc + ";"; }
     else if (kind === "gold") { css += "width:" + (size + 2) + "px;height:" + (size + 2) + "px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF6B0,#FFC93D 60%,#C8860A);border:1.5px solid #8A5A00;"; }
+    else if (kind === "funken") { var fc = ["#FFD25A", "#FF9A2E", "#FF5A1E", "#FFF1A8"][Math.floor(Math.random() * 4)]; css += "width:" + (size * .7) + "px;height:" + (size * .7) + "px;border-radius:50%;background:" + fc + ";box-shadow:0 0 8px 2px " + fc + ";"; }
     else if (kind === "magie") { el.textContent = Math.random() < .5 ? "✦" : "✧"; css += "color:" + ["#B58CFF", "#FFE27A", "#8ED0F8"][Math.floor(Math.random() * 3)] + ";font-size:" + (size + 8) + "px;line-height:1;text-shadow:0 0 8px #B58CFF;"; }
     else if (kind === "sparks") { css += "width:3px;height:" + (size + 6) + "px;border-radius:2px;background:" + c + ";transform:rotate(" + (a * 57.3 + 90) + "deg);"; }
     else { css += "width:" + size + "px;height:" + (size * .6) + "px;background:" + c + ";border-radius:1px;"; }
     el.style.cssText = css;
     getLayer().appendChild(el);
     var rot = (Math.random() - .5) * 720;
-    var fall = kind === "confetti" || kind === "stars" || kind === "pixel" || kind === "gold" || kind === "magie" ? 60 * power : kind === "snow" ? 90 * power : 0;
+    var fall = kind === "confetti" || kind === "stars" || kind === "pixel" || kind === "gold" || kind === "magie" ? 60 * power : kind === "funken" ? -50 * power : kind === "snow" ? 90 * power : 0;
     var an = el.animate([
       { transform: "translate(0,0) rotate(0deg)", opacity: 1 },
       { transform: "translate(" + dx + "px," + (dy + fall) + "px) rotate(" + rot + "deg)", opacity: 0 }
@@ -668,7 +691,7 @@
   function dance(o) {
     var old = document.getElementById("dnOv"); if (old) old.remove();
     var ov = document.createElement("div"); ov.id = "dnOv"; ov.className = "dn-ov" + (reduce ? " dn-reduce" : "");
-    var conf = "", cols = ["#ff3d9a", "#35e0ff", "#ffd23d", "#7cff6b", "#fff"], D = { wackler: 1, huepfer: 2, drehung: 3, roboter: 4, moonwalk: 5, sieg: 6, eislauf: 7 };
+    var conf = "", cols = ["#ff3d9a", "#35e0ff", "#ffd23d", "#7cff6b", "#fff"], D = { wackler: 1, huepfer: 2, drehung: 3, roboter: 4, moonwalk: 5, sieg: 6, eislauf: 7, feuerwirbel: 8 };
     if (!reduce && (o.big || o.dance === "sieg")) for (var i = 0; i < 18; i++) conf += '<i style="left:' + (i * 5.5 + Math.random() * 3).toFixed(1) + '%;background:' + cols[i % 5] + ';animation-delay:' + (Math.random() * 1.6).toFixed(2) + 's"></i>';
     var A = global.VTA && global.VTA.has(o.av), fig = A ? global.VTA.dancer(o.av, o.outfit, D[o.dance] || 1) : global.VTFIG.figure(o.av, o.outfit, o.avatar).replace('class="fig ', 'class="fig d' + (D[o.dance] || 1) + ' ');
     ov.innerHTML = '<div class="dn-stage"><div class="dn-beam dn-b1"></div><div class="dn-beam dn-b2"></div><div class="dn-floor"></div><div class="dn-conf">' + conf + '</div>' +

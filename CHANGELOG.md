@@ -10,6 +10,13 @@ Die Nummer steht nur in `package.json` (`version`) und wird bei jeder ausgeliefe
 sie erscheint unten im Setup zusammen mit der Build-Kennung (wechselt bei jeder Codeänderung).
 
 
+## 2.199.0 – Neuer Pass „Drachenhort“ mit Münz-Booster
+
+- Neue Pass-Vorlage „Drachenhort“ (Dashboard › Pass › Vorlage laden › „Neuen Pass starten“): 4 Wochen + Finale „Der Weltendrache“.
+- Neue Pass-Belohnung **Münz-Booster** (×2 oder ×3, in Minuten echter Übungszeit), je Woche im Pass-Editor wählbar (zusätzlich zu den XP-Boostern). Anzeige in der Kopfzeile (🪙×N) und im Booster-Fenster.
+- Neue Pass-Artikel (nur im Pass): Funken-Drache, Hortwächter-Drache, **Aurex, der Weltendrache** (legendär, nie im Shop, samt Sticker), Rahmen Glut und Drachenschuppen, Effekt Funkenregen, Tanz Feuerwirbel.
+- Server: `clean()` speichert `cmin`/`cx` je Pass-Woche (Server neu einspielen).
+
 ## 2.198.0 – Profi-Sets aus Wiktionary, keine Verwechslungen in Auswahl-Aufgaben
 - **b-97 bis b-104** (Kochen, Haushalt, Heimwerken, Handarbeiten, Mobiliar, Garten, Pflanzen, Lebensmittel; je 16 Wörter) ersetzen die eigenen Wörter aus 2.196.0 durch **Wiktionary-Einträge** (`src: wikt`: Stichwort, Wortart, Übersetzung, Beispielsatz; Sätze nur wo Wiktionary einen passenden, kindgerechten hat). Alles gegen den gesamten Bestand geprüft: keine Dubletten, keine Wörter mit gleicher deutscher Bedeutung wie vorhandene (z. B. Sofa, Teppich, Lampe, Holz, Gerüst, Pinsel, boil/fry, Waschmaschine ersetzt oder weggelassen).
 - Einmalige Löschung des Lernstands der alten Plätze (`wordFix4()`, nur die ersten Tage nach 2.196.0 betroffen).

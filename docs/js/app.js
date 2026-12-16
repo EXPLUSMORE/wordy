@@ -469,8 +469,8 @@
     var hb = $("#hBoost");
     if (hb) {
       var bs = st.path && st.path.boost, on = !!(bs && bs.on && bs.left > 0);
-      var stock = (bs && bs.stock) || 0, ru = S.coinBoostOn(); hb.hidden = !on && stock < 1 && !ru; hb.classList.toggle("ready", !on && stock > 0);
-      if (ru && !on && stock < 1) hb.textContent = "🪙×3"; else if (on) hb.textContent = "⚡×2 " + Math.floor(bs.left / 60) + ":" + ("0" + (bs.left % 60)).slice(-2); else if (stock > 0) hb.textContent = "⚡" + stock;
+      var stock = (bs && bs.stock) || 0, ru = S.coinBoostOn(), cb = S.cbInfo(); hb.hidden = !on && stock < 1 && !ru && !cb.n; hb.classList.toggle("ready", !on && stock > 0);
+      if (cb.n && !on && stock < 1) hb.textContent = "🪙×" + cb.x + " " + Math.ceil(cb.left / 60) + "′"; else if (ru && !on && stock < 1) hb.textContent = "🪙×3"; else if (on) hb.textContent = "⚡×2 " + Math.floor(bs.left / 60) + ":" + ("0" + (bs.left % 60)).slice(-2); else if (stock > 0) hb.textContent = "⚡" + stock;
     }
     if (sessionEl.hidden) fitStickers();   // in einer Übung ist die Kopfzeile verdeckt: keine erzwungene Layout-Berechnung bei jeder Antwort
   }
@@ -679,7 +679,7 @@
     var det = "";
     if (sel === "fin" && s.finale) {
       det = '<div class="pdet"><b>' + esc(s.finale.title || "Finale") + '</b><p class="small muted" style="margin:2px 0 8px">Hol alle Wochen ab, dann gehört dir der Schatz.</p><div class="rcards">' + (s.finale.items || []).map(function (id) { return rcard(id, !info.fin.ready && !info.fin.claimed); }).join("") + '</div>' +
-        '<div class="small" style="margin:8px 0 0">' + (s.finale.coins ? "+" + s.finale.coins + " 🪙 " : "") + (s.finale.slot ? "· +1 Stickerplatz " : "") + (s.finale.boost ? "· +" + s.finale.boost + " ⚡ Booster" : "") + '</div>' +
+        '<div class="small" style="margin:8px 0 0">' + (s.finale.coins ? "+" + s.finale.coins + " 🪙 " : "") + (s.finale.slot ? "· +1 Stickerplatz " : "") + (s.finale.boost ? "· +" + s.finale.boost + " ⚡ Booster" : "") + (s.finale.cmin ? " · 🪙 Münz-Booster ×" + (s.finale.cx || 2) + " (" + cbLabel(s.finale.cmin) + ")" : "") + '</div>' +
         (info.fin.ready ? '<button class="btn wide lg" data-act="passclaim" data-n="fin" style="margin-top:10px">🎁 Finale abholen</button>' : info.fin.claimed ? '<p class="small muted" style="margin:10px 0 0">Schon abgeholt. Stark!</p>' : '') + '</div>';
     } else {
       var w = info.weeks[sel - 1] || info.weeks[0];
@@ -696,7 +696,7 @@
       det = '<div class="pdet"><b>Woche ' + w.n + ': ' + esc(w.title) + '</b><p class="small muted" style="margin:2px 0 0">' + esc(w.motto) + '</p><p class="small" style="margin:4px 0 6px">Schaffe an <b>' + w.need + ' Tagen</b> dein Tagesziel: <b class="tnum">' + w.cnt + ' / ' + w.need + '</b>' +
         (w.state === "cur" && w.left != null ? ' · noch ' + w.left + ' ' + plural(w.left, "Tag", "Tage") : w.state === "missed" ? ' · Zeit abgelaufen' : "") + '</p>' +
         dayDots + tierHtml + '<div class="rcards" style="margin-top:10px">' + w.items.map(function (id) { var it = S.itemById(id), x = rcard(id, !w.claimed && w.state !== "ready"); return x; }).join("") +
-        (w.slot ? '<div class="rcard extra"><span class="ri em">🏷️</span><b>+1 Sticker-Platz</b></div>' : "") + (w.coins ? '<div class="rcard extra"><span class="ri em">🪙</span><b>+' + w.coins + ' Münzen</b></div>' : "") + (w.boost ? '<div class="rcard extra"><span class="ri em">⚡</span><b>+' + w.boost + ' XP-Booster</b></div>' : "") + '</div>' +
+        (w.slot ? '<div class="rcard extra"><span class="ri em">🏷️</span><b>+1 Sticker-Platz</b></div>' : "") + (w.coins ? '<div class="rcard extra"><span class="ri em">🪙</span><b>+' + w.coins + ' Münzen</b></div>' : "") + (w.boost ? '<div class="rcard extra"><span class="ri em">⚡</span><b>+' + w.boost + ' XP-Booster</b></div>' : "") + (w.cmin ? '<div class="rcard extra"><span class="ri em">🪙</span><b>Münz-Booster ×' + w.cx + '<br><small>' + cbLabel(w.cmin) + '</small></b></div>' : "") + '</div>' +
         (w.state === "ready" ? '<button class="btn wide lg" data-act="passclaim" data-n="' + w.n + '" style="margin-top:10px">🎁 Set abholen</button>' : w.claimed ? '<p class="small muted" style="margin:10px 0 0">Schon abgeholt. 🎉</p>' : "") + '</div>';
     }
     var hl = passHighlights(info), icon = passIcon(s);
@@ -736,7 +736,7 @@
     return c.slice().sort(function (a, b) { return (b.r - a.r) || (a.o - b.o); }).slice(0, 3).sort(function (a, b) { return a.o - b.o; });
   }
   /* ---------- Showroom (Trophäenschrank) ---------- */
-  var DANCE_NUM = { wackler: 1, huepfer: 2, drehung: 3, roboter: 4, moonwalk: 5, sieg: 6, eislauf: 7 };
+  var DANCE_NUM = { wackler: 1, huepfer: 2, drehung: 3, roboter: 4, moonwalk: 5, sieg: 6, eislauf: 7, feuerwirbel: 8 };
   var RAR_NAME = { common: "Gewöhnlich", rare: "Selten", epic: "Episch", legend: "Legendär", unreal: "Unreal" };
   var RAR_GLOW = { common: "rgba(150,200,130,.7)", rare: "rgba(70,160,255,.8)", epic: "rgba(190,110,255,.85)", legend: "rgba(255,200,70,.95)", unreal: "rgba(140,120,255,.95)" };
   var MED_COL = { common: ["#9bd48a", "#4f9a46"], rare: ["#7fd0ff", "#2f8cff"], epic: ["#d79bff", "#a855f7"], legend: ["#ffe58a", "#ffb61e"], unreal: ["#c9f6ff", "#b43cff"] };
@@ -868,7 +868,7 @@
     var pf = S.state.profile, ov = document.createElement("div"); ov.className = "chestov";
     var type = n === "fin" ? "vault" : "ice", title = n === "fin" ? (S.passInfo().season.finale.title || "Finale") : "Woche " + n + " geschafft";
     var cards = r.items.map(function (x, i) { var c = RAR_COL[x.rar] || RAR_COL.rare; return '<div class="rcard big" id="rc' + i + '" style="--c1:' + c[0] + ';--c2:' + c[1] + '">' + itemIcon(x, true) + '<b>' + esc(x.label) + '</b></div>'; }).join("") +
-      (r.slot ? '<div class="rcard big extra" id="rcs"><span class="ri em">🏷️</span><b>+1 Sticker-Platz</b></div>' : "") + (r.coins ? '<div class="rcard big extra" id="rcc"><span class="ri em">🪙</span><b>+' + r.coins + ' Münzen</b></div>' : "") + (r.boost ? '<div class="rcard big extra"><span class="ri em">⚡</span><b>+' + r.boost + ' XP-Booster</b></div>' : "");
+      (r.slot ? '<div class="rcard big extra" id="rcs"><span class="ri em">🏷️</span><b>+1 Sticker-Platz</b></div>' : "") + (r.coins ? '<div class="rcard big extra" id="rcc"><span class="ri em">🪙</span><b>+' + r.coins + ' Münzen</b></div>' : "") + (r.boost ? '<div class="rcard big extra"><span class="ri em">⚡</span><b>+' + r.boost + ' XP-Booster</b></div>' : "") + (r.cmin ? '<div class="rcard big extra"><span class="ri em">🪙</span><b>Münz-Booster ×' + r.cx + '<br><small>' + cbLabel(r.cmin) + '</small></b></div>' : "");
     ov.innerHTML = '<div class="eyebrow" style="color:#d8cfff;position:relative;z-index:2">❄️ ' + esc(S.passInfo().season.title) + '</div><h2 style="position:relative;z-index:2;font-size:26px;margin:0">' + esc(title) + '</h2>' +
       '<div id="lootStage" style="position:relative;z-index:2;width:min(86vw,300px);height:250px;border-radius:14px;overflow:visible;cursor:pointer"></div>' +
       '<div class="rcards bigrow" style="position:relative;z-index:2">' + cards + '</div>' +
@@ -1882,10 +1882,12 @@
     return '<div class="newscloud"><i class="ncs s1">✨</i><i class="ncs s2">⭐</i><i class="ncs s3">✨</i><span class="ncnew">' + (ai.phase === "pre" ? "BALD" : "🎄") + '</span><button class="ncbody" data-act="advgo"><span class="nci">🎄</span><span class="nct"><b>' + esc(t[0]) + '</b><small>' + esc(t[1]) + '</small></span></button></div>';
   }
   /* XP-Booster-Fenster (v2.185): Tipp auf ⚡ in der Kopfzeile oder auf das Banner der Startseite */
+  function cbLabel(min) { return min >= 60 ? (min % 60 ? Math.floor(min / 60) + " Std. " + (min % 60) + " Min." : min / 60 + " Std.") : min + " Min."; }
   function boostSheet() {
     if (document.querySelector(".srmd")) return; var i = S.boostInfo(), mm = Math.floor(i.left / 60), ss = ("0" + (i.left % 60)).slice(-2);
     var ov = document.createElement("div"); ov.className = "srmd"; ov.id = "boostSheet";
-    if (S.coinBoostOn() && !i.on && i.stock < 1) { ov.innerHTML = '<div class="dsh" style="text-align:center"><div class="dshg"></div><div class="eyebrow">Münzbooster</div><h3>🪙×3 Münzen – für immer</h3><p class="small" style="margin:4px 0 10px">Du hast den Münzbooster (ab Rang <b>The real Unreal</b>, oder von deinen Eltern freigeschaltet): Alles, was Münzen bringt (Üben, Missionen, Tagesziel, Serie, Spiele, Boss-Truhe), zahlt dir <b>dreifach</b>. Einen XP-Booster brauchst du nicht mehr.</p><button class="btn soft" data-bs="x">Super</button></div>'; document.body.appendChild(ov); ov.addEventListener("click", function (e) { if (e.target === ov || (e.target.closest && e.target.closest("[data-bs]"))) ov.remove(); }); return; }
+    var cbi = S.cbInfo(), cbNote = cbi.n ? '<p class="small" style="margin:0 0 10px;text-align:left">🪙 <b>Münz-Booster ×' + cbi.x + '</b> aus dem Pass: noch <b>' + cbLabel(Math.ceil(cbi.left / 60)) + '</b> Übungszeit. Er startet von selbst beim nächsten Üben und zählt nur, während du übst.</p>' : "";
+    if (S.coinBoostOn() && !i.on && i.stock < 1) { ov.innerHTML = '<div class="dsh" style="text-align:center"><div class="dshg"></div><div class="eyebrow">Münzbooster</div><h3>🪙×3 Münzen – für immer</h3><p class="small" style="margin:4px 0 10px">Du hast den Münzbooster (ab Rang <b>The real Unreal</b>, oder von deinen Eltern freigeschaltet): Alles, was Münzen bringt (Üben, Missionen, Tagesziel, Serie, Spiele, Boss-Truhe), zahlt dir <b>dreifach</b>. Einen XP-Booster brauchst du nicht mehr.</p>' + cbNote + '<button class="btn soft" data-bs="x">Super</button></div>'; document.body.appendChild(ov); ov.addEventListener("click", function (e) { if (e.target === ov || (e.target.closest && e.target.closest("[data-bs]"))) ov.remove(); }); return; }
     ov.innerHTML = '<div class="dsh" style="text-align:center"><div class="dshg"></div><div class="eyebrow">XP-Booster</div><h3>⚡ ' + (i.on ? "Booster läuft: " + mm + ":" + ss : i.stock + " " + plural(i.stock, "Booster", "Booster") + " im Vorrat") + '</h3>' +
       '<p class="small" style="margin:4px 0 10px">Ein Booster macht <b>15 Minuten Üben</b> lang aus jeder XP <b>doppelte XP</b>. Die Zeit läuft nur, während du wirklich übst. Beim Boss gibt er außerdem doppelte Münzen aus der Truhe.</p>' +
       (i.on ? '<p class="small muted" style="margin:0 0 10px">Bisher hat dir der Booster ' + i.extra + ' Extra-XP gebracht.</p>' : i.stock > 0 ? '<button class="btn" data-bs="go" style="margin-bottom:10px">⚡ Jetzt starten</button>' : '') +
@@ -1893,7 +1895,7 @@
       '<li>🗺️ <b>Boss-Truhe im Lernpfad:</b> mit etwas Glück (1 von 10) – spätestens die ' + 5 + '. Truhe ohne Booster bringt sicher einen. Noch <b>' + i.bossIn + '</b> ' + plural(i.bossIn, "Truhe", "Truhen") + ' bis zum sicheren Fund.</li>' +
       '<li>🎁 <b>Monatspass:</b> in einzelnen Wochen und im Finale liegt ein Booster in der Beute.</li>' +
       '<li>🎄 <b>Wichtel-Kalender</b> im Advent: Türchen 7 und 16.</li></ul></div>' +
-      '<button class="btn soft" data-bs="x">Schließen</button></div>';
+      cbNote + '<button class="btn soft" data-bs="x">Schließen</button></div>';
     document.body.appendChild(ov);
     ov.addEventListener("click", function (e) {
       var b = e.target.closest && e.target.closest("[data-bs]"), k = b && b.getAttribute("data-bs");
@@ -2545,7 +2547,7 @@
       case "frame": return '<span class="avatar fr-' + it.val + '" style="width:26px;height:26px;font-size:14px">' + (it.val === "none" ? "—" : "🙂") + '</span>';
       case "title": return "🏷️";
       case "bg": return it.val === "stars" ? "✨" : it.val === "clouds" ? "☁️" : it.val === "space" ? "🌌" : "▫️";
-      case "fx": return it.val === "confetti" ? "🎊" : it.val === "stars" ? "⭐" : it.val === "sparks" ? "⚡" : it.val === "firework" ? "🎆" : it.val === "snow" ? "❄️" : it.val === "pixel" ? "👾" : it.val === "gold" ? "🪙" : it.val === "magie" ? "🔮" : "▫️";
+      case "fx": return it.val === "confetti" ? "🎊" : it.val === "stars" ? "⭐" : it.val === "sparks" ? "⚡" : it.val === "firework" ? "🎆" : it.val === "snow" ? "❄️" : it.val === "pixel" ? "👾" : it.val === "gold" ? "🪙" : it.val === "funken" ? "🔥" : it.val === "magie" ? "🔮" : "▫️";
       case "snd": return it.val === "none" ? "🔇" : "🔔";
       case "dance": return "💃";
       case "outfit": return "👕";

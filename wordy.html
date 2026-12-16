@@ -108,6 +108,11 @@ nav#tabs button[aria-current="true"]{color:var(--accent);background:var(--accent
 @keyframes frFire{from{box-shadow:0 0 0 2px #FF8A3D,0 0 6px 1px rgba(255,120,40,.7),0 -4px 10px rgba(255,200,60,.5)}
   to{box-shadow:0 0 0 2.5px #FF5A2B,0 0 12px 3px rgba(255,90,30,.8),0 -7px 14px rgba(255,210,70,.6)}}
 @media (prefers-reduced-motion:reduce){.avatar.fr-fire{animation:none;box-shadow:0 0 0 2.5px #FF7A33,0 0 8px 2px rgba(255,120,40,.6)}}
+.avatar.fr-glut{animation:frGlut 1.3s ease-in-out infinite alternate}
+@keyframes frGlut{from{box-shadow:0 0 0 2px #C2261A,0 0 6px 1px rgba(255,90,30,.7)}to{box-shadow:0 0 0 2.5px #FF7A2E,0 0 12px 3px rgba(255,150,40,.8),0 -3px 8px rgba(255,210,90,.5)}}
+.avatar.fr-drachenschuppen{box-shadow:0 0 0 2px #FFD25A,0 0 0 4.5px #C2261A,0 0 0 6px #FF9A2E,0 0 14px 4px rgba(255,120,30,.75);animation:frDrache 1.8s ease-in-out infinite alternate}
+@keyframes frDrache{from{box-shadow:0 0 0 2px #FFD25A,0 0 0 4.5px #C2261A,0 0 0 6px #FF9A2E,0 0 10px 3px rgba(255,120,30,.6)}to{box-shadow:0 0 0 2px #FFF1A8,0 0 0 4.5px #E0341C,0 0 0 6px #FFD25A,0 0 20px 6px rgba(255,170,40,.9)}}
+@media (prefers-reduced-motion:reduce){.avatar.fr-glut,.avatar.fr-drachenschuppen{animation:none}}
 .avatar.fr-neon{animation:frNeon 1.4s ease-in-out infinite alternate}
 @keyframes frNeon{from{box-shadow:0 0 0 2px #00F0FF,0 0 8px 2px rgba(0,240,255,.85),0 0 18px 4px rgba(255,61,240,.5)}to{box-shadow:0 0 0 2.5px #FF3DF0,0 0 10px 3px rgba(255,61,240,.85),0 0 20px 5px rgba(0,240,255,.55)}}
 .avatar.fr-pirat{box-shadow:0 0 0 2px #5a3a1a,0 0 0 4.5px #d8a85a,0 0 0 6.5px #5a3a1a,0 0 8px 6px rgba(255,211,77,.35)}
@@ -768,6 +773,9 @@ details.fold>.fbody{padding:2px 0 14px}
 .d7{animation:e-b 2.2s ease-in-out infinite}@keyframes e-b{0%{transform:translateX(-50px) rotate(-5deg)}40%{transform:translateX(50px) rotate(4deg)}50%{transform:translateX(0) translateY(-10px) rotateY(360deg)}70%{transform:translateX(0) translateY(-14px) rotateY(1080deg)}85%{transform:translateX(0)}100%{transform:translateX(-50px) rotate(-5deg)}}
 .d7 .al{animation:e-al 2.2s ease-in-out infinite}.d7 .arr{animation:e-ar 2.2s ease-in-out infinite}.d7 .lr{animation:e-lr 2.2s ease-in-out infinite}.d7 .ll{animation:e-ll 2.2s ease-in-out infinite}
 @keyframes e-al{0%,100%{transform:rotate(60deg)}50%,70%{transform:rotate(100deg)}}@keyframes e-ar{0%,100%{transform:rotate(-60deg)}50%,70%{transform:rotate(-100deg)}}@keyframes e-lr{0%,40%,85%,100%{transform:rotate(-8deg)}50%,70%{transform:rotate(-75deg)}}@keyframes e-ll{0%,100%{transform:rotate(6deg)}50%,70%{transform:rotate(2deg)}}
+.d8{animation:fw-b 2s ease-in-out infinite}@keyframes fw-b{0%,100%{transform:translateY(0) scale(1.05,.92);filter:drop-shadow(0 0 0 #ff7a1e)}20%{transform:translateY(-30px) rotateY(360deg);filter:drop-shadow(0 0 14px #ff7a1e)}40%{transform:translateY(0) scale(1.1,.88)}60%{transform:translateY(-46px) rotateY(1080deg);filter:drop-shadow(0 0 20px #ffd25a)}80%{transform:translateY(0) scale(1.12,.86)}}
+.d8 .al{animation:fw-al 2s ease-in-out infinite}.d8 .arr{animation:fw-ar 2s ease-in-out infinite}.d8 .ll{animation:s-l 2s ease-in-out infinite}.d8 .lr{animation:s-l2 2s ease-in-out infinite}
+@keyframes fw-al{0%,100%{transform:rotate(40deg)}20%,60%{transform:rotate(170deg)}40%,80%{transform:rotate(60deg)}}@keyframes fw-ar{0%,100%{transform:rotate(-40deg)}20%,60%{transform:rotate(-170deg)}40%,80%{transform:rotate(-60deg)}}
 .avatar.fr-eis{box-shadow:0 0 0 2.5px #9FE7FF,0 0 12px 2px rgba(120,200,255,.8);animation:frEis 1.6s ease-in-out infinite alternate}
 @keyframes frEis{to{box-shadow:0 0 0 2.5px #FFFFFF,0 0 18px 4px rgba(160,225,255,.95)}}
 @media (prefers-reduced-motion:reduce){.avatar.fr-eis{animation:none}}
@@ -790,6 +798,8 @@ details.fold>.fbody{padding:2px 0 14px}
 @keyframes af6b{0%,100%{transform:translateY(0) scale(1.05,.92)}15%{transform:translateY(-32px)}30%{transform:translateY(0) scale(1.1,.88)}45%{transform:translateY(-32px)}60%{transform:translateY(0) scale(1.1,.88)}75%{transform:translateY(-52px) rotateY(360deg)}90%{transform:translateY(0) scale(1.12,.86)}}@keyframes af6l{0%,100%{transform:rotate(30deg)}15%,45%{transform:rotate(165deg)}30%,60%{transform:rotate(40deg)}75%{transform:rotate(175deg)}}@keyframes af6r{0%,100%{transform:rotate(-30deg)}15%,45%{transform:rotate(-165deg)}30%,60%{transform:rotate(-40deg)}75%{transform:rotate(-175deg)}}@keyframes af6h{15%{transform:rotate(-10deg)}30%{transform:rotate(10deg)}45%{transform:rotate(10deg)}60%{transform:rotate(-10deg)}}
 .a7{animation:af7 2.2s ease-in-out infinite}.a7 .bodyG{animation:af7b 2.2s ease-in-out infinite}.a7 .armL{transform:rotate(70deg)}.a7 .armR{transform:rotate(-70deg)}
 @keyframes af7{0%{transform:translateX(-56px) rotate(-5deg)}40%{transform:translateX(56px) rotate(4deg)}50%,70%{transform:translateX(0)}100%{transform:translateX(-56px) rotate(-5deg)}}@keyframes af7b{0%,40%,100%{transform:none}50%{transform:translateY(-12px) rotateY(360deg)}70%{transform:translateY(-16px) rotateY(1080deg)}85%{transform:none}}
+.a8{animation:af8 2s ease-in-out infinite}.a8 .bodyG{animation:af8b 2s ease-in-out infinite}.a8 .armL{animation:af8l 2s ease-in-out infinite}.a8 .armR{animation:af8r 2s ease-in-out infinite}
+@keyframes af8{0%,100%{filter:none}20%{filter:drop-shadow(0 0 14px #ff7a1e)}60%{filter:drop-shadow(0 0 20px #ffd25a)}}@keyframes af8b{0%,100%{transform:translateY(0) scale(1.05,.92)}20%{transform:translateY(-34px) rotateY(360deg)}40%{transform:translateY(0) scale(1.1,.88)}60%{transform:translateY(-52px) rotateY(1080deg)}80%{transform:translateY(0) scale(1.12,.86)}}@keyframes af8l{0%,100%{transform:rotate(40deg)}20%,60%{transform:rotate(170deg)}40%,80%{transform:rotate(60deg)}}@keyframes af8r{0%,100%{transform:rotate(-40deg)}20%,60%{transform:rotate(-170deg)}40%,80%{transform:rotate(-60deg)}}
 .dn-fwa{width:132px;height:180px;margin-left:-66px;transform:scale(1.25)}
 .dn-reduce .afig,.dn-reduce .afig *{animation:none!important}
 /* Pass */
@@ -941,6 +951,8 @@ details.fold>.fbody{padding:2px 0 14px}
 .hhring.fr-gold{--rbg:#E8B22B;--rb:#8a6a10;--rg:0 0 10px 1px rgba(255,211,77,.7)}
 .hhring.fr-rainbow{--rbg:conic-gradient(#ff5d7a,#ffb84d,#ffe55c,#5dd68f,#4db8ff,#9a7bff,#ff5d7a);--rg:0 0 10px 2px rgba(255,255,255,.35)}
 .hhring.fr-fire{--rbg:conic-gradient(#ffd21f,#ff8a3d,#e8401c,#ff8a3d,#ffd21f);--rb:#5a1a08;animation:frFire 1.1s ease-in-out infinite alternate}
+.hhring.fr-glut{--rbg:conic-gradient(#ffd21f,#ff5a1e,#c2261a,#ff5a1e,#ffd21f);--rb:#3a0a04;animation:frGlut 1.3s ease-in-out infinite alternate}
+.hhring.fr-drachenschuppen{--rbg:conic-gradient(#fff1a8,#ff9a2e,#c2261a,#ffd25a,#e0341c,#fff1a8);--rb:#3a0a04;animation:frDrache 1.8s ease-in-out infinite alternate}
 .hhring.fr-neon{--rbg:conic-gradient(#00F0FF,#FF3DF0,#00F0FF);--rb:#12082a;animation:frNeon 1.4s ease-in-out infinite alternate}
 .hhring.fr-pirat{--rbg:#d8a85a;--rb:#5a3a1a;--rg:0 0 0 2px #d8a85a,0 0 0 4px #5a3a1a,0 0 8px 6px rgba(255,211,77,.35)}
 .hhring.fr-sterne{--rbg:conic-gradient(#b58cff,#ffe27a,#8ed0f8,#ff8fd0,#ffe27a,#b58cff);--rg:0 0 12px 2px rgba(181,140,255,.6)}
@@ -1920,7 +1932,7 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
 </style>
 
 
-<script>window.WORDY_VERSION="2.197.0";window.WORDY_BUILD="11db28e0ee";</script>
+<script>window.WORDY_VERSION="2.199.0";window.WORDY_BUILD="702827aa66";</script>
 </head>
 <body>
 <div id="app">
@@ -7277,13 +7289,21 @@ window.SENTENCES = (window.SENTENCES || []).concat([
     /* Drop 4 · Eis-Gipfel (Woche 3) */
     { id: "av:yeti",       kind: "avatar", label: "Yeti",            cost: 850, val: "svg:yeti", rank: "Platin III", rar: "epic" },
     { id: "fr:kristall",   kind: "frame",  label: "Eiskristall-Rahmen", cost: 500, val: "kristall", rar: "epic" },
-    { id: "ti:eis",        kind: "title",  label: "Eisbrecher",      cost: 250, val: "Eisbrecher", rar: "rare" }
+    { id: "ti:eis",        kind: "title",  label: "Eisbrecher",      cost: 250, val: "Eisbrecher", rar: "rare" },
+    /* Drachenhort-Pass (v2.199): alles nur über den Pass; Aurex und sein Sticker bleiben für immer Pass-exklusiv (excl) */
+    { id: "av:funkendrache", kind: "avatar", label: "Funken-Drache",       cost: 600,  val: "svg:funkendrache", pass: "Drachenhort", rar: "rare" },
+    { id: "av:hortdrache",   kind: "avatar", label: "Hortwächter-Drache",  cost: 1200, val: "svg:hortdrache",   pass: "Drachenhort", rar: "epic" },
+    { id: "av:aurex",        kind: "avatar", label: "Aurex, der Weltendrache", cost: 4000, val: "svg:aurex",    pass: "Drachenhort", rar: "legend", excl: true },
+    { id: "fr:glut",         kind: "frame",  label: "Glut-Rahmen",         cost: 200,  val: "glut",  pass: "Drachenhort", rar: "common" },
+    { id: "fr:drachenschuppen", kind: "frame", label: "Drachenschuppen-Rahmen", cost: 900, val: "drachenschuppen", pass: "Drachenhort", rar: "legend" },
+    { id: "fx:funkenregen",  kind: "fx",     label: "Funkenregen",         cost: 800,  val: "funken", pass: "Drachenhort", rar: "legend" },
+    { id: "dn:feuerwirbel",  kind: "dance",  label: "Feuerwirbel",         cost: 700,  val: "feuerwirbel", pass: "Drachenhort", rar: "epic" }
   ];
   /* Sticker: jede Figur gibt es zusätzlich als Aufkleber (fester Preis je Stufe, nicht mehr gratis zur Figur), die man auf Startseite und Profil klebt */
   var STICKER_PRICE = { common: 120, rare: 300, epic: 700, legend: 1600, unreal: 3500 };
   SHOP = SHOP.concat(SHOP.filter(function (a) { return a.kind === "avatar"; }).map(function (a) {
     var ra = rarityOf(a);
-    return { id: "st:" + a.id.slice(3), kind: "sticker", set: a.set, label: a.label + "-Sticker", cost: a.cost ? STICKER_PRICE[ra] : 0, val: a.val, rank: a.rank, rar: ra };
+    return { id: "st:" + a.id.slice(3), kind: "sticker", set: a.set, label: a.label + "-Sticker", cost: a.cost ? STICKER_PRICE[ra] : 0, val: a.val, rank: a.rank, rar: ra, pass: a.excl ? a.pass : undefined };
   }));
 
   /* ---------- Preise, Sets, Belohnungen ---------- */
@@ -7349,6 +7369,7 @@ window.SENTENCES = (window.SENTENCES || []).concat([
     "fr:eis": "Ice crystal frame", "fr:none": "No frame", "fr:gold": "Gold frame", "fr:rainbow": "Rainbow frame", "fr:fire": "Flame frame", "fr:neon": "Neon frame", "fr:pirat": "Pirate frame", "fr:sterne": "Stardust frame", "fr:kristall": "Ice crystal frame",
     "ti:none": "No title", "ti:wort": "Word hunter", "ti:streber": "Straight-A student", "ti:freund": "Chubby friend", "ti:profi": "Vocab pro", "ti:genie": "Language genius", "ti:champ": "Word champion", "ti:vninja": "Vocab ninja", "ti:quassel": "Chatterbox", "ti:klug": "Smarty-pants", "ti:gladiator": "Grammar gladiator", "ti:blitz": "Lightning brain", "ti:wolf": "Word wolf", "ti:sheriff": "Sentence sheriff", "ti:boss": "Boss beater", "ti:virtuose": "Vocab virtuoso", "ti:samurai": "Language samurai", "ti:eroberer": "English conqueror", "ti:titan": "Word titan", "ti:unbesiegbar": "Unbeatable", "ti:herrscher": "Ruler of vocabulary", "ti:legende": "Legend of words", "ti:pixel": "Pixel pro", "ti:schatz": "Treasure hunter", "ti:zauber": "Word wizard", "ti:eis": "Icebreaker",
     "bg:none": "Plain", "bg:stars": "Stars", "bg:clouds": "Clouds", "bg:space": "Outer space",
+    "av:funkendrache": "Spark dragon", "av:hortdrache": "Hoard guardian dragon", "av:aurex": "Aurex, the world dragon", "fr:glut": "Ember frame", "fr:drachenschuppen": "Dragon scale frame", "fx:funkenregen": "Spark rain", "dn:feuerwirbel": "Fire whirl",
     "fx:none": "No effects", "fx:confetti": "Confetti", "fx:stars": "Star rain", "fx:sparks": "Sparks", "fx:schnee": "Snowfall", "fx:firework": "Fireworks", "fx:pixel": "Pixel rain", "fx:gold": "Gold rain", "fx:magie": "Magic sparks",
     "dn:wackler": "Wiggler", "dn:huepfer": "Hopper", "dn:drehung": "Spin", "dn:roboter": "Robot", "dn:moonwalk": "Moonwalk", "dn:eislauf": "Ice skating", "dn:sieg": "Epic victory",
     "kt:muenchen": "Munich · red and white", "kt:barcelona": "Barcelona · blue and red", "kt:turin": "Turin · black and white", "kt:deutschland": "Germany · white", "kt:argentinien": "Argentina · sky blue and white", "kt:portugal": "Portugal · red and green",
@@ -8058,10 +8079,22 @@ window.SENTENCES = (window.SENTENCES || []).concat([
     var r = global.WordySync && global.WordySync.remote ? (global.WordySync.remote() || {}).coinFactor : 1;
     if (typeof r === "number" && r > 0) f *= r;
     if (coinBoostOn()) f *= REAL_COIN_X;
+    f *= cbX();
     return f;
   }
   /* Münzbooster (v2.196): wer „The real Unreal“ ist, bekommt dauerhaft ×3 Münzen (gilt überall, wo boost() greift); der XP-Booster entfällt für diesen Rang */
   var REAL_COIN_X = 3;
+  /* Münz-Booster aus dem Pass (v2.199): Vorrat aus Einträgen {left Sekunden, x Faktor}; läuft nur während echter Übungszeit (wie der XP-Booster) und startet von selbst */
+  function cbState() { if (!state.cb) state.cb = { stock: [], on: null }; if (!state.cb.stock) state.cb.stock = []; return state.cb; }
+  function cbX() { var c = state && state.cb; if (!c) return 1; if (c.on && c.on.left > 0) return c.on.x || 1; return c.stock && c.stock.length ? c.stock[0].x || 1 : 1; }
+  function cbInfo() { var c = state && state.cb || { stock: [] }, left = (c.on && c.on.left > 0 ? c.on.left : 0) + (c.stock || []).reduce(function (a, b) { return a + b.left; }, 0); return { x: cbX(), left: left, on: !!(c.on && c.on.left > 0), n: (c.stock || []).length + (c.on && c.on.left > 0 ? 1 : 0) }; }
+  function cbTick(sec) {
+    var c = state && state.cb; if (!c) return;
+    while (sec > 0) {
+      if (!(c.on && c.on.left > 0)) { if (c.stock && c.stock.length) c.on = c.stock.shift(); else { c.on = null; break; } }
+      var use = Math.min(sec, c.on.left); c.on.left -= use; sec -= use; if (c.on.left <= 0) c.on = null;
+    }
+  }
   function coinBoostOn() { var m = global.WordySync && global.WordySync.remote ? (global.WordySync.remote() || {}).realBooster : "auto"; return m === "on" ? true : m === "off" ? false : realUnreal(); }
   function realUnreal() { return !!(state && rankOf(state.xp || 0).rank.t === "real-unreal"); }
   /* Verwechslungsgefahr (v2.198): zwei Wörter dürfen nie zusammen in einer Auswahl-Aufgabe stehen, wenn eines als Alternativantwort des anderen gilt (data/alternativen.js)
@@ -8231,7 +8264,7 @@ window.SENTENCES = (window.SENTENCES || []).concat([
       var cdays = (state.crew && state.crew.days) || [], crewOk = days.some(function (d) { return cdays.indexOf(d.k) >= 0; });
       var claimed = !!p.claimed[n + 1], ready = cnt >= w.need, tg = p.tiers || {};
       var tiers = PASS_TIERS.map(function (t) { return { k: t.k, d: t.d, c: t.c, ok: cnt >= t.d, got: !!tg[(n + 1) + t.k] }; });
-      weeks.push({ tiers: tiers, makeup: makeup, crew: { ok: crewOk, got: !!tg[(n + 1) + 'crew'], c: PASS_CREW }, motto: PASS_MOTTO[n % PASS_MOTTO.length], n: n + 1, title: w.title, need: w.need, cnt: cnt, joker: joker, days: days, items: w.items || [], slot: w.slot || 0, boost: w.boost || 0, coins: w.coins || 0, claimed: claimed, ready: ready && !claimed,
+      weeks.push({ tiers: tiers, makeup: makeup, crew: { ok: crewOk, got: !!tg[(n + 1) + 'crew'], c: PASS_CREW }, motto: PASS_MOTTO[n % PASS_MOTTO.length], n: n + 1, title: w.title, need: w.need, cnt: cnt, joker: joker, days: days, items: w.items || [], slot: w.slot || 0, boost: w.boost || 0, cmin: w.cmin || 0, cx: w.cx || 2, coins: w.coins || 0, claimed: claimed, ready: ready && !claimed,
         state: claimed ? "claimed" : ready ? "ready" : n === idx ? "cur" : n < idx ? "missed" : "future", left: n === idx ? 7 - dayDiff(ws, t) : null });
     });
     var all = weeks.every(function (w) { return w.claimed; });
@@ -8248,8 +8281,9 @@ window.SENTENCES = (window.SENTENCES || []).concat([
     if (rw.slot) { var n = stickerSlots(); if (n < MAX_STICKERS) { state.profile.stickerSlots = n + 1; slot = 1; } else extra = 25; }
     var c = Math.max(0, Math.round(+rw.coins || 0)) + extra; if (c) parentCoins(c);
     var bo = Math.max(0, Math.min(3, Math.round(+rw.boost || 0))); if (bo) pathState().boost.stock += bo;   // XP-Booster als Pass-Geschenk
+    var cm = Math.max(0, Math.min(480, Math.round(+rw.cmin || 0))), cx = +rw.cx >= 3 ? 3 : 2; if (cm) { cbState().stock.push({ left: cm * 60, x: cx }); ev("cboost", { k: "got", min: cm, x: cx }); }   // Münz-Booster als Pass-Geschenk (läuft ab dem nächsten Üben)
     checkSets();
-    return { items: got, slot: slot, coins: c, boost: bo };
+    return { items: got, slot: slot, coins: c, boost: bo, cmin: cm, cx: cx };
   }
   /* Stempel: einmal pro Tag animieren, wenn das Tagesziel geschafft ist */
   function stampNew(k) { var p = passState(); if (!p.stamped) p.stamped = {}; if (p.stamped[k]) return false; p.stamped[k] = 1; save(true); return true; }
@@ -8505,6 +8539,7 @@ window.SENTENCES = (window.SENTENCES || []).concat([
   function finishSession(res) {
     var bst = state.path && state.path.boost;
     if (bst && bst.on) { bst.left = Math.max(0, bst.left - (res.sec || 0)); if (bst.left <= 0) { bst.on = false; ev("boost", { k: "end", extra: bst.extra || 0, left: bst.stock }); } }   // Booster zählt echte Übungszeit
+    cbTick(res.sec || 0);
     // res: {items, correct, sec, maxChain, newSeen, boxSolved}
     var d = state.daily;
     d.items += res.items; d.correct += res.correct; d.sec += res.sec; d.newSeen += res.newSeen || 0; d.deep = (d.deep || 0) + (res.deep || 0);
@@ -9180,7 +9215,7 @@ window.SENTENCES = (window.SENTENCES || []).concat([
     profiles: profiles, addProfile: addProfile, switchProfile: switchProfile, renameProfile: renameProfile, deleteProfile: deleteProfile,
     exportProgress: exportProgress, importProgress: importProgress, exportCsv: exportCsv,
     hbHarvest: hbHarvest, hbShroom: hbShroom, hbMushLeft: hbMushLeft, hbPile: hbPile, hbHog: hbHog, hbLantern: hbLantern, hbInfo: hbInfo, arcHit: arcHit, arcBeam: arcBeam, arcInfo: arcInfo,
-    grantItem: function (id) { return passGrant({ items: [id] }); }, resetProgress: resetProgress, stampNew: stampNew, passStamp: passStamp, shopVisible: shopVisible, shopWeeks: shopWeeks, shopCatalog: shopCatalog, shopTeasers: shopTeasers, shopNow: shopNow, shopRel: shopRel, WELCOME: WELCOME, welcomeGrant: welcomeGrant, welcomeNeeded: welcomeNeeded, steered: steered, pathUnitList: pathUnitList, buy: buy, equip: equip, wish: wish, setWish: setWish, coinsToday: coinsToday, parentCoins: parentCoins, stickers: stickers, pathState: pathState, pathLock: pathLock, adventInfo: adventInfo, advPlan: advPlan, advCan: advCan, advWin: advWin, pathStations: pathStations, goalMin: goalMin, freeDay: freeDay, planMin: planMin, weekPlan: weekPlan, pathProgress: pathProgress, bossNeedFor: bossNeedFor, bossRecord: bossRecord, bossLog: bossLog, pathSections: pathSections, pathSync: pathSync, pathComplete: pathComplete, claimChest: claimChest, boostStart: boostStart, boostInfo: boostInfo, boostActive: boostActive, stickerSlots: stickerSlots, buySlot: buySlot, SLOT_COST: STICKER_SLOT_COST, owns: owns, isActive: isActive, boost: boost, confusable: confusable, coinFactor: coinFactor, realUnreal: realUnreal, coinBoostOn: coinBoostOn, avgCoins: avgCoins, dealItem: dealItem, priceOf: priceOf, passInfo: passInfo, favs: favs, toggleFav: toggleFav, collection: collection, findCollItem: findCollItem, CUP_TIERS: CUP_TIERS, claimPassWeek: claimPassWeek, claimPassTier: claimPassTier, claimPassCrew: claimPassCrew, claimPassFinale: claimPassFinale, passMeta: passMeta, rarityOf: rarityOf, shopList: shopList, activeSetDeal: activeSetDeal, buySet: buySet, takeNews: takeNews, SETS: SETS, itemById: itemById, minXp: minXp, defaultOf: defaultOf
+    grantItem: function (id) { return passGrant({ items: [id] }); }, resetProgress: resetProgress, stampNew: stampNew, passStamp: passStamp, shopVisible: shopVisible, shopWeeks: shopWeeks, shopCatalog: shopCatalog, shopTeasers: shopTeasers, shopNow: shopNow, shopRel: shopRel, WELCOME: WELCOME, welcomeGrant: welcomeGrant, welcomeNeeded: welcomeNeeded, steered: steered, pathUnitList: pathUnitList, buy: buy, equip: equip, wish: wish, setWish: setWish, coinsToday: coinsToday, parentCoins: parentCoins, stickers: stickers, pathState: pathState, pathLock: pathLock, adventInfo: adventInfo, advPlan: advPlan, advCan: advCan, advWin: advWin, pathStations: pathStations, goalMin: goalMin, freeDay: freeDay, planMin: planMin, weekPlan: weekPlan, pathProgress: pathProgress, bossNeedFor: bossNeedFor, bossRecord: bossRecord, bossLog: bossLog, pathSections: pathSections, pathSync: pathSync, pathComplete: pathComplete, claimChest: claimChest, boostStart: boostStart, boostInfo: boostInfo, boostActive: boostActive, stickerSlots: stickerSlots, buySlot: buySlot, SLOT_COST: STICKER_SLOT_COST, owns: owns, isActive: isActive, boost: boost, cbInfo: cbInfo, confusable: confusable, coinFactor: coinFactor, realUnreal: realUnreal, coinBoostOn: coinBoostOn, avgCoins: avgCoins, dealItem: dealItem, priceOf: priceOf, passInfo: passInfo, favs: favs, toggleFav: toggleFav, collection: collection, findCollItem: findCollItem, CUP_TIERS: CUP_TIERS, claimPassWeek: claimPassWeek, claimPassTier: claimPassTier, claimPassCrew: claimPassCrew, claimPassFinale: claimPassFinale, passMeta: passMeta, rarityOf: rarityOf, shopList: shopList, activeSetDeal: activeSetDeal, buySet: buySet, takeNews: takeNews, SETS: SETS, itemById: itemById, minXp: minXp, defaultOf: defaultOf
   };
 })(window);
 </script>
@@ -9394,6 +9429,28 @@ window.SENTENCES = (window.SENTENCES || []).concat([
       front: '<path d="M32 4l5 10-5 9-5-9z" fill="#BFF4FF" stroke="#5CB8E8" stroke-width="1.2" stroke-linejoin="round"/><path d="M28 14h8" stroke="#fff" stroke-width="1" opacity=".8"/><ellipse cx="32" cy="47" rx="11" ry="7" fill="#fff" opacity=".85"/><circle cx="29" cy="45" r="1" fill="#8F7DFF"/><circle cx="35" cy="45" r="1" fill="#8F7DFF"/>' + star(9, 22, 3, "#fff") + star(56, 24, 3, "#fff"),
       face: '<path d="M28 50q4 3 8 0" fill="none" stroke="#6D4FD8" stroke-width="1.6" stroke-linecap="round"/>'
     }),
+    funkendrache: pummel({
+      body: "#FF7A2E", shade: "#B8350F", eye: "#3A1200", pupil: "#fff",
+      behind: '<path d="M4 38Q-3 20 9 12Q11 25 20 32z" fill="#FFC25A" stroke="#B8350F" stroke-width="1"/><path d="M60 38Q67 20 55 12Q53 25 44 32z" fill="#FFC25A" stroke="#B8350F" stroke-width="1"/>',
+      ears: '<path d="M16 26L11 6l13 11z" fill="#FFE9B0" stroke="#B8350F" stroke-width="1" stroke-linejoin="round"/><path d="M48 26l5-20-13 11z" fill="#FFE9B0" stroke="#B8350F" stroke-width="1" stroke-linejoin="round"/>',
+      front: '<ellipse cx="32" cy="47" rx="11" ry="7" fill="#FFE2A8"/><path d="M26 14l3 6 3-8 3 8 3-6" fill="none" stroke="#FFC25A" stroke-width="1.6" stroke-linejoin="round"/>' + star(10, 30, 2.6, "#FFE27A") + star(55, 30, 2.6, "#FFE27A"),
+      face: '<path d="M28 50q4 3 8 0" fill="none" stroke="#7A1608" stroke-width="1.6" stroke-linecap="round"/>'
+    }),
+    hortdrache: pummel({
+      body: "#C2261A", shade: "#6E0E08", eye: "#FFD25A", pupil: "#2B0500",
+      behind: '<path d="M2 40Q-6 18 8 8Q10 24 20 32z" fill="#7A1210" stroke="#FFB02E" stroke-width="1.2"/><path d="M62 40Q70 18 56 8Q54 24 44 32z" fill="#7A1210" stroke="#FFB02E" stroke-width="1.2"/>',
+      ears: '<path d="M15 26L8 2l16 12z" fill="#FFD25A" stroke="#8A5A00" stroke-width="1" stroke-linejoin="round"/><path d="M49 26l7-24-16 12z" fill="#FFD25A" stroke="#8A5A00" stroke-width="1" stroke-linejoin="round"/>',
+      front: '<ellipse cx="32" cy="47" rx="11" ry="7" fill="#FFB02E"/><path d="M24 46h16M26 50h12" stroke="#C07A00" stroke-width="1" opacity=".8"/><path d="M24 15l4-7 4 5 4-5 4 7z" fill="#FFD25A" stroke="#8A5A00" stroke-width="1" stroke-linejoin="round"/><circle cx="32" cy="12" r="1.6" fill="#7DF0B0"/>',
+      face: '<path d="M28 50q4 3 8 0" fill="none" stroke="#2B0500" stroke-width="1.6" stroke-linecap="round"/>'
+    }),
+    aurex: pummel({
+      defs: '<linearGradient id="pmAu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".5" stop-color="#FF9A2E"/><stop offset="1" stop-color="#D42A14"/></linearGradient><radialGradient id="pmAg" cx=".5" cy=".5"><stop offset="0" stop-color="#FFF6B0"/><stop offset="1" stop-color="#FF7A1E" stop-opacity="0"/></radialGradient>',
+      body: "url(#pmAu)", shade: "#8A1408", eye: "#FFF6B0", pupil: "#C21A00",
+      behind: '<circle cx="32" cy="30" r="31" fill="url(#pmAg)"/><path d="M2 40Q-8 14 8 4Q10 22 20 32z" fill="#FF7A1E" stroke="#FFD25A" stroke-width="1.4"/><path d="M62 40Q72 14 56 4Q54 22 44 32z" fill="#FF7A1E" stroke="#FFD25A" stroke-width="1.4"/><path d="M6 36Q-2 22 8 14" fill="none" stroke="#FFE27A" stroke-width="1"/><path d="M58 36Q66 22 56 14" fill="none" stroke="#FFE27A" stroke-width="1"/>',
+      ears: '<path d="M14 26L6 0l17 13z" fill="#FFF1A8" stroke="#B5640A" stroke-width="1" stroke-linejoin="round"/><path d="M50 26l8-26-17 13z" fill="#FFF1A8" stroke="#B5640A" stroke-width="1" stroke-linejoin="round"/>',
+      front: '<ellipse cx="32" cy="47" rx="11" ry="7" fill="#FFF1A8"/><path d="M20 15l4-9 4 6 4-9 4 9 4-6 4 9z" fill="#FFD25A" stroke="#B5640A" stroke-width="1" stroke-linejoin="round"/><circle cx="32" cy="9" r="1.8" fill="#7DF0FF"/><circle cx="24" cy="11" r="1.3" fill="#FF5ADA"/><circle cx="40" cy="11" r="1.3" fill="#7DF0B0"/>' + star(8, 28, 3, "#FFF6B0") + star(57, 26, 3, "#FFF6B0") + star(10, 50, 2.4, "#FFE27A"),
+      face: '<path d="M27 50q5 4 10 0" fill="none" stroke="#7A1608" stroke-width="1.8" stroke-linecap="round"/>'
+    }),
     nebelwal: pummel({
       body: "#4F6CFF", shade: "#1B1F6B", eye: "#14213D", pupil: "#fff",
       behind: '<ellipse cx="5" cy="42" rx="7" ry="11" fill="#3B4FD0" transform="rotate(25 5 42)"/><ellipse cx="59" cy="42" rx="7" ry="11" fill="#3B4FD0" transform="rotate(-25 59 42)"/>',
@@ -9583,13 +9640,14 @@ window.SENTENCES = (window.SENTENCES || []).concat([
     else if (kind === "snow") { css += "width:" + (size * .8) + "px;height:" + (size * .8) + "px;border-radius:50%;background:#fff;box-shadow:0 0 6px #bfe9ff;"; }
     else if (kind === "pixel") { var pc = ["#00F0FF", "#FF3DF0", "#7BFF7B", "#FFE27A"][Math.floor(Math.random() * 4)]; css += "width:" + (size * .8) + "px;height:" + (size * .8) + "px;background:" + pc + ";box-shadow:0 0 6px " + pc + ";"; }
     else if (kind === "gold") { css += "width:" + (size + 2) + "px;height:" + (size + 2) + "px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF6B0,#FFC93D 60%,#C8860A);border:1.5px solid #8A5A00;"; }
+    else if (kind === "funken") { var fc = ["#FFD25A", "#FF9A2E", "#FF5A1E", "#FFF1A8"][Math.floor(Math.random() * 4)]; css += "width:" + (size * .7) + "px;height:" + (size * .7) + "px;border-radius:50%;background:" + fc + ";box-shadow:0 0 8px 2px " + fc + ";"; }
     else if (kind === "magie") { el.textContent = Math.random() < .5 ? "✦" : "✧"; css += "color:" + ["#B58CFF", "#FFE27A", "#8ED0F8"][Math.floor(Math.random() * 3)] + ";font-size:" + (size + 8) + "px;line-height:1;text-shadow:0 0 8px #B58CFF;"; }
     else if (kind === "sparks") { css += "width:3px;height:" + (size + 6) + "px;border-radius:2px;background:" + c + ";transform:rotate(" + (a * 57.3 + 90) + "deg);"; }
     else { css += "width:" + size + "px;height:" + (size * .6) + "px;background:" + c + ";border-radius:1px;"; }
     el.style.cssText = css;
     getLayer().appendChild(el);
     var rot = (Math.random() - .5) * 720;
-    var fall = kind === "confetti" || kind === "stars" || kind === "pixel" || kind === "gold" || kind === "magie" ? 60 * power : kind === "snow" ? 90 * power : 0;
+    var fall = kind === "confetti" || kind === "stars" || kind === "pixel" || kind === "gold" || kind === "magie" ? 60 * power : kind === "funken" ? -50 * power : kind === "snow" ? 90 * power : 0;
     var an = el.animate([
       { transform: "translate(0,0) rotate(0deg)", opacity: 1 },
       { transform: "translate(" + dx + "px," + (dy + fall) + "px) rotate(" + rot + "deg)", opacity: 0 }
@@ -9854,7 +9912,7 @@ window.SENTENCES = (window.SENTENCES || []).concat([
   function dance(o) {
     var old = document.getElementById("dnOv"); if (old) old.remove();
     var ov = document.createElement("div"); ov.id = "dnOv"; ov.className = "dn-ov" + (reduce ? " dn-reduce" : "");
-    var conf = "", cols = ["#ff3d9a", "#35e0ff", "#ffd23d", "#7cff6b", "#fff"], D = { wackler: 1, huepfer: 2, drehung: 3, roboter: 4, moonwalk: 5, sieg: 6, eislauf: 7 };
+    var conf = "", cols = ["#ff3d9a", "#35e0ff", "#ffd23d", "#7cff6b", "#fff"], D = { wackler: 1, huepfer: 2, drehung: 3, roboter: 4, moonwalk: 5, sieg: 6, eislauf: 7, feuerwirbel: 8 };
     if (!reduce && (o.big || o.dance === "sieg")) for (var i = 0; i < 18; i++) conf += '<i style="left:' + (i * 5.5 + Math.random() * 3).toFixed(1) + '%;background:' + cols[i % 5] + ';animation-delay:' + (Math.random() * 1.6).toFixed(2) + 's"></i>';
     var A = global.VTA && global.VTA.has(o.av), fig = A ? global.VTA.dancer(o.av, o.outfit, D[o.dance] || 1) : global.VTFIG.figure(o.av, o.outfit, o.avatar).replace('class="fig ', 'class="fig d' + (D[o.dance] || 1) + ' ');
     ov.innerHTML = '<div class="dn-stage"><div class="dn-beam dn-b1"></div><div class="dn-beam dn-b2"></div><div class="dn-floor"></div><div class="dn-conf">' + conf + '</div>' +
@@ -11053,6 +11111,9 @@ window.SENTENCES = (window.SENTENCES || []).concat([
     "svg:zyklop": ["fur", "#5FD3B0", "#D8FFF0", "#1F8F6A", "dino", "#5FD3B0"],
     "svg:sphinx": ["fur", "#F2C14E", "#FFF3C9", "#B88A1F", "tuft", "#F2C14E", "wings", "#2F7BE8"],
     "svg:golem": ["fur", "#6B7088", "#4A4F66", "#3C4055", "dino", "#6B7088", "spikes", "#FF8A1F"],
+    "svg:funkendrache": ["fur", "#FF8A3D", "#FFE3B0", "#C2410C", "dino", "#FF8A3D", "spikes", "#FFD25A"],
+    "svg:hortdrache": ["fur", "#C2261A", "#FFD9A0", "#6E0E08", "dino", "#C2261A", "wings", "#FFB02E"],
+    "svg:aurex": ["fur", "#FFB02E", "#FFF1C2", "#B5230E", "dino", "#FFB02E", "wings", "#E0341C"],
     "svg:prisma": ["fur", "#9BE8A8", "#FFFFFF", "#FFD27A", "dino", "#9BE8A8", "spikes", "#8ED0F8"],
     "svg:nebelwal": ["fur", "#4660E8", "#DFE9FF", "#1F2A8F", "fish", "#4660E8", "fin", "#3B4FD0"],
     "svg:donnervogel": ["bird", "#2B3A8F", "#9FB0FF", "#FFE04A", "feat", "#FFE04A"],
@@ -11582,6 +11643,21 @@ return '<svg class="afs" viewBox="0 0 220 300" xmlns="http://www.w3.org/2000/svg
       hfront: '<ellipse cx="80" cy="90" rx="17" ry="14" fill="#ff8a1f" stroke="' + L + '" stroke-width="4.5"><animate attributeName="fill" values="#ff8a1f;#ffc04d;#ff8a1f" dur="1.6s" repeatCount="indefinite"/></ellipse><ellipse cx="140" cy="90" rx="17" ry="14" fill="#ff8a1f" stroke="' + L + '" stroke-width="4.5"><animate attributeName="fill" values="#ff8a1f;#ffc04d;#ff8a1f" dur="1.6s" repeatCount="indefinite"/></ellipse><ellipse cx="80" cy="90" rx="7" ry="6" fill="#fff3b0"/><ellipse cx="140" cy="90" rx="7" ry="6" fill="#fff3b0"/>' +
         '<path d="M76 128l14 10l10-12l10 12l10-12l14 10" fill="none" stroke="' + L + '" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 128l14 10l10-12l10 12l10-12l14 10" fill="none" stroke="#ff8a1f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' +
         '<ellipse cx="152" cy="50" rx="22" ry="9" fill="#7bcb5a" stroke="' + L + '" stroke-width="3.5"/><circle cx="160" cy="40" r="5" fill="#ff8fb8" stroke="' + L + '" stroke-width="2.5"/>' }, ["#ff8a1f", "#b3360a"]],
+    "svg:funkendrache": ["funkendrache", { fur: ["#ffb86b", "#ff7a2e", "#c2410c"], belly: "#ffe2a8", ears: "", face: "dino", cheek: false, hand: "#ff7a2e",
+      back: wings("#ffc25a", "#fff1b0") + tail("#ff7a2e", "#ffd25a"),
+      hback: '<path d="M60 64L46 8l44 34z" fill="#fff1b0" stroke="' + L + '" stroke-width="5" stroke-linejoin="round"/><path d="M160 64L174 8l-44 34z" fill="#fff1b0" stroke="' + L + '" stroke-width="5" stroke-linejoin="round"/>',
+      hfront: '<path d="M96 46l7-20l7 14l7-14l7 20" fill="#ffd25a" stroke="' + L + '" stroke-width="4" stroke-linejoin="round"/>' + star(50, 48, 8, "#ffe27a") + star(172, 50, 8, "#ffe27a"), badge: "#ffd25a" }, ["#ff8a3d", "#b8350f"]],
+    "svg:hortdrache": ["hortdrache", { fur: ["#e84a38", "#c2261a", "#6e0e08"], belly: "#ffb02e", ears: "", face: "dino", cheek: false, eyes: "big", sclera: "#fff6c8", pupil: "#2b0500", hand: "#c2261a", pants: "#4a0a06", shoe: "#ffb02e",
+      under: '<path d="M70 70l22-22M128 44l24 24" stroke="#ffd25a" stroke-width="3" stroke-linecap="round" opacity=".7"/>',
+      back: wings("#7a1210", "#ffb02e") + tail("#c2261a", "#ffd25a"),
+      hback: '<path d="M56 66L34 0l56 36z" fill="#ffd25a" stroke="' + L + '" stroke-width="5" stroke-linejoin="round"/><path d="M164 66L186 0l-56 36z" fill="#ffd25a" stroke="' + L + '" stroke-width="5" stroke-linejoin="round"/>',
+      hfront: '<path d="M78 40l8-26l12 14l12-22l12 22l12-14l8 26q-32 10-64 0z" fill="#ffd25a" stroke="' + L + '" stroke-width="4.5" stroke-linejoin="round"/><circle cx="110" cy="26" r="5" fill="#7df0b0" stroke="' + L + '" stroke-width="2.5"/>', badge: "#ffd25a" }, ["#c2261a", "#4a0a06"]],
+    "svg:aurex": ["aurex", { fur: ["#fff1a8", "#ff9a2e", "#d42a14"], belly: "#fff1c2", ears: "", face: "dino", cheek: false, eyes: "big", sclera: "#fffbe0", pupil: "#c21a00", hand: "#ff9a2e", pants: "#7a1608", shoe: "#ffd25a", badge: "#fff1a8",
+      under: star(60, 70, 7, "#fff6b0") + star(160, 64, 8, "#fff6b0") + star(172, 112, 6, "#ffe27a") + star(52, 118, 5, "#ffe27a") + '<circle cx="110" cy="170" r="52" fill="#ffcf5a" opacity=".22"/>',
+      back: '<g opacity=".95">' + wings("#ff7a1e", "#fff1a8") + '</g>' + tail("#ff9a2e", "#fff1a8") +
+        '<path d="M196 214q16-18 4-34q-6 12-18 14q10 8 14 20z" fill="#ff5a1e" stroke="' + L + '" stroke-width="3.5" stroke-linejoin="round"><animate attributeName="opacity" values="1;.55;1" dur="1.1s" repeatCount="indefinite"/></path>',
+      hback: '<path d="M54 66L28 -6l62 38z" fill="#fff1a8" stroke="' + L + '" stroke-width="5" stroke-linejoin="round"/><path d="M166 66L192 -6l-62 38z" fill="#fff1a8" stroke="' + L + '" stroke-width="5" stroke-linejoin="round"/><path d="M80 52q-26-20-12-46q16 10 22 30z M140 52q26-20 12-46q-16 10-22 30z" fill="#ff7a1e" stroke="' + L + '" stroke-width="4" stroke-linejoin="round"><animate attributeName="opacity" values="1;.7;1" dur="1.3s" repeatCount="indefinite"/></path>',
+      hfront: '<path d="M70 42l8-28l14 16l10-30l8 30l8-30l10 30l14-16l8 28q-40 12-80 0z" fill="#ffd25a" stroke="' + L + '" stroke-width="4.5" stroke-linejoin="round"/><circle cx="110" cy="22" r="6" fill="#7df0ff" stroke="' + L + '" stroke-width="2.5"/><circle cx="90" cy="30" r="4" fill="#ff5ada" stroke="' + L + '" stroke-width="2"/><circle cx="130" cy="30" r="4" fill="#7df0b0" stroke="' + L + '" stroke-width="2"/>' + star(46, 52, 9, "#fff6b0") + star(176, 48, 10, "#fff6b0") }, ["#ff9a2e", "#7a1608"]],
     "svg:prisma": ["prisma", { fur: ["#ff9fb3", "#ffd27a", "#9be8a8", "#8ed0f8"], belly: "#ffffff", ears: "", face: "dino", cheek: false, hand: "#9be8a8", pants: "#7a5fe0", shoe: "#ffffff", badge: "#ffffff", under: FACETS,
       back: wings("#cfeaff", "#ffffff") + tail("#9be8a8", "#ffd27a"),
       hback: '<path d="M60 64L42 6L92 42z" fill="#e8fbff" stroke="' + L + '" stroke-width="5" stroke-linejoin="round"/><path d="M160 64L178 6L128 42z" fill="#e8fbff" stroke="' + L + '" stroke-width="5" stroke-linejoin="round"/>',
@@ -13614,8 +13690,8 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     var hb = $("#hBoost");
     if (hb) {
       var bs = st.path && st.path.boost, on = !!(bs && bs.on && bs.left > 0);
-      var stock = (bs && bs.stock) || 0, ru = S.coinBoostOn(); hb.hidden = !on && stock < 1 && !ru; hb.classList.toggle("ready", !on && stock > 0);
-      if (ru && !on && stock < 1) hb.textContent = "🪙×3"; else if (on) hb.textContent = "⚡×2 " + Math.floor(bs.left / 60) + ":" + ("0" + (bs.left % 60)).slice(-2); else if (stock > 0) hb.textContent = "⚡" + stock;
+      var stock = (bs && bs.stock) || 0, ru = S.coinBoostOn(), cb = S.cbInfo(); hb.hidden = !on && stock < 1 && !ru && !cb.n; hb.classList.toggle("ready", !on && stock > 0);
+      if (cb.n && !on && stock < 1) hb.textContent = "🪙×" + cb.x + " " + Math.ceil(cb.left / 60) + "′"; else if (ru && !on && stock < 1) hb.textContent = "🪙×3"; else if (on) hb.textContent = "⚡×2 " + Math.floor(bs.left / 60) + ":" + ("0" + (bs.left % 60)).slice(-2); else if (stock > 0) hb.textContent = "⚡" + stock;
     }
     if (sessionEl.hidden) fitStickers();   // in einer Übung ist die Kopfzeile verdeckt: keine erzwungene Layout-Berechnung bei jeder Antwort
   }
@@ -13824,7 +13900,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     var det = "";
     if (sel === "fin" && s.finale) {
       det = '<div class="pdet"><b>' + esc(s.finale.title || "Finale") + '</b><p class="small muted" style="margin:2px 0 8px">Hol alle Wochen ab, dann gehört dir der Schatz.</p><div class="rcards">' + (s.finale.items || []).map(function (id) { return rcard(id, !info.fin.ready && !info.fin.claimed); }).join("") + '</div>' +
-        '<div class="small" style="margin:8px 0 0">' + (s.finale.coins ? "+" + s.finale.coins + " 🪙 " : "") + (s.finale.slot ? "· +1 Stickerplatz " : "") + (s.finale.boost ? "· +" + s.finale.boost + " ⚡ Booster" : "") + '</div>' +
+        '<div class="small" style="margin:8px 0 0">' + (s.finale.coins ? "+" + s.finale.coins + " 🪙 " : "") + (s.finale.slot ? "· +1 Stickerplatz " : "") + (s.finale.boost ? "· +" + s.finale.boost + " ⚡ Booster" : "") + (s.finale.cmin ? " · 🪙 Münz-Booster ×" + (s.finale.cx || 2) + " (" + cbLabel(s.finale.cmin) + ")" : "") + '</div>' +
         (info.fin.ready ? '<button class="btn wide lg" data-act="passclaim" data-n="fin" style="margin-top:10px">🎁 Finale abholen</button>' : info.fin.claimed ? '<p class="small muted" style="margin:10px 0 0">Schon abgeholt. Stark!</p>' : '') + '</div>';
     } else {
       var w = info.weeks[sel - 1] || info.weeks[0];
@@ -13841,7 +13917,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
       det = '<div class="pdet"><b>Woche ' + w.n + ': ' + esc(w.title) + '</b><p class="small muted" style="margin:2px 0 0">' + esc(w.motto) + '</p><p class="small" style="margin:4px 0 6px">Schaffe an <b>' + w.need + ' Tagen</b> dein Tagesziel: <b class="tnum">' + w.cnt + ' / ' + w.need + '</b>' +
         (w.state === "cur" && w.left != null ? ' · noch ' + w.left + ' ' + plural(w.left, "Tag", "Tage") : w.state === "missed" ? ' · Zeit abgelaufen' : "") + '</p>' +
         dayDots + tierHtml + '<div class="rcards" style="margin-top:10px">' + w.items.map(function (id) { var it = S.itemById(id), x = rcard(id, !w.claimed && w.state !== "ready"); return x; }).join("") +
-        (w.slot ? '<div class="rcard extra"><span class="ri em">🏷️</span><b>+1 Sticker-Platz</b></div>' : "") + (w.coins ? '<div class="rcard extra"><span class="ri em">🪙</span><b>+' + w.coins + ' Münzen</b></div>' : "") + (w.boost ? '<div class="rcard extra"><span class="ri em">⚡</span><b>+' + w.boost + ' XP-Booster</b></div>' : "") + '</div>' +
+        (w.slot ? '<div class="rcard extra"><span class="ri em">🏷️</span><b>+1 Sticker-Platz</b></div>' : "") + (w.coins ? '<div class="rcard extra"><span class="ri em">🪙</span><b>+' + w.coins + ' Münzen</b></div>' : "") + (w.boost ? '<div class="rcard extra"><span class="ri em">⚡</span><b>+' + w.boost + ' XP-Booster</b></div>' : "") + (w.cmin ? '<div class="rcard extra"><span class="ri em">🪙</span><b>Münz-Booster ×' + w.cx + '<br><small>' + cbLabel(w.cmin) + '</small></b></div>' : "") + '</div>' +
         (w.state === "ready" ? '<button class="btn wide lg" data-act="passclaim" data-n="' + w.n + '" style="margin-top:10px">🎁 Set abholen</button>' : w.claimed ? '<p class="small muted" style="margin:10px 0 0">Schon abgeholt. 🎉</p>' : "") + '</div>';
     }
     var hl = passHighlights(info), icon = passIcon(s);
@@ -13881,7 +13957,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     return c.slice().sort(function (a, b) { return (b.r - a.r) || (a.o - b.o); }).slice(0, 3).sort(function (a, b) { return a.o - b.o; });
   }
   /* ---------- Showroom (Trophäenschrank) ---------- */
-  var DANCE_NUM = { wackler: 1, huepfer: 2, drehung: 3, roboter: 4, moonwalk: 5, sieg: 6, eislauf: 7 };
+  var DANCE_NUM = { wackler: 1, huepfer: 2, drehung: 3, roboter: 4, moonwalk: 5, sieg: 6, eislauf: 7, feuerwirbel: 8 };
   var RAR_NAME = { common: "Gewöhnlich", rare: "Selten", epic: "Episch", legend: "Legendär", unreal: "Unreal" };
   var RAR_GLOW = { common: "rgba(150,200,130,.7)", rare: "rgba(70,160,255,.8)", epic: "rgba(190,110,255,.85)", legend: "rgba(255,200,70,.95)", unreal: "rgba(140,120,255,.95)" };
   var MED_COL = { common: ["#9bd48a", "#4f9a46"], rare: ["#7fd0ff", "#2f8cff"], epic: ["#d79bff", "#a855f7"], legend: ["#ffe58a", "#ffb61e"], unreal: ["#c9f6ff", "#b43cff"] };
@@ -14013,7 +14089,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     var pf = S.state.profile, ov = document.createElement("div"); ov.className = "chestov";
     var type = n === "fin" ? "vault" : "ice", title = n === "fin" ? (S.passInfo().season.finale.title || "Finale") : "Woche " + n + " geschafft";
     var cards = r.items.map(function (x, i) { var c = RAR_COL[x.rar] || RAR_COL.rare; return '<div class="rcard big" id="rc' + i + '" style="--c1:' + c[0] + ';--c2:' + c[1] + '">' + itemIcon(x, true) + '<b>' + esc(x.label) + '</b></div>'; }).join("") +
-      (r.slot ? '<div class="rcard big extra" id="rcs"><span class="ri em">🏷️</span><b>+1 Sticker-Platz</b></div>' : "") + (r.coins ? '<div class="rcard big extra" id="rcc"><span class="ri em">🪙</span><b>+' + r.coins + ' Münzen</b></div>' : "") + (r.boost ? '<div class="rcard big extra"><span class="ri em">⚡</span><b>+' + r.boost + ' XP-Booster</b></div>' : "");
+      (r.slot ? '<div class="rcard big extra" id="rcs"><span class="ri em">🏷️</span><b>+1 Sticker-Platz</b></div>' : "") + (r.coins ? '<div class="rcard big extra" id="rcc"><span class="ri em">🪙</span><b>+' + r.coins + ' Münzen</b></div>' : "") + (r.boost ? '<div class="rcard big extra"><span class="ri em">⚡</span><b>+' + r.boost + ' XP-Booster</b></div>' : "") + (r.cmin ? '<div class="rcard big extra"><span class="ri em">🪙</span><b>Münz-Booster ×' + r.cx + '<br><small>' + cbLabel(r.cmin) + '</small></b></div>' : "");
     ov.innerHTML = '<div class="eyebrow" style="color:#d8cfff;position:relative;z-index:2">❄️ ' + esc(S.passInfo().season.title) + '</div><h2 style="position:relative;z-index:2;font-size:26px;margin:0">' + esc(title) + '</h2>' +
       '<div id="lootStage" style="position:relative;z-index:2;width:min(86vw,300px);height:250px;border-radius:14px;overflow:visible;cursor:pointer"></div>' +
       '<div class="rcards bigrow" style="position:relative;z-index:2">' + cards + '</div>' +
@@ -15027,10 +15103,12 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     return '<div class="newscloud"><i class="ncs s1">✨</i><i class="ncs s2">⭐</i><i class="ncs s3">✨</i><span class="ncnew">' + (ai.phase === "pre" ? "BALD" : "🎄") + '</span><button class="ncbody" data-act="advgo"><span class="nci">🎄</span><span class="nct"><b>' + esc(t[0]) + '</b><small>' + esc(t[1]) + '</small></span></button></div>';
   }
   /* XP-Booster-Fenster (v2.185): Tipp auf ⚡ in der Kopfzeile oder auf das Banner der Startseite */
+  function cbLabel(min) { return min >= 60 ? (min % 60 ? Math.floor(min / 60) + " Std. " + (min % 60) + " Min." : min / 60 + " Std.") : min + " Min."; }
   function boostSheet() {
     if (document.querySelector(".srmd")) return; var i = S.boostInfo(), mm = Math.floor(i.left / 60), ss = ("0" + (i.left % 60)).slice(-2);
     var ov = document.createElement("div"); ov.className = "srmd"; ov.id = "boostSheet";
-    if (S.coinBoostOn() && !i.on && i.stock < 1) { ov.innerHTML = '<div class="dsh" style="text-align:center"><div class="dshg"></div><div class="eyebrow">Münzbooster</div><h3>🪙×3 Münzen – für immer</h3><p class="small" style="margin:4px 0 10px">Du hast den Münzbooster (ab Rang <b>The real Unreal</b>, oder von deinen Eltern freigeschaltet): Alles, was Münzen bringt (Üben, Missionen, Tagesziel, Serie, Spiele, Boss-Truhe), zahlt dir <b>dreifach</b>. Einen XP-Booster brauchst du nicht mehr.</p><button class="btn soft" data-bs="x">Super</button></div>'; document.body.appendChild(ov); ov.addEventListener("click", function (e) { if (e.target === ov || (e.target.closest && e.target.closest("[data-bs]"))) ov.remove(); }); return; }
+    var cbi = S.cbInfo(), cbNote = cbi.n ? '<p class="small" style="margin:0 0 10px;text-align:left">🪙 <b>Münz-Booster ×' + cbi.x + '</b> aus dem Pass: noch <b>' + cbLabel(Math.ceil(cbi.left / 60)) + '</b> Übungszeit. Er startet von selbst beim nächsten Üben und zählt nur, während du übst.</p>' : "";
+    if (S.coinBoostOn() && !i.on && i.stock < 1) { ov.innerHTML = '<div class="dsh" style="text-align:center"><div class="dshg"></div><div class="eyebrow">Münzbooster</div><h3>🪙×3 Münzen – für immer</h3><p class="small" style="margin:4px 0 10px">Du hast den Münzbooster (ab Rang <b>The real Unreal</b>, oder von deinen Eltern freigeschaltet): Alles, was Münzen bringt (Üben, Missionen, Tagesziel, Serie, Spiele, Boss-Truhe), zahlt dir <b>dreifach</b>. Einen XP-Booster brauchst du nicht mehr.</p>' + cbNote + '<button class="btn soft" data-bs="x">Super</button></div>'; document.body.appendChild(ov); ov.addEventListener("click", function (e) { if (e.target === ov || (e.target.closest && e.target.closest("[data-bs]"))) ov.remove(); }); return; }
     ov.innerHTML = '<div class="dsh" style="text-align:center"><div class="dshg"></div><div class="eyebrow">XP-Booster</div><h3>⚡ ' + (i.on ? "Booster läuft: " + mm + ":" + ss : i.stock + " " + plural(i.stock, "Booster", "Booster") + " im Vorrat") + '</h3>' +
       '<p class="small" style="margin:4px 0 10px">Ein Booster macht <b>15 Minuten Üben</b> lang aus jeder XP <b>doppelte XP</b>. Die Zeit läuft nur, während du wirklich übst. Beim Boss gibt er außerdem doppelte Münzen aus der Truhe.</p>' +
       (i.on ? '<p class="small muted" style="margin:0 0 10px">Bisher hat dir der Booster ' + i.extra + ' Extra-XP gebracht.</p>' : i.stock > 0 ? '<button class="btn" data-bs="go" style="margin-bottom:10px">⚡ Jetzt starten</button>' : '') +
@@ -15038,7 +15116,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
       '<li>🗺️ <b>Boss-Truhe im Lernpfad:</b> mit etwas Glück (1 von 10) – spätestens die ' + 5 + '. Truhe ohne Booster bringt sicher einen. Noch <b>' + i.bossIn + '</b> ' + plural(i.bossIn, "Truhe", "Truhen") + ' bis zum sicheren Fund.</li>' +
       '<li>🎁 <b>Monatspass:</b> in einzelnen Wochen und im Finale liegt ein Booster in der Beute.</li>' +
       '<li>🎄 <b>Wichtel-Kalender</b> im Advent: Türchen 7 und 16.</li></ul></div>' +
-      '<button class="btn soft" data-bs="x">Schließen</button></div>';
+      cbNote + '<button class="btn soft" data-bs="x">Schließen</button></div>';
     document.body.appendChild(ov);
     ov.addEventListener("click", function (e) {
       var b = e.target.closest && e.target.closest("[data-bs]"), k = b && b.getAttribute("data-bs");
@@ -15690,7 +15768,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
       case "frame": return '<span class="avatar fr-' + it.val + '" style="width:26px;height:26px;font-size:14px">' + (it.val === "none" ? "—" : "🙂") + '</span>';
       case "title": return "🏷️";
       case "bg": return it.val === "stars" ? "✨" : it.val === "clouds" ? "☁️" : it.val === "space" ? "🌌" : "▫️";
-      case "fx": return it.val === "confetti" ? "🎊" : it.val === "stars" ? "⭐" : it.val === "sparks" ? "⚡" : it.val === "firework" ? "🎆" : it.val === "snow" ? "❄️" : it.val === "pixel" ? "👾" : it.val === "gold" ? "🪙" : it.val === "magie" ? "🔮" : "▫️";
+      case "fx": return it.val === "confetti" ? "🎊" : it.val === "stars" ? "⭐" : it.val === "sparks" ? "⚡" : it.val === "firework" ? "🎆" : it.val === "snow" ? "❄️" : it.val === "pixel" ? "👾" : it.val === "gold" ? "🪙" : it.val === "funken" ? "🔥" : it.val === "magie" ? "🔮" : "▫️";
       case "snd": return it.val === "none" ? "🔇" : "🔔";
       case "dance": return "💃";
       case "outfit": return "👕";
