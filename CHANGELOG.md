@@ -1,3 +1,7 @@
+## 2.200.3 – Drachen-Intro wird nachgeholt
+
+- Fehlerkorrektur: War beim Öffnen ein anderes Fenster offen (z. B. „Neuer Look“) oder kam der Pass erst nach dem ersten Zeichnen vom Server, startete das Intro nie. Die Startseite prüft jetzt alle paar Sekunden und zeigt es, sobald es frei ist.
+
 ## 2.200.2 – Drachen-Wolke erscheint auch bei Dashboard-Pässen
 
 - Fehlerkorrektur: Das Dashboard vergibt beim Start eines Passes eine eigene ID („s…“), die Ankündigung suchte aber nach „drachenhort…“. Erkennung jetzt über Titel „Drachenhort“ oder das Aurex-Finale.

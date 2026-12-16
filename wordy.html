@@ -1970,7 +1970,7 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
 </style>
 
 
-<script>window.WORDY_VERSION="2.200.2";window.WORDY_BUILD="f89c7b0a7a";</script>
+<script>window.WORDY_VERSION="2.200.3";window.WORDY_BUILD="2c01b15287";</script>
 </head>
 <body>
 <div id="app">
@@ -13674,6 +13674,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
       if (b.getAttribute("data-dg") === "go") { tab = "beute"; beuteSeg = "heute"; render(); view.scrollTop = 0; }
     });
   }
+  setInterval(function () { if (tab === "home" && sessionEl.hidden && !document.hidden) dragonIntro(false); }, 2500);   // Nachholen, falls beim Rendern ein anderes Fenster offen war oder der Pass erst später ankam
   /* Erlebte Saison-Looks als Abzeichen im Showroom (Jahr je Look) */
   function seasonBadge(t) { var pf = S.state.profile, k = t + "-" + new Date().getFullYear(), sb = pf.seasonBadge || (pf.seasonBadge = {}); if (!sb[k]) { sb[k] = 1; S.save(true); } }
   function seasonTheme() { var t = seasonNow(); return t && t !== "halloween" && global.VTS2 ? global.VTS2.theme(t) : null; }

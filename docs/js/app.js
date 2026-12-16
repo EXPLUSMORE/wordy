@@ -415,6 +415,7 @@
       if (b.getAttribute("data-dg") === "go") { tab = "beute"; beuteSeg = "heute"; render(); view.scrollTop = 0; }
     });
   }
+  setInterval(function () { if (tab === "home" && sessionEl.hidden && !document.hidden) dragonIntro(false); }, 2500);   // Nachholen, falls beim Rendern ein anderes Fenster offen war oder der Pass erst später ankam
   /* Erlebte Saison-Looks als Abzeichen im Showroom (Jahr je Look) */
   function seasonBadge(t) { var pf = S.state.profile, k = t + "-" + new Date().getFullYear(), sb = pf.seasonBadge || (pf.seasonBadge = {}); if (!sb[k]) { sb[k] = 1; S.save(true); } }
   function seasonTheme() { var t = seasonNow(); return t && t !== "halloween" && global.VTS2 ? global.VTS2.theme(t) : null; }
