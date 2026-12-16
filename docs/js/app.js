@@ -3306,7 +3306,7 @@
     return c[Math.floor(Math.random() * c.length)];
   }
   function distractors(w, key, n) {
-    var pool = S.words().filter(function (x) { return x.id !== w.id && x[key] !== w[key]; });
+    var pool = S.words().filter(function (x) { return x.id !== w.id && x[key] !== w[key] && !S.confusable(w, x); });
     var same = pool.filter(function (x) { return x.unit === w.unit; });
     var out = S.shuffle(same).slice(0, n);
     if (out.length < n) out = out.concat(S.shuffle(pool).slice(0, n - out.length));

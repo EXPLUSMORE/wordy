@@ -10,6 +10,12 @@ Die Nummer steht nur in `package.json` (`version`) und wird bei jeder ausgeliefe
 sie erscheint unten im Setup zusammen mit der Build-Kennung (wechselt bei jeder Codeänderung).
 
 
+## 2.198.0 – Profi-Sets aus Wiktionary, keine Verwechslungen in Auswahl-Aufgaben
+- **b-97 bis b-104** (Kochen, Haushalt, Heimwerken, Handarbeiten, Mobiliar, Garten, Pflanzen, Lebensmittel; je 16 Wörter) ersetzen die eigenen Wörter aus 2.196.0 durch **Wiktionary-Einträge** (`src: wikt`: Stichwort, Wortart, Übersetzung, Beispielsatz; Sätze nur wo Wiktionary einen passenden, kindgerechten hat). Alles gegen den gesamten Bestand geprüft: keine Dubletten, keine Wörter mit gleicher deutscher Bedeutung wie vorhandene (z. B. Sofa, Teppich, Lampe, Holz, Gerüst, Pinsel, boil/fry, Waschmaschine ersetzt oder weggelassen).
+- Einmalige Löschung des Lernstands der alten Plätze (`wordFix4()`, nur die ersten Tage nach 2.196.0 betroffen).
+- **Alternativantworten** (`data/alternativen.js`): z. B. spanner = wrench, frying pan = pan, saucepan = pot, mince = minced meat, fertilizer = fertiliser, hose = hosepipe. Sie gelten beim Tippen und stehen auf der Ergebnisseite, kommen aber nie als Antwortmöglichkeit vor.
+- **Verwechslungs-Sperre** `confusable()` (engine.js): In Auswahl-Aufgaben (Üben und Arena) werden als falsche Antworten keine Wörter angeboten, die als Alternative des richtigen Wortes gelten oder ein deutsches Wort (ab 4 Buchstaben) mit ihm teilen (z. B. lawn/grass, bucket/bin, spanner/wrench). Wirkt für alle Einheiten.
+
 ## 2.197.0 – Münzbooster im Dashboard je Spieler schaltbar
 - Dashboard › Spieler › Einstellungen › Münzfaktor: neuer Schalter **Münzbooster ×3** (Automatisch = ab Rang The real Unreal · Immer an · Aus). So kann jede Person einzeln den Booster bekommen. Kv `realbooster:<pid>`, in `/api/sync` als `realBooster`, Endpunkt `/api/admin/players/:id/realbooster`, Client `coinBoostOn()` in engine.js. Wie der Münzfaktor nur beim Betreiber (Familien nur mit Belohnungsbereich).
 - **Server-Schritt nötig:** `server/` neu ausrollen.

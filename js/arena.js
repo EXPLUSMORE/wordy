@@ -61,7 +61,7 @@
     return run.queue.shift();
   }
   function distractors(w, n) {
-    var all = run.all.filter(function (x) { return x.id !== w.id && x.de !== w.de && x.en !== w.en; });
+    var all = run.all.filter(function (x) { return x.id !== w.id && x.de !== w.de && x.en !== w.en && !S.confusable(w, x); });
     var same = all.filter(function (x) { return x.unit === w.unit; });
     return S.shuffle(same).slice(0, n).concat(S.shuffle(all).slice(0, n)).slice(0, n);
   }

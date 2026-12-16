@@ -8612,946 +8612,1202 @@
   "sentences": []
  },
  "b-97": {
-  "status": "Entwurf zur Prüfung",
-  "note": "eigene Formulierung; Häufigkeit nicht gegen NGSL/BSL geprüft",
+  "status": "Wiktionary",
+  "note": "Stichwort, Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org); Auswahl der Stichwörter und Einteilung durch das Projekt; Häufigkeit nicht gegen NGSL/BSL geprüft",
   "words": [
    [
     "to chop",
-    "hacken, klein schneiden",
+    "hacken / zerhacken",
     "verb",
     2,
-    "Chop the onions into small pieces."
+    "",
+    "wikt",
+    "chop"
    ],
    [
     "to stir",
-    "umrühren",
+    "rühren / umrühren",
     "verb",
     2,
-    "Stir the soup slowly with a wooden spoon."
+    "She stirred the pudding with a spoon.",
+    "wikt",
+    "stir"
    ],
    [
-    "to boil",
-    "kochen (Wasser), sieden",
-    "verb",
+    "colander",
+    "das Sieb",
+    "noun",
     2,
-    "Boil the potatoes for twenty minutes."
+    "",
+    "wikt",
+    "colander"
    ],
    [
     "to simmer",
-    "köcheln lassen",
+    "köcheln",
     "verb",
     2,
-    "Let the sauce simmer for ten minutes."
+    "The soup simmered on the stove.",
+    "wikt",
+    "simmer"
    ],
    [
-    "to fry",
-    "braten, frittieren",
-    "verb",
+    "apron",
+    "die Schürze",
+    "noun",
     2,
-    "Fry the eggs in a little oil."
-   ],
-   [
-    "to knead",
-    "kneten",
-    "verb",
-    2,
-    "Knead the dough for ten minutes."
-   ],
-   [
-    "to roast",
-    "im Ofen braten, rösten",
-    "verb",
-    2,
-    "We roast the chicken for an hour."
+    "She tied an apron around her waist before cooking dinner.",
+    "wikt",
+    "apron"
    ],
    [
     "to grill",
     "grillen",
     "verb",
     2,
-    "They grill sausages in the garden."
+    "Why don't we get together Saturday and grill some burgers?",
+    "wikt",
+    "grill"
    ],
    [
     "to peel",
     "schälen",
     "verb",
     2,
-    "Please peel the carrots first."
+    "I sat by my sister's bed, peeling oranges for her.",
+    "wikt",
+    "peel"
    ],
    [
     "to grate",
-    "reiben, raspeln",
+    "reiben",
     "verb",
     2,
-    "Grate the cheese over the pasta."
+    "I need to grate the cheese before the potato is cooked.",
+    "wikt",
+    "grate"
    ],
    [
     "to whisk",
-    "schlagen, verquirlen",
+    "verquirlen",
     "verb",
     2,
-    "Whisk the eggs with the sugar."
+    "The chef prepared to whisk the egg whites for the angel's food cake.",
+    "wikt",
+    "whisk"
    ],
    [
-    "to season",
-    "würzen",
+    "dough",
+    "der Teig",
+    "noun",
+    2,
+    "Pizza dough is very stretchy.",
+    "wikt",
+    "dough"
+   ],
+   [
+    "to knead",
+    "kneten",
     "verb",
     2,
-    "Season the meat with salt and pepper."
+    "",
+    "wikt",
+    "knead"
+   ],
+   [
+    "to steam",
+    "dämpfen / dünsten",
+    "verb",
+    2,
+    "The best way to cook artichokes is to steam them.",
+    "wikt",
+    "steam"
    ],
    [
     "saucepan",
-    "der Kochtopf, der Stieltopf",
+    "der Topf",
     "noun",
     2,
-    "Put some water in the saucepan."
+    "",
+    "wikt",
+    "saucepan"
    ],
    [
     "frying pan",
-    "die Bratpfanne",
+    "die Bratpfanne / die Pfanne",
     "noun",
     2,
-    "The frying pan is too hot."
-   ],
-   [
-    "chopping board",
-    "das Schneidebrett",
-    "noun",
-    2,
-    "Use a clean chopping board for the vegetables."
+    "",
+    "wikt",
+    "frying pan"
    ],
    [
     "ladle",
-    "die Schöpfkelle",
+    "die Kelle / die Schöpfkelle",
     "noun",
     2,
-    "Use a ladle to serve the soup."
+    "",
+    "wikt",
+    "ladle"
+   ],
+   [
+    "rolling pin",
+    "das Nudelholz",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "rolling pin"
    ]
   ]
  },
  "b-98": {
-  "status": "Entwurf zur Prüfung",
-  "note": "eigene Formulierung; Häufigkeit nicht gegen NGSL/BSL geprüft",
+  "status": "Wiktionary",
+  "note": "Stichwort, Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org); Auswahl der Stichwörter und Einteilung durch das Projekt; Häufigkeit nicht gegen NGSL/BSL geprüft",
   "words": [
    [
-    "to scrub",
-    "schrubben",
-    "verb",
+    "duster",
+    "das Staubtuch / der Staublappen",
+    "noun",
     2,
-    "Scrub the dirty pan with a brush."
+    "",
+    "wikt",
+    "duster"
    ],
    [
     "to mop",
-    "wischen (Boden)",
+    "nass wischen / moppen",
     "verb",
     2,
-    "I mop the floor once a week."
+    "",
+    "wikt",
+    "mop"
    ],
    [
-    "to vacuum",
-    "staubsaugen",
-    "verb",
+    "hanger",
+    "der Kleiderbügel",
+    "noun",
     2,
-    "Please vacuum the living room."
-   ],
-   [
-    "to dust",
-    "Staub wischen",
-    "verb",
-    2,
-    "She dusts the shelves on Saturdays."
+    "",
+    "wikt",
+    "hanger"
    ],
    [
     "to iron",
     "bügeln",
     "verb",
     2,
-    "I need to iron my shirt for tomorrow."
+    "You'd be wise to iron that shirt before you wear it.",
+    "wikt",
+    "iron"
    ],
    [
-    "to fold",
-    "zusammenlegen, falten",
+    "to scrub",
+    "schrubben / scheuern",
     "verb",
     2,
-    "Fold the clean towels and put them away."
+    "",
+    "wikt",
+    "scrub"
    ],
    [
-    "to tidy up",
-    "aufräumen",
+    "to polish",
+    "polieren",
     "verb",
     2,
-    "The children tidy up their room."
+    "He polished up the chrome until it gleamed.",
+    "wikt",
+    "polish"
    ],
    [
-    "to do the laundry",
-    "Wäsche waschen",
-    "verb",
-    2,
-    "We do the laundry on Mondays."
-   ],
-   [
-    "detergent",
-    "das Waschmittel",
+    "laundry",
+    "die Wäsche",
     "noun",
     2,
-    "We are out of detergent."
+    "In our family of five, we have to do the laundry every other day.",
+    "wikt",
+    "laundry"
    ],
    [
-    "washing machine",
-    "die Waschmaschine",
+    "tumble dryer",
+    "der Wäschetrockner / der Trockner",
     "noun",
     2,
-    "The washing machine is making a strange noise."
+    "",
+    "wikt",
+    "tumble dryer"
    ],
    [
     "dishcloth",
-    "das Spültuch, der Spüllappen",
+    "das Spültuch / der Spüllappen",
     "noun",
     2,
-    "Hang the dishcloth up to dry."
+    "",
+    "wikt",
+    "dishcloth"
    ],
    [
     "broom",
     "der Besen",
     "noun",
     2,
-    "The broom is in the cupboard."
+    "",
+    "wikt",
+    "broom"
    ],
    [
     "bucket",
     "der Eimer",
     "noun",
     2,
-    "Fill the bucket with warm water."
+    "The horse drank a whole bucket of water.",
+    "wikt",
+    "bucket"
    ],
    [
     "dustpan",
-    "die Kehrschaufel",
+    "die Kehrschaufel / das Kehrblech",
     "noun",
     2,
-    "Use the dustpan and brush for the crumbs."
-   ],
-   [
-    "rubbish bin",
-    "der Mülleimer",
-    "noun",
-    2,
-    "Please empty the rubbish bin."
+    "",
+    "wikt",
+    "dustpan"
    ],
    [
     "clothes peg",
     "die Wäscheklammer",
     "noun",
     2,
-    "Use a clothes peg for each sock."
+    "",
+    "wikt",
+    "clothes peg"
+   ],
+   [
+    "ironing board",
+    "das Bügelbrett",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "ironing board"
+   ],
+   [
+    "clothesline",
+    "die Wäscheleine",
+    "noun",
+    2,
+    "Hang this towel out on the clothesline for me.",
+    "wikt",
+    "clothesline"
+   ],
+   [
+    "sponge",
+    "der Schwamm",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "sponge"
    ]
   ]
  },
  "b-99": {
-  "status": "Entwurf zur Prüfung",
-  "note": "eigene Formulierung; Häufigkeit nicht gegen NGSL/BSL geprüft",
+  "status": "Wiktionary",
+  "note": "Stichwort, Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org); Auswahl der Stichwörter und Einteilung durch das Projekt; Häufigkeit nicht gegen NGSL/BSL geprüft",
   "words": [
    [
     "workbench",
     "die Werkbank",
     "noun",
     2,
-    "He builds the shelf at his workbench."
+    "",
+    "wikt",
+    "workbench"
    ],
    [
     "chisel",
-    "der Meißel, das Stemmeisen",
+    "der Meißel / das Stemmeisen",
     "noun",
     2,
-    "Use a chisel to shape the wood."
+    "",
+    "wikt",
+    "chisel"
    ],
    [
-    "metal file",
-    "die Metallfeile",
-    "noun",
-    2,
-    "Smooth the edge with a metal file."
-   ],
-   [
-    "clamp",
-    "die Zwinge, die Klemme",
-    "noun",
-    2,
-    "Hold the board with a clamp."
-   ],
-   [
-    "wall plug",
+    "dowel",
     "der Dübel",
     "noun",
     2,
-    "Put a wall plug in the hole first."
+    "",
+    "wikt",
+    "dowel"
    ],
    [
     "bolt",
-    "der Bolzen, die Schraube (mit Mutter)",
+    "der Bolzen",
     "noun",
     2,
-    "The bolt is too long for this hole."
-   ],
-   [
-    "nut",
-    "die Schraubenmutter",
-    "noun",
-    2,
-    "Tighten the nut with a spanner."
-   ],
-   [
-    "washer",
-    "die Unterlegscheibe",
-    "noun",
-    2,
-    "Add a washer under the nut."
-   ],
-   [
-    "cordless screwdriver",
-    "der Akkuschrauber",
-    "noun",
-    2,
-    "The cordless screwdriver saves a lot of time."
+    "",
+    "wikt",
+    "bolt"
    ],
    [
     "jigsaw",
     "die Stichsäge",
     "noun",
     2,
-    "Cut the curve with a jigsaw."
+    "",
+    "wikt",
+    "jigsaw"
    ],
    [
-    "filler",
-    "die Spachtelmasse",
+    "putty",
+    "der Kitt",
     "noun",
     2,
-    "Fill the crack with some filler."
+    "",
+    "wikt",
+    "putty"
    ],
    [
-    "wood stain",
-    "die Holzbeize, die Holzlasur",
+    "varnish",
+    "der Lack",
     "noun",
     2,
-    "Apply the wood stain with a brush."
+    "",
+    "wikt",
+    "varnish"
    ],
    [
-    "to sand",
-    "schleifen",
-    "verb",
+    "hinge",
+    "das Scharnier",
+    "noun",
     2,
-    "Sand the table before you paint it."
+    "",
+    "wikt",
+    "hinge"
    ],
    [
-    "to varnish",
-    "lackieren, versiegeln",
-    "verb",
+    "crowbar",
+    "das Brecheisen / die Brechstange",
+    "noun",
     2,
-    "We varnish the door every few years."
+    "",
+    "wikt",
+    "crowbar"
    ],
    [
-    "to tighten",
-    "festziehen",
-    "verb",
+    "sledgehammer",
+    "der Vorschlaghammer",
+    "noun",
     2,
-    "Tighten the screws carefully."
+    "",
+    "wikt",
+    "sledgehammer"
    ],
    [
-    "to mount",
-    "anbringen, montieren",
-    "verb",
+    "plywood",
+    "das Sperrholz",
+    "noun",
     2,
-    "He mounts the TV on the wall."
+    "",
+    "wikt",
+    "plywood"
+   ],
+   [
+    "blowtorch",
+    "die Lötlampe",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "blowtorch"
+   ],
+   [
+    "cement",
+    "der Zement",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "cement"
+   ],
+   [
+    "hacksaw",
+    "die Bügelsäge",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "hacksaw"
+   ],
+   [
+    "sawdust",
+    "das Sägemehl / die Sägespäne",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "sawdust"
+   ],
+   [
+    "goggles",
+    "die Schutzbrille",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "goggles"
    ]
   ]
  },
  "b-100": {
-  "status": "Entwurf zur Prüfung",
-  "note": "eigene Formulierung; Häufigkeit nicht gegen NGSL/BSL geprüft",
+  "status": "Wiktionary",
+  "note": "Stichwort, Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org); Auswahl der Stichwörter und Einteilung durch das Projekt; Häufigkeit nicht gegen NGSL/BSL geprüft",
   "words": [
    [
     "to knit",
     "stricken",
     "verb",
     2,
-    "My grandmother knits warm socks."
-   ],
-   [
-    "to crochet",
-    "häkeln",
-    "verb",
-    2,
-    "She learns to crochet a small blanket."
+    "",
+    "wikt",
+    "knit"
    ],
    [
     "to sew",
     "nähen",
     "verb",
     2,
-    "I sew a button on my jacket."
+    "I sewed a button on.",
+    "wikt",
+    "sew"
    ],
    [
     "to embroider",
-    "sticken",
+    "sticken / besticken",
     "verb",
     2,
-    "They embroider flowers on the cushion."
-   ],
-   [
-    "to weave",
-    "weben",
-    "verb",
-    2,
-    "The workshop teaches you to weave baskets."
+    "",
+    "wikt",
+    "embroider"
    ],
    [
     "yarn",
-    "das Garn, die Wolle",
+    "das Garn",
     "noun",
     2,
-    "This yarn is soft and warm."
+    "",
+    "wikt",
+    "yarn"
    ],
    [
     "wool",
     "die Wolle",
     "noun",
     2,
-    "The scarf is made of pure wool."
+    "",
+    "wikt",
+    "wool"
    ],
    [
     "knitting needle",
     "die Stricknadel",
     "noun",
     2,
-    "I lost one knitting needle."
-   ],
-   [
-    "crochet hook",
-    "die Häkelnadel",
-    "noun",
-    2,
-    "Use a small crochet hook for this pattern."
+    "",
+    "wikt",
+    "knitting needle"
    ],
    [
     "needle",
     "die Nadel",
     "noun",
     2,
-    "Be careful with the needle."
-   ],
-   [
-    "thread",
-    "der Faden, das Nähgarn",
-    "noun",
-    2,
-    "I need a blue thread for the hem."
+    "The seamstress threaded the needle to sew on a button.",
+    "wikt",
+    "needle"
    ],
    [
     "thimble",
     "der Fingerhut",
     "noun",
     2,
-    "A thimble protects your finger."
-   ],
-   [
-    "fabric",
-    "der Stoff",
-    "noun",
-    2,
-    "The fabric is cotton and easy to wash."
+    "",
+    "wikt",
+    "thimble"
    ],
    [
     "sewing machine",
     "die Nähmaschine",
     "noun",
     2,
-    "The sewing machine is on the table."
+    "",
+    "wikt",
+    "sewing machine"
    ],
    [
     "seam",
     "die Naht",
     "noun",
     2,
-    "The seam on my trousers is open."
+    "",
+    "wikt",
+    "seam"
    ],
    [
-    "hem",
-    "der Saum",
+    "cotton",
+    "die Baumwolle",
     "noun",
     2,
-    "The hem of the skirt is too long."
+    "",
+    "wikt",
+    "cotton"
+   ],
+   [
+    "stitch",
+    "der Stich / die Masche",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "stitch"
+   ],
+   [
+    "quilt",
+    "die Steppdecke / der Quilt",
+    "noun",
+    2,
+    "My grandmother is going to sew a quilt.",
+    "wikt",
+    "quilt"
+   ],
+   [
+    "spool",
+    "die Spule",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "spool"
+   ],
+   [
+    "scissors",
+    "die Schere",
+    "noun",
+    2,
+    "Those scissors are sharp.",
+    "wikt",
+    "scissors"
+   ],
+   [
+    "loom",
+    "der Webstuhl",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "loom"
    ]
   ]
  },
  "b-101": {
-  "status": "Entwurf zur Prüfung",
-  "note": "eigene Formulierung; Häufigkeit nicht gegen NGSL/BSL geprüft",
+  "status": "Wiktionary",
+  "note": "Stichwort, Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org); Auswahl der Stichwörter und Einteilung durch das Projekt; Häufigkeit nicht gegen NGSL/BSL geprüft",
   "words": [
    [
-    "sofa",
-    "das Sofa",
-    "noun",
-    2,
-    "The sofa is very comfortable."
-   ],
-   [
     "armchair",
-    "der Sessel",
+    "der Sessel / der Lehnsessel",
     "noun",
     2,
-    "Grandpa sits in his armchair and reads."
+    "I collapsed into an armchair.",
+    "wikt",
+    "armchair"
    ],
    [
     "wardrobe",
     "der Kleiderschrank",
     "noun",
     2,
-    "The wardrobe is full of clothes."
+    "",
+    "wikt",
+    "wardrobe"
    ],
    [
     "chest of drawers",
     "die Kommode",
     "noun",
     2,
-    "Put the socks in the chest of drawers."
+    "",
+    "wikt",
+    "chest of drawers"
    ],
    [
     "bookshelf",
     "das Bücherregal",
     "noun",
     2,
-    "The bookshelf covers the whole wall."
+    "",
+    "wikt",
+    "bookshelf"
    ],
    [
     "coffee table",
     "der Couchtisch",
     "noun",
     2,
-    "The remote is on the coffee table."
-   ],
-   [
-    "dining table",
-    "der Esstisch",
-    "noun",
-    2,
-    "We eat at the dining table every evening."
-   ],
-   [
-    "bedside table",
-    "der Nachttisch",
-    "noun",
-    2,
-    "My phone is on the bedside table."
+    "",
+    "wikt",
+    "coffee table"
    ],
    [
     "bunk bed",
-    "das Etagenbett",
+    "das Stockbett / das Hochbett",
     "noun",
     2,
-    "The two brothers sleep in a bunk bed."
+    "",
+    "wikt",
+    "bunk bed"
    ],
    [
     "mattress",
     "die Matratze",
     "noun",
     2,
-    "This mattress is very hard."
+    "",
+    "wikt",
+    "mattress"
    ],
    [
     "stool",
-    "der Hocker",
+    "der Hocker / der Schemel",
     "noun",
     2,
-    "Take a stool and sit down."
-   ],
-   [
-    "cupboard",
-    "der Schrank",
-    "noun",
-    2,
-    "The plates are in the cupboard."
+    "",
+    "wikt",
+    "stool"
    ],
    [
     "sideboard",
-    "das Sideboard, die Anrichte",
+    "die Anrichte / das Sideboard",
     "noun",
     2,
-    "The sideboard holds the glasses."
+    "",
+    "wikt",
+    "sideboard"
    ],
    [
-    "curtain",
-    "der Vorhang, die Gardine",
+    "hammock",
+    "die Hängematte",
     "noun",
     2,
-    "Close the curtains, please."
+    "",
+    "wikt",
+    "hammock"
    ],
    [
-    "rug",
-    "der Teppich (klein), der Läufer",
+    "recliner",
+    "der Liegesessel / der Fernsehsessel",
     "noun",
     2,
-    "A red rug lies in front of the sofa."
+    "",
+    "wikt",
+    "recliner"
    ],
    [
-    "mirror",
-    "der Spiegel",
+    "bench",
+    "die Sitzbank",
     "noun",
     2,
-    "There is a big mirror in the hall."
+    "",
+    "wikt",
+    "bench"
+   ],
+   [
+    "headboard",
+    "das Kopfteil / das Kopfbrett",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "headboard"
+   ],
+   [
+    "cushion",
+    "das Kissen",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "cushion"
+   ],
+   [
+    "futon",
+    "der Futon",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "futon"
+   ],
+   [
+    "coat rack",
+    "der Garderobenständer / der Kleiderständer",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "coat rack"
    ]
   ]
  },
  "b-102": {
-  "status": "Entwurf zur Prüfung",
-  "note": "eigene Formulierung; Häufigkeit nicht gegen NGSL/BSL geprüft",
+  "status": "Wiktionary",
+  "note": "Stichwort, Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org); Auswahl der Stichwörter und Einteilung durch das Projekt; Häufigkeit nicht gegen NGSL/BSL geprüft",
   "words": [
    [
     "lawn",
     "der Rasen",
     "noun",
     2,
-    "The lawn needs water in summer."
+    "",
+    "wikt",
+    "lawn"
    ],
    [
     "lawnmower",
     "der Rasenmäher",
     "noun",
     2,
-    "The lawnmower is very loud."
+    "We replaced our old electric lawnmower with a new cordless one.",
+    "wikt",
+    "lawnmower"
    ],
    [
     "hedge",
     "die Hecke",
     "noun",
     2,
-    "We cut the hedge in autumn."
-   ],
-   [
-    "flower bed",
-    "das Blumenbeet",
-    "noun",
-    2,
-    "She plants tulips in the flower bed."
-   ],
-   [
-    "vegetable patch",
-    "das Gemüsebeet",
-    "noun",
-    2,
-    "Our vegetable patch grows tomatoes and beans."
+    "He trims the hedge once a week.",
+    "wikt",
+    "hedge"
    ],
    [
     "compost",
     "der Kompost",
     "noun",
     2,
-    "Put the apple peel on the compost."
+    "Dig plenty of compost into clay or sandy soil to improve its structure.",
+    "wikt",
+    "compost"
    ],
    [
     "watering can",
     "die Gießkanne",
     "noun",
     2,
-    "Fill the watering can at the tap."
+    "",
+    "wikt",
+    "watering can"
    ],
    [
-    "garden hose",
-    "der Gartenschlauch",
+    "hose",
+    "der Schlauch",
     "noun",
     2,
-    "The garden hose is too short."
+    "",
+    "wikt",
+    "hose"
    ],
    [
     "spade",
     "der Spaten",
     "noun",
     2,
-    "He digs the hole with a spade."
+    "",
+    "wikt",
+    "spade"
    ],
    [
     "hoe",
     "die Hacke",
     "noun",
     2,
-    "Loosen the soil with a hoe."
+    "",
+    "wikt",
+    "hoe"
    ],
    [
     "wheelbarrow",
     "die Schubkarre",
     "noun",
     2,
-    "Push the wheelbarrow to the shed."
+    "",
+    "wikt",
+    "wheelbarrow"
    ],
    [
     "fence",
     "der Zaun",
     "noun",
     2,
-    "A low fence surrounds the garden."
+    "",
+    "wikt",
+    "fence"
    ],
    [
     "shed",
-    "der Gartenschuppen",
+    "der Schuppen",
     "noun",
     2,
-    "The tools are in the shed."
+    "",
+    "wikt",
+    "shed"
    ],
    [
     "to mow",
     "mähen",
     "verb",
     2,
-    "Dad mows the lawn on Saturdays."
+    "He mowed the lawn every few weeks in the summer.",
+    "wikt",
+    "mow"
    ],
    [
-    "to weed",
-    "Unkraut jäten",
-    "verb",
+    "gardener",
+    "der Gärtner / die Gärtnerin",
+    "noun",
     2,
-    "I weed the beds every week."
+    "",
+    "wikt",
+    "gardener"
    ],
    [
-    "to prune",
-    "beschneiden, zurückschneiden",
-    "verb",
+    "trowel",
+    "die Pflanzkelle / die Handschaufel",
+    "noun",
     2,
-    "You should prune the roses in spring."
+    "",
+    "wikt",
+    "trowel"
+   ],
+   [
+    "pond",
+    "der Teich / der Weiher",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "pond"
+   ],
+   [
+    "sprinkler",
+    "der Sprinkler / die Sprinkleranlage",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "sprinkler"
    ]
   ]
  },
  "b-103": {
-  "status": "Entwurf zur Prüfung",
-  "note": "eigene Formulierung; Häufigkeit nicht gegen NGSL/BSL geprüft",
+  "status": "Wiktionary",
+  "note": "Stichwort, Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org); Auswahl der Stichwörter und Einteilung durch das Projekt; Häufigkeit nicht gegen NGSL/BSL geprüft",
   "words": [
    [
     "seed",
-    "der Samen, das Saatkorn",
+    "der Samen / die Saat",
     "noun",
     2,
-    "Plant the seed in the soil."
+    "",
+    "wikt",
+    "seed"
    ],
    [
     "seedling",
-    "der Setzling, der Keimling",
+    "der Setzling / der Sämling",
     "noun",
     2,
-    "The seedlings need a lot of light."
+    "",
+    "wikt",
+    "seedling"
    ],
    [
     "root",
     "die Wurzel",
     "noun",
     2,
-    "The roots of the tree are deep."
+    "This tree's roots can go as deep as twenty metres underground.",
+    "wikt",
+    "root"
    ],
    [
     "stem",
-    "der Stängel",
+    "der Stängel / der Stiel",
     "noun",
     2,
-    "The stem of the flower is long."
-   ],
-   [
-    "petal",
-    "das Blütenblatt",
-    "noun",
-    2,
-    "The rose has soft red petals."
+    "",
+    "wikt",
+    "stem"
    ],
    [
     "blossom",
     "die Blüte",
     "noun",
     2,
-    "The cherry tree is in blossom."
+    "The blossom has come early this year.",
+    "wikt",
+    "blossom"
    ],
    [
     "bud",
     "die Knospe",
     "noun",
     2,
-    "The first buds appear in March."
-   ],
-   [
-    "bulb",
-    "die Blumenzwiebel",
-    "noun",
-    2,
-    "Plant the tulip bulbs in autumn."
+    "After a long, cold winter, the trees finally began to produce buds.",
+    "wikt",
+    "bud"
    ],
    [
     "soil",
-    "die Erde, der Boden",
+    "die Erde / der Boden",
     "noun",
     2,
-    "This plant likes sandy soil."
+    "We bought a bag of soil for the houseplants.",
+    "wikt",
+    "soil"
    ],
    [
-    "fertiliser",
-    "der Dünger",
+    "fertilizer",
+    "der Dünger / das Düngemittel",
     "noun",
     2,
-    "Add some fertiliser once a month."
+    "The farmer spread fertiliser across the fields.",
+    "wikt",
+    "fertilizer"
    ],
    [
-    "twig",
-    "der Zweig, das Reis",
+    "weed",
+    "das Unkraut",
     "noun",
     2,
-    "A bird sits on the twig."
-   ],
-   [
-    "to bloom",
-    "blühen",
-    "verb",
-    2,
-    "The roses bloom in June."
+    "",
+    "wikt",
+    "weed"
    ],
    [
     "to wither",
-    "verwelken",
+    "welken / verwelken",
     "verb",
     2,
-    "The flowers wither without water."
-   ],
-   [
-    "herb",
-    "das Kraut, das Gewürzkraut",
-    "noun",
-    2,
-    "Fresh herbs make the soup taste better."
+    "The flowers began to wither in the hot sun without enough water.",
+    "wikt",
+    "wither"
    ],
    [
     "cactus",
     "der Kaktus",
     "noun",
     2,
-    "A cactus needs very little water."
+    "",
+    "wikt",
+    "cactus"
    ],
    [
     "thorn",
-    "der Dorn, der Stachel",
+    "der Dorn",
     "noun",
     2,
-    "Be careful of the thorns on the rose."
+    "",
+    "wikt",
+    "thorn"
+   ],
+   [
+    "petal",
+    "das Blütenblatt / das Kronblatt",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "petal"
+   ],
+   [
+    "moss",
+    "das Moos",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "moss"
+   ],
+   [
+    "fern",
+    "der Farn",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "fern"
+   ],
+   [
+    "shrub",
+    "der Strauch / der Busch",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "shrub"
    ]
   ]
  },
  "b-104": {
-  "status": "Entwurf zur Prüfung",
-  "note": "eigene Formulierung; Häufigkeit nicht gegen NGSL/BSL geprüft",
+  "status": "Wiktionary",
+  "note": "Stichwort, Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org); Auswahl der Stichwörter und Einteilung durch das Projekt; Häufigkeit nicht gegen NGSL/BSL geprüft",
   "words": [
    [
     "flour",
     "das Mehl",
     "noun",
     2,
-    "You need 500 grams of flour."
+    "",
+    "wikt",
+    "flour"
    ],
    [
     "yeast",
     "die Hefe",
     "noun",
     2,
-    "Add fresh yeast to the dough."
+    "",
+    "wikt",
+    "yeast"
    ],
    [
     "baking powder",
     "das Backpulver",
     "noun",
     2,
-    "Mix the baking powder with the flour."
+    "",
+    "wikt",
+    "baking powder"
    ],
    [
     "vinegar",
     "der Essig",
     "noun",
     2,
-    "Salad dressing needs oil and vinegar."
+    "",
+    "wikt",
+    "vinegar"
    ],
    [
     "olive oil",
     "das Olivenöl",
     "noun",
     2,
-    "I use olive oil for the salad."
+    "",
+    "wikt",
+    "olive oil"
    ],
    [
     "spice",
-    "das Gewürz",
+    "das Gewürz / die Würze",
     "noun",
     2,
-    "Indian food uses many spices."
+    "",
+    "wikt",
+    "spice"
    ],
    [
     "honey",
     "der Honig",
     "noun",
     2,
-    "She puts honey in her tea."
+    "The honey in the pot should last for years.",
+    "wikt",
+    "honey"
    ],
    [
-    "cream",
-    "die Sahne, die Creme",
-    "noun",
-    2,
-    "Add some cream to the sauce."
-   ],
-   [
-    "minced meat",
+    "mince",
     "das Hackfleisch",
     "noun",
     2,
-    "We use minced meat for the burgers."
+    "Mince tastes really good fried in a pan with some chopped onion and tomato.",
+    "wikt",
+    "mince"
    ],
    [
     "sausage",
-    "die Wurst",
+    "die Wurst / das Würstchen",
     "noun",
     2,
-    "He grills a sausage for lunch."
+    "",
+    "wikt",
+    "sausage"
    ],
    [
-    "lentils",
-    "die Linsen",
+    "lentil",
+    "die Linse",
     "noun",
     2,
-    "Lentil soup is cheap and healthy."
+    "",
+    "wikt",
+    "lentil"
    ],
    [
-    "noodles",
-    "die Nudeln",
+    "oat",
+    "der Hafer",
     "noun",
     2,
-    "The noodles are ready in five minutes."
-   ],
-   [
-    "oats",
-    "der Hafer, die Haferflocken",
-    "noun",
-    2,
-    "I eat oats with milk for breakfast."
+    "The oat stalks made good straw.",
+    "wikt",
+    "oat"
    ],
    [
     "garlic",
     "der Knoblauch",
     "noun",
     2,
-    "Garlic makes the sauce very tasty."
-   ],
-   [
-    "courgette",
-    "die Zucchini",
-    "noun",
-    2,
-    "Slice the courgette and fry it."
+    "",
+    "wikt",
+    "garlic"
    ],
    [
     "cabbage",
     "der Kohl",
     "noun",
     2,
-    "Red cabbage goes well with duck."
+    "Cabbage is good for you.",
+    "wikt",
+    "cabbage"
+   ],
+   [
+    "leek",
+    "der Lauch / der Porree",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "leek"
+   ],
+   [
+    "mustard",
+    "der Senf",
+    "noun",
+    2,
+    "He loved having mustard and toast for breakfast.",
+    "wikt",
+    "mustard"
+   ],
+   [
+    "semolina",
+    "der Grieß",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "semolina"
    ]
   ]
  }

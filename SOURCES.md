@@ -86,15 +86,15 @@ Diese Einheiten haben **keine** `src`/`lic`-Angaben. Ihre Herkunft ist nicht bel
 | b-66 | 🔢 Zahlen & Anteile (1) | Jargon | 16 | own 4, wikt 12 | own 3, wikt 7 | Entwurf |
 | b-67 | 🔢 Zahlen & Anteile (2) | Jargon | 15 | own 1, wikt 14 | own 1, wikt 11 | Entwurf |
 | b-68 | 🛠️ Probleme ansprechen & lösen | Jargon | 18 | own 4, wikt 14 | own 4, wikt 12 | Entwurf |
-| b-100 | 🧶 Handarbeiten | Profi | 16 | own 16 | own 16 | Entwurf |
-| b-101 | 🛋️ Mobiliar & Einrichtung | Profi | 16 | own 16 | own 16 | Entwurf |
-| b-102 | 🌳 Garten & Gartenarbeit | Profi | 16 | own 16 | own 16 | Entwurf |
-| b-103 | 🌿 Pflanzen & Botanik | Profi | 16 | own 16 | own 16 | Entwurf |
-| b-104 | 🛒 Lebensmittel & Zutaten | Profi | 16 | own 16 | own 16 | Entwurf |
+| b-100 | 🧶 Handarbeiten | Profi | 16 | wikt 16 | wikt 4 | Entwurf |
+| b-101 | 🛋️ Mobiliar & Einrichtung | Profi | 16 | wikt 16 | wikt 1 | Entwurf |
+| b-102 | 🌳 Garten & Gartenarbeit | Profi | 16 | wikt 16 | wikt 4 | Entwurf |
+| b-103 | 🌿 Pflanzen & Botanik | Profi | 16 | wikt 16 | wikt 6 | Entwurf |
+| b-104 | 🛒 Lebensmittel & Zutaten | Profi | 16 | wikt 16 | wikt 5 | Entwurf |
 | b-60 | 🛰️ IT-Sicherheit im Alltag | Profi | 16 | own 16 | own 16 | Entwurf zur Prüfung: eigene Formulierung; Häufigkeit nicht gegen NGSL/BSL geprüft |
-| b-97 | 🍳 Kochen & Küchentechnik | Profi | 16 | own 16 | own 16 | Entwurf |
-| b-98 | 🧹 Haushalt & Putzen | Profi | 16 | own 16 | own 16 | Entwurf |
-| b-99 | 🔨 Heimwerken & Reparieren | Profi | 16 | own 16 | own 16 | Entwurf |
+| b-97 | 🍳 Kochen & Küchentechnik | Profi | 16 | wikt 16 | wikt 9 | Entwurf |
+| b-98 | 🧹 Haushalt & Putzen | Profi | 16 | wikt 16 | wikt 5 | Entwurf |
+| b-99 | 🔨 Heimwerken & Reparieren | Profi | 16 | wikt 16 | - | Entwurf |
 | b-92 | 📜 Sprichwörter & Weisheiten | Sprüche | 20 | wikt 20 | - | Entwurf |
 | b-93 | 🏗️ Bauen, Farben & Zahlen (Redewendungen) (1) | Sprüche | 13 | own 5, wikt 8 | own 4, wikt 4 | Entwurf |
 | b-94 | 🏗️ Bauen, Farben & Zahlen (Redewendungen) (2) | Sprüche | 13 | own 3, wikt 10 | own 2, wikt 3 | Entwurf |

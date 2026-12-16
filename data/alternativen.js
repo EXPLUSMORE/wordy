@@ -4,6 +4,10 @@
 window.ALTS = {
   /* Verzögerung: delay oder lag (Betreiber, v2.183) */
   "lag": ["delay"],
+  /* Neue Profi-Sets (v2.198): Alternativen nur beim Tippen und auf der Ergebnisseite; in Auswahl-Aufgaben stehen sie nie als falsche Antwort (siehe confusable()) */
+  "spanner": ["wrench"], "chest of drawers": ["dresser"], "lawnmower": ["lawn mower"], "fertilizer": ["fertiliser"], "seedling": ["sapling"], "frying pan": ["pan", "skillet"],
+  "saucepan": ["pot"], "mince": ["minced meat", "ground meat"], "wardrobe": ["closet"], "dishcloth": ["dish towel", "dishrag"], "bucket": ["pail"], "hose": ["hosepipe", "garden hose"],   "clothes peg": ["clothespin", "clothes pin"], "clothesline": ["washing line", "clothes line"], "tumble dryer": ["dryer", "clothes dryer"], "sprinkler": ["lawn sprinkler"], "shrub": ["bush"],
+  "armchair": ["easy chair"], "bunk bed": ["bunk beds"], "coat rack": ["coat stand", "hat stand"],
   /* sicher: secure und safe (v2.195.1) */
   "secure": ["safe"], "safe": ["secure"],
   /* britisch / amerikanisch */

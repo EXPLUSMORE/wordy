@@ -435,7 +435,7 @@
     buildCatalogue(state);
     priceMigrate();
     ivMigrate();
-    wordFix1(); wordFix2(); wordFix3();
+    wordFix1(); wordFix2(); wordFix3(); wordFix4();
     rankPickSkip();
     rollDay();
     regenHearts();
@@ -1018,6 +1018,19 @@
   var REAL_COIN_X = 3;
   function coinBoostOn() { var m = global.WordySync && global.WordySync.remote ? (global.WordySync.remote() || {}).realBooster : "auto"; return m === "on" ? true : m === "off" ? false : realUnreal(); }
   function realUnreal() { return !!(state && rankOf(state.xp || 0).rank.t === "real-unreal"); }
+  /* Verwechslungsgefahr (v2.198): zwei Wörter dürfen nie zusammen in einer Auswahl-Aufgabe stehen, wenn eines als Alternativantwort des anderen gilt (data/alternativen.js)
+     oder beide ein deutsches Wort (ab 4 Buchstaben) gemeinsam haben, z. B. „der Teppich“ bei rug und carpet. Wirkt nur auf die falschen Antworten. */
+  var DE_STOP = { "der": 1, "die": 1, "das": 1, "ein": 1, "eine": 1, "sich": 1, "etwas": 1, "jemanden": 1, "jemandem": 1, "auch": 1, "oder": 1, "nicht": 1 };
+  function plainEnKey(x) { return String(x || "").toLowerCase().replace(/^to\s+/, "").trim(); }
+  function deToks(x) { return String(x || "").toLowerCase().replace(/\([^)]*\)/g, " ").split(/[^a-zäöüß]+/).filter(function (t) { return t.length >= 4 && !DE_STOP[t]; }); }
+  function confusable(a, b) {
+    if (!a || !b) return false;
+    var A = global.ALTS || {}, ka = String(a.en).toLowerCase().trim(), kb = String(b.en).toLowerCase().trim(), pa = plainEnKey(a.en), pb = plainEnKey(b.en);
+    function has(key, other) { var l = A[key]; return Array.isArray(l) && l.some(function (t) { var q = String(t).toLowerCase().trim(); return q === other || plainEnKey(q) === plainEnKey(other); }); }
+    if (has(ka, kb) || has(kb, ka) || has("to " + pa, kb) || has(pa, kb) || has("to " + pb, ka) || has(pb, ka)) return true;
+    var ta = deToks(a.de), tb = deToks(b.de);
+    return ta.some(function (t) { return tb.indexOf(t) >= 0; });
+  }
   function boost(c) { return c > 0 ? Math.max(1, Math.round(c * coinFactor())) : c; }
   /* Einmaleins-Training (js/einmaleins.js): XP und Münzen für Spaß und Abwechslung, mit eigenen Tageslimits (150 XP, 150 Münzen); zählt nicht als Übungszeit, Tagesziel oder Mission.
      r = { kind: "blitz" | "stimmts" | "match", score, errors, record, complete } */
@@ -1385,6 +1398,12 @@
     if (!state || state.wFix3) return;
     ["b-68#10","b-85#8","b-74#8","b-94#0","b-66#11","b-65#2","b-72#14","b-64#16","b-64#5","b-62#7","b-62#10","b-62#11","b-63#1","b-88#3","b-88#4","b-78#6","b-78#0","b-78#12","b-77#9","b-76#6","b-71#2","b-69#13","b-70#6","b-94#4","b-95#9","b-93#2","b-73#13","b-89#15","b-69#5"].forEach(function (id) { if (state.w && state.w[id]) delete state.w[id]; });
     state.wFix3 = 1;
+  }
+  /* v2.198: die Profi-Sets b-97 bis b-104 wurden einen Tag nach dem Start durch Wiktionary-Wörter ersetzt (gleiche Plätze); alter Lernstand dieser Plätze wird einmalig gelöscht */
+  function wordFix4() {
+    if (!state || state.wFix4) return;
+    for (var u = 97; u <= 104; u++) for (var i = 0; i < 16; i++) { var id = "b-" + u + "#" + i; if (state.w && state.w[id]) delete state.w[id]; }
+    state.wFix4 = 1;
   }
   function ivMigrate() {
     if (!state || state.ivFix) return;
@@ -2115,6 +2134,6 @@
     profiles: profiles, addProfile: addProfile, switchProfile: switchProfile, renameProfile: renameProfile, deleteProfile: deleteProfile,
     exportProgress: exportProgress, importProgress: importProgress, exportCsv: exportCsv,
     hbHarvest: hbHarvest, hbShroom: hbShroom, hbMushLeft: hbMushLeft, hbPile: hbPile, hbHog: hbHog, hbLantern: hbLantern, hbInfo: hbInfo, arcHit: arcHit, arcBeam: arcBeam, arcInfo: arcInfo,
-    grantItem: function (id) { return passGrant({ items: [id] }); }, resetProgress: resetProgress, stampNew: stampNew, passStamp: passStamp, shopVisible: shopVisible, shopWeeks: shopWeeks, shopCatalog: shopCatalog, shopTeasers: shopTeasers, shopNow: shopNow, shopRel: shopRel, WELCOME: WELCOME, welcomeGrant: welcomeGrant, welcomeNeeded: welcomeNeeded, steered: steered, pathUnitList: pathUnitList, buy: buy, equip: equip, wish: wish, setWish: setWish, coinsToday: coinsToday, parentCoins: parentCoins, stickers: stickers, pathState: pathState, pathLock: pathLock, adventInfo: adventInfo, advPlan: advPlan, advCan: advCan, advWin: advWin, pathStations: pathStations, goalMin: goalMin, freeDay: freeDay, planMin: planMin, weekPlan: weekPlan, pathProgress: pathProgress, bossNeedFor: bossNeedFor, bossRecord: bossRecord, bossLog: bossLog, pathSections: pathSections, pathSync: pathSync, pathComplete: pathComplete, claimChest: claimChest, boostStart: boostStart, boostInfo: boostInfo, boostActive: boostActive, stickerSlots: stickerSlots, buySlot: buySlot, SLOT_COST: STICKER_SLOT_COST, owns: owns, isActive: isActive, boost: boost, coinFactor: coinFactor, realUnreal: realUnreal, coinBoostOn: coinBoostOn, avgCoins: avgCoins, dealItem: dealItem, priceOf: priceOf, passInfo: passInfo, favs: favs, toggleFav: toggleFav, collection: collection, findCollItem: findCollItem, CUP_TIERS: CUP_TIERS, claimPassWeek: claimPassWeek, claimPassTier: claimPassTier, claimPassCrew: claimPassCrew, claimPassFinale: claimPassFinale, passMeta: passMeta, rarityOf: rarityOf, shopList: shopList, activeSetDeal: activeSetDeal, buySet: buySet, takeNews: takeNews, SETS: SETS, itemById: itemById, minXp: minXp, defaultOf: defaultOf
+    grantItem: function (id) { return passGrant({ items: [id] }); }, resetProgress: resetProgress, stampNew: stampNew, passStamp: passStamp, shopVisible: shopVisible, shopWeeks: shopWeeks, shopCatalog: shopCatalog, shopTeasers: shopTeasers, shopNow: shopNow, shopRel: shopRel, WELCOME: WELCOME, welcomeGrant: welcomeGrant, welcomeNeeded: welcomeNeeded, steered: steered, pathUnitList: pathUnitList, buy: buy, equip: equip, wish: wish, setWish: setWish, coinsToday: coinsToday, parentCoins: parentCoins, stickers: stickers, pathState: pathState, pathLock: pathLock, adventInfo: adventInfo, advPlan: advPlan, advCan: advCan, advWin: advWin, pathStations: pathStations, goalMin: goalMin, freeDay: freeDay, planMin: planMin, weekPlan: weekPlan, pathProgress: pathProgress, bossNeedFor: bossNeedFor, bossRecord: bossRecord, bossLog: bossLog, pathSections: pathSections, pathSync: pathSync, pathComplete: pathComplete, claimChest: claimChest, boostStart: boostStart, boostInfo: boostInfo, boostActive: boostActive, stickerSlots: stickerSlots, buySlot: buySlot, SLOT_COST: STICKER_SLOT_COST, owns: owns, isActive: isActive, boost: boost, confusable: confusable, coinFactor: coinFactor, realUnreal: realUnreal, coinBoostOn: coinBoostOn, avgCoins: avgCoins, dealItem: dealItem, priceOf: priceOf, passInfo: passInfo, favs: favs, toggleFav: toggleFav, collection: collection, findCollItem: findCollItem, CUP_TIERS: CUP_TIERS, claimPassWeek: claimPassWeek, claimPassTier: claimPassTier, claimPassCrew: claimPassCrew, claimPassFinale: claimPassFinale, passMeta: passMeta, rarityOf: rarityOf, shopList: shopList, activeSetDeal: activeSetDeal, buySet: buySet, takeNews: takeNews, SETS: SETS, itemById: itemById, minXp: minXp, defaultOf: defaultOf
   };
 })(window);
