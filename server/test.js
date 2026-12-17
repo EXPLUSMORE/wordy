@@ -193,6 +193,12 @@ const J = (p, o) => fetch(base + p, o).then(async r => ({ s: r.status, j: await 
     assert.equal((await J("/api/admin/players/" + mk.j.id + "/realbooster", { headers: H })).j.mode, "auto", "Münzbooster: Standard auto");
     await J("/api/admin/players/" + mk.j.id + "/realbooster", { method: "POST", headers: H, body: JSON.stringify({ mode: "on" }) });
     assert.equal((await J("/api/admin/players/" + mk.j.id + "/realbooster", { headers: H })).j.mode, "on", "Münzbooster: an");
+    assert.equal((await J("/api/admin/players/" + mk.j.id + "/endgame", { headers: H })).j.endgame.raid, "auto", "Endgame: Standard auto");
+    await J("/api/admin/players/" + mk.j.id + "/endgame", { method: "POST", headers: H, body: JSON.stringify({ raid: "on", hoard: "off", stars: "xx" }) });
+    const egS = (await J("/api/sync", { headers: T })).j.endgame;
+    assert.equal(egS.raid, "on", "Endgame: Raid an kommt in der App an");
+    assert.equal(egS.hoard, "off", "Endgame: Schatzkammer aus");
+    assert.equal(egS.stars, "auto", "Endgame: ungültiger Wert wird auto");
     assert.equal((await J("/api/admin/players/" + mk.j.id + "/coinfactor", { headers: H })).j.factor, 1.4, "Münzfaktor 1,4 möglich");
     await J("/api/admin/players/" + mk.j.id + "/coinfactor", { method: "POST", headers: H, body: JSON.stringify({ factor: 7 }) });
     assert.equal((await J("/api/sync", { headers: T })).j.coinFactor, 1, "Münzfaktor: ungültig wird 1");

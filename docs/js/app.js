@@ -485,7 +485,11 @@
     $("#hAvatar").className = ("avatar " + global.VTC.frameClass(st.profile)).trim();
     var pd = S.profiles(); var pn = pd.list.filter(function (x) { return x.id === pd.active; })[0];
     $("#hAvatar").title = pn ? pn.name : "";
-    $("#hRank").textContent = r.rank.n + (st.profile.title ? " · " + st.profile.title : "");
+    var asn = S.ascInfo(), asr = S.ascCheck();
+    $("#hRank").textContent = r.rank.n + (asn.on && asn.n ? " ★" + asn.n : "") + (st.profile.title ? " · " + st.profile.title : "");
+    $("#hAvatar").classList.toggle("asc", !!(asn.on && asn.n));
+    if (asr) setTimeout(function () { starCeremony(asr); }, 900);
+    if (S.egAny() && !seasonSeen("eg-hint")) setTimeout(function () { if (S.egAny() && !seasonSeen("eg-hint")) { seasonSeen("eg-hint", true); toast("🐉 Neu für Profis: dein Drachenhort wartet unter Beute › Hort!", 5200); } }, 2500);
     $("#hXp").textContent = st.xp;
     var hs = $("#hStk"); if (hs) { var sh = S.stickers().length ? placedStickers(42, true) : ""; hs.innerHTML = sh; hs.hidden = !sh; }   // Sticker immer oben neben den XP
     $("#hCoins").textContent = st.coins;
@@ -1987,12 +1991,82 @@
     ov.innerHTML = '<div class="dsh" style="text-align:left"><div class="dshg"></div><div class="eyebrow">Monatspass</div><h3>So funktioniert der Pass</h3><ul class="small" style="margin:8px 0 0;padding-left:18px;line-height:1.55"><li>Vier Wochen plus Finale. Jeder Tag mit geschafftem Tagesziel gibt einen Stempel.</li><li>Genug Stempel in der Woche = Wochen-Beute (Figur, Tanz, Münzen).</li><li>🥉 ab 3 Tagen, 🥈 ab 5, 🥇 ab 7 – jeweils mit Münzen.</li><li>🃏 Joker: ein verpasster Tag pro Woche zählt trotzdem mit.</li><li>💪 Nachholen: doppeltes Tagesziel an einem Tag holt einen weiteren verpassten Tag zurück.</li><li>👥 Ein geschafftes Crew-Wochenziel gibt Bonusmünzen.</li><li>Alle vier Wochen geschafft? Dann wartet das Finale.</li></ul><div class="row" style="justify-content:center;margin-top:12px"><button class="btn soft" data-ph="x">Alles klar</button></div></div>';
     document.body.appendChild(ov); ov.addEventListener("click", function (e) { if (e.target === ov || (e.target.closest && e.target.closest("[data-ph]"))) ov.remove(); });
   }
+  /* ===== Endgame (v2.201): Hort, Weltenschlange, Flawless, Sterne ===== */
+  var EG_ICON = { "Weltenschlange": "🐍", "Nebelhydra": "🐙", "Aschewyrm": "🪱", "Sturmleviathan": "🐋", "Kristalldrache": "🐲", "Schattenbasilisk": "🦎" };
+  function egFigure() { var av = S.state.profile.avatar; return global.VTA && global.VTA.has(av) ? global.VTA.full(av, {}) : avatarHtml(av, true); }
+  function egEmbers(n) { var h = ""; for (var i = 0; i < n; i++) h += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;animation-delay:' + (Math.random() * 6).toFixed(2) + 's;animation-duration:' + (4 + Math.random() * 5).toFixed(2) + 's;font-size:' + (8 + Math.random() * 10 | 0) + 'px">' + (i % 4 ? "🔥" : "✨") + '</i>'; return h; }
+  function egStars(n) { var h = ""; for (var i = 0; i < Math.min(n, 12); i++) h += '<span style="animation-delay:' + (i * 0.12) + 's">★</span>'; return h + (n > 12 ? '<small>+' + (n - 12) + '</small>' : ""); }
+  function viewHort(top) {
+    var st = S.state, as = S.ascInfo(), hi = S.hoardInfo(), ri = S.raidInfo(), fi = S.flawlessInfo(), h = "";
+    h += '<section class="card hort-hero"><div class="hh-emb">' + egEmbers(18) + '</div><div class="hh-glow"></div>' +
+      '<div class="hh-fig">' + egFigure() + '</div>' +
+      '<div class="hh-txt"><div class="hh-ey">🐉 Für Vokabelprofis</div><h2>Dein Drachenhort</h2>' +
+      (as.on ? '<div class="hh-star' + (as.n ? "" : " zero") + '"><div class="hh-sn">' + (as.n ? '<b>★ ' + as.n + '</b>' : '<b>Noch kein Stern</b>') + '</div>' + (as.n ? '<div class="hh-sr">' + egStars(as.n) + '</div>' : "") +
+        '<div class="hh-bar"><i style="width:' + Math.round(as.into * 100 / as.step) + '%"></i></div><small>Noch ' + (as.step - as.into).toLocaleString("de-DE") + ' XP bis ★ ' + (as.n + 1) + ' · dann +' + as.next + ' 🪙</small></div>' : '<p class="small">Münzen in Räume stecken, Bosse besiegen, Prüfungen bestehen.</p>') +
+      '</div></section>';
+    if (ri.on) {
+      var bi = EG_ICON[ri.boss] || "🐍";
+      h += '<section class="card eg-card eg-raid' + (ri.won ? " won" : "") + '"><div class="eg-head"><div class="eg-boss" aria-hidden="true">' + bi + '</div><div class="eg-ht"><div class="eg-ey">Wochen-Boss' + (ri.wins ? ' · Stufe ' + (ri.lvl + 1) : '') + '</div><h3>' + esc(ri.boss) + '</h3>' +
+        '<div class="eg-hp"><i></i><span>' + ri.target + ' Treffer</span></div></div></div>' +
+        '<p class="small eg-rules">' + ri.target + ' Wörter aus all deinen Einheiten · ❤️❤️❤️ drei Herzen · je Wort nur ' + Math.round(ri.qms / 1000) + ' Sekunden. Besiegst du sie diese Woche, gibt es <b>+' + ri.coins + ' 🪙</b>.</p>' +
+        '<div class="eg-stats"><div><b class="tnum">' + ri.wins + '</b><span>Siege</span></div><div><b class="tnum">' + ri.best + '</b><span>Bestleistung</span></div><div><b class="tnum">' + ri.tries + '</b><span>Versuche diese Woche</span></div></div>' +
+        (ri.won ? '<div class="eg-done">✅ Diese Woche besiegt – nächste Woche wartet ' + esc(RAID_NEXT(ri)) + '.</div>' : '') +
+        '<button class="btn wide lg eg-go" data-act="egstart" data-k="raid">' + (ri.won ? '⚔️ Rematch (nur Ruhm)' : '⚔️ Kampf beginnen') + '</button></section>';
+    }
+    if (fi.on) {
+      h += '<section class="card eg-card eg-flaw' + (fi.wins ? " won" : "") + '"><div class="eg-head"><div class="eg-boss eg-troph" aria-hidden="true">🏆</div><div class="eg-ht"><div class="eg-ey">Die Königsprüfung</div><h3>Flawless</h3><p class="small" style="margin:2px 0 0">100 Wörter. 0 Fehler. 1 Leben.</p></div></div>' +
+        '<div class="eg-prog"><i style="width:' + Math.min(100, fi.best) + '%"></i><span class="tnum">Bestleistung ' + fi.best + ' / 100</span></div>' +
+        '<div class="eg-stats"><div><b class="tnum">' + fi.wins + '</b><span>Trophäen</span></div><div><b class="tnum">' + fi.tries + '</b><span>Versuche</span></div><div><b class="tnum">' + Math.round(fi.qms / 1000) + ' s</b><span>je Wort</span></div></div>' +
+        '<p class="small eg-rules">Ein einziger Fehler – oder eine abgelaufene Zeit – und alles beginnt von vorn. ' + (fi.wins ? 'Jede weitere Trophäe: +' + fi.coins + ' 🪙.' : 'Die erste Trophäe bringt <b>+' + fi.coins + ' 🪙</b>.') + '</p>' +
+        '<button class="btn wide lg eg-go" data-act="egstart" data-k="flawless">🏆 Prüfung starten</button></section>';
+    }
+    if (hi.on) {
+      h += '<section class="card eg-card eg-hoard"><div class="eg-head"><div class="eg-ht"><div class="eg-ey">Münzen sinnvoll ausgeben</div><h3>Schatzkammer</h3></div><div class="eg-lv tnum">' + hi.total + ' / ' + hi.max + '</div></div>' +
+        '<div class="hoard-dio">' + hi.rooms.map(function (r) { return '<div class="hd-slot l' + r.lvl + '"><span>' + (r.lvl ? r.deco[r.lvl - 1] : "❔") + '</span></div>'; }).join("") + '</div>' +
+        (hi.master ? '<div class="eg-done">👑 Hortmeister! Alle Räume voll ausgebaut.</div>' : '') +
+        '<div class="hoard-rooms">' + hi.rooms.map(function (r) {
+          var pips = ""; for (var i = 0; i < r.max; i++) pips += '<i class="' + (i < r.lvl ? "on" : "") + '"></i>';
+          return '<div class="hr-room' + (r.lvl >= r.max ? " full" : "") + '"><div class="hr-ic">' + r.icon + '</div><div class="hr-tx"><b>' + esc(r.n) + '</b><small>' + esc(r.d) + '</small><div class="hr-pips">' + pips + '</div></div>' +
+            (r.lvl >= r.max ? '<span class="hr-max">MAX</span>' : '<button class="btn hr-buy" data-act="hortbuy" data-id="' + r.id + '"' + (r.can ? "" : " disabled") + '>' + (r.lvl ? "Ausbauen" : "Bauen") + '<small>' + r.price.toLocaleString("de-DE") + ' 🪙</small></button>') + '</div>';
+        }).join("") + '</div><p class="small muted" style="margin:8px 0 0">Du hast ' + st.coins.toLocaleString("de-DE") + ' 🪙. Jede Stufe macht deinen Hort sichtbar prächtiger.</p></section>';
+    }
+    view.innerHTML = '<div class="stack">' + top + h + '</div>';
+  }
+  function RAID_NEXT(ri) { var L = ["Nebelhydra", "Aschewyrm", "Sturmleviathan", "Kristalldrache", "Schattenbasilisk", "Weltenschlange"], i = L.indexOf(ri.boss); return L[(i + 1) % L.length]; }
+  function egStart(kind) {
+    var p = S.pools(), list = p.all, info = kind === "raid" ? S.raidInfo() : S.flawlessInfo();
+    if (kind === "flawless") { var lr = list.filter(function (w) { var r = S.state.w[w.id]; return r && r.reps > 0; }); if (lr.length >= 60) list = lr; }
+    var sd = {}, se = {}; list = list.filter(function (w) { if (sd[w.de] || se[w.en]) return false; sd[w.de] = se[w.en] = 1; return true; });
+    if (list.length < 30) return toast("Dafür brauchst du mindestens 30 Wörter im gewählten Bereich.");
+    var cfg = kind === "raid" ? { kind: "raid", name: info.boss, icon: EG_ICON[info.boss] || "🐍", target: info.target, lives: 3, qms: info.qms } : { kind: "flawless", name: "Flawless", icon: "🏆", target: 100, lives: 1, qms: info.qms };
+    global.ARENA.start("survival", { words: S.shuffle(list.slice()), eg: cfg });
+  }
+  /* Zeremonien: Sieg gegen den Boss, Flawless-Trophäe, neuer Stern */
+  function egOverlay(cls, inner, burstN) {
+    if (document.getElementById("egOv")) document.getElementById("egOv").remove();
+    var ov = document.createElement("div"); ov.className = "egc " + cls; ov.id = "egOv";
+    var sp = ""; for (var i = 0; i < (burstN || 40); i++) sp += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;animation-delay:' + (Math.random() * 3).toFixed(2) + 's;animation-duration:' + (2.4 + Math.random() * 3).toFixed(2) + 's;font-size:' + (10 + Math.random() * 18 | 0) + 'px">' + (i % 3 === 0 ? "✨" : i % 3 === 1 ? "🪙" : "⭐") + '</i>';
+    ov.innerHTML = '<div class="egc-rain">' + sp + '</div><div class="egc-in">' + inner + '<button class="btn wide lg egc-ok" data-egc="x">Weiter</button></div>';
+    document.body.appendChild(ov);
+    ov.addEventListener("click", function (e) { if (e.target.closest("[data-egc]")) { ov.classList.add("out"); setTimeout(function () { ov.remove(); }, 320); } });
+  }
+  function egCeremony(run, res) {
+    var coins = res && res.coins || 0;
+    if (run.kind === "raid") egOverlay("raid", '<div class="egc-boss">' + esc(run.icon) + '</div><div class="egc-ey">BOSS BESIEGT</div><h2>' + esc(run.name) + ' liegt am Boden!</h2><p>' + run.target + ' Treffer, die Herzen halten – das war Profi-Niveau.</p>' + (coins ? '<div class="egc-loot">+' + coins + ' 🪙</div>' : '<p class="small">Schon diese Woche geholt – dieser Sieg ist reiner Ruhm.</p>'));
+    else egOverlay("flaw", '<div class="egc-troph">🏆</div><div class="egc-ey">FLAWLESS</div><h2>100 Wörter. 0 Fehler.</h2><p>Nicht einmal gewackelt. Das schaffen nur ganz wenige.</p>' + (coins ? '<div class="egc-loot">+' + coins + ' 🪙</div>' : ''), 60);
+  }
+  function starCeremony(r) {
+    egOverlay("star", '<div class="egc-star"><b>★</b><span class="tnum">' + r.n + '</span></div><div class="egc-ey">NEUER STERN</div><h2>Stern ' + r.n + ' erreicht!</h2><p>' + (r.big ? "Ein großer Meilenstein – jeder fünfte Stern zählt doppelt." : "Du lässt den letzten Rang weit hinter dir.") + '</p><div class="egc-loot">+' + r.coins + ' 🪙</div>', r.big ? 70 : 40);
+  }
   function viewBeute() {
     var LEG = { pass: "heute", shop: "laden", showroom: "spind" };
     if (LEG[beuteSeg]) beuteSeg = LEG[beuteSeg];   // alte Namen (Links, Wolken) leben weiter
     if (beuteSeg === "advent") beuteSeg = "heute";   // der Advent wohnt seit 2.164 unter Spielen
-    var top = segBar("beute", beuteSeg, [["heute", "🎁 Pass"], ["laden", "🛍️ Laden"], ["spind", "🧍 Meine Sachen"]]);
-    if (beuteSeg === "laden") { viewShop(); topSegs(top); }
+    var hortOn = S.egAny();
+    if (beuteSeg === "hort" && !hortOn) beuteSeg = "heute";
+    var top = segBar("beute", beuteSeg, [["heute", "🎁 Pass"], ["laden", "🛍️ Laden"], ["spind", "🧍 Meine Sachen"]].concat(hortOn ? [["hort", "🐉 Hort"]] : []));
+    if (beuteSeg === "hort") viewHort(top);
+    else if (beuteSeg === "laden") { viewShop(); topSegs(top); }
     else if (beuteSeg === "spind") viewSpind(top);
     else {
       var pend = S.pathState().pending.length;
@@ -4417,6 +4491,12 @@
     else if (a === "passtier") { var tr = S.claimPassTier(+act.getAttribute("data-n"), act.getAttribute("data-k")); if (tr.error) toast(tr.error); else { try { if (S.state.settings.audio) global.VTC.sound(S.state.profile.snd, true); var rc = act.getBoundingClientRect(); global.VTC.burst("stars", rc.left + rc.width / 2, rc.top, 12, 1); } catch (e) {} toast("+" + tr.coins + " 🪙 " + ({ bronze: "Bronze", silber: "Silber", gold: "Gold" })[tr.k]); renderHeader(); render(); } }
     else if (a === "passcrew") { var cr2 = S.claimPassCrew(+act.getAttribute("data-n")); if (cr2.error) toast(cr2.error); else { toast("👥 Crew-Bonus! +" + cr2.coins + " 🪙"); renderHeader(); render(); } }
     else if (a === "passshare") { sharePass(); }
+    else if (a === "egstart") egStart(act.getAttribute("data-k"));
+    else if (a === "hortbuy") {
+      var hb = S.hoardBuy(act.getAttribute("data-id"));
+      if (hb.ok) { toast(hb.master ? "👑 Hortmeister! Dein Hort ist komplett." : "Ausgebaut! Stufe " + hb.lvl + " 🔥", 2600); renderHeader(); render(); }
+      else toast(hb.why === "coins" ? "Dafür fehlen dir noch " + (hb.need - S.state.coins) + " 🪙." : "Das geht gerade nicht.");
+    }
     else if (a === "passclaim") { openPassReward(act.getAttribute("data-n")); }
     else if (a === "accfig") { accFig = act.getAttribute("data-av"); accTry = {}; var sy0 = view.scrollTop; render(); view.scrollTop = sy0; }
     else if (a === "accmode") { var stkMode = act.getAttribute("data-k") === "stk", pl = S.stickers().filter(function (id) { var x = S.itemById(id); return x && global.VTA && global.VTA.has(x.val); }); accFig = stkMode ? (pl[0] || "st:") : S.state.profile.avatar; accTry = {}; var sy5 = view.scrollTop; render(); view.scrollTop = sy5; }
@@ -4702,7 +4782,7 @@
     toast: toast,
     refreshHeader: renderHeader,
     afterArena: function () { render(); },
-    bossFinish: bossFinish, adventReveal: advReveal,
+    bossFinish: bossFinish, adventReveal: advReveal, egCeremony: egCeremony,
     danceWin: danceWin,
     openChest: openChest,
     arenaScore: function (mode, score) { if (socOn() && /^(match|blitz|survival)$/.test(mode)) global.WordySync.social("POST", "/score", { mode: mode, score: score }).catch(function () {}); }

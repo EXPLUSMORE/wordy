@@ -1038,6 +1038,90 @@
     }
   }
   function coinBoostOn() { var m = global.WordySync && global.WordySync.remote ? (global.WordySync.remote() || {}).realBooster : "auto"; return m === "on" ? true : m === "off" ? false : realUnreal(); }
+
+  /* ===== Endgame für Vokabelprofis (v2.201): Sterne, Drachenhort-Schatzkammer, Weltenschlange (Raid), Flawless – je Spieler im Dashboard wählbar (auto = ab „The real Unreal“) ===== */
+  var EG_KEYS = ["stars", "hoard", "raid", "flawless"];
+  function egMode(k) { var r = global.WordySync && global.WordySync.remote ? (global.WordySync.remote() || {}).endgame : null, m = r && r[k]; return m === "on" || m === "off" ? m : "auto"; }
+  function egOn(k) { var m = egMode(k); return m === "on" ? true : m === "off" ? false : realUnreal(); }
+  function egAny() { return EG_KEYS.some(egOn); }
+  function eg() {
+    var e = state.eg || (state.eg = {});
+    if (!e.stars) e.stars = { base: null, paid: 0 };
+    if (!e.hoard) e.hoard = { rooms: {}, spent: 0 };
+    if (!e.raid) e.raid = { wk: "", won: 0, best: 0, tries: 0, wins: 0 };
+    if (!e.flawless) e.flawless = { best: 0, wins: 0, tries: 0 };
+    return e;
+  }
+  /* 1. Sterne: nach dem letzten Rang zählt jede weitere Strecke XP als Stern */
+  var ASC_STEP = 10000;
+  function ascCoins(n) { return Math.min(1500, 200 + 50 * n) + (n % 5 === 0 ? 500 : 0); }
+  function ascInfo() {
+    var e = eg().stars, xp = state.xp || 0, top = RANKS[RANKS.length - 1].xp, on = egOn("stars");
+    if (!on) return { on: false, n: 0, into: 0, step: ASC_STEP, paid: e.paid, next: ascCoins(e.paid + 1) };
+    if (e.base == null) e.base = xp >= top ? top : xp;   // bei „Immer an“ unterhalb des Top-Rangs zählt ab jetzt
+    var d = Math.max(0, xp - e.base), n = Math.floor(d / ASC_STEP);
+    return { on: true, n: n, into: d - n * ASC_STEP, step: ASC_STEP, paid: e.paid, next: ascCoins(n + 1) };
+  }
+  function ascCheck() {
+    var i = ascInfo(); if (!i.on || i.n <= i.paid) return null;
+    var e = eg().stars, sum = 0, k;
+    for (k = e.paid + 1; k <= i.n; k++) sum += ascCoins(k);
+    var from = e.paid; e.paid = i.n; addCoins(sum); ev("eg", { k: "star", n: i.n, coins: sum }); save(true);
+    return { n: i.n, from: from, coins: sum, big: i.n % 5 === 0 };
+  }
+  /* 2. Drachenhort-Schatzkammer: Münzen in sechs Räume stecken (je 5 Ausbaustufen) */
+  var HOARD_ROOMS = [
+    { id: "berg", icon: "🪙", n: "Münzberg", d: "Ein Berg aus Gold – darauf schläft es sich gut.", deco: ["🪙", "💰", "🏆", "💎", "👑"] },
+    { id: "nest", icon: "🥚", n: "Drachenei-Nest", d: "Warm und glühend. Hier schlüpfen Legenden.", deco: ["🥚", "🪺", "🐣", "🐲", "🐉"] },
+    { id: "thron", icon: "👑", n: "Thronsaal", d: "Der Platz für den Herrn des Horts.", deco: ["🪑", "🕯️", "🏰", "⚜️", "👑"] },
+    { id: "waffen", icon: "⚔️", n: "Waffenkammer", d: "Schwerter, Schilde und Drachentöter-Trophäen.", deco: ["🗡️", "🛡️", "⚔️", "🏹", "🔱"] },
+    { id: "stern", icon: "🔭", n: "Sternwarte", d: "Von hier siehst du alle Welten.", deco: ["⭐", "🌙", "🔭", "🪐", "🌌"] },
+    { id: "lava", icon: "🌋", n: "Lavasee", d: "Das heiße Herz des Horts.", deco: ["🔥", "♨️", "🌋", "☄️", "🌟"] }
+  ];
+  var HOARD_PRICES = [1000, 2500, 6000, 12000, 25000];
+  function hoardInfo() {
+    var h = eg().hoard, tot = 0, rooms = HOARD_ROOMS.map(function (r) {
+      var l = h.rooms[r.id] || 0; tot += l;
+      return { id: r.id, icon: r.icon, n: r.n, d: r.d, deco: r.deco, lvl: l, max: 5, price: l < 5 ? HOARD_PRICES[l] : 0, can: l < 5 && state.coins >= HOARD_PRICES[l] };
+    });
+    return { on: egOn("hoard"), rooms: rooms, total: tot, max: HOARD_ROOMS.length * 5, spent: h.spent, master: tot >= HOARD_ROOMS.length * 5 };
+  }
+  function hoardBuy(id) {
+    if (!egOn("hoard")) return { ok: false, why: "off" };
+    var h = eg().hoard, l = h.rooms[id] || 0;
+    if (!HOARD_ROOMS.some(function (r) { return r.id === id; }) || l >= 5) return { ok: false, why: "max" };
+    var pr = HOARD_PRICES[l]; if (state.coins < pr) return { ok: false, why: "coins", need: pr };
+    state.coins -= pr; h.rooms[id] = l + 1; h.spent += pr; ev("eg", { k: "hoard", room: id, lvl: l + 1, price: pr }); save(true);
+    return { ok: true, lvl: l + 1, price: pr, master: hoardInfo().master };
+  }
+  /* 3. Raid „Weltenschlange“: eine Woche, ein Boss, 3 Herzen */
+  var RAID_BOSSES = ["Weltenschlange", "Nebelhydra", "Aschewyrm", "Sturmleviathan", "Kristalldrache", "Schattenbasilisk"];
+  function raidInfo() {
+    var r = eg().raid, wk = weekMon(today());
+    if (r.wk !== wk) { r.wk = wk; r.won = 0; r.tries = 0; }
+    var lvl = Math.min(10, r.wins || 0);
+    return { on: egOn("raid"), wk: wk, won: !!r.won, wins: r.wins || 0, tries: r.tries, best: r.best || 0, lvl: lvl, boss: RAID_BOSSES[(r.wins || 0) % RAID_BOSSES.length],
+      target: Math.min(150, 50 + 10 * lvl), lives: 3, qms: Math.max(6000, 9000 - 300 * lvl), coins: Math.min(400, 150 + 25 * lvl) };
+  }
+  function raidDone(res) {
+    var r = eg().raid, i = raidInfo(), out = { first: false, coins: 0 };
+    r.tries++; r.best = Math.max(r.best || 0, res.correct || 0);
+    if (res.won && !r.won) { r.won = 1; r.wins = (r.wins || 0) + 1; out.first = true; out.coins = i.coins; addCoins(i.coins); }
+    ev("eg", { k: "raid", won: res.won ? 1 : 0, correct: res.correct || 0, target: i.target, coins: out.coins }); save(true);
+    return out;
+  }
+  /* 4. Flawless: 100 Wörter am Stück ohne Fehler, ein Leben */
+  function flawlessInfo() {
+    var f = eg().flawless;
+    return { on: egOn("flawless"), best: f.best || 0, wins: f.wins || 0, tries: f.tries || 0, target: 100, qms: 8000, coins: f.wins ? 150 : 500 };
+  }
+  function flawlessDone(res) {
+    var f = eg().flawless, out = { coins: 0, first: false };
+    f.tries = (f.tries || 0) + 1; f.best = Math.max(f.best || 0, res.correct || 0);
+    if (res.won) { out.coins = f.wins ? 150 : 500; out.first = !f.wins; f.wins = (f.wins || 0) + 1; addCoins(out.coins); }
+    ev("eg", { k: "flawless", won: res.won ? 1 : 0, correct: res.correct || 0, coins: out.coins }); save(true);
+    return out;
+  }
   function realUnreal() { return !!(state && rankOf(state.xp || 0).rank.t === "real-unreal"); }
   /* Verwechslungsgefahr (v2.198): zwei Wörter dürfen nie zusammen in einer Auswahl-Aufgabe stehen, wenn eines als Alternativantwort des anderen gilt (data/alternativen.js)
      oder beide ein deutsches Wort (ab 4 Buchstaben) gemeinsam haben, z. B. „der Teppich“ bei rug und carpet. Wirkt nur auf die falschen Antworten. */
@@ -2157,6 +2241,6 @@
     profiles: profiles, addProfile: addProfile, switchProfile: switchProfile, renameProfile: renameProfile, deleteProfile: deleteProfile,
     exportProgress: exportProgress, importProgress: importProgress, exportCsv: exportCsv,
     hbHarvest: hbHarvest, hbShroom: hbShroom, hbMushLeft: hbMushLeft, hbPile: hbPile, hbHog: hbHog, hbLantern: hbLantern, hbInfo: hbInfo, arcHit: arcHit, arcBeam: arcBeam, arcInfo: arcInfo,
-    grantItem: function (id) { return passGrant({ items: [id] }); }, resetProgress: resetProgress, stampNew: stampNew, passStamp: passStamp, shopVisible: shopVisible, shopWeeks: shopWeeks, shopCatalog: shopCatalog, shopTeasers: shopTeasers, shopNow: shopNow, shopRel: shopRel, WELCOME: WELCOME, welcomeGrant: welcomeGrant, welcomeNeeded: welcomeNeeded, steered: steered, pathUnitList: pathUnitList, buy: buy, equip: equip, wish: wish, setWish: setWish, coinsToday: coinsToday, parentCoins: parentCoins, stickers: stickers, pathState: pathState, pathLock: pathLock, adventInfo: adventInfo, advPlan: advPlan, advCan: advCan, advWin: advWin, pathStations: pathStations, goalMin: goalMin, freeDay: freeDay, planMin: planMin, weekPlan: weekPlan, pathProgress: pathProgress, bossNeedFor: bossNeedFor, bossRecord: bossRecord, bossLog: bossLog, pathSections: pathSections, pathSync: pathSync, pathComplete: pathComplete, claimChest: claimChest, boostStart: boostStart, boostInfo: boostInfo, boostActive: boostActive, stickerSlots: stickerSlots, buySlot: buySlot, SLOT_COST: STICKER_SLOT_COST, owns: owns, isActive: isActive, boost: boost, cbInfo: cbInfo, confusable: confusable, coinFactor: coinFactor, realUnreal: realUnreal, coinBoostOn: coinBoostOn, avgCoins: avgCoins, dealItem: dealItem, priceOf: priceOf, passInfo: passInfo, favs: favs, toggleFav: toggleFav, collection: collection, findCollItem: findCollItem, CUP_TIERS: CUP_TIERS, claimPassWeek: claimPassWeek, claimPassTier: claimPassTier, claimPassCrew: claimPassCrew, claimPassFinale: claimPassFinale, passMeta: passMeta, rarityOf: rarityOf, shopList: shopList, activeSetDeal: activeSetDeal, buySet: buySet, takeNews: takeNews, SETS: SETS, itemById: itemById, minXp: minXp, defaultOf: defaultOf
+    grantItem: function (id) { return passGrant({ items: [id] }); }, resetProgress: resetProgress, stampNew: stampNew, passStamp: passStamp, shopVisible: shopVisible, shopWeeks: shopWeeks, shopCatalog: shopCatalog, shopTeasers: shopTeasers, shopNow: shopNow, shopRel: shopRel, WELCOME: WELCOME, welcomeGrant: welcomeGrant, welcomeNeeded: welcomeNeeded, steered: steered, pathUnitList: pathUnitList, buy: buy, equip: equip, wish: wish, setWish: setWish, coinsToday: coinsToday, parentCoins: parentCoins, stickers: stickers, pathState: pathState, pathLock: pathLock, adventInfo: adventInfo, advPlan: advPlan, advCan: advCan, advWin: advWin, pathStations: pathStations, goalMin: goalMin, freeDay: freeDay, planMin: planMin, weekPlan: weekPlan, pathProgress: pathProgress, bossNeedFor: bossNeedFor, bossRecord: bossRecord, bossLog: bossLog, pathSections: pathSections, pathSync: pathSync, pathComplete: pathComplete, claimChest: claimChest, boostStart: boostStart, boostInfo: boostInfo, boostActive: boostActive, stickerSlots: stickerSlots, buySlot: buySlot, SLOT_COST: STICKER_SLOT_COST, owns: owns, isActive: isActive, boost: boost, cbInfo: cbInfo, egOn: egOn, egMode: egMode, egAny: egAny, ascInfo: ascInfo, ascCheck: ascCheck, ascCoins: ascCoins, hoardInfo: hoardInfo, hoardBuy: hoardBuy, raidInfo: raidInfo, raidDone: raidDone, flawlessInfo: flawlessInfo, flawlessDone: flawlessDone, confusable: confusable, coinFactor: coinFactor, realUnreal: realUnreal, coinBoostOn: coinBoostOn, avgCoins: avgCoins, dealItem: dealItem, priceOf: priceOf, passInfo: passInfo, favs: favs, toggleFav: toggleFav, collection: collection, findCollItem: findCollItem, CUP_TIERS: CUP_TIERS, claimPassWeek: claimPassWeek, claimPassTier: claimPassTier, claimPassCrew: claimPassCrew, claimPassFinale: claimPassFinale, passMeta: passMeta, rarityOf: rarityOf, shopList: shopList, activeSetDeal: activeSetDeal, buySet: buySet, takeNews: takeNews, SETS: SETS, itemById: itemById, minXp: minXp, defaultOf: defaultOf
   };
 })(window);

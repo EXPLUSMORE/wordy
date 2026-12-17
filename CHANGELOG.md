@@ -1,3 +1,14 @@
+## 2.201.0 – Endgame für Vokabelprofis: Sterne, Drachenhort, Wochen-Boss, Flawless
+
+- Neu (für „The real Unreal“, im Dashboard je Spieler wählbar): Beute › 🐉 Hort.
+  - ⭐ Sterne: Nach dem letzten Rang gibt es alle 10.000 XP einen Stern (Münzen, jeder 5. mit Extra), Feier-Bildschirm, Stern-Zahl hinter dem Rang.
+  - Schatzkammer: sechs Räume mit je fünf Ausbaustufen (1.000 bis 25.000 🪙), die den Hort sichtbar füllen – Münzen sinnvoll ausgeben.
+  - Wochen-Boss: jede Woche ein neuer Drache (Weltenschlange, Nebelhydra …), Wörter aus allen Einheiten, drei Herzen, Belohnung bei Sieg.
+  - Flawless-Prüfung: 100 Wörter, kein Fehler, ein Leben; 500 🪙 beim ersten Mal, danach 150.
+- Dashboard: Spieler › Einstellungen › „Endgame für Vokabelprofis“, je Funktion Automatisch (ab The real Unreal) / An / Aus – so kann der Betreiber alles selbst spielen oder Spielern zuweisen.
+- Fehlerkorrektur: Der Münzbooster-Schalter aus 2.197.0 kam in der App nicht an (`realBooster` fehlte in der Sync-Feldliste).
+- Server: neuer Endpunkt `/endgame`, neues Feld `endgame` in `/api/sync` (Server neu ausrollen).
+
 ## 2.200.3 – Drachen-Intro wird nachgeholt
 
 - Fehlerkorrektur: War beim Öffnen ein anderes Fenster offen (z. B. „Neuer Look“) oder kam der Pass erst nach dem ersten Zeichnen vom Server, startete das Intro nie. Die Startseite prüft jetzt alle paar Sekunden und zeigt es, sobald es frei ist.

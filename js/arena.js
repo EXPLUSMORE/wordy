@@ -73,7 +73,7 @@
     var pts = Math.round(10 * mult * (weight || 1));
     run.score += pts; run.correct++; run.items++;
     try {   // Beiwerk (Note, Lernstand, Ton, Effekt) darf die Runde nie blockieren
-      var bn = $("#arNote"); if (bn && run.boss) bn.textContent = noteText();
+      var bn = $("#arNote"); if (bn && (run.boss || run.eg)) bn.textContent = noteText();
       if (w) { if (global.WordySync) global.WordySync.ctx = { mode: "arena" }; S.grade(w.id, 1); }            // Tempo zählt als sichere, nicht als tiefe Wiederholung
       run.xp = (run.xp || 0) + (S.addXp(2) || 0);
       flash("+" + pts, run.combo >= 5 ? "combo" : "ok");
@@ -103,10 +103,12 @@
   }
 
   /* ---------- Rahmen ---------- */
-  function noteText() { return (run.boss ? (run.boss.advent ? "🎄 Türchen " : "⚔️ Boss ") + run.correct + " / " + run.boss.need + (run.boss.help ? " (erleichtert)" : "") + " · " : "") + (run.note || ""); }
+  function hearts() { var n = run.eg ? run.eg.lives : 0, h = ""; for (var i = 0; i < n; i++) h += i < run.lives ? "❤️" : "🖤"; return h; }
+  function noteText() { if (run.eg) return run.eg.name + " · " + run.correct + " / " + run.eg.target + (run.eg.lives > 1 ? " · " + hearts() : " · ein Leben"); return (run.boss ? (run.boss.advent ? "🎄 Türchen " : "⚔️ Boss ") + run.correct + " / " + run.boss.need + (run.boss.help ? " (erleichtert)" : "") + " · " : "") + (run.note || ""); }
   function chrome(inner) {
     var t = run.mode === "survival" ? "" :
       '<div class="ar-time"><i id="arBar" style="width:100%"></i></div>';
+    if (run.eg) t += '<div class="ar-eg ' + run.eg.kind + '"><span class="ar-egic" id="arEgIc">' + esc(run.eg.icon) + '</span><div class="ar-eghp"><i id="arEgBar" style="width:100%"></i><b id="arEgTx" class="tnum">' + run.eg.target + '</b></div></div>';
     return '<div class="ar-top">' +
       '<button class="ar-x" data-a="quit" aria-label="Arena verlassen">✕</button>' +
       '<div class="ar-clock tnum" id="arClock">' + fmt(run.left) + '</div>' +
@@ -121,7 +123,8 @@
     return s >= 10 ? s.toFixed(0) : s.toFixed(1);
   }
   function paintHud() {
-    var nt = $("#arNote"); if (nt && run.boss) nt.textContent = noteText();
+    var nt = $("#arNote"); if (nt && (run.boss || run.eg)) nt.textContent = noteText();
+    if (run.eg) { var eb = $("#arEgBar"), et = $("#arEgTx"), ei = $("#arEgIc"), left = Math.max(0, run.eg.target - run.correct); if (eb) { eb.style.width = (left / run.eg.target * 100) + "%"; eb.className = left / run.eg.target < .25 ? "low" : ""; } if (et) et.textContent = left; if (ei) { ei.classList.remove("hurt"); void ei.offsetWidth; if (run.correct) ei.classList.add("hurt"); } }
     var c = $("#arClock"); if (c) c.textContent = run.mode === "survival" ? run.correct : fmt(run.left);   // „Letztes Herz“ hat keine Gesamtzeit: oben stehen die Treffer, nicht 0.0
     var sc = $("#arScore"); if (sc) sc.textContent = run.score;
     var cb = $("#arCombo");
@@ -154,7 +157,11 @@
           qb.style.width = p + "%";
           qb.className = p < 30 ? "low" : p < 60 ? "mid" : "";
         }
-        if (run.qLeft <= 0) { miss(run.cur); return finish("timeout"); }
+        if (run.qLeft <= 0) {
+          miss(run.cur);
+          if (run.eg && run.lives > 1) { run.lives--; run.qLeft = run.qTotal; paintHud(); run.locked = true; setTimeout(function () { if (!run || run.done) return; run.locked = false; renderCard(); }, 450); return; }
+          run.lives = 0; return finish("timeout");
+        }
         var c = $("#arClock"); if (c) c.textContent = run.correct;
         return;
       }
@@ -270,7 +277,8 @@
       hit(w, run.mode === "hunt" ? 1.4 : 1);
       if (run.mode === "blitz") run.left = Math.min(run.cap, run.left + 1500);
       if (run.mode === "survival") {
-        if (run.correct % 5 === 0) run.qTotal = Math.max(2800, run.qTotal - 300);
+        if (!run.eg && run.correct % 5 === 0) run.qTotal = Math.max(2800, run.qTotal - 300);
+        if (run.eg && run.correct >= run.eg.target) { paintHud(); run.locked = true; return setTimeout(function () { finish("won"); }, 650); }
       }
       if (run.mode === "hunt") {
         run.hits[w.id] = (run.hits[w.id] || 0) + 1;
@@ -287,7 +295,10 @@
       miss(w);
       if (run.mode === "blitz") run.left -= 3000;
       if (run.mode === "hunt") { run.hits[w.id] = 0; run.left -= 2000; }
-      if (run.mode === "survival") { paintHud(); run.locked = true; return setTimeout(function () { finish("dead"); }, 600); }
+      if (run.mode === "survival") {
+        if (run.eg && run.lives > 1) { run.lives--; if (global.VTC && S.state.settings.audio) try { global.VTC.sound(S.state.profile.snd, false); } catch (e) {} }
+        else { run.lives = 0; paintHud(); run.locked = true; return setTimeout(function () { finish("dead"); }, 600); }
+      }
     }
     paintHud();
     run.locked = true;
@@ -310,11 +321,13 @@
       qTotal: 7000, qLeft: 7000, targets: [], hits: {}, cleared: 0, note: ""
     };
     run.queue = opts && opts.words ? deckFor(opts, 0) : pool(mode);
+    run.eg = mode === "survival" && opts && opts.eg || null;
+    if (run.eg) { run.qTotal = run.qLeft = run.eg.qms; run.lives = run.eg.lives || 1; }
     el.hidden = false;
     document.documentElement.classList.add("ar-open");
     if (mode === "match") return renderMatch();
     if (mode === "blitz") { run.left = 40000; run.total = 60000; run.cap = 60000; run.note = "Richtig bringt Zeit, bis 60 Sekunden"; }
-    if (mode === "survival") { run.left = run.total = 0; run.note = "Ein Fehler beendet die Runde"; }
+    if (mode === "survival") { run.left = run.total = 0; run.note = run.eg ? "" : "Ein Fehler beendet die Runde"; }
     if (mode === "hunt") {
       run.left = run.total = 90000;
       run.targets = run.queue.slice(0, 10);
@@ -339,20 +352,21 @@
     var sec = Math.round((Date.now() - run.start) / 1000);
     var m = MODES.filter(function (x) { return x.id === run.mode; })[0];
     var score = run.mode === "survival" ? run.correct : run.score;
-    var complete = reason !== "quit";   // abgebrochene Runden: XP für die Antworten, aber keine Münzen, kein Bestwert, kein Boss-Erfolg
-    var rec = best(run.mode), isRecord = complete && score > rec.best;
+    var complete = reason !== "quit", egRun = run.eg || null, egWon = !!egRun && reason === "won";   // abgebrochene Runden: XP für die Antworten, aber keine Münzen, kein Bestwert, kein Boss-Erfolg
+    var rec = best(run.mode), isRecord = complete && !egRun && score > rec.best;
     if (!S.state.arena) S.state.arena = {};
-    if (complete) S.state.arena[key(run.mode)] = { best: Math.max(rec.best, score), plays: rec.plays + 1 };
-    var coins = !complete || run.boss ? 0 : Math.min(40, Math.floor(score / 40)) + (isRecord ? 10 : 0);   // Boss-Runden: Münzen nur über die Truhe (höchstens 25 je Boss)
+    if (complete && !egRun) S.state.arena[key(run.mode)] = { best: Math.max(rec.best, score), plays: rec.plays + 1 };
+    var coins = !complete || run.boss || egRun ? 0 : Math.min(40, Math.floor(score / 40)) + (isRecord ? 10 : 0);   // Boss-Runden: Münzen nur über die Truhe (höchstens 25 je Boss)
     S.rollDay();
     var xpTotal = (run.xp || 0) + (S.addXp(Math.min(60, Math.round(score / 8))) || 0);   // XP der Runde: Treffer plus Punkte-Bonus
-    if (global.WordySync) { global.WordySync.sessionEnd({ sec: sec, items: run.items, correct: run.correct, mode: "arena", sub: run.mode, score: score, coins: coins, xp: xpTotal, end: reason }); global.WordySync.ctx = null; }
+    if (global.WordySync) { global.WordySync.sessionEnd({ sec: sec, items: run.items, correct: run.correct, mode: "arena", sub: egRun ? egRun.kind : run.mode, score: score, coins: coins, xp: xpTotal, end: reason }); global.WordySync.ctx = null; }
     S.rollDay();
     var left = Math.max(0, 30 - (S.state.daily.arenaCoins || 0));   // Tageslimit, damit dieselben Wörter nicht endlos Münzen bringen
     var capped = coins > left; coins = Math.min(coins, left);
     S.state.daily.arenaCoins = (S.state.daily.arenaCoins || 0) + coins;
     coins = S.boost(coins);
     S.addCoins(coins);
+    var egRes = complete && egRun ? (egRun.kind === "raid" ? S.raidDone({ correct: run.correct, won: egWon }) : S.flawlessDone({ correct: run.correct, won: egWon })) : null;
     var boss = complete && run.boss && global.VTUI && global.VTUI.bossFinish ? global.VTUI.bossFinish(run.boss, run.correct) : null;
     var rw = S.finishSession({ items: run.items, correct: run.correct, sec: sec, maxChain: run.maxCombo, newSeen: 0, boxSolved: run.cleared, mastered: 0, sentOk: 0, arena: true, complete: complete });
     var fresh = [];
@@ -367,18 +381,19 @@
     if (run.maxCombo >= 15) give("combo15");
     var acc = run.items ? Math.round(run.correct * 100 / run.items) : 0;
     var head = !complete ? "Runde beendet"
+      : egRun ? (egWon ? (egRun.kind === "raid" ? egRun.name + " besiegt!" : "FLAWLESS!") : egRun.kind === "raid" ? egRun.name + " war stärker." : "Flawless gerissen.")
       : boss ? (boss.pass ? (boss.advent ? "Türchen-Spiel geschafft!" : "Boss besiegt!") : "Knapp daneben – noch ein Versuch")
       : reason === "cleared" ? "Kartei leer geräumt!"
       : isRecord ? "Neuer Bestwert!"
       : reason === "dead" ? "Erwischt."
       : reason === "timeout" ? "Zeit abgelaufen."
       : "Runde vorbei";
-    var line = run.mode === "survival"
+    var line = egRun ? run.correct + " von " + egRun.target + " Wörtern" : run.mode === "survival"
       ? run.correct + " " + (run.correct === 1 ? "Wort" : "Wörter") + " am Stück"
       : score + " Punkte";
     if (boss && boss.pass && !boss.advent && global.VTUI && global.VTUI.danceWin) global.setTimeout(function () { global.VTUI.danceWin(true, "Boss besiegt!"); }, 700);
     el.innerHTML = '<div class="ar-end">' +
-      '<div class="ar-endicon">' + (isRecord ? "🏆" : reason === "cleared" ? "🎯" : esc(m.icon)) + '</div>' +
+      '<div class="ar-endicon">' + (egRun ? (egWon ? "🏆" : esc(egRun.icon)) : isRecord ? "🏆" : reason === "cleared" ? "🎯" : esc(m.icon)) + '</div>' +
       '<h1>' + esc(head) + '</h1>' +
       '<div class="ar-big tnum">' + esc(line) + '</div>' +
       '<div class="ar-stats">' +
@@ -388,23 +403,25 @@
       '<div><b class="tnum">' + Math.max(rec.best, score) + '</b><span>Bestwert</span></div>' +
       '</div>' +
       (run.cfg && run.cfg.duel ? '<div id="arDuel" class="ar-duel">' + esc(run.cfg.duel.wait || "Ergebnis wird übertragen …") + '</div>' : '') +
-      '<p class="ar-note">' + (run.boss ? (run.boss.advent ? (boss && boss.pass ? "Das Türchen geht auf!" : "Schaffe das Ziel, dann geht das Türchen auf") : boss && boss.pass ? "Die Münzen gibt es in der Truhe" : "Schaffst du das Ziel, wartet eine Truhe") : coins ? "🪙 " + coins + " Münzen" + (capped ? " (Tageslimit der Arena erreicht)" : "") : (capped ? "Arena-Münzen für heute sind voll – lerne neue Wörter für mehr" : (complete ? "Keine Münzen diesmal" : "Abgebrochen: keine Münzen, die XP für deine Antworten bleiben"))) +
+      (egRun ? '<p class="ar-note">' + (egWon ? (egRes && egRes.coins ? "🪙 +" + egRes.coins + " Münzen" + (egRes.first && egRun.kind === "flawless" ? " · erste Trophäe!" : "") : "Schon geholt – diesmal nur für den Ruhm.") : "Du kommst wieder – noch mal versuchen!") + '</p>' : '') +
+      (egRun ? '' : '<p class="ar-note">' + (run.boss ? (run.boss.advent ? (boss && boss.pass ? "Das Türchen geht auf!" : "Schaffe das Ziel, dann geht das Türchen auf") : boss && boss.pass ? "Die Münzen gibt es in der Truhe" : "Schaffst du das Ziel, wartet eine Truhe") : coins ? "🪙 " + coins + " Münzen" + (capped ? " (Tageslimit der Arena erreicht)" : "") : (capped ? "Arena-Münzen für heute sind voll – lerne neue Wörter für mehr" : (complete ? "Keine Münzen diesmal" : "Abgebrochen: keine Münzen, die XP für deine Antworten bleiben"))) +
       (boss ? " · Boss: " + run.correct + " von " + run.boss.need + " richtig nötig" + (boss.pass ? " " + "★".repeat(boss.stars) : "") : "") +
       (rw.goalReached ? " · Tagesziel erreicht" : "") +
       rw.missions.filter(function (x) { return x.type === "arena"; }).map(function (x) { return " · Mission geschafft: +" + x.coins + " 🪙"; }).join("") +
-      (run.cleared ? " · " + run.cleared + " aus der Fehlerkartei befreit" : "") + '</p>' +
+      (run.cleared ? " · " + run.cleared + " aus der Fehlerkartei befreit" : "") + '</p>') +
       (fresh.length ? '<p class="ar-note" style="color:var(--ar-gold)">🏅 Neu: ' + fresh.map(function (b) { return esc(b.n); }).join(", ") + '</p>' : "") +
       '<div class="ar-endbtns">' + (boss && boss.pass ? (boss.advent ? '<button class="ar-btn" data-a="advent">🎄 Türchen öffnen</button>' : boss.chest ? '<button class="ar-btn" data-a="chest">🎁 Truhe öffnen</button>' : '<button class="ar-btn" data-a="quit">Weiter auf dem Pfad</button>')
         : run.cfg && run.cfg.duel ? '<button class="ar-btn" data-a="duelnext" id="arNext" hidden>' + esc(run.cfg.duel.nextLabel || "🔁 Revanche") + '</button><button class="ar-btn ghost" data-a="quit">Zurück</button>'
         : '<button class="ar-btn" data-a="again">' + (boss ? "Nochmal versuchen" : "Noch mal") + '</button><button class="ar-btn ghost" data-a="quit">Zurück</button>') + '</div></div>';
     S.save(true);
+    if (egWon && global.VTUI && global.VTUI.egCeremony) global.setTimeout(function () { global.VTUI.egCeremony(egRun, egRes); }, 500);
     if (global.VTUI && global.VTUI.refreshHeader) global.VTUI.refreshHeader();
-    if (global.VTUI && global.VTUI.arenaScore && !run.boss) global.VTUI.arenaScore(run.mode, score);   // Wochen-Rangliste unter Freunden
+    if (global.VTUI && global.VTUI.arenaScore && !run.boss && !egRun) global.VTUI.arenaScore(run.mode, score);   // Wochen-Rangliste unter Freunden
     if (run.cfg && run.cfg.onFinish) run.cfg.onFinish({ score: score, correct: run.correct, items: run.items, mode: run.mode, reason: reason }, function (html, next) { var d = $("#arDuel"); if (d) d.innerHTML = html; var nb = $("#arNext"); if (nb && next) nb.hidden = false; });
   }
 
   /* ---------- Später weitermachen ---------- */
-  function parkable() { return !!run && !run.done && !(run.cfg && (run.cfg.duel || run.cfg.onFinish)); }
+  function parkable() { return !!run && !run.done && !(run.cfg && (run.cfg.duel || run.cfg.onFinish || run.cfg.eg)); }
   function park() {
     if (!parkable() || !run.items) return false;
     try {

@@ -742,6 +742,7 @@ function apiSync(pid) {
     math: mathOf(pid),
     coinFactor: coinFactorOf(pid),
     realBooster: realBoosterOf(pid),
+    endgame: endgameOf(pid),
     gifts: giftsOf(pid).slice(-20),
     season: seasonOf(pid),
     dayplan: customplanOf(pid) || (dayplanOn(pid) ? dayplanOf(pid) : null),
@@ -871,6 +872,9 @@ function setCoinFactor(pid, body) {
 }
 /* Münzbooster ×3 je Spieler (v2.197): auto = nur „The real Unreal“, on = immer, off = nie */
 function realBoosterOf(pid) { const r = q.kvGet.get("realbooster:" + pid); return r && ["on", "off"].includes(r.val) ? r.val : "auto"; }
+const EG_KEYS = ["stars", "hoard", "raid", "flawless"];
+function endgameOf(pid) { let o = {}; try { const r = q.kvGet.get("endgame:" + pid); o = r ? JSON.parse(r.val) || {} : {}; } catch (e) {} const out = {}; EG_KEYS.forEach(k => { out[k] = ["on", "off"].includes(o[k]) ? o[k] : "auto"; }); return out; }
+function setEndgame(pid, body) { const cur = endgameOf(pid); EG_KEYS.forEach(k => { if (body && ["auto", "on", "off"].includes(body[k])) cur[k] = body[k]; }); q.kvSet.run("endgame:" + pid, JSON.stringify(cur)); return [200, { ok: true, endgame: cur }]; }
 function setRealBooster(pid, body) { const v = ["on", "off"].includes(body.mode) ? body.mode : "auto"; q.kvSet.run("realbooster:" + pid, v); return [200, { ok: true, mode: v }]; }
 /* Welche Einheiten stehen im Lernpfad? Leer = Standard der App (Schule: Headlight 2, Business: gewählte Stufen) */
 function pathUnitsOf(pid) { const r = q.kvGet.get("pathunits:" + pid); try { return r ? JSON.parse(r.val) : []; } catch (e) { return []; } }
@@ -2054,11 +2058,13 @@ const server = http.createServer(async (req, res) => {
         if (m[2] === "season" && scope && !famRewardsOn()) return send(res, 403, { error: "Der Wochenpass wird vom Betreiber zusammengestellt." });
         if (m[2] === "season" && req.method === "GET") return send(res, 200, seasonOf(pid));
         if (m[2] === "season" && req.method === "POST") { const [c, b] = setSeason(pid, await readJson(req)); return send(res, c, b); }
-        if ((m[2] === "gifts" || m[2] === "coinfactor" || m[2] === "realbooster") && scope && !famRewardsOn()) return send(res, 403, { error: "Extramünzen und der Münzfaktor sind dem Betreiber vorbehalten." });
+        if ((m[2] === "gifts" || m[2] === "coinfactor" || m[2] === "realbooster" || m[2] === "endgame") && scope && !famRewardsOn()) return send(res, 403, { error: "Extramünzen und der Münzfaktor sind dem Betreiber vorbehalten." });
         if (m[2] === "gifts" && req.method === "GET") return send(res, 200, giftsOf(pid).slice(-20));
         if (m[2] === "gifts" && req.method === "POST") { const [c, b] = addGift(pid, await readJson(req)); return send(res, c, b); }
         if (m[2] === "coinfactor" && req.method === "GET") return send(res, 200, { factor: coinFactorOf(pid) });
         if (m[2] === "coinfactor" && req.method === "POST") { const [c, b] = setCoinFactor(pid, await readJson(req)); return send(res, c, b); }
+        if (m[2] === "endgame" && req.method === "GET") return send(res, 200, { endgame: endgameOf(pid) });
+        if (m[2] === "endgame" && req.method === "POST") { const [c, b] = setEndgame(pid, await readJson(req)); return send(res, c, b); }
         if (m[2] === "realbooster" && req.method === "GET") return send(res, 200, { mode: realBoosterOf(pid) });
         if (m[2] === "realbooster" && req.method === "POST") { const [c, b] = setRealBooster(pid, await readJson(req)); return send(res, c, b); }
         if (m[2] === "selfchoose" && req.method === "GET") return send(res, 200, { on: selfChooseOf(pid) });
