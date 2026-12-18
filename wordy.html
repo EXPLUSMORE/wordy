@@ -2031,7 +2031,7 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
 </style>
 
 
-<script>window.WORDY_VERSION="2.201.0";window.WORDY_BUILD="d7d3bda6eb";</script>
+<script>window.WORDY_VERSION="2.201.1";window.WORDY_BUILD="1a5214abd7";</script>
 </head>
 <body>
 <div id="app">
@@ -8211,7 +8211,7 @@ window.SENTENCES = (window.SENTENCES || []).concat([
   }
   /* 1. Sterne: nach dem letzten Rang zählt jede weitere Strecke XP als Stern */
   var ASC_STEP = 10000;
-  function ascCoins(n) { return Math.min(1500, 200 + 50 * n) + (n % 5 === 0 ? 500 : 0); }
+  function ascCoins(n) { return 10000; }
   function ascInfo() {
     var e = eg().stars, xp = state.xp || 0, top = RANKS[RANKS.length - 1].xp, on = egOn("stars");
     if (!on) return { on: false, n: 0, into: 0, step: ASC_STEP, paid: e.paid, next: ascCoins(e.paid + 1) };
@@ -8258,7 +8258,7 @@ window.SENTENCES = (window.SENTENCES || []).concat([
     if (r.wk !== wk) { r.wk = wk; r.won = 0; r.tries = 0; }
     var lvl = Math.min(10, r.wins || 0);
     return { on: egOn("raid"), wk: wk, won: !!r.won, wins: r.wins || 0, tries: r.tries, best: r.best || 0, lvl: lvl, boss: RAID_BOSSES[(r.wins || 0) % RAID_BOSSES.length],
-      target: Math.min(150, 50 + 10 * lvl), lives: 3, qms: Math.max(6000, 9000 - 300 * lvl), coins: Math.min(400, 150 + 25 * lvl) };
+      target: Math.min(150, 50 + 10 * lvl), lives: 3, qms: Math.max(6000, 9000 - 300 * lvl), coins: 2500 };
   }
   function raidDone(res) {
     var r = eg().raid, i = raidInfo(), out = { first: false, coins: 0 };
@@ -8270,12 +8270,12 @@ window.SENTENCES = (window.SENTENCES || []).concat([
   /* 4. Flawless: 100 Wörter am Stück ohne Fehler, ein Leben */
   function flawlessInfo() {
     var f = eg().flawless;
-    return { on: egOn("flawless"), best: f.best || 0, wins: f.wins || 0, tries: f.tries || 0, target: 100, qms: 8000, coins: f.wins ? 150 : 500 };
+    return { on: egOn("flawless"), best: f.best || 0, wins: f.wins || 0, tries: f.tries || 0, target: 100, qms: 8000, coins: 5000 };
   }
   function flawlessDone(res) {
     var f = eg().flawless, out = { coins: 0, first: false };
     f.tries = (f.tries || 0) + 1; f.best = Math.max(f.best || 0, res.correct || 0);
-    if (res.won) { out.coins = f.wins ? 150 : 500; out.first = !f.wins; f.wins = (f.wins || 0) + 1; addCoins(out.coins); }
+    if (res.won) { out.coins = 5000; out.first = !f.wins; f.wins = (f.wins || 0) + 1; addCoins(out.coins); }
     ev("eg", { k: "flawless", won: res.won ? 1 : 0, correct: res.correct || 0, coins: out.coins }); save(true);
     return out;
   }
@@ -15406,7 +15406,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
       '<div class="hh-fig">' + egFigure() + '</div>' +
       '<div class="hh-txt"><div class="hh-ey">🐉 Für Vokabelprofis</div><h2>Dein Drachenhort</h2>' +
       (as.on ? '<div class="hh-star' + (as.n ? "" : " zero") + '"><div class="hh-sn">' + (as.n ? '<b>★ ' + as.n + '</b>' : '<b>Noch kein Stern</b>') + '</div>' + (as.n ? '<div class="hh-sr">' + egStars(as.n) + '</div>' : "") +
-        '<div class="hh-bar"><i style="width:' + Math.round(as.into * 100 / as.step) + '%"></i></div><small>Noch ' + (as.step - as.into).toLocaleString("de-DE") + ' XP bis ★ ' + (as.n + 1) + ' · dann +' + as.next + ' 🪙</small></div>' : '<p class="small">Münzen in Räume stecken, Bosse besiegen, Prüfungen bestehen.</p>') +
+        '<div class="hh-bar"><i style="width:' + Math.round(as.into * 100 / as.step) + '%"></i></div><small>Noch ' + (as.step - as.into).toLocaleString("de-DE") + ' XP bis ★ ' + (as.n + 1) + ' · dann +' + as.next.toLocaleString("de-DE") + ' 🪙</small></div>' : '<p class="small">Münzen in Räume stecken, Bosse besiegen, Prüfungen bestehen.</p>') +
       '</div></section>';
     if (ri.on) {
       var bi = EG_ICON[ri.boss] || "🐍";
@@ -15460,7 +15460,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     else egOverlay("flaw", '<div class="egc-troph">🏆</div><div class="egc-ey">FLAWLESS</div><h2>100 Wörter. 0 Fehler.</h2><p>Nicht einmal gewackelt. Das schaffen nur ganz wenige.</p>' + (coins ? '<div class="egc-loot">+' + coins + ' 🪙</div>' : ''), 60);
   }
   function starCeremony(r) {
-    egOverlay("star", '<div class="egc-star"><b>★</b><span class="tnum">' + r.n + '</span></div><div class="egc-ey">NEUER STERN</div><h2>Stern ' + r.n + ' erreicht!</h2><p>' + (r.big ? "Ein großer Meilenstein – jeder fünfte Stern zählt doppelt." : "Du lässt den letzten Rang weit hinter dir.") + '</p><div class="egc-loot">+' + r.coins + ' 🪙</div>', r.big ? 70 : 40);
+    egOverlay("star", '<div class="egc-star"><b>★</b><span class="tnum">' + r.n + '</span></div><div class="egc-ey">NEUER STERN</div><h2>Stern ' + r.n + ' erreicht!</h2><p>' + (r.big ? "Ein großer Meilenstein – jeder fünfte Stern wird besonders gefeiert." : "Du lässt den letzten Rang weit hinter dir.") + '</p><div class="egc-loot">+' + r.coins.toLocaleString("de-DE") + ' 🪙</div>', r.big ? 70 : 40);
   }
   function viewBeute() {
     var LEG = { pass: "heute", shop: "laden", showroom: "spind" };

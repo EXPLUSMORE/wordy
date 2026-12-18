@@ -2002,7 +2002,7 @@
       '<div class="hh-fig">' + egFigure() + '</div>' +
       '<div class="hh-txt"><div class="hh-ey">🐉 Für Vokabelprofis</div><h2>Dein Drachenhort</h2>' +
       (as.on ? '<div class="hh-star' + (as.n ? "" : " zero") + '"><div class="hh-sn">' + (as.n ? '<b>★ ' + as.n + '</b>' : '<b>Noch kein Stern</b>') + '</div>' + (as.n ? '<div class="hh-sr">' + egStars(as.n) + '</div>' : "") +
-        '<div class="hh-bar"><i style="width:' + Math.round(as.into * 100 / as.step) + '%"></i></div><small>Noch ' + (as.step - as.into).toLocaleString("de-DE") + ' XP bis ★ ' + (as.n + 1) + ' · dann +' + as.next + ' 🪙</small></div>' : '<p class="small">Münzen in Räume stecken, Bosse besiegen, Prüfungen bestehen.</p>') +
+        '<div class="hh-bar"><i style="width:' + Math.round(as.into * 100 / as.step) + '%"></i></div><small>Noch ' + (as.step - as.into).toLocaleString("de-DE") + ' XP bis ★ ' + (as.n + 1) + ' · dann +' + as.next.toLocaleString("de-DE") + ' 🪙</small></div>' : '<p class="small">Münzen in Räume stecken, Bosse besiegen, Prüfungen bestehen.</p>') +
       '</div></section>';
     if (ri.on) {
       var bi = EG_ICON[ri.boss] || "🐍";
@@ -2056,7 +2056,7 @@
     else egOverlay("flaw", '<div class="egc-troph">🏆</div><div class="egc-ey">FLAWLESS</div><h2>100 Wörter. 0 Fehler.</h2><p>Nicht einmal gewackelt. Das schaffen nur ganz wenige.</p>' + (coins ? '<div class="egc-loot">+' + coins + ' 🪙</div>' : ''), 60);
   }
   function starCeremony(r) {
-    egOverlay("star", '<div class="egc-star"><b>★</b><span class="tnum">' + r.n + '</span></div><div class="egc-ey">NEUER STERN</div><h2>Stern ' + r.n + ' erreicht!</h2><p>' + (r.big ? "Ein großer Meilenstein – jeder fünfte Stern zählt doppelt." : "Du lässt den letzten Rang weit hinter dir.") + '</p><div class="egc-loot">+' + r.coins + ' 🪙</div>', r.big ? 70 : 40);
+    egOverlay("star", '<div class="egc-star"><b>★</b><span class="tnum">' + r.n + '</span></div><div class="egc-ey">NEUER STERN</div><h2>Stern ' + r.n + ' erreicht!</h2><p>' + (r.big ? "Ein großer Meilenstein – jeder fünfte Stern wird besonders gefeiert." : "Du lässt den letzten Rang weit hinter dir.") + '</p><div class="egc-loot">+' + r.coins.toLocaleString("de-DE") + ' 🪙</div>', r.big ? 70 : 40);
   }
   function viewBeute() {
     var LEG = { pass: "heute", shop: "laden", showroom: "spind" };

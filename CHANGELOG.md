@@ -1,3 +1,7 @@
+## 2.201.1 – Hort: höhere Belohnungen
+
+- Stern: +10.000 🪙 je Stern (vorher 200–1.500). Wochen-Boss Weltenschlange besiegt: +2.500 🪙 (einmal pro Woche). Flawless-Sieg: +5.000 🪙 (jeder Sieg).
+
 ## 2.201.0 – Endgame für Vokabelprofis: Sterne, Drachenhort, Wochen-Boss, Flawless
 
 - Neu (für „The real Unreal“, im Dashboard je Spieler wählbar): Beute › 🐉 Hort.

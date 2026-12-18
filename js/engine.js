@@ -1054,7 +1054,7 @@
   }
   /* 1. Sterne: nach dem letzten Rang zählt jede weitere Strecke XP als Stern */
   var ASC_STEP = 10000;
-  function ascCoins(n) { return Math.min(1500, 200 + 50 * n) + (n % 5 === 0 ? 500 : 0); }
+  function ascCoins(n) { return 10000; }
   function ascInfo() {
     var e = eg().stars, xp = state.xp || 0, top = RANKS[RANKS.length - 1].xp, on = egOn("stars");
     if (!on) return { on: false, n: 0, into: 0, step: ASC_STEP, paid: e.paid, next: ascCoins(e.paid + 1) };
@@ -1101,7 +1101,7 @@
     if (r.wk !== wk) { r.wk = wk; r.won = 0; r.tries = 0; }
     var lvl = Math.min(10, r.wins || 0);
     return { on: egOn("raid"), wk: wk, won: !!r.won, wins: r.wins || 0, tries: r.tries, best: r.best || 0, lvl: lvl, boss: RAID_BOSSES[(r.wins || 0) % RAID_BOSSES.length],
-      target: Math.min(150, 50 + 10 * lvl), lives: 3, qms: Math.max(6000, 9000 - 300 * lvl), coins: Math.min(400, 150 + 25 * lvl) };
+      target: Math.min(150, 50 + 10 * lvl), lives: 3, qms: Math.max(6000, 9000 - 300 * lvl), coins: 2500 };
   }
   function raidDone(res) {
     var r = eg().raid, i = raidInfo(), out = { first: false, coins: 0 };
@@ -1113,12 +1113,12 @@
   /* 4. Flawless: 100 Wörter am Stück ohne Fehler, ein Leben */
   function flawlessInfo() {
     var f = eg().flawless;
-    return { on: egOn("flawless"), best: f.best || 0, wins: f.wins || 0, tries: f.tries || 0, target: 100, qms: 8000, coins: f.wins ? 150 : 500 };
+    return { on: egOn("flawless"), best: f.best || 0, wins: f.wins || 0, tries: f.tries || 0, target: 100, qms: 8000, coins: 5000 };
   }
   function flawlessDone(res) {
     var f = eg().flawless, out = { coins: 0, first: false };
     f.tries = (f.tries || 0) + 1; f.best = Math.max(f.best || 0, res.correct || 0);
-    if (res.won) { out.coins = f.wins ? 150 : 500; out.first = !f.wins; f.wins = (f.wins || 0) + 1; addCoins(out.coins); }
+    if (res.won) { out.coins = 5000; out.first = !f.wins; f.wins = (f.wins || 0) + 1; addCoins(out.coins); }
     ev("eg", { k: "flawless", won: res.won ? 1 : 0, correct: res.correct || 0, coins: out.coins }); save(true);
     return out;
   }
