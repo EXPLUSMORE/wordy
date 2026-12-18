@@ -1,3 +1,7 @@
+## 2.201.2 – Hort: ein Boss pro Tag
+
+- Der Boss (Weltenschlange, Nebelhydra …) erneuert sich jeden Tag statt jede Woche: täglich ein Sieg mit +2.500 🪙, Versuche zählen je Tag. Dashboard-Text angepasst (Server-Rollout nur für die Beschriftung).
+
 ## 2.201.1 – Hort: höhere Belohnungen
 
 - Stern: +10.000 🪙 je Stern (vorher 200–1.500). Wochen-Boss Weltenschlange besiegt: +2.500 🪙 (einmal pro Woche). Flawless-Sieg: +5.000 🪙 (jeder Sieg).

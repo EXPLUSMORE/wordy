@@ -1094,10 +1094,10 @@
     state.coins -= pr; h.rooms[id] = l + 1; h.spent += pr; ev("eg", { k: "hoard", room: id, lvl: l + 1, price: pr }); save(true);
     return { ok: true, lvl: l + 1, price: pr, master: hoardInfo().master };
   }
-  /* 3. Raid „Weltenschlange“: eine Woche, ein Boss, 3 Herzen */
+  /* 3. Raid „Weltenschlange“: ein Boss pro Tag, 3 Herzen (Feld wk speichert den Tag) */
   var RAID_BOSSES = ["Weltenschlange", "Nebelhydra", "Aschewyrm", "Sturmleviathan", "Kristalldrache", "Schattenbasilisk"];
   function raidInfo() {
-    var r = eg().raid, wk = weekMon(today());
+    var r = eg().raid, wk = today();
     if (r.wk !== wk) { r.wk = wk; r.won = 0; r.tries = 0; }
     var lvl = Math.min(10, r.wins || 0);
     return { on: egOn("raid"), wk: wk, won: !!r.won, wins: r.wins || 0, tries: r.tries, best: r.best || 0, lvl: lvl, boss: RAID_BOSSES[(r.wins || 0) % RAID_BOSSES.length],

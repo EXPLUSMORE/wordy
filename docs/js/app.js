@@ -2006,10 +2006,10 @@
       '</div></section>';
     if (ri.on) {
       var bi = EG_ICON[ri.boss] || "🐍";
-      h += '<section class="card eg-card eg-raid' + (ri.won ? " won" : "") + '"><div class="eg-head"><div class="eg-boss" aria-hidden="true">' + bi + '</div><div class="eg-ht"><div class="eg-ey">Wochen-Boss' + (ri.wins ? ' · Stufe ' + (ri.lvl + 1) : '') + '</div><h3>' + esc(ri.boss) + '</h3>' +
+      h += '<section class="card eg-card eg-raid' + (ri.won ? " won" : "") + '"><div class="eg-head"><div class="eg-boss" aria-hidden="true">' + bi + '</div><div class="eg-ht"><div class="eg-ey">Tages-Boss' + (ri.wins ? ' · Stufe ' + (ri.lvl + 1) : '') + '</div><h3>' + esc(ri.boss) + '</h3>' +
         '<div class="eg-hp"><i></i><span>' + ri.target + ' Treffer</span></div></div></div>' +
-        '<p class="small eg-rules">' + ri.target + ' Wörter aus all deinen Einheiten · ❤️❤️❤️ drei Herzen · je Wort nur ' + Math.round(ri.qms / 1000) + ' Sekunden. Besiegst du sie diese Woche, gibt es <b>+' + ri.coins + ' 🪙</b>.</p>' +
-        '<div class="eg-stats"><div><b class="tnum">' + ri.wins + '</b><span>Siege</span></div><div><b class="tnum">' + ri.best + '</b><span>Bestleistung</span></div><div><b class="tnum">' + ri.tries + '</b><span>Versuche diese Woche</span></div></div>' +
+        '<p class="small eg-rules">' + ri.target + ' Wörter aus all deinen Einheiten · ❤️❤️❤️ drei Herzen · je Wort nur ' + Math.round(ri.qms / 1000) + ' Sekunden. Besiegst du ihn heute, gibt es <b>+' + ri.coins + ' 🪙</b>.</p>' +
+        '<div class="eg-stats"><div><b class="tnum">' + ri.wins + '</b><span>Siege</span></div><div><b class="tnum">' + ri.best + '</b><span>Bestleistung</span></div><div><b class="tnum">' + ri.tries + '</b><span>Versuche heute</span></div></div>' +
         (ri.won ? '<div class="eg-done">✅ Diese Woche besiegt – nächste Woche wartet ' + esc(RAID_NEXT(ri)) + '.</div>' : '') +
         '<button class="btn wide lg eg-go" data-act="egstart" data-k="raid">' + (ri.won ? '⚔️ Rematch (nur Ruhm)' : '⚔️ Kampf beginnen') + '</button></section>';
     }
@@ -2052,7 +2052,7 @@
   }
   function egCeremony(run, res) {
     var coins = res && res.coins || 0;
-    if (run.kind === "raid") egOverlay("raid", '<div class="egc-boss">' + esc(run.icon) + '</div><div class="egc-ey">BOSS BESIEGT</div><h2>' + esc(run.name) + ' liegt am Boden!</h2><p>' + run.target + ' Treffer, die Herzen halten – das war Profi-Niveau.</p>' + (coins ? '<div class="egc-loot">+' + coins + ' 🪙</div>' : '<p class="small">Schon diese Woche geholt – dieser Sieg ist reiner Ruhm.</p>'));
+    if (run.kind === "raid") egOverlay("raid", '<div class="egc-boss">' + esc(run.icon) + '</div><div class="egc-ey">BOSS BESIEGT</div><h2>' + esc(run.name) + ' liegt am Boden!</h2><p>' + run.target + ' Treffer, die Herzen halten – das war Profi-Niveau.</p>' + (coins ? '<div class="egc-loot">+' + coins + ' 🪙</div>' : '<p class="small">Heute schon geholt – dieser Sieg ist reiner Ruhm.</p>'));
     else egOverlay("flaw", '<div class="egc-troph">🏆</div><div class="egc-ey">FLAWLESS</div><h2>100 Wörter. 0 Fehler.</h2><p>Nicht einmal gewackelt. Das schaffen nur ganz wenige.</p>' + (coins ? '<div class="egc-loot">+' + coins + ' 🪙</div>' : ''), 60);
   }
   function starCeremony(r) {
