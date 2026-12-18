@@ -1,3 +1,7 @@
+## 2.201.3 – Tages-Boss: Text und Zahlen
+
+- Nach dem Sieg steht „Heute besiegt – morgen wartet …“ (vorher „Diese Woche … nächste Woche“); der besiegte Boss bleibt bis zum nächsten Tag im Titel, der nächste ist richtig benannt. Tausenderpunkte bei Beträgen im Boss-Text.
+
 ## 2.201.2 – Hort: ein Boss pro Tag
 
 - Der Boss (Weltenschlange, Nebelhydra …) erneuert sich jeden Tag statt jede Woche: täglich ein Sieg mit +2.500 🪙, Versuche zählen je Tag. Dashboard-Text angepasst (Server-Rollout nur für die Beschriftung).

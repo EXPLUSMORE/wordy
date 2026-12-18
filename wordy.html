@@ -2031,7 +2031,7 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
 </style>
 
 
-<script>window.WORDY_VERSION="2.201.2";window.WORDY_BUILD="c50283153b";</script>
+<script>window.WORDY_VERSION="2.201.3";window.WORDY_BUILD="ed5ea9dde9";</script>
 </head>
 <body>
 <div id="app">
@@ -8256,8 +8256,8 @@ window.SENTENCES = (window.SENTENCES || []).concat([
   function raidInfo() {
     var r = eg().raid, wk = today();
     if (r.wk !== wk) { r.wk = wk; r.won = 0; r.tries = 0; }
-    var lvl = Math.min(10, r.wins || 0);
-    return { on: egOn("raid"), wk: wk, won: !!r.won, wins: r.wins || 0, tries: r.tries, best: r.best || 0, lvl: lvl, boss: RAID_BOSSES[(r.wins || 0) % RAID_BOSSES.length],
+    var lvl = Math.min(10, r.wins || 0), bidx = r.won ? Math.max(0, (r.wins || 1) - 1) : (r.wins || 0);
+    return { on: egOn("raid"), wk: wk, won: !!r.won, wins: r.wins || 0, tries: r.tries, best: r.best || 0, lvl: lvl, boss: RAID_BOSSES[bidx % RAID_BOSSES.length], next: RAID_BOSSES[(bidx + 1) % RAID_BOSSES.length],
       target: Math.min(150, 50 + 10 * lvl), lives: 3, qms: Math.max(6000, 9000 - 300 * lvl), coins: 2500 };
   }
   function raidDone(res) {
@@ -15412,16 +15412,16 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
       var bi = EG_ICON[ri.boss] || "🐍";
       h += '<section class="card eg-card eg-raid' + (ri.won ? " won" : "") + '"><div class="eg-head"><div class="eg-boss" aria-hidden="true">' + bi + '</div><div class="eg-ht"><div class="eg-ey">Tages-Boss' + (ri.wins ? ' · Stufe ' + (ri.lvl + 1) : '') + '</div><h3>' + esc(ri.boss) + '</h3>' +
         '<div class="eg-hp"><i></i><span>' + ri.target + ' Treffer</span></div></div></div>' +
-        '<p class="small eg-rules">' + ri.target + ' Wörter aus all deinen Einheiten · ❤️❤️❤️ drei Herzen · je Wort nur ' + Math.round(ri.qms / 1000) + ' Sekunden. Besiegst du ihn heute, gibt es <b>+' + ri.coins + ' 🪙</b>.</p>' +
+        '<p class="small eg-rules">' + ri.target + ' Wörter aus all deinen Einheiten · ❤️❤️❤️ drei Herzen · je Wort nur ' + Math.round(ri.qms / 1000) + ' Sekunden. Besiegst du ihn heute, gibt es <b>+' + ri.coins.toLocaleString("de-DE") + ' 🪙</b>.</p>' +
         '<div class="eg-stats"><div><b class="tnum">' + ri.wins + '</b><span>Siege</span></div><div><b class="tnum">' + ri.best + '</b><span>Bestleistung</span></div><div><b class="tnum">' + ri.tries + '</b><span>Versuche heute</span></div></div>' +
-        (ri.won ? '<div class="eg-done">✅ Diese Woche besiegt – nächste Woche wartet ' + esc(RAID_NEXT(ri)) + '.</div>' : '') +
+        (ri.won ? '<div class="eg-done">✅ Heute besiegt – morgen wartet ' + esc(ri.next) + '.</div>' : '') +
         '<button class="btn wide lg eg-go" data-act="egstart" data-k="raid">' + (ri.won ? '⚔️ Rematch (nur Ruhm)' : '⚔️ Kampf beginnen') + '</button></section>';
     }
     if (fi.on) {
       h += '<section class="card eg-card eg-flaw' + (fi.wins ? " won" : "") + '"><div class="eg-head"><div class="eg-boss eg-troph" aria-hidden="true">🏆</div><div class="eg-ht"><div class="eg-ey">Die Königsprüfung</div><h3>Flawless</h3><p class="small" style="margin:2px 0 0">100 Wörter. 0 Fehler. 1 Leben.</p></div></div>' +
         '<div class="eg-prog"><i style="width:' + Math.min(100, fi.best) + '%"></i><span class="tnum">Bestleistung ' + fi.best + ' / 100</span></div>' +
         '<div class="eg-stats"><div><b class="tnum">' + fi.wins + '</b><span>Trophäen</span></div><div><b class="tnum">' + fi.tries + '</b><span>Versuche</span></div><div><b class="tnum">' + Math.round(fi.qms / 1000) + ' s</b><span>je Wort</span></div></div>' +
-        '<p class="small eg-rules">Ein einziger Fehler – oder eine abgelaufene Zeit – und alles beginnt von vorn. ' + (fi.wins ? 'Jede weitere Trophäe: +' + fi.coins + ' 🪙.' : 'Die erste Trophäe bringt <b>+' + fi.coins + ' 🪙</b>.') + '</p>' +
+        '<p class="small eg-rules">Ein einziger Fehler – oder eine abgelaufene Zeit – und alles beginnt von vorn. ' + (fi.wins ? 'Jede weitere Trophäe: +' + fi.coins.toLocaleString("de-DE") + ' 🪙.' : 'Die erste Trophäe bringt <b>+' + fi.coins.toLocaleString("de-DE") + ' 🪙</b>.') + '</p>' +
         '<button class="btn wide lg eg-go" data-act="egstart" data-k="flawless">🏆 Prüfung starten</button></section>';
     }
     if (hi.on) {

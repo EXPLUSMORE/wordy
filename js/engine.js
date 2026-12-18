@@ -1099,8 +1099,8 @@
   function raidInfo() {
     var r = eg().raid, wk = today();
     if (r.wk !== wk) { r.wk = wk; r.won = 0; r.tries = 0; }
-    var lvl = Math.min(10, r.wins || 0);
-    return { on: egOn("raid"), wk: wk, won: !!r.won, wins: r.wins || 0, tries: r.tries, best: r.best || 0, lvl: lvl, boss: RAID_BOSSES[(r.wins || 0) % RAID_BOSSES.length],
+    var lvl = Math.min(10, r.wins || 0), bidx = r.won ? Math.max(0, (r.wins || 1) - 1) : (r.wins || 0);
+    return { on: egOn("raid"), wk: wk, won: !!r.won, wins: r.wins || 0, tries: r.tries, best: r.best || 0, lvl: lvl, boss: RAID_BOSSES[bidx % RAID_BOSSES.length], next: RAID_BOSSES[(bidx + 1) % RAID_BOSSES.length],
       target: Math.min(150, 50 + 10 * lvl), lives: 3, qms: Math.max(6000, 9000 - 300 * lvl), coins: 2500 };
   }
   function raidDone(res) {

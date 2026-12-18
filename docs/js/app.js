@@ -2008,16 +2008,16 @@
       var bi = EG_ICON[ri.boss] || "🐍";
       h += '<section class="card eg-card eg-raid' + (ri.won ? " won" : "") + '"><div class="eg-head"><div class="eg-boss" aria-hidden="true">' + bi + '</div><div class="eg-ht"><div class="eg-ey">Tages-Boss' + (ri.wins ? ' · Stufe ' + (ri.lvl + 1) : '') + '</div><h3>' + esc(ri.boss) + '</h3>' +
         '<div class="eg-hp"><i></i><span>' + ri.target + ' Treffer</span></div></div></div>' +
-        '<p class="small eg-rules">' + ri.target + ' Wörter aus all deinen Einheiten · ❤️❤️❤️ drei Herzen · je Wort nur ' + Math.round(ri.qms / 1000) + ' Sekunden. Besiegst du ihn heute, gibt es <b>+' + ri.coins + ' 🪙</b>.</p>' +
+        '<p class="small eg-rules">' + ri.target + ' Wörter aus all deinen Einheiten · ❤️❤️❤️ drei Herzen · je Wort nur ' + Math.round(ri.qms / 1000) + ' Sekunden. Besiegst du ihn heute, gibt es <b>+' + ri.coins.toLocaleString("de-DE") + ' 🪙</b>.</p>' +
         '<div class="eg-stats"><div><b class="tnum">' + ri.wins + '</b><span>Siege</span></div><div><b class="tnum">' + ri.best + '</b><span>Bestleistung</span></div><div><b class="tnum">' + ri.tries + '</b><span>Versuche heute</span></div></div>' +
-        (ri.won ? '<div class="eg-done">✅ Diese Woche besiegt – nächste Woche wartet ' + esc(RAID_NEXT(ri)) + '.</div>' : '') +
+        (ri.won ? '<div class="eg-done">✅ Heute besiegt – morgen wartet ' + esc(ri.next) + '.</div>' : '') +
         '<button class="btn wide lg eg-go" data-act="egstart" data-k="raid">' + (ri.won ? '⚔️ Rematch (nur Ruhm)' : '⚔️ Kampf beginnen') + '</button></section>';
     }
     if (fi.on) {
       h += '<section class="card eg-card eg-flaw' + (fi.wins ? " won" : "") + '"><div class="eg-head"><div class="eg-boss eg-troph" aria-hidden="true">🏆</div><div class="eg-ht"><div class="eg-ey">Die Königsprüfung</div><h3>Flawless</h3><p class="small" style="margin:2px 0 0">100 Wörter. 0 Fehler. 1 Leben.</p></div></div>' +
         '<div class="eg-prog"><i style="width:' + Math.min(100, fi.best) + '%"></i><span class="tnum">Bestleistung ' + fi.best + ' / 100</span></div>' +
         '<div class="eg-stats"><div><b class="tnum">' + fi.wins + '</b><span>Trophäen</span></div><div><b class="tnum">' + fi.tries + '</b><span>Versuche</span></div><div><b class="tnum">' + Math.round(fi.qms / 1000) + ' s</b><span>je Wort</span></div></div>' +
-        '<p class="small eg-rules">Ein einziger Fehler – oder eine abgelaufene Zeit – und alles beginnt von vorn. ' + (fi.wins ? 'Jede weitere Trophäe: +' + fi.coins + ' 🪙.' : 'Die erste Trophäe bringt <b>+' + fi.coins + ' 🪙</b>.') + '</p>' +
+        '<p class="small eg-rules">Ein einziger Fehler – oder eine abgelaufene Zeit – und alles beginnt von vorn. ' + (fi.wins ? 'Jede weitere Trophäe: +' + fi.coins.toLocaleString("de-DE") + ' 🪙.' : 'Die erste Trophäe bringt <b>+' + fi.coins.toLocaleString("de-DE") + ' 🪙</b>.') + '</p>' +
         '<button class="btn wide lg eg-go" data-act="egstart" data-k="flawless">🏆 Prüfung starten</button></section>';
     }
     if (hi.on) {
