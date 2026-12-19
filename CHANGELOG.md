@@ -1,3 +1,7 @@
+## 2.203.2 – Pass: Reparatur doppelt abgeholter Wochen
+
+- Einmalige Reparatur beim nächsten Start: Pass-Wochen (und Finale), deren Gegenstände schon im Besitz sind, gelten als abgeholt; bei vergangenen Wochen auch die Bonus-Stufen. Münzen bleiben unangetastet, Doppelabholen ist damit ausgeschlossen. Nicht erkannt werden Wochen ohne Gegenstände (nur Münzen).
+
 ## 2.203.1 – Pass: Abholungen bleiben nach dem Neuladen erhalten
 
 - Fehler behoben: Nach dem Neuladen konnten Bonus-Münzen (Bronze/Silber/Gold, Crew) und Wochen-Geschenke im Pass erneut abgeholt werden. Ursache: Beim Start ist der Server-Pass noch nicht geladen, die App rechnete kurz mit dem Standard-Pass und setzte den Abholstand zurück. Jetzt wird der Stand je Pass aufbewahrt (`state.passArch`) und beim Zurückwechseln wiederhergestellt.

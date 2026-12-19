@@ -1309,6 +1309,16 @@
       if (p && p.sid) state.passArch[p.sid] = p;
       p = state.pass = state.passArch[s.id] || { sid: s.id, start: s.start || today(), claimed: {}, fin: 0 };
     }
+    if (!p.fix1 && s !== PASS_DEFAULT) {   // einmalige Reparatur (2.203.2): Wochen, deren Pass-Gegenstände schon da sind, gelten als abgeholt (Abholstand ging früher beim Neuladen verloren)
+      p.fix1 = 1; if (!p.tiers) p.tiers = {};
+      var pidx = Math.floor(dayDiff(p.start, today()) / 7);
+      s.weeks.forEach(function (w, n) {
+        var its = (w.items || []).map(itemById).filter(Boolean);
+        if (its.length && its.every(function (x) { return owns(x); })) { p.claimed[n + 1] = 1; if (n < pidx) PASS_TIERS.forEach(function (t) { p.tiers[(n + 1) + t.k] = 1; }); }
+      });
+      var fit = ((s.finale && s.finale.items) || []).map(itemById).filter(Boolean);
+      if (fit.length && fit.every(function (x) { return owns(x); })) p.fin = 1;
+    }
     if (s.start && p.start !== s.start && !Object.keys(p.claimed).length) p.start = s.start;   // Startdatum der Eltern übernehmen, solange noch nichts abgeholt ist
     return p;
   }
