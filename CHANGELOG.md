@@ -1,3 +1,7 @@
+## 2.202.0 – Vokabelsuche
+
+- Neu: Lernen › 🔎 Suche. Sucht in allen Wörtern aller Einheiten, englisch oder deutsch (Umlaute egal, Artikel und „to“ werden ignoriert), zeigt Übersetzung, Einheit, Beispielsatz, Lernstand und Anhören. Beste 60 Treffer, genaue zuerst.
+
 ## 2.201.3 – Tages-Boss: Text und Zahlen
 
 - Nach dem Sieg steht „Heute besiegt – morgen wartet …“ (vorher „Diese Woche … nächste Woche“); der besiegte Boss bleibt bis zum nächsten Tag im Titel, der nächste ist richtig benannt. Tausenderpunkte bei Beträgen im Boss-Text.

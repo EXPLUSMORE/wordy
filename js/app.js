@@ -1660,12 +1660,13 @@
     var seg = detailUnit ? "units" : lernSeg, fach = MS[seg] ? "mathe" : "englisch";
     if (seg === "pfad" && !pfadOn) seg = "units";
     var sub = fach === "mathe" ? (contract ? [["mpfad", "🗺️ Pfad"]] : []).concat([["mueben", "✖️ Üben"], ["mwis", "💡 Wissen"], ["mstats", "📈 Fortschritt"]])
-      : (pfadOn ? [["pfad", "🗺️ Pfad"]] : []).concat([["units", "📚 Einheiten"], ["stats", "📈 Fortschritt"]]);
+      : (pfadOn ? [["pfad", "🗺️ Pfad"]] : []).concat([["units", "📚 Einheiten"], ["suche", "🔎 Suche"], ["stats", "📈 Fortschritt"]]);
     var top = (mathOn ? segBar("lernfach", fach === "mathe" ? "fm" : "fe", [["fe", "🇬🇧 Englisch"], ["fm", "🧮 Mathe"]]) : "") + (mathOn ? segBar("lernen", seg === "gram" ? "units" : seg, sub).replace(/<button class="howto"[^>]*>[^<]*<\/button>/, "") : segBar("lernen", seg === "gram" ? "units" : seg, sub));
     if (detailUnit === "__verbs") return viewVerbList();
     if (detailUnit) return viewUnitDetail(detailUnit);
     if (seg === "stats") viewStats();
     else if (seg === "pfad") view.innerHTML = '<div class="stack">' + pathCard() + '</div>';
+    else if (seg === "suche") wsView();
     else if (seg === "mpfad") view.innerHTML = '<div class="stack">' + mpfadHtml() + '</div>';
     else if (seg === "mueben") view.innerHTML = '<div class="stack">' + global.VTM.panel() + global.VTK.panel() + '</div>';
     else if (seg === "mwis") view.innerHTML = '<div class="stack"><div id="mathWis">' + global.VTK.wissen() + '</div></div>';
@@ -1677,6 +1678,48 @@
       $$("details[data-fx]").forEach(function (d) { d.addEventListener("toggle", function () { openFolds[d.getAttribute("data-fx")] = d.open; }); });
     }
     topSegs(top);
+  }
+  /* Vokabelsuche (v2.202): jedes Wort aus allen Einheiten, Englisch oder Deutsch, mit Stand und Anhören */
+  var wsQuery = "";
+  function wsNorm(t) { return String(t || "").toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim(); }
+  function wsFind(q) {
+    var n = wsNorm(q).replace(/^(to|a|an|the|der|die|das|ein|eine) /, ""); if (n.length < 2) return null;
+    var out = [];
+    S.words().forEach(function (w) {
+      var en = wsNorm(w.en).replace(/^(to|a|an|the) /, ""), de = wsNorm(w.de).replace(/^(der|die|das|ein|eine|etw|jdn) /, ""), sc = 0;
+      if (en === n || de === n) sc = 100;
+      else if (en.indexOf(n) === 0 || de.indexOf(n) === 0) sc = 80;
+      else if ((" " + en).indexOf(" " + n) >= 0 || (" " + de).indexOf(" " + n) >= 0) sc = 60;
+      else if (en.indexOf(n) >= 0 || de.indexOf(n) >= 0) sc = 40;
+      if (sc) out.push({ w: w, sc: sc - Math.min(20, en.length / 4) });
+    });
+    out.sort(function (a, b) { return b.sc - a.sc; });
+    return out;
+  }
+  function wsRows(q) {
+    var r = wsFind(q);
+    if (!r) return '<p class="small muted" style="margin:10px 2px">Tippe ein Wort ein, englisch oder deutsch (mindestens 2 Buchstaben). Gesucht wird in allen ' + S.words().length.toLocaleString("de-DE") + ' Wörtern.</p>';
+    if (!r.length) return '<p class="small muted" style="margin:10px 2px">Nichts gefunden für „' + esc(q) + '“. Probier eine kürzere Schreibweise oder die andere Sprache.</p>';
+    var more = r.length > 60;
+    return '<p class="small muted" style="margin:8px 2px">' + r.length + (r.length === 1 ? " Treffer" : " Treffer") + (more ? " – die 60 besten" : "") + '</p>' + r.slice(0, 60).map(function (x) {
+      var w = x.w, lv = S.levelOf(w.id), rr = S.state.w[w.id];
+      return '<div class="wordrow" style="flex-wrap:wrap;align-items:center">' +
+        (audioAvailable() ? '<button class="mini-speak" data-act="say" data-text="' + esc(w.en) + '" aria-label="' + esc(w.en) + ' anhören">🔊</button>' : '') +
+        '<span class="en">' + esc(w.en) + '</span><span class="de">' + esc(w.de) + '</span>' +
+        (rr && rr.no ? '<span class="pill" title="Fehler">✗ ' + rr.no + '</span>' : '') +
+        '<span class="pill l' + lv + '">' + esc(S.LEVELS[lv].n) + '</span>' +
+        '<div class="small muted" style="flex-basis:100%;margin:2px 0 0 34px">' + esc(w.icon || "") + ' ' + esc(w.unitTitle) + (w.ex ? ' · „' + esc(w.ex) + '“' : '') + '</div></div>';
+    }).join("");
+  }
+  function wsView() {
+    view.innerHTML = '<div class="stack"><section class="card"><div class="eyebrow">🔎 Vokabelsuche</div>' +
+      '<div class="row" style="gap:8px;margin-top:8px"><input id="wsQ" class="grow" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Wort suchen – englisch oder deutsch" value="' + esc(wsQuery) + '"><button class="btn ghost" id="wsClr" aria-label="Leeren">✕</button></div>' +
+      '<div id="wsRes">' + wsRows(wsQuery) + '</div></section></div>';
+    var qi = $("#wsQ"), timer = null;
+    function go() { wsQuery = qi.value; $("#wsRes").innerHTML = wsRows(wsQuery); }
+    qi.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(go, 120); });
+    $("#wsClr").onclick = function () { qi.value = ""; go(); qi.focus(); };
+    if (!wsQuery) setTimeout(function () { try { qi.focus(); } catch (e) {} }, 50);
   }
   /* Klasse: freiwillige Wochenaufgabe der Lehrkraft (Klassencode, Zustimmung der Eltern am Server) */
   var cls = { d: null, ts: 0, loading: false, err: "" };
