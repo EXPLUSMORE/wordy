@@ -1,3 +1,7 @@
+## 2.203.3 – Streakretter zuverlässig
+
+- Fehler behoben: Einen Streakretter gab es nur, wenn die Serie genau auf einem Vielfachen von 5 landete. Sprang sie darüber hinweg (Dashboard „Serie setzen“) oder war der Vorrat gerade voll, kam nie einer nach. Jetzt zählt jeder erreichte 5er-Meilenstein einmal (`streak.fzAt`), und nach „Serie setzen“ gibt es mindestens einen Retter.
+
 ## 2.203.2 – Pass: Reparatur doppelt abgeholter Wochen
 
 - Einmalige Reparatur beim nächsten Start: Pass-Wochen (und Finale), deren Gegenstände schon im Besitz sind, gelten als abgeholt; bei vergangenen Wochen auch die Bonus-Stufen. Münzen bleiben unangetastet, Doppelabholen ist damit ausgeschlossen. Nicht erkannt werden Wochen ohne Gegenstände (nur Münzen).

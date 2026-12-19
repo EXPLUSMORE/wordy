@@ -527,6 +527,7 @@
     var t = today(); state.streakFixId = f.id;
     state.streak.count = f.count; state.streak.best = Math.max(state.streak.best || 0, f.count);
     state.streak.last = state.daily.done ? t : today(new Date(Date.parse(t + "T12:00:00") - 86400000)); state.streak.usedToday = false;
+    state.streak.fzAt = Math.floor(f.count / 5) * 5; if ((state.streak.freezes || 0) < 1) state.streak.freezes = 1;   // nach „Serie setzen“ mindestens ein Retter
     ev("streakfix", { count: f.count }); save(true);
   }
   function streakInfo() {
@@ -551,7 +552,7 @@
           for (var fd = 1; fd <= gap - 1; fd++) { if (freeDay(today(new Date(Date.parse(t + "T12:00:00") - fd * 86400000)))) missed--; }   // freie Tage im Wochenplan unterbrechen die Serie nicht
           if (missed <= 0) { /* nur freie Tage dazwischen */ }
           else if (state.streak.freezes >= missed) { state.streak.freezes -= missed; state.streak.usedToday = true; state.streak.savedN = missed; state.streak.savedNote = 1; ev("streakfreeze", { used: missed, left: state.streak.freezes }); }
-          else { state.streak.best = Math.max(state.streak.best, state.streak.count); state.streak.count = 0; }
+          else { state.streak.best = Math.max(state.streak.best, state.streak.count); state.streak.count = 0; state.streak.fzAt = 0; }
         }
       }
       save(true);
@@ -1193,7 +1194,8 @@
     state.streak.count += 1; state.streak.last = d.date;
     state.streak.best = Math.max(state.streak.best, state.streak.count);
     rewards.streakUp = true;
-    if (state.streak.count % 5 === 0 && (state.streak.freezes || 0) < STREAK_FREEZE_MAX) { state.streak.freezes = (state.streak.freezes || 0) + 1; rewards.freezeUp = true; ev("streakfreeze", { got: 1, left: state.streak.freezes }); }
+    var fzM = Math.floor(state.streak.count / 5) * 5;   // 2.203.3: Meilenstein gilt als erreicht, auch wenn die Serie (z. B. durch „Serie setzen“) darüber hinweggesprungen ist
+    if (fzM > (state.streak.fzAt || 0)) { state.streak.fzAt = fzM; if ((state.streak.freezes || 0) < STREAK_FREEZE_MAX) { state.streak.freezes = (state.streak.freezes || 0) + 1; rewards.freezeUp = true; ev("streakfreeze", { got: 1, left: state.streak.freezes }); } }
     var sb = STREAK_BONUS[state.streak.count];
     if (sb) logCoins("serie", sb, state.streak.count + " Tage am Stück!");
     return true;
