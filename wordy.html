@@ -2062,7 +2062,7 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
 </style>
 
 
-<script>window.WORDY_VERSION="2.203.3";window.WORDY_BUILD="398825052d";</script>
+<script>window.WORDY_VERSION="2.203.4";window.WORDY_BUILD="e6939ffa73";</script>
 </head>
 <body>
 <div id="app">
@@ -7726,6 +7726,8 @@ window.SENTENCES = (window.SENTENCES || []).concat([
   function streakNoteTake() { var s = state.streak, v = s.savedNote ? s.savedN || 1 : 0; if (s.savedNote) { s.savedNote = 0; save(true); } return v; }
   function rollDay() {
     var t = today();
+    var sk = state.streak;   // 2.203.4: einmaliger Nachholer – wer eine lange Serie hat, aber (wegen des alten Fehlers) kaum Retter, bekommt das Maximum
+    if (sk && !sk.fzFix) { sk.fzFix = 1; if ((sk.count || 0) >= 15 && (sk.freezes || 0) < STREAK_FREEZE_MAX) { sk.freezes = STREAK_FREEZE_MAX; sk.fzAt = Math.floor(sk.count / 5) * 5; ev("streakfreeze", { got: 3, left: sk.freezes }); save(true); } }
     if (!state.daily || state.daily.date !== t) {
       if (state.daily && (state.daily.items > 0 || state.daily.mathSec > 0)) state.history[state.daily.date] = {
         items: state.daily.items, correct: state.daily.correct, sec: state.daily.sec, mathSec: state.daily.mathSec || 0, xp: state.daily.xp, newSeen: state.daily.newSeen || 0, deep: state.daily.deep || 0

@@ -1,3 +1,7 @@
+## 2.203.4 – Streakretter: Nachholer auf das Maximum
+
+- Einmalig beim nächsten Start: Wer eine Serie ab 15 Tagen hat und weniger als 3 Retter, bekommt sofort 3 (Maximum). Gleicht den früheren Vergabefehler aus.
+
 ## 2.203.3 – Streakretter zuverlässig
 
 - Fehler behoben: Einen Streakretter gab es nur, wenn die Serie genau auf einem Vielfachen von 5 landete. Sprang sie darüber hinweg (Dashboard „Serie setzen“) oder war der Vorrat gerade voll, kam nie einer nach. Jetzt zählt jeder erreichte 5er-Meilenstein einmal (`streak.fzAt`), und nach „Serie setzen“ gibt es mindestens einen Retter.
