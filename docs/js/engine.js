@@ -1304,7 +1304,11 @@
   }
   function passState() {
     var s = passSeason(), p = state.pass;
-    if (!p || p.sid !== s.id) p = state.pass = { sid: s.id, start: s.start || today(), claimed: {}, fin: 0 };
+    if (!p || p.sid !== s.id) {   // Pass-Wechsel: alten Stand ablegen, früheren Stand desselben Passes zurückholen (sonst gingen beim Neuladen, solange der Server-Pass noch nicht da ist, die Abholungen verloren)
+      if (!state.passArch) state.passArch = {};
+      if (p && p.sid) state.passArch[p.sid] = p;
+      p = state.pass = state.passArch[s.id] || { sid: s.id, start: s.start || today(), claimed: {}, fin: 0 };
+    }
     if (s.start && p.start !== s.start && !Object.keys(p.claimed).length) p.start = s.start;   // Startdatum der Eltern übernehmen, solange noch nichts abgeholt ist
     return p;
   }

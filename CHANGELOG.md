@@ -1,3 +1,7 @@
+## 2.203.1 – Pass: Abholungen bleiben nach dem Neuladen erhalten
+
+- Fehler behoben: Nach dem Neuladen konnten Bonus-Münzen (Bronze/Silber/Gold, Crew) und Wochen-Geschenke im Pass erneut abgeholt werden. Ursache: Beim Start ist der Server-Pass noch nicht geladen, die App rechnete kurz mit dem Standard-Pass und setzte den Abholstand zurück. Jetzt wird der Stand je Pass aufbewahrt (`state.passArch`) und beim Zurückwechseln wiederhergestellt.
+
 ## 2.203.0 – Drachengehege
 
 - Neu im Hort (Dashboard-Schalter „Drachengehege“, auto = ab The real Unreal): Jeder im Tages-Boss besiegte Boss zieht in sein Gehege ein (sechs Plätze, bis dahin Ei) und wächst: Baby (ab 1 Sieg), Jung (Siege + Futter ≥ 4), Alt (≥ 9). Füttern kostet 500 🪙. Jeder Drache gibt täglich Gehege-Gold (Baby +10, Jung +20, Alt +30, höchstens 3 Tage Vorrat), das du einsammelst. Alle sechs ausgewachsen: einmalig +25.000 🪙. Bisherige Siege werden einmal nachgetragen.
