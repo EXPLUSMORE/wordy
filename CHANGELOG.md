@@ -1,3 +1,7 @@
+## 2.203.0 – Drachengehege
+
+- Neu im Hort (Dashboard-Schalter „Drachengehege“, auto = ab The real Unreal): Jeder im Tages-Boss besiegte Boss zieht in sein Gehege ein (sechs Plätze, bis dahin Ei) und wächst: Baby (ab 1 Sieg), Jung (Siege + Futter ≥ 4), Alt (≥ 9). Füttern kostet 500 🪙. Jeder Drache gibt täglich Gehege-Gold (Baby +10, Jung +20, Alt +30, höchstens 3 Tage Vorrat), das du einsammelst. Alle sechs ausgewachsen: einmalig +25.000 🪙. Bisherige Siege werden einmal nachgetragen.
+
 ## 2.202.0 – Vokabelsuche
 
 - Neu: Lernen › 🔎 Suche. Sucht in allen Wörtern aller Einheiten, englisch oder deutsch (Umlaute egal, Artikel und „to“ werden ignoriert), zeigt Übersetzung, Einheit, Beispielsatz, Lernstand und Anhören. Beste 60 Treffer, genaue zuerst.

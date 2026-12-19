@@ -2039,8 +2039,9 @@
   function egFigure() { var av = S.state.profile.avatar; return global.VTA && global.VTA.has(av) ? global.VTA.full(av, {}) : avatarHtml(av, true); }
   function egEmbers(n) { var h = ""; for (var i = 0; i < n; i++) h += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;animation-delay:' + (Math.random() * 6).toFixed(2) + 's;animation-duration:' + (4 + Math.random() * 5).toFixed(2) + 's;font-size:' + (8 + Math.random() * 10 | 0) + 'px">' + (i % 4 ? "🔥" : "✨") + '</i>'; return h; }
   function egStars(n) { var h = ""; for (var i = 0; i < Math.min(n, 12); i++) h += '<span style="animation-delay:' + (i * 0.12) + 's">★</span>'; return h + (n > 12 ? '<small>+' + (n - 12) + '</small>' : ""); }
+  var penGrew = "";
   function viewHort(top) {
-    var st = S.state, as = S.ascInfo(), hi = S.hoardInfo(), ri = S.raidInfo(), fi = S.flawlessInfo(), h = "";
+    var st = S.state, as = S.ascInfo(), hi = S.hoardInfo(), ri = S.raidInfo(), fi = S.flawlessInfo(), pi = S.penInfo(), h = "";
     h += '<section class="card hort-hero"><div class="hh-emb">' + egEmbers(18) + '</div><div class="hh-glow"></div>' +
       '<div class="hh-fig">' + egFigure() + '</div>' +
       '<div class="hh-txt"><div class="hh-ey">🐉 Für Vokabelprofis</div><h2>Dein Drachenhort</h2>' +
@@ -2062,6 +2063,21 @@
         '<div class="eg-stats"><div><b class="tnum">' + fi.wins + '</b><span>Trophäen</span></div><div><b class="tnum">' + fi.tries + '</b><span>Versuche</span></div><div><b class="tnum">' + Math.round(fi.qms / 1000) + ' s</b><span>je Wort</span></div></div>' +
         '<p class="small eg-rules">Ein einziger Fehler – oder eine abgelaufene Zeit – und alles beginnt von vorn. ' + (fi.wins ? 'Jede weitere Trophäe: +' + fi.coins.toLocaleString("de-DE") + ' 🪙.' : 'Die erste Trophäe bringt <b>+' + fi.coins.toLocaleString("de-DE") + ' 🪙</b>.') + '</p>' +
         '<button class="btn wide lg eg-go" data-act="egstart" data-k="flawless">🏆 Prüfung starten</button></section>';
+    }
+    if (pi.on) {
+      var PN = function (n) { return n.toLocaleString("de-DE"); };
+      h += '<section class="card pg-card"><div class="pg-hd"><div class="eg-ey">Dein Drachenhort</div><h3>Drachengehege</h3><p>Jeder besiegte Boss zieht bei dir ein – und wächst mit jedem Sieg und jedem Futter.</p></div>' +
+        '<div class="pg-sc"><span class="pg-pill">' + pi.inn + ' von ' + pi.rows.length + ' eingezogen</span>' + pi.rows.map(function (r) {
+          return '<div class="pg-pen s' + r.stage + (penGrew === r.name ? " grow" : "") + '"><div class="pg-d" aria-hidden="true">' + (r.hatched ? (EG_ICON[r.name] || "🐲") : "🥚") + '</div><div class="pg-n">' + esc(r.name) + '</div><div class="pg-s">' + (r.hatched ? "★".repeat(r.stage) + " " + r.stageName : "noch ein Ei") + '</div></div>';
+        }).join("") + '</div>' +
+        '<div class="pg-stats"><div><b>🪙 ' + PN(pi.wait) + '</b><span>wartet im Gehege</span></div><div><b>' + pi.inn + '</b><span>Drachen</span></div><div><b>+' + PN(pi.perDay) + '/Tag</b><span>Gehege-Gold</span></div></div>' +
+        '<button class="btn wide lg eg-go" data-act="pencollect"' + (pi.wait ? "" : " disabled") + '>' + (pi.wait ? "🪙 Gehege-Gold einsammeln (+" + PN(pi.wait) + ")" : (pi.perDay ? "Heute ist alles eingesammelt" : "Besiege Bosse, damit Eier schlüpfen")) + '</button>' +
+        '<div class="pg-list">' + pi.rows.map(function (r) {
+          if (!r.hatched) return '<div class="pg-it egg"><div class="pg-e" style="filter:grayscale(1)">🥚</div><div class="pg-t"><b>' + esc(r.name) + '</b><div>Wird im Tages-Boss besiegt, dann schlüpft er.</div></div><span class="pg-fd g">🔒</span></div>';
+          return '<div class="pg-it"><div class="pg-e">' + (EG_ICON[r.name] || "🐲") + '</div><div class="pg-t"><b>' + esc(r.name) + ' · ' + r.stageName + '</b><div>' + r.wins + (r.wins === 1 ? " Sieg" : " Siege") + (r.fed ? " · " + r.fed + "× gefüttert" : "") + ' · gibt +' + r.gold + ' 🪙/Tag</div><div class="pg-bar"><i style="width:' + Math.max(6, r.pct) + '%"></i></div></div>' +
+            (r.max ? '<span class="pg-fd g">Max</span>' : '<button class="pg-fd" data-act="penfeed" data-id="' + esc(r.name) + '">Füttern ' + PN(pi.feed) + ' 🪙</button>') + '</div>';
+        }).join("") + '</div>' +
+        '<p class="pg-foot">' + (pi.done ? "👑 Alle sechs sind ausgewachsen – du bist Drachenhüter!" : "Alle 6 eingezogen und ausgewachsen: einmalig +" + PN(pi.doneCoins) + " 🪙 und der Drachenhüter-Ruhm 🐉") + '</p></section>';
     }
     if (hi.on) {
       h += '<section class="card eg-card eg-hoard"><div class="eg-head"><div class="eg-ht"><div class="eg-ey">Münzen sinnvoll ausgeben</div><h3>Schatzkammer</h3></div><div class="eg-lv tnum">' + hi.total + ' / ' + hi.max + '</div></div>' +
@@ -4539,6 +4555,15 @@
       var hb = S.hoardBuy(act.getAttribute("data-id"));
       if (hb.ok) { toast(hb.master ? "👑 Hortmeister! Dein Hort ist komplett." : "Ausgebaut! Stufe " + hb.lvl + " 🔥", 2600); renderHeader(); render(); }
       else toast(hb.why === "coins" ? "Dafür fehlen dir noch " + (hb.need - S.state.coins) + " 🪙." : "Das geht gerade nicht.");
+    }
+    else if (a === "pencollect") {
+      var pc = S.penCollect();
+      if (pc.ok) { toast("🪙 +" + pc.coins.toLocaleString("de-DE") + " Gehege-Gold eingesammelt!", 2400); renderHeader(); render(); } else toast("Gerade liegt nichts im Gehege.");
+    }
+    else if (a === "penfeed") {
+      var pf2 = S.penFeed(act.getAttribute("data-id"));
+      if (pf2.ok) { penGrew = pf2.grew ? pf2.name : ""; toast(pf2.master ? "👑 Drachenhüter! Alle sechs sind ausgewachsen: +" + pf2.bonus.toLocaleString("de-DE") + " 🪙" : pf2.grew ? "✨ " + pf2.name + " ist jetzt " + pf2.stage + "!" : "Mmmh, lecker! 🔥", 2800); renderHeader(); render(); penGrew = ""; }
+      else toast(pf2.why === "coins" ? "Dafür fehlen dir noch " + (pf2.need - S.state.coins).toLocaleString("de-DE") + " 🪙." : "Das geht gerade nicht.");
     }
     else if (a === "passclaim") { openPassReward(act.getAttribute("data-n")); }
     else if (a === "accfig") { accFig = act.getAttribute("data-av"); accTry = {}; var sy0 = view.scrollTop; render(); view.scrollTop = sy0; }

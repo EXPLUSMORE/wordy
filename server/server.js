@@ -872,7 +872,7 @@ function setCoinFactor(pid, body) {
 }
 /* Münzbooster ×3 je Spieler (v2.197): auto = nur „The real Unreal“, on = immer, off = nie */
 function realBoosterOf(pid) { const r = q.kvGet.get("realbooster:" + pid); return r && ["on", "off"].includes(r.val) ? r.val : "auto"; }
-const EG_KEYS = ["stars", "hoard", "raid", "flawless"];
+const EG_KEYS = ["stars", "hoard", "raid", "flawless", "pen"];
 function endgameOf(pid) { let o = {}; try { const r = q.kvGet.get("endgame:" + pid); o = r ? JSON.parse(r.val) || {} : {}; } catch (e) {} const out = {}; EG_KEYS.forEach(k => { out[k] = ["on", "off"].includes(o[k]) ? o[k] : "auto"; }); return out; }
 function setEndgame(pid, body) { const cur = endgameOf(pid); EG_KEYS.forEach(k => { if (body && ["auto", "on", "off"].includes(body[k])) cur[k] = body[k]; }); q.kvSet.run("endgame:" + pid, JSON.stringify(cur)); return [200, { ok: true, endgame: cur }]; }
 function setRealBooster(pid, body) { const v = ["on", "off"].includes(body.mode) ? body.mode : "auto"; q.kvSet.run("realbooster:" + pid, v); return [200, { ok: true, mode: v }]; }

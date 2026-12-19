@@ -199,6 +199,7 @@ const J = (p, o) => fetch(base + p, o).then(async r => ({ s: r.status, j: await 
     assert.equal(egS.raid, "on", "Endgame: Raid an kommt in der App an");
     assert.equal(egS.hoard, "off", "Endgame: Schatzkammer aus");
     assert.equal(egS.stars, "auto", "Endgame: ungültiger Wert wird auto");
+    assert.equal(egS.pen, "auto", "Endgame: Gehege Standard auto");
     assert.equal((await J("/api/admin/players/" + mk.j.id + "/coinfactor", { headers: H })).j.factor, 1.4, "Münzfaktor 1,4 möglich");
     await J("/api/admin/players/" + mk.j.id + "/coinfactor", { method: "POST", headers: H, body: JSON.stringify({ factor: 7 }) });
     assert.equal((await J("/api/sync", { headers: T })).j.coinFactor, 1, "Münzfaktor: ungültig wird 1");
