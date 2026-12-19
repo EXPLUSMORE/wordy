@@ -1,3 +1,7 @@
+## 2.204.0 – Dashboard: Streak und Streakretter
+
+- Neue Karte „Streak und Streakretter“ im Spieler-Dashboard (Serie, Rekord, Retter im Vorrat als Schilde, Tage bis zum nächsten Retter, zuletzt gerettete Tage). Daten kommen als `meta.streak` aus `streakInfo()` mit dem Lernstand-Abgleich der App.
+
 ## 2.203.4 – Streakretter: Nachholer auf das Maximum
 
 - Einmalig beim nächsten Start: Wer eine Serie ab 15 Tagen hat und weniger als 3 Retter, bekommt sofort 3 (Maximum). Gleicht den früheren Vergabefehler aus.

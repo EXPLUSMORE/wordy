@@ -635,7 +635,7 @@ details.sg .sgb{padding:0 0 12px}details.sg .sgb>.card{box-shadow:none;border:0;
     h += '<div class="card"><div class="row"><div class="grow"><b style="font-size:18px">' + esc(p.name) + "</b>" +
       '<div class="small muted">Zuletzt aktiv: ' + fmtAgo(p.lastEvent) + (p.lastEvent ? " (" + fmtAt(p.lastEvent) + ")" : "") + (r.metaTs ? " · Übersicht von " + fmtAt(r.metaTs) : "") + (m.rank ? " · " + esc(m.rank) : "") + (m.coins != null ? " · <b>🪙 " + m.coins + "</b> · <b>" + (m.xp || 0).toLocaleString("de-DE") + " XP</b>" : "") + (m.streak ? " · 🔥 " + m.streak + " Tage Serie" : "") +
       (p.devices.length ? " · " + p.devices.length + " Gerät" + (p.devices.length > 1 ? "e" : "") : " · noch kein Gerät verbunden") + "</div></div>" + '</div></div></div>';
-    D1 += lookCard(m) + malCard(r, m) + boosterCard(r, m) + heuteCard(r, m) + wocheCard(r, m);
+    D1 += lookCard(m) + malCard(r, m) + streakCard(m) + boosterCard(r, m) + heuteCard(r, m) + wocheCard(r, m);
     D2 += '<div class="card"><div class="row"><h2 class="grow" style="margin:0">Übungszeit pro Tag</h2><button class="tab" data-d="14" aria-pressed="' + (days === 14) + '">14 Tage</button><button class="tab" data-d="30" aria-pressed="' + (days === 30) + '">30 Tage</button><button class="tab" data-d="90" aria-pressed="' + (days === 90) + '">90 Tage</button></div>' +
       bars(r.days) + '<div class="legend"><span><i style="background:var(--good)"></i>10 Min. oder mehr</span><span><i style="background:var(--acc2)"></i>weniger</span><span class="muted">Insgesamt ' + fmtMin(t.sec) + ", " + t.items + " Aufgaben, " + t.activeDays + " aktive Tage · ✨ " + t.xp + " XP · 🪙 " + t.coins + " Münzen</span></div></div>";
 
@@ -1005,6 +1005,16 @@ details.sg .sgb{padding:0 0 12px}details.sg .sgb>.card{box-shadow:none;border:0;
       (best.length ? '<div style="margin-top:6px">Rekorde: ' + best.join(" · ") + "</div>" : "") + "</div>" +
       (weak ? '<div class="small muted" style="margin:10px 0 4px">Hier hakt es noch:</div><div class="row wrap" style="gap:6px">' + weak + "</div>" : "") +
       (last ? '<div class="small muted" style="margin:12px 0 2px">Letzte Runden</div>' + last : "") + "</div>";
+  }
+  /* Streak und Streakretter: Serie, Rekord, Retter im Vorrat, wann der nächste kommt */
+  function streakCard(m) {
+    var s = m && m.streak; if (!s || typeof s !== "object") return "";
+    var sh = ""; for (var i = 0; i < (s.max || 3); i++) sh += '<span style="font-size:22px;opacity:' + (i < s.freezes ? 1 : 0.25) + '">🛡️</span> ';
+    return '<div class="card"><h2>🔥 Streak und Streakretter</h2><div class="small" style="line-height:1.7">' +
+      "<div>Serie: <b>" + (+s.count || 0) + "</b> Tage · Rekord: <b>" + (+s.best || 0) + "</b></div>" +
+      "<div>Streakretter: " + sh + " <b>" + (+s.freezes || 0) + " von " + (s.max || 3) + "</b>" + (s.full ? ' <span class="muted">(voll)</span>' : "") + "</div>" +
+      "<div>Nächster Retter: " + (s.full ? '<span class="muted">Vorrat ist voll</span>' : "in <b>" + s.nextIn + "</b> Serientagen (bei " + s.nextAt + ")") + "</div>" +
+      (s.savedN ? '<div class="muted">Zuletzt gerettet: ' + s.savedN + " verpasster Tag</div>" : "") + "</div></div>";
   }
   /* XP-Booster: Vorrat, läuft gerade, wie oft benutzt (Ereignisse „boost“) und die Mehr-XP durch Booster */
   function boosterCard(r, m) {
