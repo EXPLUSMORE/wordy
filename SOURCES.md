@@ -32,6 +32,18 @@ Diese Einheiten haben **keine** `src`/`lic`-Angaben. Ihre Herkunft ist nicht bel
 
 | Einheit | Titel | Stufe | Wörter | Quellen der Wörter | Beispielsätze | Status |
 |---|---|---|---|---|---|---|
+| b-107 | ✊ Arbeitswelt & Gewerkschaft | Aufbau | 13 | wikt 13 | wikt 4 | Entwurf |
+| b-109 | 🏗️ Bau & Architektur | Aufbau | 16 | wikt 16 | wikt 4 | Entwurf |
+| b-110 | 🏠 Gebäude & Bauteile | Aufbau | 12 | wikt 12 | wikt 2 | Entwurf |
+| b-111 | 🔩 Metall & Fertigung | Aufbau | 15 | wikt 15 | wikt 5 | Entwurf |
+| b-112 | ✈️ Luft- & Schifffahrt | Aufbau | 13 | wikt 13 | wikt 4 | Entwurf |
+| b-114 | 🌍 Klima & Natur | Aufbau | 14 | wikt 14 | wikt 3 | Entwurf |
+| b-115 | 🧵 Textil & Mode | Aufbau | 12 | wikt 12 | wikt 9 | Entwurf |
+| b-116 | 📚 Druck, Verlag & Messe | Aufbau | 16 | wikt 16 | wikt 10 | Entwurf |
+| b-117 | 📷 Foto, Film & Design | Aufbau | 13 | wikt 13 | wikt 6 | Entwurf |
+| b-120 | 💡 Elektrotechnik | Aufbau | 16 | wikt 16 | wikt 6 | Entwurf |
+| b-121 | 🚨 Sicherheit & Kriminalität | Aufbau | 12 | wikt 12 | wikt 5 | Entwurf |
+| b-122 | ⛏️ Rohstoffe & Bergbau | Aufbau | 16 | wikt 16 | wikt 9 | Entwurf |
 | b-40 | 🧑‍💼 Bewerbung & Vorstellungsgespräch | Aufbau | 16 | own 16 | own 16 | Entwurf zur Prüfung: eigene Formulierung; Häufigkeit nicht gegen NGSL/BSL geprüft |
 | b-42 | 🐞 Software-Projekte & Fehler | Aufbau | 16 | own 16 | own 16 | Entwurf zur Prüfung: eigene Formulierung; Häufigkeit nicht gegen NGSL/BSL geprüft |
 | b-43 | 🛡️ Versicherung: Police & Schaden | Aufbau | 16 | own 16 | own 16 | Entwurf zur Prüfung: eigene Formulierung; Häufigkeit nicht gegen NGSL/BSL geprüft |
@@ -43,6 +55,16 @@ Diese Einheiten haben **keine** `src`/`lic`-Angaben. Ihre Herkunft ist nicht bel
 | b-55 | 🏭 Lager & Fuhrpark | Aufbau | 16 | own 16 | own 16 | Entwurf zur Prüfung: eigene Formulierung; Häufigkeit nicht gegen NGSL/BSL geprüft |
 | b-58 | 🦺 Wartung & Sicherheit am Arbeitsplatz | Aufbau | 16 | own 16 | own 16 | Entwurf zur Prüfung: eigene Formulierung; Häufigkeit nicht gegen NGSL/BSL geprüft |
 | b-59 | 📲 Online-Vertrieb & Social Media | Aufbau | 16 | own 16 | own 16 | Entwurf zur Prüfung: eigene Formulierung; Häufigkeit nicht gegen NGSL/BSL geprüft |
+| b-108 | 🎓 Bildung & Weiterbildung | Basis | 13 | wikt 13 | wikt 6 | Entwurf |
+| b-113 | ♻️ Recycling & Abfall | Basis | 12 | wikt 12 | wikt 3 | Entwurf |
+| b-118 | 🧯 Brandschutz & Sicherheitstechnik | Basis | 12 | wikt 12 | wikt 3 | Entwurf |
+| b-119 | 📱 Telefon & Netzwerk | Basis | 20 | wikt 20 | wikt 4 | Entwurf |
+| b-123 | 💇 Friseur & Kosmetik | Basis | 17 | wikt 17 | wikt 7 | Entwurf |
+| b-124 | 🦷 Zahnarzt, Optiker & Massage | Basis | 12 | wikt 12 | wikt 5 | Entwurf |
+| b-125 | 🐄 Tierhaltung & Veterinär | Basis | 19 | wikt 19 | wikt 8 | Entwurf |
+| b-126 | 📦 Verpackung & Post | Basis | 17 | wikt 17 | wikt 6 | Entwurf |
+| b-127 | 📎 Schreibwaren & Büro-Kleinteile | Basis | 15 | wikt 15 | wikt 3 | Entwurf |
+| b-128 | 🍸 Bar & Getränke-Service | Basis | 14 | wikt 14 | wikt 7 | Entwurf |
 | b-37 | 🛒 Bestellen & Liefern | Basis | 16 | own 16 | own 16 | Entwurf zur Prüfung: eigene Formulierung; Häufigkeit nicht gegen NGSL/BSL geprüft |
 | b-38 | 🏷️ Preise, Rabatt & Angebot | Basis | 16 | own 16 | own 16 | Entwurf zur Prüfung: eigene Formulierung; Häufigkeit nicht gegen NGSL/BSL geprüft |
 | b-39 | 🧾 Rechnung & Zahlung | Basis | 16 | own 16 | own 16 | Muster (geprüft): eigene Formulierung (src own); Häufigkeit nicht gegen NGSL/BSL belegt; Mehrdeutigkeiten: change = Wechselgeld, deposit = Anzahlung, tip = Trinkgeld |
@@ -91,6 +113,8 @@ Diese Einheiten haben **keine** `src`/`lic`-Angaben. Ihre Herkunft ist nicht bel
 | b-102 | 🌳 Garten & Gartenarbeit | Profi | 16 | wikt 16 | wikt 4 | Entwurf |
 | b-103 | 🌿 Pflanzen & Botanik | Profi | 16 | wikt 16 | wikt 6 | Entwurf |
 | b-104 | 🛒 Lebensmittel & Zutaten | Profi | 16 | wikt 16 | wikt 5 | Entwurf |
+| b-105 | ⚖️ Recht & Gericht | Profi | 14 | wikt 14 | wikt 9 | Entwurf |
+| b-106 | 📈 Börse & Wirtschaftslage | Profi | 14 | wikt 14 | wikt 4 | Entwurf |
 | b-60 | 🛰️ IT-Sicherheit im Alltag | Profi | 16 | own 16 | own 16 | Entwurf zur Prüfung: eigene Formulierung; Häufigkeit nicht gegen NGSL/BSL geprüft |
 | b-97 | 🍳 Kochen & Küchentechnik | Profi | 16 | wikt 16 | wikt 9 | Entwurf |
 | b-98 | 🧹 Haushalt & Putzen | Profi | 16 | wikt 16 | wikt 5 | Entwurf |

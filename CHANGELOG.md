@@ -1,3 +1,8 @@
+## 2.205.0 – 24 neue Business-Wortsets (347 Wörter)
+
+- Neu: 24 Wortsets b-105 bis b-128 (Recht & Gericht, Börse & Wirtschaftslage, Arbeitswelt & Gewerkschaft, Bildung, Bau & Architektur, Gebäude & Bauteile, Metall & Fertigung, Luft- & Schifffahrt, Recycling & Abfall, Klima & Natur, Textil & Mode, Druck/Verlag/Messe, Foto/Film/Design, Brandschutz, Telefon & Netzwerk, Elektrotechnik, Sicherheit & Kriminalität, Rohstoffe & Bergbau, Friseur & Kosmetik, Zahnarzt/Optiker/Massage, Tierhaltung, Verpackung & Post, Schreibwaren, Bar & Getränke). Quelle: nur Wiktionary (CC BY-SA 4.0), Stichwort, Übersetzung und Beispielsatz wie dort, vorher gegen alle vorhandenen Wörter auf Dubletten geprüft (0). 132 Wörter mit Beispielsatz.
+- 51 neue Alternativantworten (Synonyme aus Wiktionary, nur beim Tippen als richtig gewertet).
+
 ## 2.204.0 – Dashboard: Streak und Streakretter
 
 - Neue Karte „Streak und Streakretter“ im Spieler-Dashboard (Serie, Rekord, Retter im Vorrat als Schilde, Tage bis zum nächsten Retter, zuletzt gerettete Tage). Daten kommen als `meta.streak` aus `streakInfo()` mit dem Lernstand-Abgleich der App.

@@ -9810,5 +9810,3272 @@
     "semolina"
    ]
   ]
+ },
+ "b-105": {
+  "status": "Wiktionary",
+  "note": "Stichwort, Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org); Auswahl der Stichwörter und Einteilung durch das Projekt; Häufigkeit nicht gegen NGSL/BSL geprüft",
+  "words": [
+   [
+    "plaintiff",
+    "der Kläger / die Klägerin",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "plaintiff"
+   ],
+   [
+    "defendant",
+    "der Angeklagte / die Angeklagte",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "defendant"
+   ],
+   [
+    "verdict",
+    "das Gerichtsurteil / das Urteil",
+    "noun",
+    2,
+    "guilty verdict, not guilty verdict, final verdict",
+    "wikt",
+    "verdict"
+   ],
+   [
+    "witness",
+    "der Zeuge / die Zeugin",
+    "noun",
+    2,
+    "As a witness to the event, I can confirm that he really said that.",
+    "wikt",
+    "witness"
+   ],
+   [
+    "evidence",
+    "der Beweis / das Indiz",
+    "noun",
+    2,
+    "There is no demonstrative evidence that anyone was here earlier.",
+    "wikt",
+    "evidence"
+   ],
+   [
+    "settlement",
+    "der Vergleich / der Ausgleich",
+    "noun",
+    2,
+    "settlement of debt",
+    "wikt",
+    "settlement"
+   ],
+   [
+    "appeal",
+    "die Berufung",
+    "noun",
+    2,
+    "I have an appeal against the lower court decision.",
+    "wikt",
+    "appeal"
+   ],
+   [
+    "subpoena",
+    "die Auskunftsanordnung / die Vorladung",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "subpoena"
+   ],
+   [
+    "injunction",
+    "die Verfügung / das Verfügen",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "injunction"
+   ],
+   [
+    "negligence",
+    "die Fahrlässigkeit",
+    "noun",
+    2,
+    "negligence while driving",
+    "wikt",
+    "negligence"
+   ],
+   [
+    "fraud",
+    "der Betrug / der Schwindel",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "fraud"
+   ],
+   [
+    "perjury",
+    "der Meineid",
+    "noun",
+    2,
+    "We declare under penalty of perjury that the foregoing is true and correct.",
+    "wikt",
+    "perjury"
+   ],
+   [
+    "bail",
+    "die Kaution",
+    "noun",
+    2,
+    "He was granted bail for £20000.",
+    "wikt",
+    "bail"
+   ],
+   [
+    "sentence",
+    "das Urteil",
+    "noun",
+    2,
+    "The judge declared a sentence of death by hanging for the infamous child rapist.",
+    "wikt",
+    "sentence"
+   ]
+  ]
+ },
+ "b-106": {
+  "status": "Wiktionary",
+  "note": "Stichwort, Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org); Auswahl der Stichwörter und Einteilung durch das Projekt; Häufigkeit nicht gegen NGSL/BSL geprüft",
+  "words": [
+   [
+    "portfolio",
+    "das Portfolio",
+    "noun",
+    2,
+    "I would like to introduce you to our portfolio of services.",
+    "wikt",
+    "portfolio"
+   ],
+   [
+    "commodity",
+    "der Rohstoff / das Verbrauchsgut",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "commodity"
+   ],
+   [
+    "liquidity",
+    "die Liquidität / die Verfügbarkeit",
+    "noun",
+    2,
+    "Some stocks are traded so rarely that they lack liquidity.",
+    "wikt",
+    "liquidity"
+   ],
+   [
+    "volatility",
+    "die Volatilität / die Flüchtigkeit",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "volatility"
+   ],
+   [
+    "bond",
+    "die Anleihe",
+    "noun",
+    2,
+    "The prisoner was brought before the tribunal in iron bonds.",
+    "wikt",
+    "bond"
+   ],
+   [
+    "stockbroker",
+    "der Aktienhändler / der Broker",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "stockbroker"
+   ],
+   [
+    "annuity",
+    "die Annuität / die Rente",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "annuity"
+   ],
+   [
+    "tycoon",
+    "der Magnat / der Tycoon",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "tycoon"
+   ],
+   [
+    "deficit",
+    "das Defizit",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "deficit"
+   ],
+   [
+    "surplus",
+    "der Überschuss / der Rest",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "surplus"
+   ],
+   [
+    "recession",
+    "die Rezession",
+    "noun",
+    2,
+    "Statisticians often define a recession as negative real GDP growth during two consecutive quarters.",
+    "wikt",
+    "recession"
+   ],
+   [
+    "boom",
+    "der Aufschwung / der Boom",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "boom"
+   ],
+   [
+    "tariff",
+    "der Tarif / der Zoll",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "tariff"
+   ],
+   [
+    "devaluation",
+    "die Abwertung / die Devaluation",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "devaluation"
+   ]
+  ]
+ },
+ "b-107": {
+  "status": "Wiktionary",
+  "note": "Stichwort, Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org); Auswahl der Stichwörter und Einteilung durch das Projekt; Häufigkeit nicht gegen NGSL/BSL geprüft",
+  "words": [
+   [
+    "payroll",
+    "die Gehaltsabrechnung / die Lohn- und Gehaltsabteilung",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "payroll"
+   ],
+   [
+    "resignation",
+    "der Rücktritt / die Niederlegung",
+    "noun",
+    2,
+    "Jane tendered her resignation to the board of directors, but they refused.",
+    "wikt",
+    "resignation"
+   ],
+   [
+    "to hire",
+    "anwerben / anstellen",
+    "verb",
+    2,
+    "The company had problems when it tried to hire more skilled workers.",
+    "wikt",
+    "hire"
+   ],
+   [
+    "secondment",
+    "Abordnung",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "secondment"
+   ],
+   [
+    "pay rise",
+    "die Gehaltserhöhung / die Lohnerhöhung",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "pay rise"
+   ],
+   [
+    "supervisor",
+    "der Aufseher / die Aufseherin",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "supervisor"
+   ],
+   [
+    "foreman",
+    "der Vorarbeiter / der Polier",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "foreman"
+   ],
+   [
+    "strike",
+    "der Streik",
+    "noun",
+    2,
+    "After an eleven-week strike, it was management that finally blinked.",
+    "wikt",
+    "strike"
+   ],
+   [
+    "picket",
+    "der Streikposten",
+    "noun",
+    2,
+    "Pickets normally endeavor to be non-violent.",
+    "wikt",
+    "picket"
+   ],
+   [
+    "lockout",
+    "die Aussperrung / der Lockout",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "lockout"
+   ],
+   [
+    "layoff",
+    "der Stellenabbau / der Personalabbau",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "layoff"
+   ],
+   [
+    "retirement",
+    "die Rente / der Ruhestand",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "retirement"
+   ],
+   [
+    "uniform",
+    "die Uniform / die Dienstkleidung",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "uniform"
+   ]
+  ]
+ },
+ "b-108": {
+  "status": "Wiktionary",
+  "note": "Stichwort, Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org); Auswahl der Stichwörter und Einteilung durch das Projekt; Häufigkeit nicht gegen NGSL/BSL geprüft",
+  "words": [
+   [
+    "curriculum",
+    "der Lehrplan / der Studienplan",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "curriculum"
+   ],
+   [
+    "internship",
+    "das Praktikum / Stage",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "internship"
+   ],
+   [
+    "scholarship",
+    "das Stipendium",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "scholarship"
+   ],
+   [
+    "lecture",
+    "die Vorlesung / der Vortrag",
+    "noun",
+    2,
+    "During class today the professor delivered an interesting lecture.",
+    "wikt",
+    "lecture"
+   ],
+   [
+    "seminar",
+    "das Seminar",
+    "noun",
+    2,
+    "Students attended a seminar on climate change.",
+    "wikt",
+    "seminar"
+   ],
+   [
+    "certificate",
+    "das Zertifikat / das Zeugnis",
+    "noun",
+    2,
+    "The film is certificate 15.",
+    "wikt",
+    "certificate"
+   ],
+   [
+    "thesis",
+    "die Abschlussarbeit / die Bachelorarbeit",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "thesis"
+   ],
+   [
+    "tutor",
+    "der Nachhilfelehrer",
+    "noun",
+    2,
+    "He passed the difficult class with help from his tutor.",
+    "wikt",
+    "tutor"
+   ],
+   [
+    "graduate",
+    "der Absolvent / die Absolventin",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "graduate"
+   ],
+   [
+    "semester",
+    "das Semester / das Halbjahr",
+    "noun",
+    2,
+    "I will graduate at the end of the spring semester.",
+    "wikt",
+    "semester"
+   ],
+   [
+    "syllabus",
+    "der Lehrplan / das Studienprogramm",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "syllabus"
+   ],
+   [
+    "campus",
+    "der Campus / das Universitätsgelände",
+    "noun",
+    2,
+    "The campus is sixty hectares in size.",
+    "wikt",
+    "campus"
+   ],
+   [
+    "textbook",
+    "das Lehrbuch / das Schulbuch",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "textbook"
+   ]
+  ]
+ },
+ "b-109": {
+  "status": "Wiktionary",
+  "note": "Stichwort, Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org); Auswahl der Stichwörter und Einteilung durch das Projekt; Häufigkeit nicht gegen NGSL/BSL geprüft",
+  "words": [
+   [
+    "beam",
+    "der Balken",
+    "noun",
+    2,
+    "This ship has more beam than that one.",
+    "wikt",
+    "beam"
+   ],
+   [
+    "crane",
+    "der Kran",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "crane"
+   ],
+   [
+    "excavator",
+    "der Bagger / der Tieflöffelbagger",
+    "noun",
+    2,
+    "the excavators of an ancient Egyptian tomb",
+    "wikt",
+    "excavator"
+   ],
+   [
+    "storey",
+    "der Stock / das Stockwerk",
+    "noun",
+    2,
+    "For superstitious reasons, many buildings number their 13th storey as 14, bypassing 13 entirely.",
+    "wikt",
+    "storey"
+   ],
+   [
+    "staircase",
+    "die Treppe / die Stiege",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "staircase"
+   ],
+   [
+    "surveyor",
+    "die Gutachterin / der Gutachter",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "surveyor"
+   ],
+   [
+    "demolition",
+    "die Zerstörung / der Abriss",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "demolition"
+   ],
+   [
+    "joist",
+    "der Balken / der Querbalken",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "joist"
+   ],
+   [
+    "rafter",
+    "der Sparren",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "rafter"
+   ],
+   [
+    "girder",
+    "der Träger / der Balken",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "girder"
+   ],
+   [
+    "trench",
+    "der Graben",
+    "noun",
+    2,
+    "The trenches for installing the underground cables were dug with a trencher.",
+    "wikt",
+    "trench"
+   ],
+   [
+    "bulldozer",
+    "die Planierraupe / der Bulldozer",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "bulldozer"
+   ],
+   [
+    "sander",
+    "die Schleifmaschine / der Schwingschleifer",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "sander"
+   ],
+   [
+    "clamp",
+    "die Klammer / die Schraubzwinge",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "clamp"
+   ],
+   [
+    "mortar",
+    "der Mörtel / der Mauermörtel",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "mortar"
+   ],
+   [
+    "drywall",
+    "der Gipskarton / die Gipskartonplatte",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "drywall"
+   ]
+  ]
+ },
+ "b-110": {
+  "status": "Wiktionary",
+  "note": "Stichwort, Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org); Auswahl der Stichwörter und Einteilung durch das Projekt; Häufigkeit nicht gegen NGSL/BSL geprüft",
+  "words": [
+   [
+    "gutter",
+    "die Dachrinne / die Regenrinne",
+    "noun",
+    2,
+    "The gutters must be cleared of leaves a few times a year.",
+    "wikt",
+    "gutter"
+   ],
+   [
+    "terrace",
+    "die Terrasse",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "terrace"
+   ],
+   [
+    "facade",
+    "die Fassade",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "facade"
+   ],
+   [
+    "skyscraper",
+    "der Wolkenkratzer / das Hochhaus",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "skyscraper"
+   ],
+   [
+    "bridge",
+    "die Brücke",
+    "noun",
+    2,
+    "The rope bridge crosses the river.",
+    "wikt",
+    "bridge"
+   ],
+   [
+    "pillar",
+    "der Pfeiler / die Säule",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "pillar"
+   ],
+   [
+    "column",
+    "die Säule",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "column"
+   ],
+   [
+    "lintel",
+    "der Sturz / der Oberschwelle",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "lintel"
+   ],
+   [
+    "threshold",
+    "die Schwelle / die Türschwelle",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "threshold"
+   ],
+   [
+    "skylight",
+    "die Dachluke / das Dachfenster",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "skylight"
+   ],
+   [
+    "shutter",
+    "der Fensterladen / Rollladen",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "shutter"
+   ],
+   [
+    "escalator",
+    "die Rolltreppe / die Fahrtreppe",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "escalator"
+   ]
+  ]
+ },
+ "b-111": {
+  "status": "Wiktionary",
+  "note": "Stichwort, Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org); Auswahl der Stichwörter und Einteilung durch das Projekt; Häufigkeit nicht gegen NGSL/BSL geprüft",
+  "words": [
+   [
+    "lathe",
+    "die Drechselbank / die Drehbank",
+    "noun",
+    2,
+    "He shaped the bedpost by turning it on a lathe.",
+    "wikt",
+    "lathe"
+   ],
+   [
+    "to weld",
+    "schweißen",
+    "verb",
+    2,
+    "I've welded a metal sculpture.",
+    "wikt",
+    "weld"
+   ],
+   [
+    "casting",
+    "das Gießen / der Guss",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "casting"
+   ],
+   [
+    "alloy",
+    "die Legierung",
+    "noun",
+    2,
+    "gold without alloy",
+    "wikt",
+    "alloy"
+   ],
+   [
+    "steel",
+    "der Stahl",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "steel"
+   ],
+   [
+    "sheet metal",
+    "das Blech",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "sheet metal"
+   ],
+   [
+    "to forge",
+    "schmieden / warmformen",
+    "verb",
+    2,
+    "",
+    "wikt",
+    "forge"
+   ],
+   [
+    "to grind",
+    "schleifen",
+    "verb",
+    2,
+    "grind a lens; grind an axe",
+    "wikt",
+    "grind"
+   ],
+   [
+    "assembly line",
+    "das Fließband",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "assembly line"
+   ],
+   [
+    "scrap",
+    "das Altmaterial / das Altmetall",
+    "noun",
+    2,
+    "That car isn't good for anything but scrap.",
+    "wikt",
+    "scrap"
+   ],
+   [
+    "bearing",
+    "das Lager",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "bearing"
+   ],
+   [
+    "nut",
+    "die Mutter",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "nut"
+   ],
+   [
+    "gasket",
+    "die Dichtung",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "gasket"
+   ],
+   [
+    "lubricant",
+    "der Schmierstoff / das Schmiermittel",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "lubricant"
+   ],
+   [
+    "anvil",
+    "der Amboss",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "anvil"
+   ]
+  ]
+ },
+ "b-112": {
+  "status": "Wiktionary",
+  "note": "Stichwort, Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org); Auswahl der Stichwörter und Einteilung durch das Projekt; Häufigkeit nicht gegen NGSL/BSL geprüft",
+  "words": [
+   [
+    "vessel",
+    "das Schiff / das Boot",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "vessel"
+   ],
+   [
+    "anchor",
+    "der Anker",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "anchor"
+   ],
+   [
+    "runway",
+    "die Start- und Landebahn / die SLB",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "runway"
+   ],
+   [
+    "bill of lading",
+    "das Konnossement",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "bill of lading"
+   ],
+   [
+    "stowaway",
+    "der blinde Passagier / die blinde Passagierin",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "stowaway"
+   ],
+   [
+    "captain",
+    "der Kapitän",
+    "noun",
+    2,
+    "The captain is the last man to leave a sinking ship.",
+    "wikt",
+    "captain"
+   ],
+   [
+    "crew",
+    "die Besatzung / die Bemannung",
+    "noun",
+    2,
+    "If you need help, please contact a member of the crew.",
+    "wikt",
+    "crew"
+   ],
+   [
+    "cockpit",
+    "das Cockpit / das Pilotenkanzel",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "cockpit"
+   ],
+   [
+    "turbulence",
+    "die Turbulenz",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "turbulence"
+   ],
+   [
+    "departure",
+    "die Abfahrt / die Abreise",
+    "noun",
+    2,
+    "The departure was scheduled for noon.",
+    "wikt",
+    "departure"
+   ],
+   [
+    "baggage claim",
+    "die Gepäckausgabe / die Gepäckrückgabe",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "baggage claim"
+   ],
+   [
+    "lighthouse",
+    "der Leuchtturm",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "lighthouse"
+   ],
+   [
+    "tide",
+    "die Gezeiten / die Tide",
+    "noun",
+    2,
+    "The Bristol Channel has some of the world's largest tides.",
+    "wikt",
+    "tide"
+   ]
+  ]
+ },
+ "b-113": {
+  "status": "Wiktionary",
+  "note": "Stichwort, Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org); Auswahl der Stichwörter und Einteilung durch das Projekt; Häufigkeit nicht gegen NGSL/BSL geprüft",
+  "words": [
+   [
+    "landfill",
+    "die Deponie / die Mülldeponie",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "landfill"
+   ],
+   [
+    "recycling",
+    "das Recycling / die Wiederverwertung",
+    "noun",
+    2,
+    "He plans to haul the recycling in on Saturday.",
+    "wikt",
+    "recycling"
+   ],
+   [
+    "sewage",
+    "das Abwasser",
+    "noun",
+    2,
+    "Untreated sewage can pollute rivers.",
+    "wikt",
+    "sewage"
+   ],
+   [
+    "incineration",
+    "die Verbrennung",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "incineration"
+   ],
+   [
+    "wastewater",
+    "das Abwasser",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "wastewater"
+   ],
+   [
+    "litter",
+    "der Abfall / der Unrat",
+    "noun",
+    2,
+    "What are you doing?! There's a litter bin not three feet away.",
+    "wikt",
+    "litter"
+   ],
+   [
+    "bin",
+    "die Tonne / der Mülleimer",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "bin"
+   ],
+   [
+    "sewer",
+    "die Kanalisation / der Abwasserkanal",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "sewer"
+   ],
+   [
+    "dump",
+    "die Kippe / die Müllkippe",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "dump"
+   ],
+   [
+    "scrapyard",
+    "der Schrottplatz",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "scrapyard"
+   ],
+   [
+    "biodegradable",
+    "biologisch abbaubar",
+    "adj",
+    2,
+    "",
+    "wikt",
+    "biodegradable"
+   ],
+   [
+    "reusable",
+    "wiederverwendbar / mehrweg-",
+    "adj",
+    2,
+    "",
+    "wikt",
+    "reusable"
+   ]
+  ]
+ },
+ "b-114": {
+  "status": "Wiktionary",
+  "note": "Stichwort, Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org); Auswahl der Stichwörter und Einteilung durch das Projekt; Häufigkeit nicht gegen NGSL/BSL geprüft",
+  "words": [
+   [
+    "pollution",
+    "die Verunreinigung / die Verschmutzung",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "pollution"
+   ],
+   [
+    "biodiversity",
+    "die Biodiversität / die Artenvielfalt",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "biodiversity"
+   ],
+   [
+    "conservation",
+    "der Naturschutz / der Umweltschutz",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "conservation"
+   ],
+   [
+    "pesticide",
+    "das Pestizid",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "pesticide"
+   ],
+   [
+    "ozone",
+    "das Ozon",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "ozone"
+   ],
+   [
+    "greenhouse gas",
+    "das Treibhausgas",
+    "noun",
+    2,
+    "Termites and cows account for much greenhouse gas.",
+    "wikt",
+    "greenhouse gas"
+   ],
+   [
+    "global warming",
+    "die globale Erwärmung / die Erderwärmung",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "global warming"
+   ],
+   [
+    "smog",
+    "der Smog",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "smog"
+   ],
+   [
+    "toxic",
+    "giftig / toxisch",
+    "adj",
+    2,
+    "Tobacco smoke contains many toxic substances.",
+    "wikt",
+    "toxic"
+   ],
+   [
+    "wildlife",
+    "die Tierwelt / die Fauna",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "wildlife"
+   ],
+   [
+    "rainforest",
+    "der Regenwald",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "rainforest"
+   ],
+   [
+    "habitat",
+    "das Habitat / die Lebensbedingungen",
+    "noun",
+    2,
+    "This park offers important amphibian habitat and breeding area.",
+    "wikt",
+    "habitat"
+   ],
+   [
+    "endangered",
+    "gefährdet",
+    "adj",
+    2,
+    "",
+    "wikt",
+    "endangered"
+   ],
+   [
+    "reserve",
+    "das Schutzgebiet / das Naturreservat",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "reserve"
+   ]
+  ]
+ },
+ "b-115": {
+  "status": "Wiktionary",
+  "note": "Stichwort, Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org); Auswahl der Stichwörter und Einteilung durch das Projekt; Häufigkeit nicht gegen NGSL/BSL geprüft",
+  "words": [
+   [
+    "fabric",
+    "das Gewebe / das Textil",
+    "noun",
+    2,
+    "cloth of a beautiful fabric",
+    "wikt",
+    "fabric"
+   ],
+   [
+    "tailor",
+    "der Schneider / die Schneiderin",
+    "noun",
+    2,
+    "He works as a tailor on Swanston Street.",
+    "wikt",
+    "tailor"
+   ],
+   [
+    "hem",
+    "der Saum",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "hem"
+   ],
+   [
+    "collar",
+    "der Kragen",
+    "noun",
+    2,
+    "Make sure your dog has a collar holding an identification tag.",
+    "wikt",
+    "collar"
+   ],
+   [
+    "sleeve",
+    "der Ärmel",
+    "noun",
+    2,
+    "The sleeves on my coat are too long.",
+    "wikt",
+    "sleeve"
+   ],
+   [
+    "lining",
+    "das Futter",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "lining"
+   ],
+   [
+    "silk",
+    "die Seide",
+    "noun",
+    2,
+    "We harvested a load of silk from the silkworm farm.",
+    "wikt",
+    "silk"
+   ],
+   [
+    "linen",
+    "das Leinen",
+    "noun",
+    2,
+    "She put the freshly cleaned linens into the linen closet.",
+    "wikt",
+    "linen"
+   ],
+   [
+    "pattern",
+    "das Muster / die Schablone",
+    "noun",
+    2,
+    "The wallpaper had a floral pattern.",
+    "wikt",
+    "pattern"
+   ],
+   [
+    "alteration",
+    "die Änderung / die Veränderung",
+    "noun",
+    2,
+    "The doctors don't see any alteration in the patient's condition.",
+    "wikt",
+    "alteration"
+   ],
+   [
+    "fashion",
+    "die Mode",
+    "noun",
+    2,
+    "Check out the latest in fashion.",
+    "wikt",
+    "fashion"
+   ],
+   [
+    "garment",
+    "das Kleidungsstück",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "garment"
+   ]
+  ]
+ },
+ "b-116": {
+  "status": "Wiktionary",
+  "note": "Stichwort, Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org); Auswahl der Stichwörter und Einteilung durch das Projekt; Häufigkeit nicht gegen NGSL/BSL geprüft",
+  "words": [
+   [
+    "publisher",
+    "der Herausgeber / die Herausgeberin",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "publisher"
+   ],
+   [
+    "to proofread",
+    "Korrektur lesen",
+    "verb",
+    2,
+    "",
+    "wikt",
+    "proofread"
+   ],
+   [
+    "edition",
+    "die Auflage",
+    "noun",
+    2,
+    "The first edition was soon sold.",
+    "wikt",
+    "edition"
+   ],
+   [
+    "layout",
+    "die Gestaltung / das Layout",
+    "noun",
+    2,
+    "The magazine changed its page layout to look more modern.",
+    "wikt",
+    "layout"
+   ],
+   [
+    "proof",
+    "der Korrekturabzug / die Druckfahne",
+    "noun",
+    2,
+    "I need proof of your unconditional love. Lend me some dough.",
+    "wikt",
+    "proof"
+   ],
+   [
+    "subscription",
+    "das Abonnement / der Bezug",
+    "noun",
+    2,
+    "available by subscription",
+    "wikt",
+    "subscription"
+   ],
+   [
+    "editor",
+    "der Herausgeber / der Editor",
+    "noun",
+    2,
+    "John is the city editor at the Daily Times.",
+    "wikt",
+    "editor"
+   ],
+   [
+    "footnote",
+    "die Fußnote",
+    "noun",
+    2,
+    "consult the footnotes for more details",
+    "wikt",
+    "footnote"
+   ],
+   [
+    "index",
+    "der Index / das Verzeichnis",
+    "noun",
+    2,
+    "This encyclopedia includes a topical index.",
+    "wikt",
+    "index"
+   ],
+   [
+    "hardcover",
+    "die gebundene Ausgabe",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "hardcover"
+   ],
+   [
+    "booth",
+    "der Stand / der Messestand",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "booth"
+   ],
+   [
+    "flyer",
+    "das Flugblatt / der Flyer",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "flyer"
+   ],
+   [
+    "giveaway",
+    "das Werbegeschenk / der Gratisartikel",
+    "noun",
+    2,
+    "The T-shirt was a giveaway from the company that sells the software.",
+    "wikt",
+    "giveaway"
+   ],
+   [
+    "showcase",
+    "die Vitrine / der Schaukasten",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "showcase"
+   ],
+   [
+    "registration",
+    "die Registrierung / die Anmeldung",
+    "noun",
+    2,
+    "Did you submit your car registration yet?",
+    "wikt",
+    "registration"
+   ],
+   [
+    "demonstration",
+    "die Demonstration / die Vorführung",
+    "noun",
+    2,
+    "I have to give a demonstration to the class tomorrow, and I'm ill-prepared.",
+    "wikt",
+    "demonstration"
+   ]
+  ]
+ },
+ "b-117": {
+  "status": "Wiktionary",
+  "note": "Stichwort, Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org); Auswahl der Stichwörter und Einteilung durch das Projekt; Häufigkeit nicht gegen NGSL/BSL geprüft",
+  "words": [
+   [
+    "lens",
+    "die Linse",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "lens"
+   ],
+   [
+    "exposure",
+    "die Belichtung",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "exposure"
+   ],
+   [
+    "aperture",
+    "die Blende",
+    "noun",
+    2,
+    "This telescope has a 100 cm aperture.",
+    "wikt",
+    "aperture"
+   ],
+   [
+    "footage",
+    "das Filmmaterial / der Filmmeter",
+    "noun",
+    2,
+    "The footage we shot at the riot yesterday got ruined.",
+    "wikt",
+    "footage"
+   ],
+   [
+    "editing",
+    "die Bearbeitung",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "editing"
+   ],
+   [
+    "script",
+    "das Drehbuch / das Skript",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "script"
+   ],
+   [
+    "sketch",
+    "die Skizze",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "sketch"
+   ],
+   [
+    "palette",
+    "die Farbpalette / die Palette",
+    "noun",
+    2,
+    "She removed an eyeshadow palette from her bag.",
+    "wikt",
+    "palette"
+   ],
+   [
+    "mock-up",
+    "das Modell / das Mockup",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "mock-up"
+   ],
+   [
+    "resolution",
+    "die Auflösung",
+    "noun",
+    2,
+    "Printing at higher resolution will cause a reduction in performance.",
+    "wikt",
+    "resolution"
+   ],
+   [
+    "contrast",
+    "der Kontrast",
+    "noun",
+    2,
+    "Israel is a country of many contrasts.",
+    "wikt",
+    "contrast"
+   ],
+   [
+    "watermark",
+    "das Wasserzeichen",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "watermark"
+   ],
+   [
+    "filter",
+    "der Filter",
+    "noun",
+    2,
+    "He runs an email filter to catch the junk mail.",
+    "wikt",
+    "filter"
+   ]
+  ]
+ },
+ "b-118": {
+  "status": "Wiktionary",
+  "note": "Stichwort, Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org); Auswahl der Stichwörter und Einteilung durch das Projekt; Häufigkeit nicht gegen NGSL/BSL geprüft",
+  "words": [
+   [
+    "fire extinguisher",
+    "der Feuerlöscher / das Feuerlöschgerät",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "fire extinguisher"
+   ],
+   [
+    "evacuation",
+    "die Evakuierung",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "evacuation"
+   ],
+   [
+    "emergency exit",
+    "der Notausgang",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "emergency exit"
+   ],
+   [
+    "smoke detector",
+    "der Rauchmelder",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "smoke detector"
+   ],
+   [
+    "fire drill",
+    "die Brandschutzübung / der Probealarm",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "fire drill"
+   ],
+   [
+    "alarm",
+    "der Alarm / das Alarmsignal",
+    "noun",
+    2,
+    "The fire alarm is located high on the wall to prevent tampering.",
+    "wikt",
+    "alarm"
+   ],
+   [
+    "rescue",
+    "die Rettung",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "rescue"
+   ],
+   [
+    "stretcher",
+    "die Trage / die Tragbahre",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "stretcher"
+   ],
+   [
+    "fire brigade",
+    "die Feuerwehr",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "fire brigade"
+   ],
+   [
+    "flammable",
+    "brennbar / entzündbar",
+    "adj",
+    2,
+    "",
+    "wikt",
+    "flammable"
+   ],
+   [
+    "blanket",
+    "die Decke / die Wolldecke",
+    "noun",
+    2,
+    "The baby was cold, so his mother put a blanket over him.",
+    "wikt",
+    "blanket"
+   ],
+   [
+    "padlock",
+    "das Vorhängeschloss",
+    "noun",
+    2,
+    "He secured the gate with a heavy padlock.",
+    "wikt",
+    "padlock"
+   ]
+  ]
+ },
+ "b-119": {
+  "status": "Wiktionary",
+  "note": "Stichwort, Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org); Auswahl der Stichwörter und Einteilung durch das Projekt; Häufigkeit nicht gegen NGSL/BSL geprüft",
+  "words": [
+   [
+    "handset",
+    "der Hörer / der Telefonhörer",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "handset"
+   ],
+   [
+    "to dial",
+    "wählen",
+    "verb",
+    2,
+    "In an emergency dial 999.",
+    "wikt",
+    "dial"
+   ],
+   [
+    "landline",
+    "das Festnetz / das Festnetztelefon",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "landline"
+   ],
+   [
+    "SIM card",
+    "die SIM-Karte",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "SIM card"
+   ],
+   [
+    "ringtone",
+    "der Klingelton",
+    "noun",
+    2,
+    "I set my favorite song as my ringtone.",
+    "wikt",
+    "ringtone"
+   ],
+   [
+    "text message",
+    "die Textnachricht / die SMS",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "text message"
+   ],
+   [
+    "missed call",
+    "der verpasste Anruf / der entgangene Anruf",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "missed call"
+   ],
+   [
+    "speed dial",
+    "die Kurzwahl",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "speed dial"
+   ],
+   [
+    "to hang up",
+    "auflegen",
+    "verb",
+    2,
+    "",
+    "wikt",
+    "hang up"
+   ],
+   [
+    "area code",
+    "die Telefonvorwahl / die Vorwahl",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "area code"
+   ],
+   [
+    "payphone",
+    "das Münztelefon / der Münzfernsprecher",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "payphone"
+   ],
+   [
+    "bandwidth",
+    "die Bandbreite",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "bandwidth"
+   ],
+   [
+    "router",
+    "der Router",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "router"
+   ],
+   [
+    "server",
+    "der Server",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "server"
+   ],
+   [
+    "broadband",
+    "das Breitband",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "broadband"
+   ],
+   [
+    "latency",
+    "die Latenz / die Latenzzeit",
+    "noun",
+    2,
+    "period of latency",
+    "wikt",
+    "latency"
+   ],
+   [
+    "antenna",
+    "die Antenne / der Fühler",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "antenna"
+   ],
+   [
+    "signal",
+    "das Signal",
+    "noun",
+    2,
+    "My mobile phone can't get a signal in the railway station.",
+    "wikt",
+    "signal"
+   ],
+   [
+    "provider",
+    "der Versorger / die Versorgerin",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "provider"
+   ],
+   [
+    "roaming",
+    "das Roaming",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "roaming"
+   ]
+  ]
+ },
+ "b-120": {
+  "status": "Wiktionary",
+  "note": "Stichwort, Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org); Auswahl der Stichwörter und Einteilung durch das Projekt; Häufigkeit nicht gegen NGSL/BSL geprüft",
+  "words": [
+   [
+    "voltage",
+    "die Spannung",
+    "noun",
+    2,
+    "The voltage between the wires is too low to produce a spark.",
+    "wikt",
+    "voltage"
+   ],
+   [
+    "current",
+    "der Strom",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "current"
+   ],
+   [
+    "plug",
+    "der Stecker",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "plug"
+   ],
+   [
+    "switch",
+    "der Schalter",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "switch"
+   ],
+   [
+    "resistor",
+    "der Widerstand",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "resistor"
+   ],
+   [
+    "capacitor",
+    "der Kondensator",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "capacitor"
+   ],
+   [
+    "wire",
+    "der Draht",
+    "noun",
+    2,
+    "That wire powers the lamp.",
+    "wikt",
+    "wire"
+   ],
+   [
+    "short circuit",
+    "der Kurzschluss",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "short circuit"
+   ],
+   [
+    "extension cord",
+    "das Verlängerungskabel",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "extension cord"
+   ],
+   [
+    "light bulb",
+    "die Glühbirne / die Glühlampe",
+    "noun",
+    2,
+    "a fluorescent light bulb",
+    "wikt",
+    "light bulb"
+   ],
+   [
+    "insulator",
+    "der Isolator / der Nichtleiter",
+    "noun",
+    2,
+    "To isolate electrical wires from the pylons supporting them, one often uses glass insulators.",
+    "wikt",
+    "insulator"
+   ],
+   [
+    "conductor",
+    "der Leiter",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "conductor"
+   ],
+   [
+    "amplifier",
+    "der Verstärker",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "amplifier"
+   ],
+   [
+    "charger",
+    "das Ladegerät",
+    "noun",
+    2,
+    "Put the batteries in the charger overnight so we can use them tomorrow.",
+    "wikt",
+    "charger"
+   ],
+   [
+    "walkie-talkie",
+    "das Walkie-Talkie / das Handfunkgerät",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "walkie-talkie"
+   ],
+   [
+    "intercom",
+    "die Gegensprechanlage / die Sprechanlage",
+    "noun",
+    2,
+    "talk on the intercom",
+    "wikt",
+    "intercom"
+   ]
+  ]
+ },
+ "b-121": {
+  "status": "Wiktionary",
+  "note": "Stichwort, Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org); Auswahl der Stichwörter und Einteilung durch das Projekt; Häufigkeit nicht gegen NGSL/BSL geprüft",
+  "words": [
+   [
+    "burglar",
+    "der Einbrecher / die Einbrecherin",
+    "noun",
+    2,
+    "The burglar made off with a large diamond from the museum.",
+    "wikt",
+    "burglar"
+   ],
+   [
+    "robbery",
+    "der Raub",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "robbery"
+   ],
+   [
+    "surveillance",
+    "die Überwachung",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "surveillance"
+   ],
+   [
+    "suspect",
+    "der Verdächtige / die Verdächtige",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "suspect"
+   ],
+   [
+    "alibi",
+    "das Alibi",
+    "noun",
+    2,
+    "to set up an alibi",
+    "wikt",
+    "alibi"
+   ],
+   [
+    "fingerprint",
+    "der Fingerabdruck",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "fingerprint"
+   ],
+   [
+    "handcuffs",
+    "die Handschellen / die Handfesseln",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "handcuffs"
+   ],
+   [
+    "vandalism",
+    "der Vandalismus",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "vandalism"
+   ],
+   [
+    "forgery",
+    "das Fälschen / die Fälschung",
+    "noun",
+    2,
+    "the forgery of a bond",
+    "wikt",
+    "forgery"
+   ],
+   [
+    "blackmail",
+    "die Erpressung",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "blackmail"
+   ],
+   [
+    "embezzlement",
+    "die Unterschlagung / die Veruntreuung",
+    "noun",
+    2,
+    "He was arrested for embezzlement of company funds.",
+    "wikt",
+    "embezzlement"
+   ],
+   [
+    "bribery",
+    "die Bestechung",
+    "noun",
+    2,
+    "accused of bribery",
+    "wikt",
+    "bribery"
+   ]
+  ]
+ },
+ "b-122": {
+  "status": "Wiktionary",
+  "note": "Stichwort, Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org); Auswahl der Stichwörter und Einteilung durch das Projekt; Häufigkeit nicht gegen NGSL/BSL geprüft",
+  "words": [
+   [
+    "ore",
+    "das Erz",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "ore"
+   ],
+   [
+    "mine",
+    "die Grube / die Mine",
+    "noun",
+    2,
+    "This diamond comes from a mine in South Africa.",
+    "wikt",
+    "mine"
+   ],
+   [
+    "quarry",
+    "der Steinbruch",
+    "noun",
+    2,
+    "Michelangelo personally quarried marble from the world-famous quarry at Carrara.",
+    "wikt",
+    "quarry"
+   ],
+   [
+    "coal",
+    "die Kohle / die Steinkohle",
+    "noun",
+    2,
+    "Put some coal on the fire.",
+    "wikt",
+    "coal"
+   ],
+   [
+    "gravel",
+    "der Kies / der Schotter",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "gravel"
+   ],
+   [
+    "crude oil",
+    "das Rohöl / das Erdöl",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "crude oil"
+   ],
+   [
+    "miner",
+    "der Bergmann / der Bergarbeiter",
+    "noun",
+    2,
+    "The group of miners were stuck underground after a shaft caved in.",
+    "wikt",
+    "miner"
+   ],
+   [
+    "shaft",
+    "der Schacht",
+    "noun",
+    2,
+    "Darn it, my keys fell through the gap and into the elevator shaft.",
+    "wikt",
+    "shaft"
+   ],
+   [
+    "tunnel",
+    "der Tunnel / der Stollen",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "tunnel"
+   ],
+   [
+    "copper",
+    "das Kupfer",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "copper"
+   ],
+   [
+    "aluminium",
+    "das Aluminium",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "aluminium"
+   ],
+   [
+    "silver",
+    "das Silber",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "silver"
+   ],
+   [
+    "limestone",
+    "der Kalkstein / das Calciumcarbonat",
+    "noun",
+    2,
+    "a limestone viaduct",
+    "wikt",
+    "limestone"
+   ],
+   [
+    "clay",
+    "der Lehm / der Ton",
+    "noun",
+    2,
+    "The French Open is played on clay.",
+    "wikt",
+    "clay"
+   ],
+   [
+    "timber",
+    "das Holz / das Bauholz",
+    "noun",
+    2,
+    "the timbers of a ship",
+    "wikt",
+    "timber"
+   ],
+   [
+    "sawmill",
+    "das Sägewerk / die Sägemühle",
+    "noun",
+    2,
+    "He brought his portable sawmill and turned the old beams into interesting flooring.",
+    "wikt",
+    "sawmill"
+   ]
+  ]
+ },
+ "b-123": {
+  "status": "Wiktionary",
+  "note": "Stichwort, Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org); Auswahl der Stichwörter und Einteilung durch das Projekt; Häufigkeit nicht gegen NGSL/BSL geprüft",
+  "words": [
+   [
+    "haircut",
+    "der Haarschnitt / das Haareschneiden",
+    "noun",
+    2,
+    "to take a haircut",
+    "wikt",
+    "haircut"
+   ],
+   [
+    "razor",
+    "der Rasierapparat / das Rasiermesser",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "razor"
+   ],
+   [
+    "shampoo",
+    "das Shampoo / das Schampu",
+    "noun",
+    2,
+    "I’m going to give the carpet a shampoo.",
+    "wikt",
+    "shampoo"
+   ],
+   [
+    "comb",
+    "der Kamm",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "comb"
+   ],
+   [
+    "hairdryer",
+    "der Föhn / der Haartrockner",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "hairdryer"
+   ],
+   [
+    "to dye",
+    "färben / einfärben",
+    "verb",
+    2,
+    "You look different. Have you had your hair dyed?",
+    "wikt",
+    "dye"
+   ],
+   [
+    "manicure",
+    "die Maniküre",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "manicure"
+   ],
+   [
+    "pedicure",
+    "die Pediküre / die Fußpflege",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "pedicure"
+   ],
+   [
+    "nail polish",
+    "der Nagellack",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "nail polish"
+   ],
+   [
+    "sunscreen",
+    "die Sonnencreme / die Sonnenkreme",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "sunscreen"
+   ],
+   [
+    "perfume",
+    "das Parfüm / der Duftstoff",
+    "noun",
+    2,
+    "She bought a perfume at the airport.",
+    "wikt",
+    "perfume"
+   ],
+   [
+    "lipstick",
+    "der Lippenstift",
+    "noun",
+    2,
+    "Are you wearing any lipstick today?",
+    "wikt",
+    "lipstick"
+   ],
+   [
+    "mascara",
+    "die Wimperntusche / Mascara",
+    "noun",
+    2,
+    "put on mascara",
+    "wikt",
+    "mascara"
+   ],
+   [
+    "tweezers",
+    "die Pinzette",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "tweezers"
+   ],
+   [
+    "beard",
+    "der Bart",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "beard"
+   ],
+   [
+    "barber",
+    "der Barbier / der Bartschneider",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "barber"
+   ],
+   [
+    "wax",
+    "das Wachs",
+    "noun",
+    2,
+    "What role does the wax in your earhole fulfill?",
+    "wikt",
+    "wax"
+   ]
+  ]
+ },
+ "b-124": {
+  "status": "Wiktionary",
+  "note": "Stichwort, Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org); Auswahl der Stichwörter und Einteilung durch das Projekt; Häufigkeit nicht gegen NGSL/BSL geprüft",
+  "words": [
+   [
+    "dentist",
+    "der Zahnarzt / die Zahnärztin",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "dentist"
+   ],
+   [
+    "filling",
+    "die Füllung",
+    "noun",
+    2,
+    "I will be using a rapid-setting cement filling.",
+    "wikt",
+    "filling"
+   ],
+   [
+    "braces",
+    "die Zahnspange",
+    "noun",
+    2,
+    "Susy has to go to the dentist to see if she needs braces.",
+    "wikt",
+    "braces"
+   ],
+   [
+    "denture",
+    "das Gebiss / die Zahnprothese",
+    "noun",
+    2,
+    "After the mouth surgery, she was fitted with a denture.",
+    "wikt",
+    "denture"
+   ],
+   [
+    "mouthwash",
+    "die Mundspülung / das Mundwasser",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "mouthwash"
+   ],
+   [
+    "plaque",
+    "der Zahnbelag / die Plaque",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "plaque"
+   ],
+   [
+    "gum",
+    "das Zahnfleisch",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "gum"
+   ],
+   [
+    "wisdom tooth",
+    "der Weisheitszahn",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "wisdom tooth"
+   ],
+   [
+    "contact lens",
+    "die Kontaktlinse",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "contact lens"
+   ],
+   [
+    "eye test",
+    "der Sehtest",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "eye test"
+   ],
+   [
+    "short-sighted",
+    "kurzsichtig",
+    "adj",
+    2,
+    "a short-sighted idea",
+    "wikt",
+    "short-sighted"
+   ],
+   [
+    "massage",
+    "die Massage",
+    "noun",
+    2,
+    "Having a massage can have many beneficial effects.",
+    "wikt",
+    "massage"
+   ]
+  ]
+ },
+ "b-125": {
+  "status": "Wiktionary",
+  "note": "Stichwort, Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org); Auswahl der Stichwörter und Einteilung durch das Projekt; Häufigkeit nicht gegen NGSL/BSL geprüft",
+  "words": [
+   [
+    "livestock",
+    "das Vieh / das Nutztiere",
+    "noun",
+    2,
+    "The livestock were poisoned by what they grazed on.",
+    "wikt",
+    "livestock"
+   ],
+   [
+    "veterinarian",
+    "der Tierarzt / die Tierärztin",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "veterinarian"
+   ],
+   [
+    "leash",
+    "die Leine / die Hundeleine",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "leash"
+   ],
+   [
+    "kennel",
+    "die Hundehütte / der Zwinger",
+    "noun",
+    2,
+    "The town dog-catcher operates the kennel for strays.",
+    "wikt",
+    "kennel"
+   ],
+   [
+    "stable",
+    "der Stall / der Pferdestall",
+    "noun",
+    2,
+    "There were stalls for fourteen horses in the squire's stables.",
+    "wikt",
+    "stable"
+   ],
+   [
+    "saddle",
+    "der Sattel",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "saddle"
+   ],
+   [
+    "hoof",
+    "der Huf",
+    "noun",
+    2,
+    "Get your hooves off me!",
+    "wikt",
+    "hoof"
+   ],
+   [
+    "fodder",
+    "das Futter / das Viehfutter",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "fodder"
+   ],
+   [
+    "herd",
+    "die Herde",
+    "noun",
+    2,
+    "a herd of cattle",
+    "wikt",
+    "herd"
+   ],
+   [
+    "flock",
+    "der Schwarm / die Schar",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "flock"
+   ],
+   [
+    "shepherd",
+    "der Schäfer / der Schafhirt",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "shepherd"
+   ],
+   [
+    "pasture",
+    "die Weide",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "pasture"
+   ],
+   [
+    "vaccination",
+    "die Impfung / die Schutzimpfung",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "vaccination"
+   ],
+   [
+    "breeder",
+    "der Züchter / die Züchterin",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "breeder"
+   ],
+   [
+    "paw",
+    "die Pfote",
+    "noun",
+    2,
+    "Get your grubby paws off my things!",
+    "wikt",
+    "paw"
+   ],
+   [
+    "claw",
+    "die Klaue / die Kralle",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "claw"
+   ],
+   [
+    "beak",
+    "der Schnabel",
+    "noun",
+    2,
+    "Shut your beak!",
+    "wikt",
+    "beak"
+   ],
+   [
+    "feather",
+    "die Feder / die Vogelfeder",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "feather"
+   ],
+   [
+    "fur",
+    "der Pelz",
+    "noun",
+    2,
+    "During the colonial period, Britain used Canada as a major source of furs.",
+    "wikt",
+    "fur"
+   ]
+  ]
+ },
+ "b-126": {
+  "status": "Wiktionary",
+  "note": "Stichwort, Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org); Auswahl der Stichwörter und Einteilung durch das Projekt; Häufigkeit nicht gegen NGSL/BSL geprüft",
+  "words": [
+   [
+    "crate",
+    "die Kiste / der Kasten",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "crate"
+   ],
+   [
+    "carton",
+    "der Karton",
+    "noun",
+    2,
+    "a carton of milk or eggs",
+    "wikt",
+    "carton"
+   ],
+   [
+    "bubble wrap",
+    "die Luftpolsterfolie",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "bubble wrap"
+   ],
+   [
+    "fragile",
+    "fragil / zerbrechlich",
+    "adj",
+    2,
+    "She caught the fragile vase before it could shatter on the floor.",
+    "wikt",
+    "fragile"
+   ],
+   [
+    "perishable",
+    "verderblich / leichtverderblich",
+    "adj",
+    2,
+    "",
+    "wikt",
+    "perishable"
+   ],
+   [
+    "jar",
+    "das Glas / das Gefäß",
+    "noun",
+    2,
+    "She refilled the jar with peanuts today evening.",
+    "wikt",
+    "jar"
+   ],
+   [
+    "lid",
+    "der Deckel",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "lid"
+   ],
+   [
+    "postmark",
+    "der Poststempel",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "postmark"
+   ],
+   [
+    "postcode",
+    "die PLZ / die Postleitzahl",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "postcode"
+   ],
+   [
+    "registered mail",
+    "das Einschreiben / der Einschreibebrief",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "registered mail"
+   ],
+   [
+    "sender",
+    "der Absender / die Absenderin",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "sender"
+   ],
+   [
+    "recipient",
+    "der Empfänger / die Empfängerin",
+    "noun",
+    2,
+    "the recipient of money or goods",
+    "wikt",
+    "recipient"
+   ],
+   [
+    "airmail",
+    "die Luftpost",
+    "noun",
+    2,
+    "to send a letter by airmail",
+    "wikt",
+    "airmail"
+   ],
+   [
+    "postage",
+    "das Porto",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "postage"
+   ],
+   [
+    "depot",
+    "das Depot / das Lager",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "depot"
+   ],
+   [
+    "letterbox",
+    "der Briefkasten / der Hausbriefkasten",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "letterbox"
+   ],
+   [
+    "overnight",
+    "über Nacht",
+    "adv",
+    2,
+    "Let it run overnight and we'll check on it in the morning.",
+    "wikt",
+    "overnight"
+   ]
+  ]
+ },
+ "b-127": {
+  "status": "Wiktionary",
+  "note": "Stichwort, Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org); Auswahl der Stichwörter und Einteilung durch das Projekt; Häufigkeit nicht gegen NGSL/BSL geprüft",
+  "words": [
+   [
+    "hole punch",
+    "der Locher",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "hole punch"
+   ],
+   [
+    "paper clip",
+    "die Büroklammer / die Klammer",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "paper clip"
+   ],
+   [
+    "binder",
+    "der Ordner / der Hefter",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "binder"
+   ],
+   [
+    "highlighter",
+    "der Textmarker / der Marker",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "highlighter"
+   ],
+   [
+    "whiteboard",
+    "die Tafel / die Weißwandtafel",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "whiteboard"
+   ],
+   [
+    "ruler",
+    "das Lineal",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "ruler"
+   ],
+   [
+    "eraser",
+    "der Radiergummi / der Radierer",
+    "noun",
+    2,
+    "I have worn out the eraser on this pencil.",
+    "wikt",
+    "eraser"
+   ],
+   [
+    "pencil sharpener",
+    "der Anspitzer / der Spitzer",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "pencil sharpener"
+   ],
+   [
+    "notebook",
+    "das Notizbuch / das Notizheft",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "notebook"
+   ],
+   [
+    "cartridge",
+    "die Patrone",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "cartridge"
+   ],
+   [
+    "shredder",
+    "der Schredder / der Reißwolf",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "shredder"
+   ],
+   [
+    "paperweight",
+    "der Briefbeschwerer",
+    "noun",
+    2,
+    "John used his coffee mug as a paperweight.",
+    "wikt",
+    "paperweight"
+   ],
+   [
+    "calculator",
+    "der Rechner / der Taschenrechner",
+    "noun",
+    2,
+    "electronic calculator;   pocket calculator",
+    "wikt",
+    "calculator"
+   ],
+   [
+    "tape dispenser",
+    "der Klebebandabroller",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "tape dispenser"
+   ],
+   [
+    "clipboard",
+    "das Klemmbrett",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "clipboard"
+   ]
+  ]
+ },
+ "b-128": {
+  "status": "Wiktionary",
+  "note": "Stichwort, Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org); Auswahl der Stichwörter und Einteilung durch das Projekt; Häufigkeit nicht gegen NGSL/BSL geprüft",
+  "words": [
+   [
+    "bartender",
+    "der Barkeeper / der Barmann",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "bartender"
+   ],
+   [
+    "cocktail",
+    "das Cocktail",
+    "noun",
+    2,
+    "They visited a bar noted for its wide range of cocktails.",
+    "wikt",
+    "cocktail"
+   ],
+   [
+    "tap",
+    "der Zapfhahn",
+    "noun",
+    2,
+    "We don’t have bottled water; you’ll have to get it from the tap.",
+    "wikt",
+    "tap"
+   ],
+   [
+    "corkscrew",
+    "der Korkenzieher",
+    "noun",
+    2,
+    "I opened the wine with a corkscrew.",
+    "wikt",
+    "corkscrew"
+   ],
+   [
+    "bottle opener",
+    "der Flaschenöffner / der Kapselheber",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "bottle opener"
+   ],
+   [
+    "tray",
+    "das Tablett",
+    "noun",
+    2,
+    "I carefully arranged the dishes on the tray and brought it upstairs.",
+    "wikt",
+    "tray"
+   ],
+   [
+    "vintage",
+    "der Jahrgang",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "vintage"
+   ],
+   [
+    "cellar",
+    "der Keller",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "cellar"
+   ],
+   [
+    "sommelier",
+    "der Weinkellner / die Weinkellnerin",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "sommelier"
+   ],
+   [
+    "brewery",
+    "die Brauerei / das Brauhaus",
+    "noun",
+    2,
+    "We took a day trip to the Guiness Brewery.",
+    "wikt",
+    "brewery"
+   ],
+   [
+    "barrel",
+    "das Fass / die Tonne",
+    "noun",
+    2,
+    "a cracker barrel",
+    "wikt",
+    "barrel"
+   ],
+   [
+    "ice cube",
+    "der Eiswürfel",
+    "noun",
+    2,
+    "The new freezer in our kitchen makes round ice cubes!",
+    "wikt",
+    "ice cube"
+   ],
+   [
+    "straw",
+    "der Halm / der Strohhalm",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "straw"
+   ],
+   [
+    "jug",
+    "die Kanne / der Krug",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "jug"
+   ]
+  ]
  }
 }

@@ -1538,6 +1538,473 @@
     "semolina|noun"
    ],
    "sentences": []
+  },
+  "b-105": {
+   "words": [
+    "plaintiff|noun",
+    "defendant|noun",
+    "verdict|noun",
+    "witness|noun",
+    "evidence|noun",
+    "settlement|noun",
+    "appeal|noun",
+    "subpoena|noun",
+    "injunction|noun",
+    "negligence|noun",
+    "fraud|noun",
+    "perjury|noun",
+    "bail|noun",
+    "sentence|noun"
+   ],
+   "sentences": []
+  },
+  "b-106": {
+   "words": [
+    "portfolio|noun",
+    "commodity|noun",
+    "liquidity|noun",
+    "volatility|noun",
+    "bond|noun",
+    "stockbroker|noun",
+    "annuity|noun",
+    "tycoon|noun",
+    "deficit|noun",
+    "surplus|noun",
+    "recession|noun",
+    "boom|noun",
+    "tariff|noun",
+    "devaluation|noun"
+   ],
+   "sentences": []
+  },
+  "b-107": {
+   "words": [
+    "payroll|noun",
+    "resignation|noun",
+    "to hire|verb",
+    "secondment|noun",
+    "pay rise|noun",
+    "supervisor|noun",
+    "foreman|noun",
+    "strike|noun",
+    "picket|noun",
+    "lockout|noun",
+    "layoff|noun",
+    "retirement|noun",
+    "uniform|noun"
+   ],
+   "sentences": []
+  },
+  "b-108": {
+   "words": [
+    "curriculum|noun",
+    "internship|noun",
+    "scholarship|noun",
+    "lecture|noun",
+    "seminar|noun",
+    "certificate|noun",
+    "thesis|noun",
+    "tutor|noun",
+    "graduate|noun",
+    "semester|noun",
+    "syllabus|noun",
+    "campus|noun",
+    "textbook|noun"
+   ],
+   "sentences": []
+  },
+  "b-109": {
+   "words": [
+    "beam|noun",
+    "crane|noun",
+    "excavator|noun",
+    "storey|noun",
+    "staircase|noun",
+    "surveyor|noun",
+    "demolition|noun",
+    "joist|noun",
+    "rafter|noun",
+    "girder|noun",
+    "trench|noun",
+    "bulldozer|noun",
+    "sander|noun",
+    "clamp|noun",
+    "mortar|noun",
+    "drywall|noun"
+   ],
+   "sentences": []
+  },
+  "b-110": {
+   "words": [
+    "gutter|noun",
+    "terrace|noun",
+    "facade|noun",
+    "skyscraper|noun",
+    "bridge|noun",
+    "pillar|noun",
+    "column|noun",
+    "lintel|noun",
+    "threshold|noun",
+    "skylight|noun",
+    "shutter|noun",
+    "escalator|noun"
+   ],
+   "sentences": []
+  },
+  "b-111": {
+   "words": [
+    "lathe|noun",
+    "to weld|verb",
+    "casting|noun",
+    "alloy|noun",
+    "steel|noun",
+    "sheet metal|noun",
+    "to forge|verb",
+    "to grind|verb",
+    "assembly line|noun",
+    "scrap|noun",
+    "bearing|noun",
+    "nut|noun",
+    "gasket|noun",
+    "lubricant|noun",
+    "anvil|noun"
+   ],
+   "sentences": []
+  },
+  "b-112": {
+   "words": [
+    "vessel|noun",
+    "anchor|noun",
+    "runway|noun",
+    "bill of lading|noun",
+    "stowaway|noun",
+    "captain|noun",
+    "crew|noun",
+    "cockpit|noun",
+    "turbulence|noun",
+    "departure|noun",
+    "baggage claim|noun",
+    "lighthouse|noun",
+    "tide|noun"
+   ],
+   "sentences": []
+  },
+  "b-113": {
+   "words": [
+    "landfill|noun",
+    "recycling|noun",
+    "sewage|noun",
+    "incineration|noun",
+    "wastewater|noun",
+    "litter|noun",
+    "bin|noun",
+    "sewer|noun",
+    "dump|noun",
+    "scrapyard|noun",
+    "biodegradable|adj",
+    "reusable|adj"
+   ],
+   "sentences": []
+  },
+  "b-114": {
+   "words": [
+    "pollution|noun",
+    "biodiversity|noun",
+    "conservation|noun",
+    "pesticide|noun",
+    "ozone|noun",
+    "greenhouse gas|noun",
+    "global warming|noun",
+    "smog|noun",
+    "toxic|adj",
+    "wildlife|noun",
+    "rainforest|noun",
+    "habitat|noun",
+    "endangered|adj",
+    "reserve|noun"
+   ],
+   "sentences": []
+  },
+  "b-115": {
+   "words": [
+    "fabric|noun",
+    "tailor|noun",
+    "hem|noun",
+    "collar|noun",
+    "sleeve|noun",
+    "lining|noun",
+    "silk|noun",
+    "linen|noun",
+    "pattern|noun",
+    "alteration|noun",
+    "fashion|noun",
+    "garment|noun"
+   ],
+   "sentences": []
+  },
+  "b-116": {
+   "words": [
+    "publisher|noun",
+    "to proofread|verb",
+    "edition|noun",
+    "layout|noun",
+    "proof|noun",
+    "subscription|noun",
+    "editor|noun",
+    "footnote|noun",
+    "index|noun",
+    "hardcover|noun",
+    "booth|noun",
+    "flyer|noun",
+    "giveaway|noun",
+    "showcase|noun",
+    "registration|noun",
+    "demonstration|noun"
+   ],
+   "sentences": []
+  },
+  "b-117": {
+   "words": [
+    "lens|noun",
+    "exposure|noun",
+    "aperture|noun",
+    "footage|noun",
+    "editing|noun",
+    "script|noun",
+    "sketch|noun",
+    "palette|noun",
+    "mock-up|noun",
+    "resolution|noun",
+    "contrast|noun",
+    "watermark|noun",
+    "filter|noun"
+   ],
+   "sentences": []
+  },
+  "b-118": {
+   "words": [
+    "fire extinguisher|noun",
+    "evacuation|noun",
+    "emergency exit|noun",
+    "smoke detector|noun",
+    "fire drill|noun",
+    "alarm|noun",
+    "rescue|noun",
+    "stretcher|noun",
+    "fire brigade|noun",
+    "flammable|adj",
+    "blanket|noun",
+    "padlock|noun"
+   ],
+   "sentences": []
+  },
+  "b-119": {
+   "words": [
+    "handset|noun",
+    "to dial|verb",
+    "landline|noun",
+    "SIM card|noun",
+    "ringtone|noun",
+    "text message|noun",
+    "missed call|noun",
+    "speed dial|noun",
+    "to hang up|verb",
+    "area code|noun",
+    "payphone|noun",
+    "bandwidth|noun",
+    "router|noun",
+    "server|noun",
+    "broadband|noun",
+    "latency|noun",
+    "antenna|noun",
+    "signal|noun",
+    "provider|noun",
+    "roaming|noun"
+   ],
+   "sentences": []
+  },
+  "b-120": {
+   "words": [
+    "voltage|noun",
+    "current|noun",
+    "plug|noun",
+    "switch|noun",
+    "resistor|noun",
+    "capacitor|noun",
+    "wire|noun",
+    "short circuit|noun",
+    "extension cord|noun",
+    "light bulb|noun",
+    "insulator|noun",
+    "conductor|noun",
+    "amplifier|noun",
+    "charger|noun",
+    "walkie-talkie|noun",
+    "intercom|noun"
+   ],
+   "sentences": []
+  },
+  "b-121": {
+   "words": [
+    "burglar|noun",
+    "robbery|noun",
+    "surveillance|noun",
+    "suspect|noun",
+    "alibi|noun",
+    "fingerprint|noun",
+    "handcuffs|noun",
+    "vandalism|noun",
+    "forgery|noun",
+    "blackmail|noun",
+    "embezzlement|noun",
+    "bribery|noun"
+   ],
+   "sentences": []
+  },
+  "b-122": {
+   "words": [
+    "ore|noun",
+    "mine|noun",
+    "quarry|noun",
+    "coal|noun",
+    "gravel|noun",
+    "crude oil|noun",
+    "miner|noun",
+    "shaft|noun",
+    "tunnel|noun",
+    "copper|noun",
+    "aluminium|noun",
+    "silver|noun",
+    "limestone|noun",
+    "clay|noun",
+    "timber|noun",
+    "sawmill|noun"
+   ],
+   "sentences": []
+  },
+  "b-123": {
+   "words": [
+    "haircut|noun",
+    "razor|noun",
+    "shampoo|noun",
+    "comb|noun",
+    "hairdryer|noun",
+    "to dye|verb",
+    "manicure|noun",
+    "pedicure|noun",
+    "nail polish|noun",
+    "sunscreen|noun",
+    "perfume|noun",
+    "lipstick|noun",
+    "mascara|noun",
+    "tweezers|noun",
+    "beard|noun",
+    "barber|noun",
+    "wax|noun"
+   ],
+   "sentences": []
+  },
+  "b-124": {
+   "words": [
+    "dentist|noun",
+    "filling|noun",
+    "braces|noun",
+    "denture|noun",
+    "mouthwash|noun",
+    "plaque|noun",
+    "gum|noun",
+    "wisdom tooth|noun",
+    "contact lens|noun",
+    "eye test|noun",
+    "short-sighted|adj",
+    "massage|noun"
+   ],
+   "sentences": []
+  },
+  "b-125": {
+   "words": [
+    "livestock|noun",
+    "veterinarian|noun",
+    "leash|noun",
+    "kennel|noun",
+    "stable|noun",
+    "saddle|noun",
+    "hoof|noun",
+    "fodder|noun",
+    "herd|noun",
+    "flock|noun",
+    "shepherd|noun",
+    "pasture|noun",
+    "vaccination|noun",
+    "breeder|noun",
+    "paw|noun",
+    "claw|noun",
+    "beak|noun",
+    "feather|noun",
+    "fur|noun"
+   ],
+   "sentences": []
+  },
+  "b-126": {
+   "words": [
+    "crate|noun",
+    "carton|noun",
+    "bubble wrap|noun",
+    "fragile|adj",
+    "perishable|adj",
+    "jar|noun",
+    "lid|noun",
+    "postmark|noun",
+    "postcode|noun",
+    "registered mail|noun",
+    "sender|noun",
+    "recipient|noun",
+    "airmail|noun",
+    "postage|noun",
+    "depot|noun",
+    "letterbox|noun",
+    "overnight|adv"
+   ],
+   "sentences": []
+  },
+  "b-127": {
+   "words": [
+    "hole punch|noun",
+    "paper clip|noun",
+    "binder|noun",
+    "highlighter|noun",
+    "whiteboard|noun",
+    "ruler|noun",
+    "eraser|noun",
+    "pencil sharpener|noun",
+    "notebook|noun",
+    "cartridge|noun",
+    "shredder|noun",
+    "paperweight|noun",
+    "calculator|noun",
+    "tape dispenser|noun",
+    "clipboard|noun"
+   ],
+   "sentences": []
+  },
+  "b-128": {
+   "words": [
+    "bartender|noun",
+    "cocktail|noun",
+    "tap|noun",
+    "corkscrew|noun",
+    "bottle opener|noun",
+    "tray|noun",
+    "vintage|noun",
+    "cellar|noun",
+    "sommelier|noun",
+    "brewery|noun",
+    "barrel|noun",
+    "ice cube|noun",
+    "straw|noun",
+    "jug|noun"
+   ],
+   "sentences": []
   }
  },
  "sentenceOrder": [

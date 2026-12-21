@@ -824,6 +824,222 @@
    "title": "Lebensmittel & Zutaten",
    "topics": [],
    "categories": []
+  },
+  {
+   "id": "b-105",
+   "k": "Profi",
+   "cefr": "B1",
+   "icon": "⚖️",
+   "title": "Recht & Gericht",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-106",
+   "k": "Profi",
+   "cefr": "B1",
+   "icon": "📈",
+   "title": "Börse & Wirtschaftslage",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-107",
+   "k": "Aufbau",
+   "cefr": "B1",
+   "icon": "✊",
+   "title": "Arbeitswelt & Gewerkschaft",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-108",
+   "k": "Basis",
+   "cefr": "B1",
+   "icon": "🎓",
+   "title": "Bildung & Weiterbildung",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-109",
+   "k": "Aufbau",
+   "cefr": "B1",
+   "icon": "🏗️",
+   "title": "Bau & Architektur",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-110",
+   "k": "Aufbau",
+   "cefr": "B1",
+   "icon": "🏠",
+   "title": "Gebäude & Bauteile",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-111",
+   "k": "Aufbau",
+   "cefr": "B1",
+   "icon": "🔩",
+   "title": "Metall & Fertigung",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-112",
+   "k": "Aufbau",
+   "cefr": "B1",
+   "icon": "✈️",
+   "title": "Luft- & Schifffahrt",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-113",
+   "k": "Basis",
+   "cefr": "B1",
+   "icon": "♻️",
+   "title": "Recycling & Abfall",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-114",
+   "k": "Aufbau",
+   "cefr": "B1",
+   "icon": "🌍",
+   "title": "Klima & Natur",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-115",
+   "k": "Aufbau",
+   "cefr": "B1",
+   "icon": "🧵",
+   "title": "Textil & Mode",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-116",
+   "k": "Aufbau",
+   "cefr": "B1",
+   "icon": "📚",
+   "title": "Druck, Verlag & Messe",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-117",
+   "k": "Aufbau",
+   "cefr": "B1",
+   "icon": "📷",
+   "title": "Foto, Film & Design",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-118",
+   "k": "Basis",
+   "cefr": "B1",
+   "icon": "🧯",
+   "title": "Brandschutz & Sicherheitstechnik",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-119",
+   "k": "Basis",
+   "cefr": "B1",
+   "icon": "📱",
+   "title": "Telefon & Netzwerk",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-120",
+   "k": "Aufbau",
+   "cefr": "B1",
+   "icon": "💡",
+   "title": "Elektrotechnik",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-121",
+   "k": "Aufbau",
+   "cefr": "B1",
+   "icon": "🚨",
+   "title": "Sicherheit & Kriminalität",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-122",
+   "k": "Aufbau",
+   "cefr": "B1",
+   "icon": "⛏️",
+   "title": "Rohstoffe & Bergbau",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-123",
+   "k": "Basis",
+   "cefr": "B1",
+   "icon": "💇",
+   "title": "Friseur & Kosmetik",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-124",
+   "k": "Basis",
+   "cefr": "B1",
+   "icon": "🦷",
+   "title": "Zahnarzt, Optiker & Massage",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-125",
+   "k": "Basis",
+   "cefr": "B1",
+   "icon": "🐄",
+   "title": "Tierhaltung & Veterinär",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-126",
+   "k": "Basis",
+   "cefr": "B1",
+   "icon": "📦",
+   "title": "Verpackung & Post",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-127",
+   "k": "Basis",
+   "cefr": "B1",
+   "icon": "📎",
+   "title": "Schreibwaren & Büro-Kleinteile",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-128",
+   "k": "Basis",
+   "cefr": "B1",
+   "icon": "🍸",
+   "title": "Bar & Getränke-Service",
+   "topics": [],
+   "categories": []
   }
  ]
 }
