@@ -459,7 +459,7 @@ function report(pid, days) {
 /* ---------- Analyse: Spielergebnisse und Lernverhalten der letzten Wochen, mit Vorschlägen ----------
    Reine Auswertung der Lernereignisse (nichts wird gespeichert). Die Vorschläge sind Regeln mit Mindestmengen, damit wenige Daten nicht täuschen. */
 const hourFmt = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", hour12: false });
-const GAME_NAME = { match: "Match-Rausch", blitz: "Blitzrunde", survival: "Letztes Herz", hunt: "Fehlerjagd", detective: "Wort-Detektiv", eisi: "Freezy", kreuz: "Xing", letters: "Letters", blast: "Blast", blast3d: "Blast 3D", grammar: "Grammatik" };
+const GAME_NAME = { match: "Match-Rausch", blitz: "Blitzrunde", survival: "Letztes Herz", hunt: "Fehlerjagd", detective: "Wort-Detektiv", eisi: "Freezy", kreuz: "Xing", letters: "Letters", blast: "Blast", blast3d: "Blast 3D", sorter: "Förderband", bingo: "Wort-Bingo", grammar: "Grammatik" };
 const MODE_NAME_DE = { mix: "Gemischt", new: "Neue Wörter", box: "Fehlerkartei", sent: "Sätze", verbs: "Verben", unit: "Einheit", plan: "Lernplan", focus: "Gezielt üben", master: "Meistern", path: "Lernpfad" };
 function analysis(pid, days) {
   days = Math.min(120, Math.max(14, days || 90));
@@ -588,7 +588,7 @@ function dayplanOf(pid) {
 /* ---------- Plan-Generator: Eltern stellen den Tagesplan selbst zusammen (ersetzt den automatischen Plan, bis er gelöscht wird) ----------
    Bausteine: Mitlesen/Einheit je Einheit, Lernarten, Spiele (optional je Einheit), Grammatik-Thema, Duell nach Wahl. Die Texte baut der Server, die App führt nur aus. */
 const GRAM_TOPICS = { be1: ["🚜", "am / is / are und isn't / aren't"], pres1: ["🕒", "Simple Present und Present Progressive"], past1: ["⏪", "Simple Past: Das ist passiert"], past2: ["❓", "Simple Past: Fragen und Verneinung"], modal1: ["💪", "have to, should, can / could"], will1: ["🔮", "will, going to, I'll"], comp1: ["📈", "Steigerung"], quant1: ["🍎", "some, any, there is / there are"], if1: ["🔀", "If-Sätze (Typ 1)"] };
-const PLAN_GAMES = { match: ["⚡", "Match-Rausch", "arena"], blitz: ["🔥", "Blitzrunde", "arena"], survival: ["💠", "Letztes Herz", "arena"], hunt: ["🎯", "Fehlerjagd", "arena"], detective: ["🕵️", "Wort-Detektiv", "wgame"], eisi: ["🧊", "Freezy", "wgame"], kreuz: ["✖️", "Xing", "wgame"], letters: ["🔤", "Letters", "wgame"], blast: ["🚀", "Blast", "wgame"], blast3d: ["🛸", "Blast 3D", "wgame"] };
+const PLAN_GAMES = { match: ["⚡", "Match-Rausch", "arena"], blitz: ["🔥", "Blitzrunde", "arena"], survival: ["💠", "Letztes Herz", "arena"], hunt: ["🎯", "Fehlerjagd", "arena"], detective: ["🕵️", "Wort-Detektiv", "wgame"], eisi: ["🧊", "Freezy", "wgame"], kreuz: ["✖️", "Xing", "wgame"], letters: ["🔤", "Letters", "wgame"], blast: ["🚀", "Blast", "wgame"], blast3d: ["🛸", "Blast 3D", "wgame"], sorter: ["🏭", "Förderband", "wgame"], bingo: ["🎱", "Wort-Bingo", "wgame"] };
 const PLAN_TYPES = {
   mitlesen: { label: "Mitlesen", group: "Lernen", unit: "opt" }, unit: { label: "Einheit üben", group: "Lernen", unit: "req" },
   box: { label: "Fehlerkartei", group: "Lernen" }, mix: { label: "Daily Challenge (gemischt)", group: "Lernen" }, new: { label: "Neue Wörter", group: "Lernen" },
@@ -1350,7 +1350,7 @@ async function famWeekly() {
 
 
 /* ---------- Freunde, Duelle, Ranglisten ---------- */
-const SOCIAL_MAX = { match: 3000, blitz: 5000, survival: 200, detective: 1500, eisi: 1500, kreuz: 1500, letters: 1200, blast: 30000, blast3d: 30000 };   // Duelle: Arena-Modi und Wortspiele
+const SOCIAL_MAX = { match: 3000, blitz: 5000, survival: 200, detective: 1500, eisi: 1500, kreuz: 1500, letters: 1200, blast: 30000, blast3d: 30000, sorter: 4000, bingo: 3000 };   // Duelle: Arena-Modi und Wortspiele
 const REACTS = ["👏", "😮", "🔥", "😅", "💪", "🤝"];
 const AVATAR_RE = /^[A-Za-z0-9:_\-←-⯿\u{1F000}-\u{1FFFF}️‍]{1,40}$/u;
 const pairOf = (a, b) => a < b ? [a, b] : [b, a];

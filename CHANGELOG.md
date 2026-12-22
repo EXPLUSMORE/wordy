@@ -1,3 +1,9 @@
+## 2.206.0 – Neue Spiele: Förderband und Wort-Bingo
+
+- Neu: **Förderband** (🏭): Wörter laufen heran, du sortierst sie in die Kiste ihres Themas (die Themen sind die Einheiten, z. B. Recht, Börse, Arbeitswelt). Tippen, wischen (links/rechts/unten) oder Tasten 1–3 und Pfeile. Drei Herzen, Combo, Zeitbalken, der von Wort zu Wort kürzer wird.
+- Neu: **Wort-Bingo** (🎱): Karte mit 16 englischen Wörtern (9 bei wenig Wörtern), oben wird ein deutsches Wort gezogen, du tippst das passende Feld. Reihe, Spalte oder Diagonale = Bingo mit Bonus für wenige Züge. 💡 zeigt das Feld (−25).
+- Beide: normale Runde (aus deinem Lernbereich oder gewählten Einheiten), **Duell** (gleiche Wörter, gleiche Kartenreihenfolge, gleiche Themen), „Später weitermachen“, Neuheiten-Wolke, Tageslimit der Spiele wie bei den anderen Wortspielen. Server kennt beide in Duellen, Lernplan-Bausteinen und Dashboard-Namen.
+
 ## 2.205.0 – 24 neue Business-Wortsets (347 Wörter)
 
 - Neu: 24 Wortsets b-105 bis b-128 (Recht & Gericht, Börse & Wirtschaftslage, Arbeitswelt & Gewerkschaft, Bildung, Bau & Architektur, Gebäude & Bauteile, Metall & Fertigung, Luft- & Schifffahrt, Recycling & Abfall, Klima & Natur, Textil & Mode, Druck/Verlag/Messe, Foto/Film/Design, Brandschutz, Telefon & Netzwerk, Elektrotechnik, Sicherheit & Kriminalität, Rohstoffe & Bergbau, Friseur & Kosmetik, Zahnarzt/Optiker/Massage, Tierhaltung, Verpackung & Post, Schreibwaren, Bar & Getränke). Quelle: nur Wiktionary (CC BY-SA 4.0), Stichwort, Übersetzung und Beispielsatz wie dort, vorher gegen alle vorhandenen Wörter auf Dubletten geprüft (0). 132 Wörter mit Beispielsatz.

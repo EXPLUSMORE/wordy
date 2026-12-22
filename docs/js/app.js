@@ -1191,7 +1191,9 @@
   }
   /* Neuheiten-Wolke auf der Startseite: kündigt ein neues Spiel an. Neues Spiel = Eintrag in NEWS (id = Spiel-ID aus VTG.GAMES, date = Datum der Veröffentlichung).
      Sie verschwindet nach dem ersten Spielen, nach ✕, nach dem Antippen oder nach 14 Tagen (pro Profil in profile.cloudSeen). */
-  var NEWS = [{ id: "muenzen", icon: "🪙", title: "Mehr Münzen!", sub: "Zeit-/Wochen-Bonus, Münzen pro Rang", date: "2026-10-27", go: "verdienst" },
+  var NEWS = [{ id: "sorter", icon: "🏭", title: "Neu: Förderband!", sub: "Wörter in die richtige Kiste sortieren, auch als Duell", date: "2026-12-22" },
+    { id: "bingo", icon: "🎱", title: "Neu: Wort-Bingo!", sub: "Ansage hören, Feld finden, Bingo holen, auch als Duell", date: "2026-12-22" },
+    { id: "muenzen", icon: "🪙", title: "Mehr Münzen!", sub: "Zeit-/Wochen-Bonus, Münzen pro Rang", date: "2026-10-27", go: "verdienst" },
     { id: "kopfrechnen", icon: "🧠", title: "Neu: Kopfrechnen Klasse 5–8!", sub: "Blitz, Stimmt's?, Match und clevere Rechenwege – dazu Erklärungen unter Lernen › Mathe", date: "2026-12-05", go: "mal" },
     { id: "einmaleins", icon: "✖️", title: "Neu: 1 × 1 üben!", sub: "Blitz, Stimmt's? und Match – mit und ohne Zeit", date: "2026-10-25", go: "mal" },
     { id: "zubehoer", icon: "🎩", title: "Zubehör ist da!", sub: "Für Figuren & Sticker, mit Anprobe", date: "2026-10-24", shop: "acc" },

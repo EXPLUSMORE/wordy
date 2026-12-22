@@ -107,7 +107,7 @@ details.sg .sgb{padding:0 0 12px}details.sg .sgb>.card{box-shadow:none;border:0;
   function fmtDate(ts) { return new Date(ts).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); }
   function pct(a, b) { return b ? Math.round(a * 100 / b) + " %" : "–"; }
   /* Arena: welches Spiel gespielt wurde (sub) */
-  var ARENA = { match: "Match-Rausch", blitz: "Blitzrunde", survival: "Letztes Herz", hunt: "Fehlerjagd", detective: "Wort-Detektiv", eisi: "Freezy", kreuz: "Xing", letters: "Letters", blast: "Blast", blast3d: "Blast 3D" };
+  var ARENA = { match: "Match-Rausch", blitz: "Blitzrunde", survival: "Letztes Herz", hunt: "Fehlerjagd", detective: "Wort-Detektiv", eisi: "Freezy", kreuz: "Xing", letters: "Letters", blast: "Blast", blast3d: "Blast 3D", sorter: "Förderband", bingo: "Wort-Bingo" };
   function earnTxt(e) { return e && (e.xp || e.coins) ? "✨ " + e.xp + " XP · 🪙 " + e.coins : ""; }
   function earnCard(r, days) {
     var e = r.wordEarn || { xp: 0, coins: 0, runs: 0 };

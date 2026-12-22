@@ -16,7 +16,11 @@
     { id: "letters", icon: "🔠", name: "Letters", tag: "Buchstabensalat", claim: "Finde die versteckten Wörter.",
       desc: "Im Buchstabensalat verstecken sich englische Wörter, waagerecht, senkrecht oder diagonal, vorwärts oder rückwärts. Die Liste zeigt die deutschen Bedeutungen. Wische über die Buchstaben, um ein Wort zu markieren." },
     { id: "kreuz", icon: "🧩", name: "Xing", tag: "Kreuzworträtsel (Crossing)", claim: "Deutsche Hinweise, englische Lösungen.",
-      desc: "Ein Kreuzworträtsel aus deinen Wörtern. Die Hinweise sind deutsch, geschrieben wird englisch. Tippe ein Feld, dann die Buchstaben." }
+      desc: "Ein Kreuzworträtsel aus deinen Wörtern. Die Hinweise sind deutsch, geschrieben wird englisch. Tippe ein Feld, dann die Buchstaben." },
+    { id: "sorter", icon: "🏭", name: "Förderband", tag: "Wörter sortieren", claim: "Sortiere die Wörter in die richtige Kiste.",
+      desc: "Wörter laufen auf dem Förderband heran. Schieb jedes in die Kiste seines Themas, bevor die Zeit abläuft. Mit Combo, Tempo und drei Herzen." },
+    { id: "bingo", icon: "🎱", name: "Wort-Bingo", tag: "Karte mit 16 Wörtern", claim: "Finde das Wort zur Ansage.",
+      desc: "Auf deiner Karte stehen englische Wörter. Es wird ein deutsches Wort gezogen: Tippe das passende englische Feld. Eine volle Reihe, Spalte oder Diagonale ist ein Bingo." }
   ];
 
   /* ---------- Hilfen ---------- */
@@ -43,13 +47,14 @@
   function shufS(a, n) { var o = a.slice(), i, j, t; for (i = o.length - 1; i > 0; i--) { j = Math.floor(rr(n) * (i + 1)); t = o[i]; o[i] = o[j]; o[j] = t; } return o; }
   /* Einstellungen je Spiel: Wortzahl, Länge, Mindestzahl passender Wörter */
   var CFG = { detective: { n: 5, min: 3, max: 8, need: 3 }, eisi: { n: 5, min: 3, max: 8, need: 3 }, kreuz: { n: 14, min: 3, max: 8, need: 6 }, letters: { n: 7, min: 3, max: 8, need: 5 },
-    blast: { n: 40, min: 2, max: 26, spaces: true, need: 6 }, blast3d: { n: 40, min: 2, max: 16, spaces: true, need: 6 } };
+    blast: { n: 40, min: 2, max: 26, spaces: true, need: 6 }, blast3d: { n: 40, min: 2, max: 16, spaces: true, need: 6 },
+    sorter: { n: 200, min: 2, max: 26, spaces: true, need: 6 }, bingo: { n: 16, min: 2, max: 16, spaces: true, need: 9 } };
   function candidates(order, min, max, spaces) {
     var seenEn = {}, seenDe = {}, out = [];
     order.forEach(function (w) {
       var s = clean(w.en);
       if (!(spaces ? /^[a-z][a-z ]*[a-z]$/ : /^[a-z]+$/).test(s) || s.length < min || s.length > max || seenEn[s] || seenDe[w.de]) return;
-      seenEn[s] = seenDe[w.de] = 1; out.push({ id: w.id, en: s, de: plainDe(w.de), unit: w.unit, raw: w.en });
+      seenEn[s] = seenDe[w.de] = 1; out.push({ id: w.id, en: s, de: plainDe(w.de), unit: w.unit, raw: w.en, ut: w.unitTitle, ui: w.icon });
     });
     return out;
   }
@@ -61,7 +66,7 @@
     return candidates(order, min, max, spaces).slice(0, n);
   }
   /* Für die Duell-Auswahl: wie viele der Wörter taugen für das Spiel, und wie viele werden gebraucht? */
-  function duelCount(id, words) { var c = CFG[id]; return c ? candidates(words, c.min, c.max, c.spaces).length : 0; }
+  function duelCount(id, words) { var c = CFG[id]; if (!c) return 0; var l = candidates(words, c.min, c.max, c.spaces); return id === "sorter" && !sorterFeasible(l) ? 0 : l.length; }
 
   /* ---------- Tastatur ---------- */
   var ROWS = ["QWERTZUIOP", "ASDFGHJKL", "YXCVBNM"];
@@ -99,6 +104,8 @@
     kreuz: ["Ein Kreuzworträtsel: Die Hinweise sind deutsch, geschrieben wird englisch.", "Tippe ein Feld und dann die Buchstaben. Tippst du dasselbe Feld nochmal, wechselt die Richtung (waagerecht ↔ senkrecht). Du kannst auch einen Hinweis antippen.", "<b>✓ Prüfen</b> färbt falsche Buchstaben rot, 💡 deckt ein Feld auf (−8 Punkte)."],
     blast: ["Oben steht ein deutsches Wort. Englische Wörter fliegen auf dich zu.", "Tippe das passende englische Wort an, bevor es unten ankommt.", "Falsch getippt oder das richtige verpasst: −1 ♥. Alle 5 Treffer gibt es ein neues Level, alle 10 ein Extra-Herz.", "❄️ bremst alles, 💣 räumt die falschen Wörter weg."],
     blast3d: ["Oben steht ein Wort, englisch oder deutsch. Seine Übersetzung kommt dir in 3D entgegen, zusammen mit zwei falschen Wörtern.", "Mit ◀ ▶ (am Rechner Pfeiltasten oder A / D) springt dein Raumschiff pro Tipp eine Spur weiter. Flieg in die Spur mit dem richtigen Wort. Es gibt drei Spuren, in jeder Welle bleibt eine frei.", "Ein falsches Wort berührt: −1 ♥. Das richtige verpasst: nur die Serie reißt ab. Alle 5 Treffer gibt es ein neues Level (schneller), alle 10 ein Extra-Herz."],
+    sorter: ["Wörter laufen auf dem Förderband heran. Jedes gehört zu einem der Themen unten.", "Tippe die richtige Kiste an (oder wische: links, rechts, nach unten für die mittlere; am Rechner Pfeiltasten oder 1 2 3).", "Richtig sortiert: Punkte, dazu Combo und Tempo-Bonus. Falsch oder zu langsam: −1 ♥. Mit jedem Wort wird es etwas schneller."],
+    bingo: ["Auf deiner Karte stehen englische Wörter. Oben wird ein deutsches Wort gezogen.", "Tippe das englische Feld dazu. Falsch getippt kostet Punkte, das Wort bleibt aber stehen.", "Eine volle Reihe, Spalte oder Diagonale ist <b>BINGO</b> und beendet die Runde. Je weniger Züge, desto mehr Bonus.", "💡 zeigt das richtige Feld (−25 Punkte)."],
     letters: ["Im Buchstabensalat verstecken sich englische Wörter. Die Liste zeigt die deutschen Bedeutungen.", "Wische vom ersten bis zum letzten Buchstaben eines Wortes. Es geht waagerecht, senkrecht und diagonal, auch rückwärts. Wörter dürfen sich kreuzen.", "Du kannst auch erst den Anfang und dann das Ende antippen. Ein Tipp auf einen Hinweis markiert den Anfang (−8 Punkte)."]
   };
   function helpHtml(id, btn) {
@@ -113,12 +120,13 @@
   }
   function showHelp() {
     if (!G || $(".wg-help-ov")) return;
-    if (G.sh) G.sh.paused = true;
+    if (G.sh) G.sh.paused = true; if (G.so) G.so.paused = true;
     var d = document.createElement("div"); d.className = "wg-help-ov"; d.innerHTML = helpHtml(G.id, '<button class="wg-btn big" data-g="helpx">Weiter ▶</button>'); el.appendChild(d);
   }
   function hideHelp() {
     var d = $(".wg-help-ov"); if (d) d.remove();
     if (G && G.sh && G.sh.paused) { G.sh.paused = false; G.sh.last = performance.now(); }
+    if (G && G.so && G.so.paused) { G.so.paused = false; G.so.last = Date.now(); }
   }
 
   var pending = null;
@@ -131,6 +139,8 @@
     RS = DUEL ? { a: mk(DUEL.seed, "a"), q: mk(DUEL.seed, "q"), o: mk(DUEL.seed, "o"), l: mk(DUEL.seed, "l") } : null;
     var words = pickWords(c.n, c.min, c.max, opts && (opts.units || opts.unit), !!c.spaces);
     if (words.length < c.need) { DUEL = null; RS = null; return toast("Dafür brauchst du mehr Wörter im gewählten Bereich (einzelne Wörter ab 3 Buchstaben)."); }
+    var ss = null;
+    if (id === "sorter") { ss = sorterSet(words); if (!ss) { DUEL = null; RS = null; return toast("Dafür brauchst du mindestens zwei Themen mit je drei Wörtern im gewählten Bereich."); } words = ss.words; }
     S.rollDay();
     G = { id: id, words: words, i: 0, score: 0, res: [], items: 0, correct: 0, wrong: 0, hints: 0, start: Date.now(), done: false, opts: opts || null, maxStreak: 0, streak: 0, cleared: 0 };
     el.hidden = false; document.documentElement.classList.add("ar-open");
@@ -140,6 +150,8 @@
     if (id === "blast") return blastStart();
     if (id === "blast3d") return b3Start();
     if (id === "letters") return lettersStart();
+    if (id === "sorter") { G.so = { cats: ss.cats, q: 0, lives: 3, combo: 0 }; return soDraw(); }
+    if (id === "bingo") return bgStart();
   }
 
   /* ================= Wort-Detektiv ================= */
@@ -770,9 +782,159 @@
     var m = $("#wgMsg"); if (m) m.textContent = "Tipp: Das Wort fängt an der markierten Stelle an (" + p.w.en.length + " Buchstaben).";
   }
 
+
+  /* ================= Förderband-Sortierer ================= */
+  function groupsOf(list) {
+    var m = {}, out = [];
+    list.forEach(function (w) { var g = m[w.unit]; if (!g) { g = m[w.unit] = { unit: w.unit, title: w.ut || String(w.unit), icon: w.ui || "📦", list: [] }; out.push(g); } g.list.push(w); });
+    return out;
+  }
+  function sorterFeasible(list) { return groupsOf(list).filter(function (g) { return g.list.length >= 3; }).length >= 2; }
+  /* Drei Themen (die größten, im Duell fest nach Größe und ID), je bis zu 8 Wörter, gemischt */
+  function sorterSet(list) {
+    var gs = groupsOf(list).filter(function (g) { return g.list.length >= 3; });
+    if (gs.length < 2) return null;
+    if (DUEL) gs.sort(function (a, b) { return b.list.length - a.list.length || (String(a.unit) < String(b.unit) ? -1 : 1); });
+    else { gs = S.shuffle(gs); gs.sort(function (a, b) { return (b.list.length >= 6 ? 1 : 0) - (a.list.length >= 6 ? 1 : 0); }); }
+    gs = gs.slice(0, Math.min(3, gs.length));
+    var out = [], cats = [];
+    gs.forEach(function (g, ci) { cats.push({ title: g.title, icon: g.icon }); g.list.slice(0, 8).forEach(function (w) { w.c = ci; out.push(w); }); });
+    return { words: DUEL ? shufS(out, "q") : S.shuffle(out), cats: cats };
+  }
+  function soStat() {
+    var so = G.so, h = "", i;
+    for (i = 0; i < 3; i++) h += i < so.lives ? "❤️" : "🖤";
+    $("#soLives").textContent = h;
+    $("#soCombo").textContent = so.combo > 1 ? "Combo ×" + so.combo : "";
+    $("#soCnt").textContent = Math.min(so.q + 1, G.words.length) + " / " + G.words.length;
+  }
+  function soDraw() {
+    var so = G.so;
+    el.innerHTML = top("Förderband") + '<div class="wg-body so-body"><div class="so-stat"><span id="soLives"></span><b id="soCombo"></b><span id="soCnt"></span></div>' +
+      '<div class="so-bar"><i id="soBar"></i></div>' +
+      '<div class="so-belt" id="soBelt"><div class="so-card" id="soCur"></div><div class="so-card nx" id="soNx"></div></div>' +
+      '<div class="wg-msg" id="wgMsg"></div>' +
+      '<div class="so-crates n' + so.cats.length + '">' + so.cats.map(function (c, i) { return '<button class="so-cr c' + i + '" data-g="sort" data-c="' + i + '"><i>' + esc(c.icon) + '</i><span>' + esc(c.title) + '</span></button>'; }).join("") + '</div></div>';
+    var belt = $("#soBelt"), x0 = null, y0 = null;
+    belt.addEventListener("pointerdown", function (e) { x0 = e.clientX; y0 = e.clientY; });
+    belt.addEventListener("pointerup", function (e) {
+      if (x0 === null) return; var dx = e.clientX - x0, dy = e.clientY - y0, n = so.cats.length; x0 = null;
+      if (dy > 50 && Math.abs(dy) > Math.abs(dx) && n === 3) return soSort(1);
+      if (dx < -40) return soSort(0);
+      if (dx > 40) return soSort(n - 1);
+    });
+    soShow();
+  }
+  function soShow() {
+    var so = G.so, w = G.words[so.q], g = G, nx = G.words[so.q + 1];
+    clearInterval(so.iv); so.lock = false; so.paused = false; G.i = so.q;
+    soStat();
+    var cur = $("#soCur"); cur.className = "so-card"; cur.innerHTML = '<b>' + esc(w.raw) + '</b><small>' + esc(w.de) + '</small>';
+    var n = $("#soNx"); n.innerHTML = nx ? '<b>' + esc(nx.raw) + '</b>' : ""; n.style.visibility = nx ? "visible" : "hidden";
+    $$(".so-cr").forEach(function (b) { b.classList.remove("ok", "no", "hit"); });
+    var m = $("#wgMsg"); if (m) m.innerHTML = "";
+    so.lim = Math.max(2800, 7000 - so.q * 110); so.left = so.lim; so.last = Date.now();
+    var bar = $("#soBar"); if (bar) bar.style.width = "100%";
+    so.iv = setInterval(function () {
+      if (G !== g || g.done) return clearInterval(so.iv);
+      var now = Date.now(), dt = now - so.last; so.last = now;
+      if (so.paused || so.lock) return;
+      so.left -= dt; var b = $("#soBar"); if (b) { b.style.width = Math.max(0, so.left / so.lim * 100) + "%"; b.classList.toggle("low", so.left < so.lim * .3); }
+      if (so.left <= 0) soSort(-1);
+    }, 80);
+  }
+  function soSort(c) {
+    var so = G.so, g = G; if (!so || so.lock || G.done || so.paused) return;
+    so.lock = true;
+    var w = G.words[so.q], ok = c === w.c, left = Math.max(0, so.left), cat = so.cats[w.c], m = $("#wgMsg"), cur = $("#soCur");
+    G.items++;
+    if (ok) {
+      G.correct++; so.combo++; G.streak = so.combo; G.maxStreak = Math.max(G.maxStreak, so.combo);
+      var pts = 40 + Math.min(so.combo - 1, 10) * 6 + Math.round(20 * left / so.lim); G.score += pts;
+      if (m) m.innerHTML = '<span class="good">✓ +' + pts + '</span> · ' + esc(w.raw) + ' = ' + esc(w.de);
+      if (so.combo % 5 === 0) burst(12);
+    } else {
+      so.combo = 0; G.streak = 0; G.wrong++; so.lives--;
+      if (m) m.innerHTML = '<span class="bad">' + (c < 0 ? "Zu langsam!" : "Falsch!") + '</span> ' + esc(w.raw) + ' = ' + esc(w.de) + ' · gehört zu <b>' + esc(cat.title) + '</b>';
+      var hb = $$(".so-cr")[w.c]; if (hb) hb.classList.add("hit");
+    }
+    var cb = $$(".so-cr")[c]; if (cb) cb.classList.add(ok ? "ok" : "no");
+    if (cur) cur.classList.add(c >= 0 ? "go" + Math.min(c, 2) : "gone");
+    try { if (global.WordySync) global.WordySync.ctx = { mode: "arena" }; S.grade(w.id, ok ? 1 : 0); } catch (e) {}
+    snd(ok); paintScore(); soStat();
+    setTimeout(function () {
+      if (G !== g || g.done) return;
+      so.q++;
+      if (so.lives <= 0 || so.q >= G.words.length) { clearInterval(so.iv); return finish("done"); }
+      soShow();
+    }, ok ? 380 : 1200);
+  }
+
+  /* ================= Wort-Bingo ================= */
+  function bgStart(rs) {
+    if (!rs) {
+      var n = G.words.length >= 16 ? 16 : 9; G.words = G.words.slice(0, n);
+      var idx = G.words.map(function (x, i) { return i; });
+      G.bg = { n: n === 16 ? 4 : 3, cells: shufS(idx, "l"), marked: [], order: shufS(idx, "q"), t: 0, wr: 0, hint: false };
+    } else G.bg = rs;
+    bgDraw();
+  }
+  function bgDraw() {
+    var b = G.bg, N = b.n * b.n;
+    el.innerHTML = top("Wort-Bingo") + '<div class="wg-body bg-body"><div class="bg-stat"><span id="bgTurn"></span><span id="bgJok"></span></div>' +
+      '<div class="bg-call"><small>Gezogen wird …</small><b id="bgDe"></b></div>' +
+      '<div class="bg-grid n' + b.n + '" id="bgGrid">' + b.cells.map(function (wi) { return '<button class="bg-cell' + (b.marked[wi] ? " m" : "") + '" data-g="bcell" data-i="' + wi + '">' + esc(G.words[wi].raw) + '</button>'; }).join("") + '</div>' +
+      '<div class="wg-msg" id="wgMsg"></div><div class="wg-acts"><button class="wg-btn ghost" data-g="bhint">💡 Feld zeigen (−25)</button></div></div>';
+    bgCall();
+  }
+  function bgCall() {
+    var b = G.bg, w = G.words[b.order[b.t]]; b.wr = 0; b.hint = false; b.lock = false; b.t0 = Date.now();
+    $("#bgDe").textContent = w.de; $("#bgTurn").textContent = "Zug " + (b.t + 1) + " / " + b.order.length;
+    var m = $("#wgMsg"); if (m) m.innerHTML = "";
+  }
+  function bgLine() {
+    var b = G.bg, n = b.n, mk2 = function (r, c) { return b.marked[b.cells[r * n + c]]; }, r, c, L, d1 = [], d2 = [];
+    for (r = 0; r < n; r++) { L = []; for (c = 0; c < n; c++) if (mk2(r, c)) L.push(r * n + c); if (L.length === n) return L; }
+    for (c = 0; c < n; c++) { L = []; for (r = 0; r < n; r++) if (mk2(r, c)) L.push(r * n + c); if (L.length === n) return L; }
+    for (r = 0; r < n; r++) { if (mk2(r, r)) d1.push(r * n + r); if (mk2(r, n - 1 - r)) d2.push(r * n + n - 1 - r); }
+    return d1.length === n ? d1 : d2.length === n ? d2 : null;
+  }
+  function bgTap(wi) {
+    var b = G.bg, g = G, cur = b.order[b.t], w = G.words[cur], m = $("#wgMsg"), cell = $("[data-i='" + wi + "']");
+    if (b.lock || b.marked[wi]) return;
+    if (wi !== cur) {
+      b.wr++; G.wrong++; G.streak = 0; G.score = Math.max(0, G.score - 5);
+      if (b.wr === 1) { try { if (global.WordySync) global.WordySync.ctx = { mode: "arena" }; S.grade(w.id, 0); } catch (e) {} }
+      if (cell) { cell.classList.remove("shake"); void cell.offsetWidth; cell.classList.add("shake"); }
+      snd(false); paintScore(); if (m) m.innerHTML = '<span class="bad">Nicht ganz.</span> Das Wort steht auf einem anderen Feld.'; return;
+    }
+    b.lock = true; b.marked[wi] = true; if (cell) cell.classList.add("m");
+    var clean2 = !b.wr && !b.hint, fast = clean2 && Date.now() - b.t0 < 4000, pts = Math.max(20, 60 - 10 * b.wr) + (fast ? 20 : 0);
+    G.items++; G.score += pts;
+    if (clean2) { G.correct++; G.streak++; G.maxStreak = Math.max(G.maxStreak, G.streak); }
+    try { if (global.WordySync) global.WordySync.ctx = { mode: "arena" }; S.grade(w.id, clean2 ? (fast ? 2 : 1) : 1, b.hint ? { hint: true } : undefined); } catch (e) {}
+    snd(true); say(w.raw); paintScore();
+    if (m) m.innerHTML = '<span class="good">✓ +' + pts + '</span> · ' + esc(w.raw) + ' = ' + esc(w.de);
+    var L = bgLine(), N = b.order.length;
+    if (L) {
+      var bonus = 100 + (N - (b.t + 1)) * 10; G.score += bonus; paintScore(); burst(30);
+      $$(".bg-cell").forEach(function (x, p) { if (L.indexOf(p) >= 0) x.classList.add("line"); });
+      var box = $(".bg-call"); if (box) box.innerHTML = '<b class="bg-bingo">BINGO!</b><small>nach ' + (b.t + 1) + ' Zügen · Bonus +' + bonus + '</small>';
+      setTimeout(function () { if (G === g && !g.done) finish("done"); }, 1800); return;
+    }
+    b.t++;
+    if (b.t >= N) return setTimeout(function () { if (G === g && !g.done) finish("done"); }, 500);
+    setTimeout(function () { if (G === g && !g.done) bgCall(); }, 650);
+  }
+  function bgHint() {
+    var b = G.bg; if (!b || b.lock || b.hint) return;
+    b.hint = true; G.hints++; G.score = Math.max(0, G.score - 25); paintScore();
+    var c = $("[data-i='" + b.order[b.t] + "']"); if (c) { c.classList.add("hot"); setTimeout(function () { c.classList.remove("hot"); }, 1500); }
+  }
+
   /* ---------- Ende ---------- */
   function finish(reason) {
-    if (!G || G.done) return; G.done = true; if (G.sh) { G.sh.over = true; cancelAnimationFrame(G.sh.raf); }
+    if (!G || G.done) return; G.done = true; if (G.sh) { G.sh.over = true; cancelAnimationFrame(G.sh.raf); } if (G.so) clearInterval(G.so.iv);
     if (G.id === "letters" && G.ls) G.items = G.words.length;
     var m = GAMES.filter(function (x) { return x.id === G.id; })[0], sec = Math.round((Date.now() - G.start) / 1000);
     var duel = G.opts && G.opts.duel && G.opts.duel.words ? G.opts.duel : null;
@@ -816,6 +978,8 @@
       var d = { id: G.id, words: G.words, i: G.i, score: G.score, res: G.res, items: G.items, correct: G.correct, wrong: G.wrong, hints: G.hints, maxStreak: G.maxStreak, streak: G.streak, cleared: G.cleared,
         opts: G.opts || null, el: Date.now() - G.start };
       if (G.kr) d.kr = G.kr;
+      if (G.so) d.so = { cats: G.so.cats, q: G.so.q, lives: G.so.lives, combo: G.so.combo };
+      if (G.bg) d.bg = G.bg;
       if (G.ls) d.ls = { N: G.ls.N, grid: G.ls.grid, placed: G.ls.placed, found: G.ls.found };
       if (G.sh) { d.sh = {}; SH_KEYS.forEach(function (k) { if (G.sh[k] !== undefined) d.sh[k] = G.sh[k]; }); }
       var m = GAMES.filter(function (x) { return x.id === G.id; })[0];
@@ -838,6 +1002,8 @@
       lettersDraw();
       G.ls.placed.forEach(function (p) { if (!p.found) return; for (var i = 0; i < p.w.en.length; i++) { var e = lsCell(p.r + p.d[0] * i, p.c + p.d[1] * i); if (e) { e.style.setProperty("--fh", p.hue); e.classList.add("f"); } } });
     }
+    else if (d.id === "sorter" && d.so) { G.so = d.so; soDraw(); }
+    else if (d.id === "bingo" && d.bg) { bgStart(d.bg); }
     else if (d.id === "blast") blastStart(d);
     else if (d.id === "blast3d") b3Start(d);
     else { G = null; el.hidden = true; el.innerHTML = ""; document.documentElement.classList.remove("ar-open"); return false; }
@@ -849,10 +1015,10 @@
     if (G.done) return close();
     var g = G;
     if (!hasProgress() || !global.VTUI || !global.VTUI.leave || (G.opts && G.opts.duel)) return G.items || G.score ? finish("quit") : close();   // Duelle lassen sich nicht pausieren
-    if (G.sh) G.sh.paused = true;
+    if (G.sh) G.sh.paused = true; if (G.so) G.so.paused = true;
     global.VTUI.leave({}, function (pick) {
       if (G !== g || g.done) return;
-      if (pick === "stay") { if (g.sh && g.sh.paused) { g.sh.paused = false; g.sh.last = performance.now(); } return; }
+      if (pick === "stay") { if (g.sh && g.sh.paused) { g.sh.paused = false; g.sh.last = performance.now(); } if (g.so) { g.so.paused = false; g.so.last = Date.now(); } return; }
       if (pick === "pause" && park()) { close(); try { global.VTUI.toast("Gespeichert. Du findest die Runde auf der Startseite."); } catch (x) {} return; }
       finish("quit");
     });
@@ -860,6 +1026,7 @@
 
   function close() {
     if (G && G.sh) { G.sh.over = true; cancelAnimationFrame(G.sh.raf); }
+    if (G && G.so) clearInterval(G.so.iv);
     G = null; DUEL = null; RS = null; el.hidden = true; el.innerHTML = ""; el.classList.remove("kr-open"); document.documentElement.classList.remove("ar-open");
     if (global.VTUI && global.VTUI.afterArena) global.VTUI.afterArena();
   }
@@ -884,6 +1051,9 @@
     if (a === "again") { var id = G.id, o = G.opts; G = null; return start(id, o); }
     if (G.done) return;
     if (a === "k") { var k = t.getAttribute("data-k"); return G.id === "detective" ? detType(k) : G.id === "eisi" ? eisType(k) : kreuzType(k); }
+    if (a === "sort") return soSort(+t.getAttribute("data-c"));
+    if (a === "bcell") return bgTap(+t.getAttribute("data-i"));
+    if (a === "bhint") return bgHint();
     if (a === "next") return next();
     if (a === "guess") return detType("ENTER");
     if (a === "say") return say(G.words[G.i].raw);
@@ -903,6 +1073,8 @@
     if (!G || el.hidden || G.done) return;
     if (e.key === "Escape") return leave();
     if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (G.id === "sorter") { var n2 = G.so.cats.length, kc = e.key === "ArrowLeft" ? 0 : e.key === "ArrowRight" ? n2 - 1 : e.key === "ArrowDown" ? 1 : /^[1-3]$/.test(e.key) ? +e.key - 1 : -1; if (kc >= 0 && kc < n2) { e.preventDefault(); soSort(kc); } return; }
+    if (G.id === "bingo") return;
     if (G.id === "blast") { if (/^[1-9]$/.test(e.key) && G.sh && !G.sh.over) { var fs = G.sh.foes.filter(function (f) { return !f.dead; }).sort(function (a, b) { return a.x - b.x; }), f = fs[+e.key - 1]; if (f) { var r = f.el.getBoundingClientRect(); blShoot(f.id, r.left + r.width / 2, r.top + r.height / 2); } } return; }
     var k = e.key === "Backspace" ? "BACK" : e.key === "Enter" ? "ENTER" : /^[a-zA-Z]$/.test(e.key) ? e.key.toUpperCase() : null; if (!k) return;
     e.preventDefault();
