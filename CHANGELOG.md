@@ -1,3 +1,7 @@
+## 2.207.1 – Häkeln: 29 Fachwörter ergänzt
+
+- Neu: „Häkeln: Maschen & Schritte“ (b-131, 14 Wörter: Luftmasche, Kettmasche, feste Masche, Stäbchen, Fadenring, Maschenprobe …) und „Häkeln: Zubehör & Projekte“ (b-132, 15 Wörter: Granny Square, Amigurumi, Maschenmarkierer, Wollnadel …). Auf Wunsch des Betreibers **nicht aus Wiktionary** (dort ohne deutsche Übersetzung), sondern eigene Formulierung (`src: own`, CC BY-SA 4.0) mit eigenen Beispielsätzen.
+
 ## 2.207.0 – Häkeln: 2 neue Wortsets (26 Wörter)
 
 - Neu: „Häkeln: Technik“ (b-129) und „Häkeln: Wolle & Gehäkeltes“ (b-130), zusammen 26 Wörter (to crochet, crochet hook, to cast on, motif, mohair, beanie, doily …). Quelle nur Wiktionary; 24 weitere Handarbeitswörter gab es schon (Handarbeit b-100) und wurden nicht doppelt aufgenommen. Typische Häkelfachwörter wie Luftmasche, Kettmasche, Stäbchen, Granny Square oder Amigurumi haben in Wiktionary keine deutsche Übersetzung und fehlen deshalb.

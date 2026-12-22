@@ -45,6 +45,7 @@ Diese Einheiten haben **keine** `src`/`lic`-Angaben. Ihre Herkunft ist nicht bel
 | b-121 | 🚨 Sicherheit & Kriminalität | Aufbau | 12 | wikt 12 | wikt 5 | Entwurf |
 | b-122 | ⛏️ Rohstoffe & Bergbau | Aufbau | 16 | wikt 16 | wikt 9 | Entwurf |
 | b-129 | 🪝 Häkeln: Technik | Aufbau | 13 | wikt 13 | wikt 1 | Entwurf |
+| b-131 | 🪡 Häkeln: Maschen & Schritte | Aufbau | 14 | own 14 | - | Entwurf |
 | b-40 | 🧑‍💼 Bewerbung & Vorstellungsgespräch | Aufbau | 16 | own 16 | own 16 | Entwurf zur Prüfung: eigene Formulierung; Häufigkeit nicht gegen NGSL/BSL geprüft |
 | b-42 | 🐞 Software-Projekte & Fehler | Aufbau | 16 | own 16 | own 16 | Entwurf zur Prüfung: eigene Formulierung; Häufigkeit nicht gegen NGSL/BSL geprüft |
 | b-43 | 🛡️ Versicherung: Police & Schaden | Aufbau | 16 | own 16 | own 16 | Entwurf zur Prüfung: eigene Formulierung; Häufigkeit nicht gegen NGSL/BSL geprüft |
@@ -67,6 +68,7 @@ Diese Einheiten haben **keine** `src`/`lic`-Angaben. Ihre Herkunft ist nicht bel
 | b-127 | 📎 Schreibwaren & Büro-Kleinteile | Basis | 15 | wikt 15 | wikt 3 | Entwurf |
 | b-128 | 🍸 Bar & Getränke-Service | Basis | 14 | wikt 14 | wikt 7 | Entwurf |
 | b-130 | 🧶 Häkeln: Wolle & Gehäkeltes | Basis | 13 | wikt 13 | wikt 1 | Entwurf |
+| b-132 | 🧸 Häkeln: Zubehör & Projekte | Basis | 15 | own 15 | - | Entwurf |
 | b-37 | 🛒 Bestellen & Liefern | Basis | 16 | own 16 | own 16 | Entwurf zur Prüfung: eigene Formulierung; Häufigkeit nicht gegen NGSL/BSL geprüft |
 | b-38 | 🏷️ Preise, Rabatt & Angebot | Basis | 16 | own 16 | own 16 | Entwurf zur Prüfung: eigene Formulierung; Häufigkeit nicht gegen NGSL/BSL geprüft |
 | b-39 | 🧾 Rechnung & Zahlung | Basis | 16 | own 16 | own 16 | Muster (geprüft): eigene Formulierung (src own); Häufigkeit nicht gegen NGSL/BSL belegt; Mehrdeutigkeiten: change = Wechselgeld, deposit = Anzahlung, tip = Trinkgeld |

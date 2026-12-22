@@ -13323,5 +13323,193 @@
     "tassel"
    ]
   ]
+ },
+ "b-131": {
+  "status": "Eigene Formulierung",
+  "note": "Fachbegriffe des Häkelns, Übersetzung und Beispielsätze vom Projekt verfasst (Vorgabe des Betreibers, nicht aus Wiktionary); Häufigkeit nicht gegen NGSL/BSL geprüft",
+  "sentences": [],
+  "words": [
+   [
+    "chain stitch",
+    "die Luftmasche",
+    "noun",
+    "Start with a chain of twenty stitches."
+   ],
+   [
+    "slip stitch",
+    "die Kettmasche",
+    "noun",
+    "Close the round with a slip stitch."
+   ],
+   [
+    "single crochet",
+    "die feste Masche",
+    "noun",
+    "Work one single crochet in each stitch."
+   ],
+   [
+    "double crochet",
+    "das Stäbchen",
+    "noun",
+    "Make a double crochet in the next stitch."
+   ],
+   [
+    "half double crochet",
+    "das halbe Stäbchen",
+    "noun",
+    "This hat uses half double crochet."
+   ],
+   [
+    "treble crochet",
+    "das doppelte Stäbchen",
+    "noun",
+    "A treble crochet is taller than a double crochet."
+   ],
+   [
+    "yarn over",
+    "der Umschlag",
+    "noun",
+    "Yarn over and pull through two loops."
+   ],
+   [
+    "turning chain",
+    "die Wendeluftmasche",
+    "noun",
+    "Add a turning chain at the end of each row."
+   ],
+   [
+    "magic ring",
+    "der Fadenring",
+    "noun",
+    "Begin the toy with a magic ring."
+   ],
+   [
+    "to fasten off",
+    "den Faden abschließen",
+    "verb",
+    "Fasten off and weave in the end."
+   ],
+   [
+    "to bind off",
+    "abketten",
+    "verb",
+    "Bind off all stitches loosely."
+   ],
+   [
+    "to frog",
+    "aufribbeln",
+    "verb",
+    "I made a mistake, so I had to frog the whole row."
+   ],
+   [
+    "stitch count",
+    "die Maschenzahl",
+    "noun",
+    "Check your stitch count after every row."
+   ],
+   [
+    "gauge",
+    "die Maschenprobe",
+    "noun",
+    "Make a gauge swatch before you start the sweater."
+   ]
+  ]
+ },
+ "b-132": {
+  "status": "Eigene Formulierung",
+  "note": "Fachbegriffe des Häkelns, Übersetzung und Beispielsätze vom Projekt verfasst (Vorgabe des Betreibers, nicht aus Wiktionary); Häufigkeit nicht gegen NGSL/BSL geprüft",
+  "sentences": [],
+  "words": [
+   [
+    "granny square",
+    "das Granny Square",
+    "noun",
+    "She made a blanket from colourful granny squares."
+   ],
+   [
+    "amigurumi",
+    "das Amigurumi",
+    "noun",
+    "My sister crocheted a little amigurumi bear."
+   ],
+   [
+    "stitch marker",
+    "der Maschenmarkierer",
+    "noun",
+    "Put a stitch marker in the first stitch of each round."
+   ],
+   [
+    "tapestry needle",
+    "die Wollnadel",
+    "noun",
+    "Use a tapestry needle to sew the parts together."
+   ],
+   [
+    "safety eye",
+    "das Sicherheitsauge",
+    "noun",
+    "Push the safety eye through the stitches."
+   ],
+   [
+    "skein",
+    "das Knäuel",
+    "noun",
+    "One skein is enough for a small scarf."
+   ],
+   [
+    "ball of yarn",
+    "das Wollknäuel",
+    "noun",
+    "The cat ran off with my ball of yarn."
+   ],
+   [
+    "merino",
+    "die Merinowolle",
+    "noun",
+    "Merino is soft and warm."
+   ],
+   [
+    "acrylic",
+    "das Acryl",
+    "noun",
+    "Acrylic yarn is cheap and easy to wash."
+   ],
+   [
+    "fibre",
+    "die Faser",
+    "noun",
+    "Cotton is a natural fibre."
+   ],
+   [
+    "shawl",
+    "das Umschlagtuch",
+    "noun",
+    "Grandma wrapped a crocheted shawl around her shoulders."
+   ],
+   [
+    "coaster",
+    "der Untersetzer",
+    "noun",
+    "A small crocheted coaster is a good first project."
+   ],
+   [
+    "edging",
+    "die Borte",
+    "noun",
+    "Add a lace edging to the blanket."
+   ],
+   [
+    "filet crochet",
+    "das Filethäkeln",
+    "noun",
+    "Filet crochet makes pictures from squares."
+   ],
+   [
+    "fringe",
+    "die Fransen",
+    "noun",
+    "The scarf has a long fringe at both ends."
+   ]
+  ]
  }
 }

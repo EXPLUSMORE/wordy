@@ -1058,6 +1058,24 @@
    "title": "Häkeln: Wolle & Gehäkeltes",
    "topics": [],
    "categories": []
+  },
+  {
+   "id": "b-131",
+   "k": "Aufbau",
+   "cefr": "B1",
+   "icon": "🪡",
+   "title": "Häkeln: Maschen & Schritte",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-132",
+   "k": "Basis",
+   "cefr": "B1",
+   "icon": "🧸",
+   "title": "Häkeln: Zubehör & Projekte",
+   "topics": [],
+   "categories": []
   }
  ]
 }
