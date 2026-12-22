@@ -2079,10 +2079,23 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
 .pg-fd.g{background:#ffffff22;color:#fff;cursor:default}
 .pg-foot{margin:0 14px 14px;font-size:12px;color:#d8b48a;text-align:center}
 @media (prefers-reduced-motion:reduce){.pg-pen.s3 .pg-d,.pg-pen.grow .pg-d{animation:none}}
+
+/* ONBOARDING (v2.208) */
+.obcard{border:1px solid var(--accent);background:linear-gradient(135deg,var(--card),var(--card-2))}.obi{font-size:26px;line-height:1}.obx{background:none;border:0;color:var(--ink-2);font-size:18px;padding:4px 6px}
+.obov{position:fixed;inset:0;z-index:300;background:rgba(5,4,20,.78);display:flex;justify-content:center;align-items:flex-end}
+.obwrap{background:var(--paper);color:var(--ink);width:100%;max-width:560px;height:92vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;overflow:hidden}
+.obtop{display:flex;align-items:center;gap:10px;padding:12px 16px}.obtop b{flex:1 1 auto;font-size:17px}
+.obseg{display:flex;gap:6px;padding:0 12px 8px;overflow-x:auto;white-space:nowrap}.obbody{flex:1 1 auto;overflow-y:auto;padding:4px 16px 28px}
+.obbody h2{margin:6px 0 6px;font-size:22px}.obbody h3{margin:18px 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.obsteps{list-style:none;padding:0;margin:0}.obsteps li,.obtab{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.obset{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:flex-start}.obst{width:34px;height:34px;border-radius:50%;background:var(--card-2);display:grid;place-items:center;font-size:18px;flex:0 0 auto}
+.obset.done .obst{background:var(--good-soft);color:var(--good-ink);font-weight:800}.obtx{flex:1 1 auto;min-width:0}.obtt{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.obpill{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:99px;background:var(--card-2);color:var(--ink-2)}.obpill.must{background:var(--accent);color:var(--accent-ink,#111)}
+.obwh{margin-top:3px;color:var(--ink-2)}.obac{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
 </style>
 
 
-<script>window.WORDY_VERSION="2.207.1";window.WORDY_BUILD="7b3dfaed6b";</script>
+<script>window.WORDY_VERSION="2.208.0";window.WORDY_BUILD="8ddc816721";</script>
 </head>
 <body>
 <div id="app">
@@ -12783,6 +12796,18 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
 
   /* go: was „Jetzt ausprobieren“ startet */
   var FILMS = [
+    { id: "wordy", icon: "🎬", title: "Was ist Wordy?", go: { tab: "pfad" }, scenes: [
+      { bg: "day", cast: [{ av: B, x: 50, dance: 1, say: "Englisch-Vokabeln? Gähn." }], props: [{ e: "😴", x: 28, y: 18, s: 50, a: "bob" }, { e: "📚", x: 74, y: 22, s: 54, a: "bob" }], nar: "Dies ist Bruno. Bruno hat 500 Vokabeln, einen Stapel Karteikarten und null Lust." },
+      { bg: "day", cast: [{ av: P, x: 50, dance: 3, say: "Willkommen bei WORDY!" }], props: [{ e: "✨", x: 26, y: 20, s: 44, a: "pop" }, { e: "🎉", x: 74, y: 20, s: 50, a: "pop" }], nar: "Dann kommt Pingo und sagt: Wordy! Der Vokabeltrainer, der sich anfühlt wie ein Spiel." },
+      { bg: "night", cast: [{ av: B, x: 30, dance: 0, say: "Nur zehn Minuten?" }, { av: P, x: 72, dance: 0, say: "Jeden Tag. Mehr nicht." }], props: [{ e: "⏱️", x: 50, y: 16, s: 58, a: "spin" }], nar: "Das Prinzip ist einfach: Jeden Tag ein paar Minuten. Wordy sucht aus, was gerade dran ist." },
+      { bg: "ice", cast: [{ av: R, x: 50, dance: 2, say: "Falsch? Kommt wieder. Richtig? Seltener." }], props: [{ e: "🗃️", x: 26, y: 22, s: 48, a: "bob" }, { e: "🔁", x: 74, y: 22, s: 48, a: "spin" }], nar: "Falsche Wörter kommen bald wieder, sichere Wörter erst viel später. So merkst du dir mehr mit weniger Zeit." },
+      { bg: "arena", cast: [{ av: K, x: 50, dance: 3, say: "Karte, Hören, Tippen, Spiele!" }], props: [{ e: "👂", x: 22, y: 20, s: 44, a: "bob" }, { e: "⌨️", x: 38, y: 12, s: 44, a: "bob" }, { e: "🕹️", x: 62, y: 12, s: 44, a: "bob" }, { e: "⚔️", x: 78, y: 22, s: 44, a: "bob" }], nar: "Geübt wird abwechslungsreich: Hören, Tippen, Lücken füllen, Wortspiele und Duelle gegen Freunde." },
+      { bg: "gold", cast: [{ av: P, x: 30, dance: 6, say: "Münzen!" }, { av: B, x: 72, dance: 6, say: "XP!" }], props: [{ e: "🪙", x: 24, y: 16, s: 46, a: "fly" }, { e: "⭐", x: 52, y: 12, s: 46, a: "fly" }, { e: "🪙", x: 78, y: 24, s: 44, a: "fly" }], nar: "Für alles, was du schaffst, gibt es Münzen und Erfahrungspunkte. Daraus werden Ränge von Starter bis Unreal." },
+      { bg: "gold", cast: [{ av: R, x: 50, dance: 4, say: "Neue Figur, neuer Look!" }], props: [{ e: "🎩", x: 24, y: 18, s: 46, a: "bob" }, { e: "🖼️", x: 76, y: 20, s: 46, a: "bob" }, { e: "🛍️", x: 50, y: 10, s: 44, a: "pop" }], nar: "Im Laden kaufst du Figuren, Rahmen, Zubehör und Tänze. Und im Spind ziehst du alles an." },
+      { bg: "night", cast: [{ av: K, x: 50, dance: 1, say: "Serie halten! Retter helfen." }], props: [{ e: "🔥", x: 26, y: 20, s: 50, a: "bob" }, { e: "🛡️", x: 74, y: 22, s: 46, a: "bob" }], nar: "Wer jeden Tag lernt, baut eine Serie auf. Verpasst du mal einen Tag, rettet dich ein Streakretter." },
+      { bg: "day", cast: [{ av: B, x: 50, dance: 3, say: "Ich kann ja Englisch!" }], props: [{ e: "🏆", x: 26, y: 20, s: 52, a: "bob" }, { e: "🌍", x: 74, y: 20, s: 52, a: "spin" }], nar: "Und plötzlich kann Bruno Englisch. Ohne Gähnen." },
+      { bg: "gold", cast: [{ av: P, x: 50, dance: 6, say: "Dein Name. Deine Figur. Los!" }], props: [{ e: "🚀", x: 50, y: 14, s: 58, a: "fly" }], nar: "Such dir eine Figur aus, gib dir einen Namen und leg los. Der erste Schritt dauert genau zehn Minuten." }
+    ] },
     { id: "wie", icon: "🧭", title: "Was lernen? Wie?", go: { tab: "units" }, scenes: [
       { bg: "day", cast: [{ av: B, x: 50, dance: 1, say: "Wo fange ich an?" }], props: [{ e: "🧭", x: 50, y: 16, s: 60, a: "spin" }], nar: "Willkommen bei Wordy! Zwei Fragen sind wichtig: Was lernst du? Und wie?" },
       { bg: "day", cast: [{ av: P, x: 28, dance: 0, say: "Schule!" }, { av: R, x: 72, dance: 0, say: "Business!" }], props: [{ e: "🎒", x: 26, y: 18, s: 54, a: "bob" }, { e: "💼", x: 74, y: 18, s: 54, a: "bob" }], nar: "Unter Lernen › Was lernen? wählst du oben: Schule oder Business. Beide haben eigene Wörter, Sätze und Statistik." },
@@ -13003,6 +13028,171 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
   }
   global.VTFILM = { list: FILMS, play: play, close: close, hash: hash };
 })(window);
+</script>
+<script>/* Wordy – Einsteiger-Guide (v2.208): Willkommensfilm, Checkliste „Das musst du / das kannst du“, Rundgang durch die Reiter.
+   Alle Texte stehen in VTOB.GUIDE (einzige Quelle; tools/make_guide.js macht daraus die druckbare Seite).
+   Zustand: profile.ob = { done: {id:1}, hide: 0 }. Die App hängt sich über VTOB.hooks ein (go, film, rename, name, toast, render). */
+(function (global) {
+  "use strict";
+  var S = global.VT;
+  var hooks = { go: function () {}, film: function () {}, rename: function () {}, name: function () { return ""; }, toast: function () {}, render: function () {} };
+
+  /* ---------- Inhalt ---------- */
+  var GUIDE = {
+    title: "Willkommen bei Wordy",
+    intro: "Wordy ist dein Vokabeltrainer, der sich wie ein Spiel anfühlt: jeden Tag ein paar Minuten, kluge Wiederholung, Münzen, Ränge und Duelle. Dieser Guide bringt dich in etwa fünf Minuten startklar.",
+    film: "wordy",
+    /* Schritte der ersten zehn Minuten */
+    steps: [
+      { icon: "🦊", t: "Figur und Name", x: "Wähle deine erste Figur und tippe deinen Spielernamen ein. Beides kannst du später jederzeit ändern (Name: Profil › Optionen › Spieler, Figur: Beute › Spind)." },
+      { icon: "🎯", t: "Tagesziel prüfen", x: "Standard sind 10 Minuten am Tag. Das reicht, wenn du es wirklich jeden Tag machst. Ändern: Profil › Optionen › Lernen." },
+      { icon: "🚀", t: "Erste Runde starten", x: "Auf dem Start-Tab tippst du auf „Los geht’s“ oder auf den runden Fortschrittsring. Wordy sucht aus, was jetzt am meisten bringt." },
+      { icon: "🔊", t: "Ton testen", x: "Beim Üben wird die Aussprache vorgelesen. Hörst du nichts, prüfe Lautstärke und Stummschalter deines Geräts und den Schalter „Aussprache vorlesen“." },
+      { icon: "🪙", t: "Münzen einsammeln", x: "Das Tagesziel, die drei Tagesmissionen und jede geschaffte Station geben Münzen. Damit kaufst du später Figuren, Rahmen und Zubehör." },
+      { icon: "🔥", t: "Serie starten", x: "Lernst du jeden Tag dein Ziel, wächst deine Serie. Verpasste Tage fängt ein Streakretter ab (Start: 2 Stück, bis zu 3)." }
+    ],
+    /* Die fünf Reiter */
+    tabs: [
+      { icon: "🏠", n: "Start", x: "Deine Bühne mit Figur, Tagesziel-Ring, Tagesmissionen und dem Lernpfad. Hier beginnst du jeden Tag." },
+      { icon: "🎓", n: "Lernen", x: "Pfad (Station für Station), Einheiten (selbst wählen), Suche und Fortschritt. Oben schaltest du zwischen Englisch und Mathe um. Unter „Was lernen?“ stellst du Schule oder Business und das Schuljahr ein." },
+      { icon: "🎮", n: "Spielen", x: "Die Arena mit Match-Rausch, Blitzrunde, Letztes Herz und Fehlerjagd, dazu Wortspiele wie Wort-Detektiv, Freezy, Xing, Letters, Blast, Förderband und Wort-Bingo. Außerdem Freunde, Duelle, Crew und Liga." },
+      { icon: "🎁", n: "Beute", x: "Heute (Pass und Belohnungen), Laden (Figuren, Rahmen, Zubehör, Tänze kaufen) und Spind (anziehen, Sammlung, Showroom)." },
+      { icon: "👤", n: "Profil", x: "Ich (Rang, Titel, Statistik), Abzeichen, Ränge und Optionen. Alle Einstellungen findest du unter Optionen." }
+    ],
+    /* Einstellungen: must = Pflicht, sonst Kür. go = wohin der Knopf springt */
+    settings: [
+      { id: "fig", must: true, icon: "🦊", t: "Figur wählen", x: "Deine Figur steht auf dem Start-Tab und neben deinem Namen. Das Willkommensgeschenk (50 🪙, Konfetti, Titel „Wortjäger“) gibt es einmalig.", where: "Beim ersten Start, später Beute › Spind", go: "spind" },
+      { id: "name", must: true, icon: "✏️", t: "Spielername", x: "Dein Name erscheint auf dem Start-Tab, in Ranglisten und bei Freunden. Nimm einen Spitznamen, keinen vollen Namen.", where: "Profil › Optionen › Spieler", go: "set:spieler" },
+      { id: "track", must: true, icon: "🎒", t: "Schule oder Business, Klasse", x: "Bestimmt, welche Wörter dran sind. Schule folgt dem Schulbuch und dem Schuljahr, Business bringt Berufs- und Alltagsenglisch in Stufen.", where: "Lernen › Einheiten › Was lernen?", go: "units", confirm: true },
+      { id: "goal", must: true, icon: "🎯", t: "Tagesziel", x: "5, 10, 15, 20 oder 30 Minuten. Lieber wenig und täglich als viel und selten.", where: "Profil › Optionen › Lernen", go: "set:lernen", confirm: true },
+      { id: "save", must: true, icon: "💾", t: "Auto-Save mit den Eltern verbinden", x: "Sichert deinen Lernstand auf dem Server, damit nichts verloren geht, und schaltet Freunde und Duelle frei. Das richten die Eltern einmal ein (Kopplungscode).", where: "Profil › Optionen › Auto-Save", go: "set:save" },
+      { id: "audio", icon: "🔊", t: "Aussprache vorlesen", x: "Liest englische Wörter und Sätze vor. Schalte es aus, wenn du still üben willst.", where: "Profil › Optionen › Ton & Mitteilungen", go: "set:ton" },
+      { id: "push", icon: "🔔", t: "Tägliche Erinnerung", x: "Eine freundliche Mitteilung am Nachmittag, wenn das Tagesziel noch offen ist. Gerät und Browser müssen das erlauben.", where: "Profil › Optionen › Ton & Mitteilungen", go: "set:ton" },
+      { id: "newday", icon: "✨", t: "Neue Wörter pro Tag", x: "6, 12, 20 oder 30. Weniger ist entspannter, mehr bringt dich schneller voran.", where: "Profil › Optionen › Lernen", go: "set:lernen" },
+      { id: "hearts", icon: "❤️", t: "Herzen", x: "Mit Herzen kostet jede falsche Antwort eins. Aus = Üben ohne Abbruch.", where: "Profil › Optionen › Lernen", go: "set:lernen" },
+      { id: "look", icon: "🎨", t: "Aussehen", x: "Hell oder Dunkel, Farbwelt, Design und der Saison-Look (Halloween, Winter, Weihnachten, Frühling und mehr).", where: "Profil › Optionen › Aussehen", go: "set:design" },
+      { id: "path", icon: "🗺️", t: "Lernpfad auf dem Start-Tab", x: "Der Pfad führt dich Station für Station durch die Einheiten. Aus = nur die Tagesempfehlung.", where: "Profil › Optionen › Lernen", go: "set:lernen" },
+      { id: "mal", icon: "➗", t: "Mathe (Einmaleins, Kopfrechnen)", x: "Zusätzliche Mathe-Übungen. Die Eltern können Mathe im Dashboard festlegen, dann ist der Schalter gesperrt.", where: "Profil › Optionen › Lernen", go: "set:lernen" }
+    ],
+    rewards: [
+      { icon: "🪙", t: "Münzen", x: "Für Tagesziel, Missionen, Stationen, Zeit und Wochenziele. Sie zahlen Figuren, Rahmen, Zubehör, Effekte und Tänze im Laden. Pro Tag gibt es bei Spielen ein Limit, damit Lernen wichtiger bleibt als Zocken." },
+      { icon: "⭐", t: "XP und Ränge", x: "Jede Antwort bringt Erfahrungspunkte. Ab Elite folgen Champion, Unreal und „The real Unreal“, jeweils mit neuen Figuren und Belohnungen." },
+      { icon: "🔥", t: "Serie und Streakretter", x: "Täglich das Ziel schaffen, dann wächst die Serie. Ein Streakretter schützt vor einem verpassten Tag." },
+      { icon: "🎁", t: "Pass und Truhen", x: "Der Pass gibt Wochen-Geschenke. Bosse am Ende der Pfad-Abschnitte lassen Truhen fallen, manchmal mit XP-Booster." },
+      { icon: "🏅", t: "Abzeichen", x: "Fortschritts-Leitern für Wörter, Serie, Spiele und mehr. Sie ordnen sich in Regale im Showroom." }
+    ],
+    safety: [
+      { icon: "🔐", t: "Datenschutz", x: "Wordy speichert deinen Lernstand auf dem Gerät. Nur mit Auto-Save geht er zusätzlich an den Wordy-Server der Familie, nie an Dritte." },
+      { icon: "👥", t: "Freunde und Duelle", x: "Dafür müssen beide Eltern zustimmen. Namen in Crews kommen aus einer festen Liste." },
+      { icon: "📣", t: "Hilfe und Feedback", x: "Idee, Fehler oder Lob? Profil › Optionen › Feedback. Deine Rückmeldung wird gelesen und beantwortet." }
+    ]
+  };
+
+  /* ---------- Zustand ---------- */
+  function ob() { var pf = S.state.profile; if (!pf.ob) pf.ob = { done: {}, hide: 0 }; if (!pf.ob.done) pf.ob.done = {}; return pf.ob; }
+  function save() { try { S.save(true); } catch (e) {} }
+  function pnamed() { var n = hooks.name(); return !!n && !/^Spieler \d+$/.test(n); }
+  function isDone(it) {
+    var st = S.state, o = ob();
+    switch (it.id) {
+      case "fig": return !!st.welcome;
+      case "name": return pnamed();
+      case "save": return !!(global.WordySync && global.WordySync.connected && global.WordySync.connected());
+      case "audio": return st.settings.audio !== false;
+      case "push": return !!(global.Notification && global.Notification.permission === "granted" && !st.profile.pushOff);
+      default: return !!o.done[it.id];
+    }
+  }
+  function mustList() { return GUIDE.settings.filter(function (x) { return x.must; }); }
+  function progress() { var m = mustList(), n = m.filter(isDone).length; return { n: n, of: m.length, all: n === m.length }; }
+  function esc(x) { return String(x == null ? "" : x).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); }
+
+  /* Karte auf dem Start-Tab, solange die Pflicht-Punkte offen sind */
+  function card() {
+    var o = ob(), p = progress();
+    if (o.hide || p.all) return "";
+    return '<section class="card obcard"><div class="row" style="align-items:center;gap:10px"><span class="obi">🚀</span><div style="flex:1 1 auto;min-width:0"><b>Einsteiger-Guide</b><div class="small muted">' + p.n + ' von ' + p.of + ' Pflicht-Punkten erledigt</div>' +
+      '<div class="bar" style="margin-top:6px"><i style="width:' + Math.round(p.n * 100 / p.of) + '%"></i></div></div>' +
+      '<button class="btn" data-act="obopen">Öffnen</button><button class="obx" data-act="obhide" aria-label="Ausblenden">✕</button></div></section>';
+  }
+
+  /* ---------- Fenster ---------- */
+  var ov = null, seg = "start";
+  var SEGS = [["start", "🚀 Start"], ["setup", "⚙️ Einstellungen"], ["menu", "🧭 Menü"], ["reward", "🪙 Belohnungen"], ["help", "🔐 Sicher & Hilfe"]];
+  function open(s) { seg = s || "start"; close(); ov = document.createElement("div"); ov.className = "obov"; document.body.appendChild(ov); ov.addEventListener("click", onClick); paint(); }
+  function close() { if (ov) { ov.remove(); ov = null; } }
+  function setRow(it) {
+    var d = isDone(it), pill = it.must ? '<span class="obpill must">Pflicht</span>' : '<span class="obpill">Kann</span>';
+    var btn = it.confirm && !d ? '<button class="chip" data-ob="ok" data-id="' + it.id + '">Passt so ✓</button>' : "";
+    return '<div class="obset' + (d && it.must ? " done" : "") + '"><span class="obst">' + (d && (it.must || it.confirm) ? "✓" : it.icon) + '</span><div class="obtx"><div class="obtt"><b>' + esc(it.t) + '</b>' + pill + '</div><div class="small muted">' + esc(it.x) + '</div>' +
+      '<div class="small obwh">📍 ' + esc(it.where) + '</div></div><div class="obac"><button class="chip" data-ob="go" data-to="' + esc(it.go) + '">Hin ›</button>' + btn + '</div></div>';
+  }
+  function paint() {
+    if (!ov) return;
+    var p = progress(), h = '<div class="obwrap"><div class="obtop"><button class="ar-x" data-ob="x" aria-label="Schließen">✕</button><b>Einsteiger-Guide</b><span class="pill tnum">' + p.n + '/' + p.of + '</span></div>' +
+      '<div class="obseg">' + SEGS.map(function (s) { return '<button class="chip" data-ob="seg" data-s="' + s[0] + '" aria-pressed="' + (seg === s[0]) + '">' + s[1] + '</button>'; }).join("") + '</div><div class="obbody">';
+    if (seg === "start") {
+      h += '<h2>' + esc(GUIDE.title) + '</h2><p>' + esc(GUIDE.intro) + '</p><button class="btn wide" data-ob="film">🎬 Kurzfilm: Was ist Wordy? (1 Minute)</button>' +
+        '<h3>Deine ersten Minuten</h3><ol class="obsteps">' + GUIDE.steps.map(function (s) { return '<li><span class="obi">' + s.icon + '</span><div><b>' + esc(s.t) + '</b><div class="small muted">' + esc(s.x) + '</div></div></li>'; }).join("") + '</ol>' +
+        '<button class="btn wide" data-ob="begin">Erste Runde starten ▶</button>';
+    } else if (seg === "setup") {
+      h += '<h2>Einstellungen</h2><p class="small muted">Fünf Punkte sind Pflicht, damit alles rund läuft. Der Rest ist Kür und lässt sich jederzeit ändern.</p><h3>Das musst du</h3>' + GUIDE.settings.filter(function (x) { return x.must; }).map(setRow).join("") +
+        '<h3>Das kannst du</h3>' + GUIDE.settings.filter(function (x) { return !x.must; }).map(setRow).join("");
+    } else if (seg === "menu") {
+      h += '<h2>Das Menü</h2><p class="small muted">Fünf Reiter unten, jeder mit eigenen Unterbereichen.</p>' + GUIDE.tabs.map(function (t) { return '<div class="obtab"><span class="obi">' + t.icon + '</span><div><b>' + esc(t.n) + '</b><div class="small muted">' + esc(t.x) + '</div></div></div>'; }).join("");
+    } else if (seg === "reward") {
+      h += '<h2>Münzen, XP und mehr</h2>' + GUIDE.rewards.map(function (t) { return '<div class="obtab"><span class="obi">' + t.icon + '</span><div><b>' + esc(t.t) + '</b><div class="small muted">' + esc(t.x) + '</div></div></div>'; }).join("");
+    } else {
+      h += '<h2>Sicher & Hilfe</h2>' + GUIDE.safety.map(function (t) { return '<div class="obtab"><span class="obi">' + t.icon + '</span><div><b>' + esc(t.t) + '</b><div class="small muted">' + esc(t.x) + '</div></div></div>'; }).join("") +
+        '<button class="btn wide" data-ob="film">🎬 Kurzfilm noch einmal ansehen</button>';
+    }
+    ov.innerHTML = h + '</div></div>';
+  }
+  function onClick(e) {
+    var b = e.target.closest("[data-ob]"), a = b && b.getAttribute("data-ob");
+    if (e.target === ov || a === "x") return close();
+    if (!a) return;
+    if (a === "seg") { seg = b.getAttribute("data-s"); return paint(); }
+    if (a === "film") { close(); return hooks.film(GUIDE.film); }
+    if (a === "begin") { close(); return hooks.go("home"); }
+    if (a === "ok") { ob().done[b.getAttribute("data-id")] = 1; save(); return paint(); }
+    if (a === "go") { var to = b.getAttribute("data-to"); close(); return hooks.go(to); }
+  }
+
+  /* ---------- Name nach der Figurwahl ---------- */
+  function nameSheet(next) {
+    var ov2 = document.createElement("div"); ov2.className = "srmd"; ov2.id = "nameSheet";
+    ov2.innerHTML = '<div class="dsh" style="text-align:center"><div class="dshg"></div><div class="eyebrow">Fast geschafft</div><h3>Wie heißt du?</h3>' +
+      '<p class="small muted" style="margin:4px 0 12px">Dein Spielername erscheint auf dem Start-Tab und bei Freunden. Nimm am besten einen Spitznamen.</p>' +
+      '<input id="obName" maxlength="16" autocomplete="off" autocapitalize="words" placeholder="Dein Spielername" style="width:100%;text-align:center;font-size:20px"><div class="small muted" id="obNameMsg" style="min-height:18px;margin-top:6px"></div>' +
+      '<div class="row" style="gap:8px;justify-content:center;margin-top:8px"><button class="btn" id="obNameGo">Weiter ▶</button><button class="chip" id="obNameSkip">Später</button></div></div>';
+    document.body.appendChild(ov2);
+    var inp = ov2.querySelector("#obName"), msg = ov2.querySelector("#obNameMsg");
+    setTimeout(function () { try { inp.focus(); } catch (e) {} }, 150);
+    function done(skip) { ov2.remove(); if (next) next(skip); }
+    function go() {
+      var v = inp.value.replace(/\s+/g, " ").trim();
+      if (v.length < 2) { msg.textContent = "Mindestens 2 Zeichen, oder tippe auf „Später“."; return; }
+      hooks.rename(v); done(false);
+    }
+    ov2.querySelector("#obNameGo").onclick = go; ov2.querySelector("#obNameSkip").onclick = function () { done(true); };
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") go(); });
+  }
+  /* Nach Figur und Name: Angebot Kurzfilm und Guide */
+  function offerSheet() {
+    var ov3 = document.createElement("div"); ov3.className = "srmd"; ov3.id = "obOffer";
+    ov3.innerHTML = '<div class="dsh" style="text-align:center"><div class="dshg"></div><div class="eyebrow">Los geht’s</div><h3>Kurz erklärt?</h3>' +
+      '<p class="small muted" style="margin:4px 0 12px">Ein Film von einer Minute zeigt, wie Wordy funktioniert. Der Einsteiger-Guide sagt dir, was du einstellen solltest.</p>' +
+      '<div class="stack" style="gap:8px"><button class="btn" data-o="film">🎬 Kurzfilm ansehen</button><button class="btn soft" data-o="guide">📖 Einsteiger-Guide öffnen</button><button class="chip" data-o="x">Später (unter Profil › Optionen)</button></div></div>';
+    document.body.appendChild(ov3);
+    ov3.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-o]"); if (!b) return; var k = b.getAttribute("data-o"); ov3.remove();
+      if (k === "film") hooks.film(GUIDE.film); else if (k === "guide") open("start");
+    });
+  }
+
+  global.VTOB = { GUIDE: GUIDE, hooks: hooks, card: card, open: open, close: close, progress: progress, nameSheet: nameSheet, offerSheet: offerSheet, hide: function () { ob().hide = 1; save(); }, isDone: isDone };
+})(typeof window !== "undefined" ? window : this);
 </script>
 <script>/* Einmaleins-Training (kein Bestandteil des Vokabellernens, im Profil ein-/ausblendbar: settings.einmaleins).
    Kleines Einmaleins = Reihen 1–10 mal 1–10, großes = Reihen 11–25 mal 2–25 (zweiter Faktor wahlweise nur bis 10). Zwei Übungen: Blitz-Einmaleins (60 Sekunden, Zifferntasten)
@@ -15245,6 +15435,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
       '</div>' +
       '</section>';
 
+    if (global.VTOB) html += global.VTOB.card();
     var bi = S.boostInfo(); html += (bi.stock > 0 && !bi.on && !S.realUnreal() ? '<button class="boostbn" data-act="boostsheet"><span>⚡</span><div><b>' + bi.stock + ' XP-' + plural(bi.stock, "Booster", "Booster") + ' bereit</b><small>Tippen zum Starten: 15 Minuten doppelte XP</small></div></button>' : "") + adventTile() + herbstCard() + arcadeCard() + resumeCard() + planCard() + dayCard(pct);
 
     var wish = S.wish(), wpc = wish ? Math.min(100, Math.round(st.coins * 100 / Math.max(1, wish.cost))) : 0;
@@ -16775,6 +16966,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
       var b = e.target.closest("[data-wel]"); if (!b) return;
       var r = S.welcomeGrant(b.getAttribute("data-wel")); if (r.error) return;
       ov.remove(); toast("Willkommen! +" + r.coins + " 🪙, deine Figur und Konfetti sind da."); render(); renderHeader();
+      if (global.VTOB) global.VTOB.nameSheet(function () { render(); renderHeader(); global.VTOB.offerSheet(); });   // v2.208: Name eintippen, dann Film/Guide anbieten
     });
   }
   /* Zubehör: einmal kaufen, jeder Figur einzeln anziehen. accFig = Figur, die gerade anprobiert wird; accTry = Anprobe (noch nicht angezogen/gekauft): { Platz: Wert } */
@@ -17285,6 +17477,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
       return '<details class="fold" data-f="' + key + '"' + (openFolds[key] ? " open" : "") + '><summary><span class="chev">▸</span><span style="flex:1 1 auto;min-width:0"><b>' + icon + " " + title + '</b>' +
         (sub ? '<span class="small muted" style="display:block">' + sub + '</span>' : "") + '</span></summary><div class="fbody">' + inner + '</div></details>';
     }
+    html += '<section class="card obcard"><div class="row" style="align-items:center;gap:10px"><span class="obi">📖</span><div style="flex:1 1 auto"><b>Einsteiger-Guide</b><div class="small muted">Pflicht-Einstellungen, Menü und Kurzfilm</div></div><button class="btn" data-act="obopen">Öffnen</button></div></section>';
     html += fold("spieler", "👤", "Spieler", "Wer lernt", unCard(playersCard()));
     html += fold("lernen", "🎓", "Lernen", "Tagesziel, neue Wörter, Herzen",
       '<label class="row" style="margin-top:4px"><span style="flex:1 1 auto">Tagesziel</span>' +
@@ -18605,6 +18798,8 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
       else if (a === "newscloud" && nn && nn.shop) { tab = "beute"; beuteSeg = "shop"; shopTab = nn.shop; render(); view.scrollTop = 0; }
       else if (a === "newscloud" && global.VTG) global.VTG.start(nid);
     }
+    else if (a === "obopen") { global.VTOB.open("start"); }
+    else if (a === "obhide") { global.VTOB.hide(); render(); }
     else if (a === "film") {
       global.VTFILM.play(act.getAttribute("data-id"), { audio: S.state.settings.audio, speak: function (t) { speak(t, null, "de"); }, voice: function () { var n = S.state.settings.narrator || "auto"; return n === "dev" ? null : n === "m" ? "m" : "f"; }, onGo: function (g) {
         var b = document.createElement("button"); b.hidden = true;
@@ -18835,6 +19030,20 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
   render();
   (function () { var bt = document.getElementById("boot"); if (bt) setTimeout(function () { bt.classList.add("off"); setTimeout(function () { if (bt.parentNode) bt.parentNode.removeChild(bt); }, 600); }, 350); })();
   pickPlayer();
+  function obFilm(id) { var b = document.createElement("button"); b.hidden = true; b.setAttribute("data-act", "film"); b.setAttribute("data-id", id); view.appendChild(b); b.click(); b.remove(); }
+  if (global.VTOB) {
+    var H = global.VTOB.hooks;
+    H.film = obFilm; H.name = playerName; H.toast = toast;
+    H.rename = function (n) { var d = S.profiles(); S.renameProfile(d.active, n); renderHeader(); render(); };
+    H.go = function (to) {
+      var m = /^set:(.+)$/.exec(to);
+      if (to === "home") tab = "home";
+      else if (to === "spind") { tab = "beute"; beuteSeg = "spind"; }
+      else if (to === "units") { tab = "lernen"; lernSeg = "units"; detailUnit = null; }
+      else if (m) { tab = "parent"; profSeg = "set"; openFolds[m[1]] = true; }
+      render(); view.scrollTop = 0;
+    };
+  }
   setTimeout(function () { try { openWelcome(); } catch (e) {} }, 900);
   setTimeout(function () { if (window.WordySync && sessionEl.hidden && (tab === "home" || tab === "lernen")) render(); }, 300);   // sync.js lädt nach app.js: Verbindung und Pläne erst jetzt sichtbar
   /* Verbindungslink der Eltern (#verbinden=<Adresse#Code>): nach Bestätigung automatisch verbinden */

@@ -2086,10 +2086,23 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
 .pg-fd.g{background:#ffffff22;color:#fff;cursor:default}
 .pg-foot{margin:0 14px 14px;font-size:12px;color:#d8b48a;text-align:center}
 @media (prefers-reduced-motion:reduce){.pg-pen.s3 .pg-d,.pg-pen.grow .pg-d{animation:none}}
+
+/* ONBOARDING (v2.208) */
+.obcard{border:1px solid var(--accent);background:linear-gradient(135deg,var(--card),var(--card-2))}.obi{font-size:26px;line-height:1}.obx{background:none;border:0;color:var(--ink-2);font-size:18px;padding:4px 6px}
+.obov{position:fixed;inset:0;z-index:300;background:rgba(5,4,20,.78);display:flex;justify-content:center;align-items:flex-end}
+.obwrap{background:var(--paper);color:var(--ink);width:100%;max-width:560px;height:92vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;overflow:hidden}
+.obtop{display:flex;align-items:center;gap:10px;padding:12px 16px}.obtop b{flex:1 1 auto;font-size:17px}
+.obseg{display:flex;gap:6px;padding:0 12px 8px;overflow-x:auto;white-space:nowrap}.obbody{flex:1 1 auto;overflow-y:auto;padding:4px 16px 28px}
+.obbody h2{margin:6px 0 6px;font-size:22px}.obbody h3{margin:18px 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.obsteps{list-style:none;padding:0;margin:0}.obsteps li,.obtab{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.obset{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:flex-start}.obst{width:34px;height:34px;border-radius:50%;background:var(--card-2);display:grid;place-items:center;font-size:18px;flex:0 0 auto}
+.obset.done .obst{background:var(--good-soft);color:var(--good-ink);font-weight:800}.obtx{flex:1 1 auto;min-width:0}.obtt{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.obpill{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:99px;background:var(--card-2);color:var(--ink-2)}.obpill.must{background:var(--accent);color:var(--accent-ink,#111)}
+.obwh{margin-top:3px;color:var(--ink-2)}.obac{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
 </style>
 
 
-<script>window.WORDY_VERSION="2.207.1";window.WORDY_BUILD="7b3dfaed6b";</script>
+<script>window.WORDY_VERSION="2.208.0";window.WORDY_BUILD="8ddc816721";</script>
 </head>
 <body>
 <div id="app">
@@ -2118,50 +2131,51 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
   <div id="session" hidden></div>
 </div>
 <div id="arena" hidden></div>
-<script src="data/klasse6.js?v=7b3dfaed6b"></script>
-<script src="data/klasse7.js?v=7b3dfaed6b"></script>
-<script src="data/klasse8.js?v=7b3dfaed6b"></script>
-<script src="data/business.js?v=7b3dfaed6b"></script>
-<script src="data/business-basis2.js?v=7b3dfaed6b"></script>
-<script src="data/business-aufbau2.js?v=7b3dfaed6b"></script>
-<script src="data/business-profi2.js?v=7b3dfaed6b"></script>
-<script src="data/smalltalk.js?v=7b3dfaed6b"></script>
-<script src="data/advent.js?v=7b3dfaed6b"></script>
-<script src="data/herbst.js?v=7b3dfaed6b"></script>
-<script src="data/idioms.js?v=7b3dfaed6b"></script>
-<script src="data/saetze.js?v=7b3dfaed6b"></script>
-<script src="data/grammatik.js?v=7b3dfaed6b"></script>
-<script src="data/alternativen.js?v=7b3dfaed6b"></script>
-<script src="data/saetze2.js?v=7b3dfaed6b"></script>
-<script src="data/lernbuch.js?v=7b3dfaed6b"></script>
-<script src="data/verben.js?v=7b3dfaed6b"></script>
-<script src="data/open/business-aufbau.js?v=7b3dfaed6b"></script>
-<script src="data/open/business-basis.js?v=7b3dfaed6b"></script>
-<script src="data/open/business-branchen.js?v=7b3dfaed6b"></script>
-<script src="data/open/business-fachgebiete.js?v=7b3dfaed6b"></script>
-<script src="data/open/business-jargon.js?v=7b3dfaed6b"></script>
-<script src="data/open/business-profi.js?v=7b3dfaed6b"></script>
-<script src="data/open/business-sprueche.js?v=7b3dfaed6b"></script>
-<script src="data/open/saetze-open.js?v=7b3dfaed6b"></script>
-<script src="js/engine.js?v=7b3dfaed6b"></script>
-<script src="js/cosmetics.js?v=7b3dfaed6b"></script>
-<script src="js/saison.js?v=7b3dfaed6b"></script>
-<script src="js/saison2.js?v=7b3dfaed6b"></script>
-<script src="js/saison3.js?v=7b3dfaed6b"></script>
-<script src="js/fortnite.js?v=7b3dfaed6b"></script>
-<script src="js/figur.js?v=7b3dfaed6b"></script>
-<script src="js/stila.js?v=7b3dfaed6b"></script>
-<script src="js/stilb.js?v=7b3dfaed6b"></script>
-<script src="js/acc.js?v=7b3dfaed6b"></script>
-<script src="js/loot.js?v=7b3dfaed6b"></script>
-<script src="js/film.js?v=7b3dfaed6b"></script>
-<script src="js/einmaleins.js?v=7b3dfaed6b"></script>
-<script src="js/kopf.js?v=7b3dfaed6b"></script>
-<script src="js/app.js?v=7b3dfaed6b"></script>
-<script src="js/arena.js?v=7b3dfaed6b"></script>
-<script src="js/spiele.js?v=7b3dfaed6b"></script>
-<script src="js/grammatik.js?v=7b3dfaed6b"></script>
-<script src="js/sync.js?v=7b3dfaed6b"></script>
+<script src="data/klasse6.js?v=8ddc816721"></script>
+<script src="data/klasse7.js?v=8ddc816721"></script>
+<script src="data/klasse8.js?v=8ddc816721"></script>
+<script src="data/business.js?v=8ddc816721"></script>
+<script src="data/business-basis2.js?v=8ddc816721"></script>
+<script src="data/business-aufbau2.js?v=8ddc816721"></script>
+<script src="data/business-profi2.js?v=8ddc816721"></script>
+<script src="data/smalltalk.js?v=8ddc816721"></script>
+<script src="data/advent.js?v=8ddc816721"></script>
+<script src="data/herbst.js?v=8ddc816721"></script>
+<script src="data/idioms.js?v=8ddc816721"></script>
+<script src="data/saetze.js?v=8ddc816721"></script>
+<script src="data/grammatik.js?v=8ddc816721"></script>
+<script src="data/alternativen.js?v=8ddc816721"></script>
+<script src="data/saetze2.js?v=8ddc816721"></script>
+<script src="data/lernbuch.js?v=8ddc816721"></script>
+<script src="data/verben.js?v=8ddc816721"></script>
+<script src="data/open/business-aufbau.js?v=8ddc816721"></script>
+<script src="data/open/business-basis.js?v=8ddc816721"></script>
+<script src="data/open/business-branchen.js?v=8ddc816721"></script>
+<script src="data/open/business-fachgebiete.js?v=8ddc816721"></script>
+<script src="data/open/business-jargon.js?v=8ddc816721"></script>
+<script src="data/open/business-profi.js?v=8ddc816721"></script>
+<script src="data/open/business-sprueche.js?v=8ddc816721"></script>
+<script src="data/open/saetze-open.js?v=8ddc816721"></script>
+<script src="js/engine.js?v=8ddc816721"></script>
+<script src="js/cosmetics.js?v=8ddc816721"></script>
+<script src="js/saison.js?v=8ddc816721"></script>
+<script src="js/saison2.js?v=8ddc816721"></script>
+<script src="js/saison3.js?v=8ddc816721"></script>
+<script src="js/fortnite.js?v=8ddc816721"></script>
+<script src="js/figur.js?v=8ddc816721"></script>
+<script src="js/stila.js?v=8ddc816721"></script>
+<script src="js/stilb.js?v=8ddc816721"></script>
+<script src="js/acc.js?v=8ddc816721"></script>
+<script src="js/loot.js?v=8ddc816721"></script>
+<script src="js/film.js?v=8ddc816721"></script>
+<script src="js/onboarding.js?v=8ddc816721"></script>
+<script src="js/einmaleins.js?v=8ddc816721"></script>
+<script src="js/kopf.js?v=8ddc816721"></script>
+<script src="js/app.js?v=8ddc816721"></script>
+<script src="js/arena.js?v=8ddc816721"></script>
+<script src="js/spiele.js?v=8ddc816721"></script>
+<script src="js/grammatik.js?v=8ddc816721"></script>
+<script src="js/sync.js?v=8ddc816721"></script>
 
 <script>
 if ('serviceWorker' in navigator) {

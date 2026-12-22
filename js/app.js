@@ -1303,6 +1303,7 @@
       '</div>' +
       '</section>';
 
+    if (global.VTOB) html += global.VTOB.card();
     var bi = S.boostInfo(); html += (bi.stock > 0 && !bi.on && !S.realUnreal() ? '<button class="boostbn" data-act="boostsheet"><span>⚡</span><div><b>' + bi.stock + ' XP-' + plural(bi.stock, "Booster", "Booster") + ' bereit</b><small>Tippen zum Starten: 15 Minuten doppelte XP</small></div></button>' : "") + adventTile() + herbstCard() + arcadeCard() + resumeCard() + planCard() + dayCard(pct);
 
     var wish = S.wish(), wpc = wish ? Math.min(100, Math.round(st.coins * 100 / Math.max(1, wish.cost))) : 0;
@@ -2833,6 +2834,7 @@
       var b = e.target.closest("[data-wel]"); if (!b) return;
       var r = S.welcomeGrant(b.getAttribute("data-wel")); if (r.error) return;
       ov.remove(); toast("Willkommen! +" + r.coins + " 🪙, deine Figur und Konfetti sind da."); render(); renderHeader();
+      if (global.VTOB) global.VTOB.nameSheet(function () { render(); renderHeader(); global.VTOB.offerSheet(); });   // v2.208: Name eintippen, dann Film/Guide anbieten
     });
   }
   /* Zubehör: einmal kaufen, jeder Figur einzeln anziehen. accFig = Figur, die gerade anprobiert wird; accTry = Anprobe (noch nicht angezogen/gekauft): { Platz: Wert } */
@@ -3343,6 +3345,7 @@
       return '<details class="fold" data-f="' + key + '"' + (openFolds[key] ? " open" : "") + '><summary><span class="chev">▸</span><span style="flex:1 1 auto;min-width:0"><b>' + icon + " " + title + '</b>' +
         (sub ? '<span class="small muted" style="display:block">' + sub + '</span>' : "") + '</span></summary><div class="fbody">' + inner + '</div></details>';
     }
+    html += '<section class="card obcard"><div class="row" style="align-items:center;gap:10px"><span class="obi">📖</span><div style="flex:1 1 auto"><b>Einsteiger-Guide</b><div class="small muted">Pflicht-Einstellungen, Menü und Kurzfilm</div></div><button class="btn" data-act="obopen">Öffnen</button></div></section>';
     html += fold("spieler", "👤", "Spieler", "Wer lernt", unCard(playersCard()));
     html += fold("lernen", "🎓", "Lernen", "Tagesziel, neue Wörter, Herzen",
       '<label class="row" style="margin-top:4px"><span style="flex:1 1 auto">Tagesziel</span>' +
@@ -4663,6 +4666,8 @@
       else if (a === "newscloud" && nn && nn.shop) { tab = "beute"; beuteSeg = "shop"; shopTab = nn.shop; render(); view.scrollTop = 0; }
       else if (a === "newscloud" && global.VTG) global.VTG.start(nid);
     }
+    else if (a === "obopen") { global.VTOB.open("start"); }
+    else if (a === "obhide") { global.VTOB.hide(); render(); }
     else if (a === "film") {
       global.VTFILM.play(act.getAttribute("data-id"), { audio: S.state.settings.audio, speak: function (t) { speak(t, null, "de"); }, voice: function () { var n = S.state.settings.narrator || "auto"; return n === "dev" ? null : n === "m" ? "m" : "f"; }, onGo: function (g) {
         var b = document.createElement("button"); b.hidden = true;
@@ -4893,6 +4898,20 @@
   render();
   (function () { var bt = document.getElementById("boot"); if (bt) setTimeout(function () { bt.classList.add("off"); setTimeout(function () { if (bt.parentNode) bt.parentNode.removeChild(bt); }, 600); }, 350); })();
   pickPlayer();
+  function obFilm(id) { var b = document.createElement("button"); b.hidden = true; b.setAttribute("data-act", "film"); b.setAttribute("data-id", id); view.appendChild(b); b.click(); b.remove(); }
+  if (global.VTOB) {
+    var H = global.VTOB.hooks;
+    H.film = obFilm; H.name = playerName; H.toast = toast;
+    H.rename = function (n) { var d = S.profiles(); S.renameProfile(d.active, n); renderHeader(); render(); };
+    H.go = function (to) {
+      var m = /^set:(.+)$/.exec(to);
+      if (to === "home") tab = "home";
+      else if (to === "spind") { tab = "beute"; beuteSeg = "spind"; }
+      else if (to === "units") { tab = "lernen"; lernSeg = "units"; detailUnit = null; }
+      else if (m) { tab = "parent"; profSeg = "set"; openFolds[m[1]] = true; }
+      render(); view.scrollTop = 0;
+    };
+  }
   setTimeout(function () { try { openWelcome(); } catch (e) {} }, 900);
   setTimeout(function () { if (window.WordySync && sessionEl.hidden && (tab === "home" || tab === "lernen")) render(); }, 300);   // sync.js lädt nach app.js: Verbindung und Pläne erst jetzt sichtbar
   /* Verbindungslink der Eltern (#verbinden=<Adresse#Code>): nach Bestätigung automatisch verbinden */

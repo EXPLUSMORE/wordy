@@ -1,3 +1,10 @@
+## 2.208.0 – Einsteiger-Guide, Namensabfrage und Willkommensfilm
+
+- Neu: Nach der Figurwahl fragt Wordy den **Spielernamen** ab (Mindestens 2 Zeichen oder „Später“), danach das Angebot: Kurzfilm oder Einsteiger-Guide.
+- Neu: **Einsteiger-Guide** (`js/onboarding.js`, Texte in `VTOB.GUIDE`): Start (erste Minuten), Einstellungen (5 Pflicht-Punkte mit Erledigt-Haken und Sprungknopf, 7 Kür-Punkte), Menü (die fünf Reiter), Belohnungen, Sicherheit & Hilfe. Karte „Einsteiger-Guide x von 5“ auf dem Start-Tab, bis alles erledigt ist (✕ blendet aus), dauerhaft unter Profil › Optionen.
+- Neu: Kurzfilm **„Was ist Wordy?“** (10 Szenen, ca. 1 Minute, Bruno und Pingo) als erster Erklärfilm (`FILMS[wordy]`). Neue Filmtexte brauchen einen neuen Vertonungslauf, sonst spricht die Gerätestimme.
+- `tools/make_guide.js` erzeugt aus denselben Texten einen druckbaren Guide (A4) mit Einstellungs-Checkliste und Filmdrehbuch.
+
 ## 2.207.1 – Häkeln: 29 Fachwörter ergänzt
 
 - Neu: „Häkeln: Maschen & Schritte“ (b-131, 14 Wörter: Luftmasche, Kettmasche, feste Masche, Stäbchen, Fadenring, Maschenprobe …) und „Häkeln: Zubehör & Projekte“ (b-132, 15 Wörter: Granny Square, Amigurumi, Maschenmarkierer, Wollnadel …). Auf Wunsch des Betreibers **nicht aus Wiktionary** (dort ohne deutsche Übersetzung), sondern eigene Formulierung (`src: own`, CC BY-SA 4.0) mit eigenen Beispielsätzen.
