@@ -2095,7 +2095,7 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
 </style>
 
 
-<script>window.WORDY_VERSION="2.208.0";window.WORDY_BUILD="8ddc816721";</script>
+<script>window.WORDY_VERSION="2.209.0";window.WORDY_BUILD="df7273b645";</script>
 </head>
 <body>
 <div id="app">
@@ -8812,7 +8812,7 @@ window.SENTENCES = (window.SENTENCES || []).concat([
     state.coins -= PEN_FEED; b.fed = (b.fed || 0) + 1;
     var after = penStage(b), out = { ok: true, grew: after > before, stage: PEN_STAGE[after], name: name, master: false, bonus: 0 };
     if (after === 3 && !p.done && penInfo().all) { p.done = 1; out.master = true; out.bonus = PEN_DONE; addCoins(PEN_DONE); }
-    ev("eg", { k: "pen", a: "feed", boss: name, stage: after, price: PEN_FEED }); save(true);
+    ev("eg", { k: "pen", a: "feed", boss: name, stage: after, price: PEN_FEED, bonus: out.bonus }); save(true);
     return out;
   }
   function realUnreal() { return !!(state && rankOf(state.xp || 0).rank.t === "real-unreal"); }

@@ -1159,7 +1159,7 @@
     state.coins -= PEN_FEED; b.fed = (b.fed || 0) + 1;
     var after = penStage(b), out = { ok: true, grew: after > before, stage: PEN_STAGE[after], name: name, master: false, bonus: 0 };
     if (after === 3 && !p.done && penInfo().all) { p.done = 1; out.master = true; out.bonus = PEN_DONE; addCoins(PEN_DONE); }
-    ev("eg", { k: "pen", a: "feed", boss: name, stage: after, price: PEN_FEED }); save(true);
+    ev("eg", { k: "pen", a: "feed", boss: name, stage: after, price: PEN_FEED, bonus: out.bonus }); save(true);
     return out;
   }
   function realUnreal() { return !!(state && rankOf(state.xp || 0).rank.t === "real-unreal"); }

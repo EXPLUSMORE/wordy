@@ -368,7 +368,7 @@ function report(pid, days) {
   const evs = q.events.all(pid, now - Math.max(days, 15) * 86400000).map(r => ({ ts: r.ts, k: r.k, d: JSON.parse(r.d) }));
   const perDay = {};
   const day = ts => (perDay[dayOf(ts)] = perDay[dayOf(ts)] || { date: dayOf(ts), sec: 0, items: 0, correct: 0, neu: 0, coins: 0, xp: 0, sessions: 0 });
-  const boosts = [], bad = {}, sessions = [], buys = [], unitEarn = {}, wordEarn = { xp: 0, coins: 0, runs: 0 }, malRuns = [], bonus = { timeCoins: 0, weekCoins: 0, timeDays: 0, weekN: 0, rankCoins: 0, rankN: 0 };
+  const boosts = [], bad = {}, sessions = [], buys = [], unitEarn = {}, wordEarn = { xp: 0, coins: 0, runs: 0 }, malRuns = [], hort = { xp: 0, coins: 0, spent: 0, runs: 0, raidWins: 0, flawlessWins: 0, stars: 0, penGold: 0, bonus: 0 }, bonus = { timeCoins: 0, weekCoins: 0, timeDays: 0, weekN: 0, rankCoins: 0, rankN: 0 };
   for (const e of evs) {
     const d = e.d;
     if (e.ts < from) continue;       // die Zeitraum-Auswahl gilt für Tagesbalken, Problemwörter und Runden
@@ -381,6 +381,7 @@ function report(pid, days) {
       }
     } else if (e.k === "ss") {
       const x = day(e.ts); x.sec += d.sec || 0; x.coins += d.coins || 0; x.xp += d.xp || 0; x.sessions++;
+      if (d.mode === "arena" && (d.sub === "raid" || d.sub === "flawless")) { x.hortXp = (x.hortXp || 0) + (d.xp || 0); x.hortRuns = (x.hortRuns || 0) + 1; hort.xp += d.xp || 0; hort.runs++; }   // Drachenhort-Runden (Endgame): XP stecken schon in x.xp, nur Kennzeichnung
       if (d.mode !== "arena") { wordEarn.xp += d.xp || 0; wordEarn.coins += d.coins || 0; wordEarn.runs++; }   // Lernrunden mit Wörtern, ohne Arena, Spiele und Grammatik
       if (d.unit) { const ue = unitEarn[String(d.unit)] = unitEarn[String(d.unit)] || { xp: 0, coins: 0, runs: 0 }; ue.xp += d.xp || 0; ue.coins += d.coins || 0; ue.runs++; }
       sessions.push({ ts: e.ts, sec: d.sec || 0, items: d.items || 0, correct: d.correct || 0, mode: d.mode || "", sub: String(d.sub || "").slice(0, 40), score: d.score || 0, unit: d.unit || "", coins: d.coins || 0, xp: d.xp == null ? null : d.xp });
@@ -394,6 +395,13 @@ function report(pid, days) {
     } else if (e.k === "bonus") {   // Zeit- und Wochen-Münzen: nur zur Aufteilung, die Münzen stecken schon in den Runden (ss)
       const x = day(e.ts), c = Math.max(0, Math.min(5000, +d.c || 0));
       if (d.k === "zeit") { x.timeCoins = (x.timeCoins || 0) + c; bonus.timeCoins += c; } else if (d.k === "woche") { x.weekCoins = (x.weekCoins || 0) + c; bonus.weekCoins += c; bonus.weekN++; } else if (d.k === "rang") { x.rankCoins = (x.rankCoins || 0) + c; bonus.rankCoins += c; bonus.rankN++; }
+    } else if (e.k === "eg") {   // Drachenhort: Münzen aus Sternen, Raid, Flawless, Gehege (kamen bisher in keiner Tagessumme vor); Ausgaben nur zur Anzeige
+      const x = day(e.ts), cn = Math.max(0, Math.min(100000, +d.coins || 0)), bn = Math.max(0, Math.min(100000, +d.bonus || 0)), pr = Math.max(0, Math.min(100000, +d.price || 0));
+      let earn = 0;
+      if (d.k === "star") { earn = cn; hort.stars += cn; } else if (d.k === "raid") { earn = cn; if (d.won) hort.raidWins++; } else if (d.k === "flawless") { earn = cn; if (d.won) hort.flawlessWins++; }
+      else if (d.k === "pen") { if (d.a === "gold") { earn = cn; hort.penGold += cn; } else { earn = bn; hort.bonus += bn; } }
+      if (d.k === "hoard" || (d.k === "pen" && d.a === "feed")) { x.hortSpent = (x.hortSpent || 0) + pr; hort.spent += pr; }
+      if (earn) { x.coins += earn; x.hortCoins = (x.hortCoins || 0) + earn; hort.coins += earn; }
     } else if (e.k === "buy") buys.push({ ts: e.ts, name: d.name || d.id, cost: d.cost || 0 });
   }
   const runsBy = {}, badBy = {};
@@ -411,7 +419,7 @@ function report(pid, days) {
   const todayK = dayOf(now), mon = mondayOf(todayK), sun = ymdAdd(mon, 6), pmon = ymdAdd(mon, -7), psun = ymdAdd(mon, -1);
   const empty = k => ({ date: k, sec: 0, items: 0, correct: 0, neu: 0, coins: 0, xp: 0, sessions: 0 });
   const dayAt = k => perDay[k] || empty(k);
-  const sumDays = list => list.reduce((a, x) => ({ sec: a.sec + x.sec, items: a.items + x.items, correct: a.correct + x.correct, neu: a.neu + x.neu, coins: a.coins + x.coins, xp: a.xp + x.xp, sessions: a.sessions + x.sessions, activeDays: a.activeDays + (x.items > 0 ? 1 : 0) }), { sec: 0, items: 0, correct: 0, neu: 0, coins: 0, xp: 0, sessions: 0, activeDays: 0 });
+  const sumDays = list => list.reduce((a, x) => ({ sec: a.sec + x.sec, items: a.items + x.items, correct: a.correct + x.correct, neu: a.neu + x.neu, coins: a.coins + x.coins, xp: a.xp + x.xp, hortXp: a.hortXp + (x.hortXp || 0), hortCoins: a.hortCoins + (x.hortCoins || 0), sessions: a.sessions + x.sessions, activeDays: a.activeDays + (x.items > 0 ? 1 : 0) }), { sec: 0, items: 0, correct: 0, neu: 0, coins: 0, xp: 0, hortXp: 0, hortCoins: 0, sessions: 0, activeDays: 0 });
   const wdays = []; for (let i = 0; i < 7; i++) wdays.push(dayAt(ymdAdd(mon, i)));
   const pdays = []; for (let i = 0; i < 7; i++) pdays.push(dayAt(ymdAdd(pmon, i)));
   const topBad = (a, b) => { const m = {}; for (const e of evs) { const k = dayOf(e.ts); if ((e.k === "a" || e.k === "s") && e.d.g === 0 && e.d.id && k >= a && k <= b) { const x = m[e.d.id] = m[e.d.id] || Object.assign({ id: e.d.id, n: 0, last: 0 }, nameOf(e.d)); x.n++; x.last = e.ts; } }
@@ -440,7 +448,7 @@ function report(pid, days) {
   const c = q.evCount.get(pid);
   bonus.timeDays = dayList.filter(x => x.timeCoins).length;
   return {
-    bonus,
+    bonus, hort,
     boost: { uses: boosts.filter(b => b.k === "start").length, extra: boosts.filter(b => b.k === "end").reduce((a, b) => a + b.extra, 0), last: boosts.slice(-12).reverse() },
     mal: (() => { const t = dayOf(now), w7 = dayOf(now - 6 * 86400000), sm = f => malRuns.reduce((a, r) => a + f(r), 0), td = malRuns.filter(r => dayOf(r.ts) >= t), wk = malRuns.filter(r => dayOf(r.ts) >= w7);
       return { total: { runs: malRuns.length, sec: sm(r => r.sec), xp: sm(r => r.xp), coins: sm(r => r.coins) }, today: { runs: td.length, sec: td.reduce((a, r) => a + r.sec, 0), xp: td.reduce((a, r) => a + r.xp, 0), coins: td.reduce((a, r) => a + r.coins, 0) },

@@ -107,12 +107,19 @@ details.sg .sgb{padding:0 0 12px}details.sg .sgb>.card{box-shadow:none;border:0;
   function fmtDate(ts) { return new Date(ts).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); }
   function pct(a, b) { return b ? Math.round(a * 100 / b) + " %" : "–"; }
   /* Arena: welches Spiel gespielt wurde (sub) */
-  var ARENA = { match: "Match-Rausch", blitz: "Blitzrunde", survival: "Letztes Herz", hunt: "Fehlerjagd", detective: "Wort-Detektiv", eisi: "Freezy", kreuz: "Xing", letters: "Letters", blast: "Blast", blast3d: "Blast 3D", sorter: "Förderband", bingo: "Wort-Bingo" };
+  var ARENA = { match: "Match-Rausch", blitz: "Blitzrunde", survival: "Letztes Herz", hunt: "Fehlerjagd", detective: "Wort-Detektiv", eisi: "Freezy", kreuz: "Xing", letters: "Letters", blast: "Blast", blast3d: "Blast 3D", sorter: "Förderband", bingo: "Wort-Bingo", raid: "🐉 Hort-Raid", flawless: "🐉 Hort-Flawless" };
   function earnTxt(e) { return e && (e.xp || e.coins) ? "✨ " + e.xp + " XP · 🪙 " + e.coins : ""; }
+  /* Drachenhort (Endgame): Raid- und Flawless-Runden (XP) sowie Hort-Münzen; alles ist in den Tages- und Wochensummen schon enthalten */
+  function hortLine(r, days) {
+    var h = r.hort; if (!h || !(h.xp || h.coins || h.spent)) return "";
+    return '<p class="small" style="margin:10px 0 0"><b>🐉 Drachenhort (' + days + ' Tage):</b> ✨ ' + h.xp + ' XP aus ' + h.runs + (h.runs === 1 ? ' Hort-Runde' : ' Hort-Runden') + ' · 🪙 ' + h.coins + ' Münzen (' + h.stars + ' aus Sternen, ' + (h.raidWins ? h.raidWins + 'x Raid gewonnen, ' : '') + (h.flawlessWins ? h.flawlessWins + 'x Flawless, ' : '') + h.penGold + ' Gehege-Gold' + (h.bonus ? ', ' + h.bonus + ' Gehege-Bonus' : '') + ')' + (h.spent ? ' · 🪙 ' + h.spent + ' im Hort ausgegeben' : '') + '. <span class="muted">Schon in den Münzen und XP oben und in den Tageswerten enthalten.</span></p>';
+  }
+  function hortTag(x) { return x && (x.hortXp || x.hortCoins) ? ' <span class="muted" title="davon im Drachenhort">(🐉 ' + (x.hortXp ? '✨ ' + x.hortXp + ' ' : '') + (x.hortCoins ? '🪙 ' + x.hortCoins : '') + ')</span>' : ''; }
   function earnCard(r, days) {
     var e = r.wordEarn || { xp: 0, coins: 0, runs: 0 };
     return '<div class="card"><h2>Verdient mit Wörtern (' + days + ' Tage)</h2><div class="kpis">' + kpi("✨ " + e.xp, "XP aus Lernrunden") + kpi("🪙 " + e.coins, "Münzen aus Lernrunden") + kpi(e.runs, e.runs === 1 ? "Runde" : "Runden") + "</div>" +
       (r.bonus && (r.bonus.timeCoins || r.bonus.weekCoins || r.bonus.rankCoins) ? '<p class="small" style="margin:10px 0 0"><b>Bonus-Münzen (' + days + ' Tage):</b> 🪙 ' + r.bonus.timeCoins + ' Zeit-Münzen an ' + r.bonus.timeDays + (r.bonus.timeDays === 1 ? ' Tag' : ' Tagen') + ' · 🪙 ' + r.bonus.weekCoins + ' Wochen-Münzen (' + r.bonus.weekN + 'x erreicht) · 🪙 ' + (r.bonus.rankCoins || 0) + ' Rang-Münzen (' + (r.bonus.rankN || 0) + 'x). <span class="muted">Schon in den Münzen oben enthalten.</span></p>' : '') +
+      hortLine(r, days) +
       '<p class="small muted" style="margin:8px 0 0">Gezählt sind Lernrunden (gemischt, neue Wörter, Fehlerkartei, Sätze, Verben, Lernpfad). Arena, Spiele und Grammatik stehen im Reiter Aktivität. Bei den Einheiten siehst du, was in Runden mit genau dieser Einheit verdient wurde; Runden ohne feste Einheit und ältere Runden sind dort nicht zugeordnet.</p></div>';
   }
   function xpTxt(s) { return s.xp == null ? "–" : s.xp; }
@@ -345,9 +352,9 @@ details.sg .sgb{padding:0 0 12px}details.sg .sgb>.card{box-shadow:none;border:0;
   }
   function heuteCard(r, m) {
     var t = r.today, goal = (m.goalMin || 0) * 60, h = '<div class="card"><h2>Heute · ' + dLong(t.date) + "</h2>";
-    if (!t.items && !t.sec) return h + '<p class="muted small" style="margin:0">Heute wurde noch nicht geübt.' + (goal ? " Tagesziel: " + m.goalMin + " Min." : "") + "</p></div>";
+    if (!t.items && !t.sec && !t.hortCoins) return h + '<p class="muted small" style="margin:0">Heute wurde noch nicht geübt.' + (goal ? " Tagesziel: " + m.goalMin + " Min." : "") + "</p></div>";
     h += '<div class="kpis">' + kpi(goal && t.sec < goal && Math.round(t.sec / 60) * 60 >= goal ? fmtExact(t.sec) : fmtMin(t.sec), "geübt" + (goal ? " · Ziel " + m.goalMin + " Min." : "")) +
-      kpi(t.items, "Aufgaben · " + pct(t.correct, t.items) + " richtig") + kpi(t.neu, "neue Wörter") + kpi("🪙 " + t.coins, t.sessions + (t.sessions === 1 ? " Runde" : " Runden")) + kpi("✨ " + t.xp, "XP") + "</div>";
+      kpi(t.items, "Aufgaben · " + pct(t.correct, t.items) + " richtig") + kpi(t.neu, "neue Wörter") + kpi("🪙 " + t.coins, t.sessions + (t.sessions === 1 ? " Runde" : " Runden") + (t.hortCoins ? " · 🐉 " + t.hortCoins : "")) + kpi("✨ " + t.xp, "XP" + (t.hortXp ? " · 🐉 " + t.hortXp : "")) + "</div>";
     if (goal) h += '<div class="mini" style="margin-top:10px"><i class="' + (t.sec >= goal ? "d" : "") + '" style="width:' + Math.min(100, Math.round(t.sec * 100 / goal)) + '%"></i></div><div class="small muted" style="margin-top:4px">' + (t.sec >= goal ? "Tagesziel geschafft ✅" : "Noch " + (goal - t.sec < 60 ? Math.ceil(goal - t.sec) + " Sek." : fmtMin(goal - t.sec)) + " bis zum Tagesziel") + "</div>";
     if (t.runs.length) h += '<h3 style="margin:14px 0 4px;font-size:14px">Runden heute</h3><table><tr><th>Uhr</th><th>Art</th><th class="n">Dauer</th><th class="n">Aufgaben</th><th class="n">Richtig</th><th class="n">XP</th><th class="n">Münzen</th></tr>' + t.runs.map(function (s) {
       return "<tr><td>" + new Date(s.ts).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) + "</td><td>" + esc(modeLabel(s)) + '</td><td class="n">' + fmtMin(s.sec) + '</td><td class="n">' + s.items + '</td><td class="n">' + pct(s.correct, s.items) + '</td><td class="n">' + xpTxt(s) + '</td><td class="n">' + s.coins + "</td></tr>";
@@ -359,7 +366,7 @@ details.sg .sgb{padding:0 0 12px}details.sg .sgb>.card{box-shadow:none;border:0;
     var w = r.calWeek, pv = w.prev, goal = (m.goalMin || 0) * 60, h = '<div class="card"><h2>Woche · ' + dLong(w.from) + " bis " + dLong(w.to) + "</h2>";
     h += '<div class="kpis">' + kpi(fmtMin(w.sec), w.activeDays + " von 7 Tagen aktiv" + delta(w.sec, pv.sec, fmtMin)) +
       kpi(w.items, "Aufgaben · " + pct(w.correct, w.items) + " richtig" + delta(w.items, pv.items, String)) +
-      kpi(w.neu, "neue Wörter" + delta(w.neu, pv.neu, String)) + kpi("🪙 " + w.coins, w.sessions + (w.sessions === 1 ? " Runde" : " Runden")) + kpi("✨ " + w.xp, "XP" + delta(w.xp, pv.xp, String)) + "</div>";
+      kpi(w.neu, "neue Wörter" + delta(w.neu, pv.neu, String)) + kpi("🪙 " + w.coins, w.sessions + (w.sessions === 1 ? " Runde" : " Runden") + (w.hortCoins ? " · 🐉 " + w.hortCoins : "")) + kpi("✨ " + w.xp, "XP" + (w.hortXp ? " · 🐉 " + w.hortXp : "") + delta(w.xp, pv.xp, String)) + "</div>";
     var mx = Math.max.apply(null, w.days.map(function (d) { return d.sec; }).concat([goal, 60])), todayK = r.today.date;
     h += '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px;align-items:end;height:90px">' + w.days.map(function (d) {
       var hh = d.sec ? Math.max(6, Math.round(d.sec * 100 / mx)) : 3, ok = goal && d.sec >= goal, fut = d.date > todayK;
@@ -440,13 +447,13 @@ details.sg .sgb{padding:0 0 12px}details.sg .sgb>.card{box-shadow:none;border:0;
     var goal = (m.goalMin || 0) * 60, mx = Math.max.apply(null, r.days.map(function (d) { return d.sec; }).concat([goal, 60]));
     var h = '<div class="card"><h2>Tage einzeln (' + r.days.length + " Tage)</h2><p class=\"small muted\" style=\"margin:0 0 8px\">" + muster(r, m) + "</p>";
     h += r.days.slice().reverse().map(function (d) {
-      var wk = dparts(d.date).wd, we = wk === 0 || wk === 6, has = d.items > 0 || d.sec > 0, ok = goal && d.sec >= goal;
+      var wk = dparts(d.date).wd, we = wk === 0 || wk === 6, has = d.items > 0 || d.sec > 0 || d.hortCoins > 0, ok = goal && d.sec >= goal;
       var sum = '<summary style="display:grid;grid-template-columns:78px 1fr 62px 46px 46px;gap:8px;align-items:center;cursor:pointer;padding:6px 0;border-top:1px solid var(--line)">' +
         "<span" + (we ? ' style="color:var(--acc)"' : "") + "><b>" + WD[wk] + "</b> " + dShort(d.date) + '</span><span><div class="mini" style="margin:0"><i class="' + (ok ? "d" : "") + '" style="width:' + (d.sec ? Math.max(3, Math.round(d.sec * 100 / mx)) : 0) + '%"></i></div></span>' +
-        '<span class="small' + (has ? "" : " muted") + '" style="text-align:right">' + (has ? fmtMin(d.sec) : "–") + '</span><span class="small muted" style="text-align:right">' + (has ? d.items : "") + '</span><span class="small muted" style="text-align:right">' + (has ? pct(d.correct, d.items) : "") + "</span>" + (has && (d.xp || d.coins) ? '<span class="small muted" style="grid-column:2 / -1">✨ ' + d.xp + " XP · 🪙 " + d.coins + "</span>" : "") + "</summary>";
+        '<span class="small' + (has ? "" : " muted") + '" style="text-align:right">' + (has ? fmtMin(d.sec) : "–") + '</span><span class="small muted" style="text-align:right">' + (has ? d.items : "") + '</span><span class="small muted" style="text-align:right">' + (has ? pct(d.correct, d.items) : "") + "</span>" + ((has || d.hortCoins) && (d.xp || d.coins) ? '<span class="small muted" style="grid-column:2 / -1">✨ ' + d.xp + " XP · 🪙 " + d.coins + hortTag(d) + "</span>" : "") + "</summary>";
       var det = "";
       if (has) {
-        det = '<div class="small" style="padding:4px 0 10px 4px"><div class="muted">' + d.sessions + (d.sessions === 1 ? " Runde" : " Runden") + " · " + d.neu + (d.neu === 1 ? " neues Wort" : " neue Wörter") + " · 🪙 " + d.coins + " · ✨ " + d.xp + " XP</div>" +
+        det = '<div class="small" style="padding:4px 0 10px 4px"><div class="muted">' + d.sessions + (d.sessions === 1 ? " Runde" : " Runden") + " · " + d.neu + (d.neu === 1 ? " neues Wort" : " neue Wörter") + " · 🪙 " + d.coins + " · ✨ " + d.xp + " XP" + hortTag(d) + (d.hortSpent ? " · 🐉 " + d.hortSpent + " 🪙 im Hort ausgegeben" : "") + "</div>" +
           (d.runs.length ? "<table><tr><th>Uhr</th><th>Art</th><th class=\"n\">Dauer</th><th class=\"n\">Aufgaben</th><th class=\"n\">Richtig</th><th class=\"n\">XP</th><th class=\"n\">Münzen</th></tr>" + d.runs.slice().reverse().map(function (s) {
             return "<tr><td>" + hhmm(s.ts) + "</td><td>" + esc(modeLabel(s)) + '</td><td class="n">' + fmtMin(s.sec) + '</td><td class="n">' + s.items + '</td><td class="n">' + pct(s.correct, s.items) + '</td><td class="n">' + xpTxt(s) + '</td><td class="n">' + s.coins + "</td></tr>";
           }).join("") + "</table>" : "") +

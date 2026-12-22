@@ -1,3 +1,9 @@
+## 2.209.0 – Drachenhort im Dashboard
+
+- Dashboard: **Hort-XP und Hort-Münzen** stehen jetzt in den vorhandenen Statistiken, gekennzeichnet mit 🐉: bei Heute und Woche (Zusatz unter Münzen/XP), im Verlauf je Tag (Zeile „davon im Drachenhort“, Hort-Ausgaben im Tagesdetail) und in „Verdient mit Wörtern“ (Zeile Drachenhort: XP aus Raid/Flawless-Runden, Münzen aus Sternen, Raid, Flawless, Gehege-Gold und Gehege-Bonus, im Hort ausgegebene Münzen). Hort-Runden heißen in der Rundenliste „🐉 Hort-Raid“ bzw. „🐉 Hort-Flawless“.
+- Fix: Hort-Münzen (Sterne 10.000, Raid 2.500, Flawless 5.000, Gehege-Gold) fehlten bisher in den Münz-Summen des Dashboards; sie zählen jetzt mit (wirkt auch rückwirkend, solange die Ereignisse noch gespeichert sind).
+- App: Das Ereignis „Gehege füttern“ trägt den Abschluss-Bonus (25.000 🪙) mit (`bonus`), damit er im Dashboard erscheint. **Server-Update nötig** (server.js und Dashboard).
+
 ## 2.208.0 – Einsteiger-Guide, Namensabfrage und Willkommensfilm
 
 - Neu: Nach der Figurwahl fragt Wordy den **Spielernamen** ab (Mindestens 2 Zeichen oder „Später“), danach das Angebot: Kurzfilm oder Einsteiger-Guide.

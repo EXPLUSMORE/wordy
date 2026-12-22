@@ -685,6 +685,18 @@ const J = (p, o) => fetch(base + p, o).then(async r => ({ s: r.status, j: await 
     assert.equal((await J("/api/ping", { method: "POST", headers: T2(kp.j.token), body: "{}" })).s, 401, "Gerät des Kindes ist getrennt");
     assert.deepEqual((await J("/api/admin/families", { headers: H })).j.map(x => x.role), ["parent", "teacher", "teacher"], "Papa und die zwei Lehrkräfte bleiben");
     /* Einmaleins: eigenes Ereignis "mal" – zählt XP/Münzen, aber nicht Übungszeit und Aufgaben; Rekorde und Schwächen kommen über meta.mal */
+    { const hm = await J("/api/admin/players", { method: "POST", headers: H, body: JSON.stringify({ name: "Hort-Test" }) }); assert.equal(hm.s, 200);   // Drachenhort in den Statistiken (v2.209)
+      const ph = await J("/api/pair", { method: "POST", body: JSON.stringify({ code: hm.j.invite.code.toLowerCase(), device: "Hort" }) }); const TH = { Authorization: "Bearer " + ph.j.token, "Content-Type": "application/json" }, nw = Date.now();
+      assert.equal((await J("/api/events", { method: "POST", headers: TH, body: JSON.stringify({ events: [
+        { i: "hs-1", t: nw, k: "ss", d: { sec: 120, items: 20, correct: 18, mode: "arena", sub: "raid", score: 0, coins: 0, xp: 60, end: "won" } },
+        { i: "hs-2", t: nw + 1, k: "ss", d: { sec: 60, items: 10, correct: 9, mode: "arena", sub: "match", score: 100, coins: 3, xp: 12, end: "done" } },
+        { i: "he-1", t: nw + 2, k: "eg", d: { k: "raid", won: 1, correct: 50, target: 50, coins: 2500 } }, { i: "he-2", t: nw + 3, k: "eg", d: { k: "star", n: 1, coins: 10000 } },
+        { i: "he-3", t: nw + 4, k: "eg", d: { k: "pen", a: "gold", coins: 60 } }, { i: "he-4", t: nw + 5, k: "eg", d: { k: "pen", a: "feed", boss: "Weltenschlange", stage: 3, price: 500, bonus: 25000 } },
+        { i: "he-5", t: nw + 6, k: "eg", d: { k: "hoard", room: "berg", lvl: 1, price: 1000 } }, { i: "he-6", t: nw + 7, k: "eg", d: { k: "flawless", won: 0, correct: 40, coins: 0 } }] }) })).s, 200);
+      const hr = (await J("/api/admin/players/" + hm.j.id + "/report?days=14", { headers: H })).j;
+      assert.deepEqual([hr.hort.xp, hr.hort.runs, hr.hort.coins, hr.hort.stars, hr.hort.penGold, hr.hort.bonus, hr.hort.spent, hr.hort.raidWins], [60, 1, 37560, 10000, 60, 25000, 1500, 1], "Hort-Summen");
+      assert.equal(hr.totals.coins, 3 + 37560, "Hort-Münzen zählen in der Münz-Summe (Matchrunde 3 + Hort)"); assert.equal(hr.totals.xp, 72, "Hort-XP stecken in der XP-Summe");
+      assert.deepEqual([hr.today.hortXp, hr.today.hortCoins, hr.calWeek.hortCoins >= 37560 || hr.calWeek.hortCoins === 37560], [60, 37560, true], "Heute und Woche tragen die Hort-Werte"); const hd = hr.days[hr.days.length - 1]; assert.equal(hd.hortSpent, 1500, "Ausgaben im Tageswert"); }
     { const mm = await J("/api/admin/players", { method: "POST", headers: H, body: JSON.stringify({ name: "Mal-Test" }) }); assert.equal(mm.s, 200);
       const pm = await J("/api/pair", { method: "POST", body: JSON.stringify({ code: mm.j.invite.code.toLowerCase(), device: "Mal" }) }); assert.equal(pm.s, 200);
       const T = { Authorization: "Bearer " + pm.j.token, "Content-Type": "application/json" };   // eigener Spieler für diesen Test
