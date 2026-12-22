@@ -1,3 +1,7 @@
+## 2.207.0 – Häkeln: 2 neue Wortsets (26 Wörter)
+
+- Neu: „Häkeln: Technik“ (b-129) und „Häkeln: Wolle & Gehäkeltes“ (b-130), zusammen 26 Wörter (to crochet, crochet hook, to cast on, motif, mohair, beanie, doily …). Quelle nur Wiktionary; 24 weitere Handarbeitswörter gab es schon (Handarbeit b-100) und wurden nicht doppelt aufgenommen. Typische Häkelfachwörter wie Luftmasche, Kettmasche, Stäbchen, Granny Square oder Amigurumi haben in Wiktionary keine deutsche Übersetzung und fehlen deshalb.
+
 ## 2.206.0 – Neue Spiele: Förderband und Wort-Bingo
 
 - Neu: **Förderband** (🏭): Wörter laufen heran, du sortierst sie in die Kiste ihres Themas (die Themen sind die Einheiten, z. B. Recht, Börse, Arbeitswelt). Tippen, wischen (links/rechts/unten) oder Tasten 1–3 und Pfeile. Drei Herzen, Combo, Zeitbalken, der von Wort zu Wort kürzer wird.

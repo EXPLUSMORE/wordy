@@ -13077,5 +13077,251 @@
     "jug"
    ]
   ]
+ },
+ "b-129": {
+  "status": "Wiktionary",
+  "note": "Stichwort, Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org); Auswahl der Stichwörter und Einteilung durch das Projekt; Häufigkeit nicht gegen NGSL/BSL geprüft",
+  "words": [
+   [
+    "to crochet",
+    "häkeln",
+    "verb",
+    2,
+    "",
+    "wikt",
+    "crochet"
+   ],
+   [
+    "crochet",
+    "die Häkelarbeit / das Häkeln",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "crochet"
+   ],
+   [
+    "crochet hook",
+    "die Häkelnadel",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "crochet hook"
+   ],
+   [
+    "round",
+    "die Runde",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "round"
+   ],
+   [
+    "row",
+    "die Reihe",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "row"
+   ],
+   [
+    "loop",
+    "die Schlaufe / die Schlinge",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "loop"
+   ],
+   [
+    "to cast on",
+    "anschlagen",
+    "verb",
+    2,
+    "",
+    "wikt",
+    "cast on"
+   ],
+   [
+    "to join",
+    "verbinden / verknüpfen",
+    "verb",
+    2,
+    "",
+    "wikt",
+    "join"
+   ],
+   [
+    "motif",
+    "das Motiv",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "motif"
+   ],
+   [
+    "to unravel",
+    "aufdröseln / auftrennen",
+    "verb",
+    2,
+    "Stop playing with the seam of the tablecloth! You’ll unravel it.",
+    "wikt",
+    "unravel"
+   ],
+   [
+    "knot",
+    "der Knoten",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "knot"
+   ],
+   [
+    "stuffing",
+    "das Füllmaterial / die Füllung",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "stuffing"
+   ],
+   [
+    "pompom",
+    "der Pompon / der Bommel",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "pompom"
+   ]
+  ]
+ },
+ "b-130": {
+  "status": "Wiktionary",
+  "note": "Stichwort, Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org); Auswahl der Stichwörter und Einteilung durch das Projekt; Häufigkeit nicht gegen NGSL/BSL geprüft",
+  "words": [
+   [
+    "mohair",
+    "der Mohair",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "mohair"
+   ],
+   [
+    "alpaca",
+    "das Alpaka",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "alpaca"
+   ],
+   [
+    "to weave",
+    "weben",
+    "verb",
+    2,
+    "This loom weaves yarn into cloth.",
+    "wikt",
+    "weave"
+   ],
+   [
+    "needlework",
+    "die Handarbeit",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "needlework"
+   ],
+   [
+    "craft",
+    "das Handwerk",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "craft"
+   ],
+   [
+    "lace",
+    "die Spitze",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "lace"
+   ],
+   [
+    "doily",
+    "das Deckchen",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "doily"
+   ],
+   [
+    "beanie",
+    "die Beanie / die Haube",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "beanie"
+   ],
+   [
+    "sweater",
+    "der Pullover",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "sweater"
+   ],
+   [
+    "sock",
+    "die Socke",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "sock"
+   ],
+   [
+    "cardigan",
+    "die Strickjacke / der Cardigan",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "cardigan"
+   ],
+   [
+    "tablecloth",
+    "die Tischdecke / das Tischtuch",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "tablecloth"
+   ],
+   [
+    "tassel",
+    "die Quaste",
+    "noun",
+    2,
+    "",
+    "wikt",
+    "tassel"
+   ]
+  ]
  }
 }

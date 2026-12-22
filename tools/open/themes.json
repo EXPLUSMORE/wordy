@@ -1040,6 +1040,24 @@
    "title": "Bar & Getränke-Service",
    "topics": [],
    "categories": []
+  },
+  {
+   "id": "b-129",
+   "k": "Aufbau",
+   "cefr": "B1",
+   "icon": "🪝",
+   "title": "Häkeln: Technik",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-130",
+   "k": "Basis",
+   "cefr": "B1",
+   "icon": "🧶",
+   "title": "Häkeln: Wolle & Gehäkeltes",
+   "topics": [],
+   "categories": []
   }
  ]
 }
