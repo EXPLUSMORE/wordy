@@ -1,3 +1,7 @@
+## 2.212.2 – Tages-Boss: neue Schwierigkeitsstufen
+
+- Treffer und Zeit je Wort steigen mit den bisherigen Siegen: 9 s: 50→120 Treffer, 8 s: 70→120, 7 s: 90→120, 6 s: 110→120, danach dauerhaft 120 Treffer / 6 s (vorher bis 150).
+
 ## 2.212.1 – Elemente schalten sich nach und nach frei
 
 - Der Tages-Boss geht jetzt Element für Element (Feuer → Wasser → Erde → Luft → Schatten → Eis → Ur-Ungetüm): als Nächstes kommt immer das erste noch nicht besiegte Tier. Schon Besiegte bleiben besiegt, niemand verliert Lernstand.

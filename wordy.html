@@ -2104,7 +2104,7 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
 </style>
 
 
-<script>window.WORDY_VERSION="2.212.0";window.WORDY_BUILD="3ba2fe464b";</script>
+<script>window.WORDY_VERSION="2.212.1";window.WORDY_BUILD="605601f981";</script>
 </head>
 <body>
 <div id="app">
@@ -8824,13 +8824,19 @@ window.SENTENCES = (window.SENTENCES || []).concat([
   function elOpenIdx() { var pb = eg().pen.b; for (var i = 0; i < ELEMENTS.length; i++) if (MONSTERS.some(function (m) { return m[3] === ELEMENTS[i].k && !(pb[m[1]] && pb[m[1]].wins); })) return i; return ELEMENTS.length; }
   function monOf(name) { for (var i = 0; i < MONSTERS.length; i++) if (MONSTERS[i][1] === name) return MONSTERS[i]; return null; }
   function urReady() { var p = eg().pen; return RAID_BOSSES.every(function (n) { return penStage(p.b[n]) >= 3; }); }
+  /* Schwierigkeit je bisherigem Sieg (v2.213): 9 s: 50→120 Treffer, 8 s: 70→120, 7 s: 90→120, 6 s: 110→120, danach 120 Treffer / 6 s */
+  function raidTune(w) {
+    var st = [[9000, 50], [8000, 70], [7000, 90], [6000, 110]];
+    for (var i = 0; i < st.length; i++) { var n = (120 - st[i][1]) / 10 + 1; if (w < n) return { qms: st[i][0], target: st[i][1] + 10 * w }; w -= n; }
+    return { qms: 6000, target: 120 };
+  }
   function raidInfo() {
     var r = eg().raid, wk = today();
     if (r.wk !== wk) { r.wk = wk; r.won = 0; r.tries = 0; }
-    var lvl = Math.min(10, r.wins || 0), pb = eg().pen.b, boss = r.won && r.boss ? r.boss : nextBoss(), nxt = nextBoss(boss);
+    var lvl = Math.min(20, r.wins || 0), pb = eg().pen.b, boss = r.won && r.boss ? r.boss : nextBoss(), nxt = nextBoss(boss);
     if (urReady() && !(pb[UR] && pb[UR].wins)) { if (!r.won) boss = UR; else nxt = UR; }   // Ur-Ungetüm: erster Kampf, sobald alle 30 ausgewachsen sind
     return { on: egOn("raid"), wk: wk, won: !!r.won, wins: r.wins || 0, tries: r.tries, best: r.best || 0, lvl: lvl, boss: boss, next: nxt,
-      target: Math.min(150, 50 + 10 * lvl), lives: 3, qms: Math.max(6000, 9000 - 300 * lvl), coins: 2500 };
+      target: raidTune(r.wins || 0).target, lives: 3, qms: raidTune(r.wins || 0).qms, coins: 2500 };
   }
   function raidDone(res) {
     var r = eg().raid, i = raidInfo(), out = { first: false, coins: 0 };
