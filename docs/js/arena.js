@@ -403,7 +403,7 @@
       '<div><b class="tnum">' + Math.max(rec.best, score) + '</b><span>Bestwert</span></div>' +
       '</div>' +
       (run.cfg && run.cfg.duel ? '<div id="arDuel" class="ar-duel">' + esc(run.cfg.duel.wait || "Ergebnis wird übertragen …") + '</div>' : '') +
-      (egRun ? '<p class="ar-note">' + (egWon ? (egRes && egRes.coins ? "🪙 +" + egRes.coins + " Münzen" + (egRes.first && egRun.kind === "flawless" ? " · erste Trophäe!" : "") : "Schon geholt – diesmal nur für den Ruhm.") : "Du kommst wieder – noch mal versuchen!") + '</p>' : '') +
+      (egRun ? '<p class="ar-note">' + (egWon ? (egRes && egRes.coins ? "🪙 +" + egRes.coins + " Münzen" + (egRes.master ? " · 👑 Alle ausgewachsen: +" + egRes.bonus + " 🪙!" : "") + (egRes.first && egRun.kind === "flawless" ? " · erste Trophäe!" : "") : "Schon geholt – diesmal nur für den Ruhm.") : "Du kommst wieder – noch mal versuchen!") + '</p>' : '') +
       (egRun ? '' : '<p class="ar-note">' + (run.boss ? (run.boss.advent ? (boss && boss.pass ? "Das Türchen geht auf!" : "Schaffe das Ziel, dann geht das Türchen auf") : boss && boss.pass ? "Die Münzen gibt es in der Truhe" : "Schaffst du das Ziel, wartet eine Truhe") : coins ? "🪙 " + coins + " Münzen" + (capped ? " (Tageslimit der Arena erreicht)" : "") : (capped ? "Arena-Münzen für heute sind voll – lerne neue Wörter für mehr" : (complete ? "Keine Münzen diesmal" : "Abgebrochen: keine Münzen, die XP für deine Antworten bleiben"))) +
       (boss ? " · Boss: " + run.correct + " von " + run.boss.need + " richtig nötig" + (boss.pass ? " " + "★".repeat(boss.stars) : "") : "") +
       (rw.goalReached ? " · Tagesziel erreicht" : "") +

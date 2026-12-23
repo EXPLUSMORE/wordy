@@ -254,10 +254,16 @@
   /* Sets: Wer alle Teile hat, bekommt die Belohnung geschenkt */
   var SETS = [{ id: "eis", name: "Eis-Set", icon: "❄️", fig: "svg:eisbaer", items: ["av:eisbaer", "of:polar", "dn:eislauf", "fx:schnee"], reward: "fr:eis" }];
   SHOP.forEach(function (x) { if (x.id === "st:clombo") x.cost = 300; });
-  /* Gehegetiere (v2.210.1): nur als Sticker (Emoji wie im Gehege, groß), 3.000 🪙, legendär; keine Figur */
-  [["weltenschlange", "Weltenschlange", "🐍"], ["nebelhydra", "Nebelhydra", "🐙"], ["aschewyrm", "Aschewyrm", "🪱"], ["sturmleviathan", "Sturmleviathan", "🐋"], ["kristalldrache", "Kristalldrache", "🐲"], ["schattenbasilisk", "Schattenbasilisk", "🦎"]].forEach(function (a) {
-    SHOP.push({ id: "st:" + a[0], kind: "sticker", label: a[1] + "-Sticker", cost: 3000, val: "emo:" + a[2], rar: "legend" });
-  });
+  /* Ungetüme (v2.211): 30 Tiere in 6 Elementen (je 5) + das Ur-Ungetüm. [id, Name, Emoji, Element]; Reihenfolge = Reihenfolge im Tages-Raid (nur anhängen!). Sticker nur kaufbar, wenn das Tier besiegt ist (`den`). */
+  var ELEMENTS = [{ k: "feuer", n: "Feuer", ic: "🔥", area: "Vulkankamm", c: "#c2410c" }, { k: "wasser", n: "Wasser", ic: "🌊", area: "Tiefsee", c: "#1d6fb8" }, { k: "erde", n: "Erde", ic: "🌿", area: "Sumpf & Fels", c: "#3f7d2e" },
+    { k: "luft", n: "Luft", ic: "💨", area: "Felsgipfel", c: "#7a8cc0" }, { k: "schatten", n: "Schatten", ic: "🌑", area: "Schattenwald", c: "#5b3a8c" }, { k: "eis", n: "Eis", ic: "❄️", area: "Eishöhle", c: "#3aa9c9" }];
+  var MONSTERS = [["weltenschlange", "Weltenschlange", "🐍", "erde"], ["nebelhydra", "Nebelhydra", "🐙", "wasser"], ["aschewyrm", "Aschewyrm", "🪱", "feuer"], ["sturmleviathan", "Sturmleviathan", "🐋", "luft"], ["kristalldrache", "Kristalldrache", "🐲", "eis"], ["schattenbasilisk", "Schattenbasilisk", "🦎", "schatten"],
+    ["magmarex", "Magmarex", "🦖", "feuer"], ["tiefenhai", "Tiefenhai", "🦈", "wasser"], ["sumpfkoloss", "Sumpfkoloss", "🦕", "erde"], ["sturmadler", "Sturmadler", "🦅", "luft"], ["schattenspinne", "Schattenspinne", "🕷️", "schatten"], ["frostbaer", "Frostbär", "🐻‍❄️", "eis"],
+    ["glutskorpion", "Glutskorpion", "🦂", "feuer"], ["kraken", "Kraken", "🦑", "wasser"], ["eberkoenig", "Eberkönig", "🐗", "erde"], ["donnereule", "Donnereule", "🦉", "luft"], ["nachtschwinge", "Nachtschwinge", "🦇", "schatten"], ["eismammut", "Eismammut", "🦣", "eis"],
+    ["hoellenoni", "Höllenoni", "👹", "feuer"], ["flusskaiman", "Flusskaiman", "🐊", "wasser"], ["felshorn", "Felshorn", "🦏", "erde"], ["wirbelmuecke", "Wirbelmücke", "🦟", "luft"], ["mondwolf", "Mondwolf", "🐺", "schatten"], ["gletschertroll", "Gletschertroll", "🧌", "eis"],
+    ["hoellenhund", "Höllenhund", "🐕", "feuer"], ["brandungskrabbe", "Brandungskrabbe", "🦀", "wasser"], ["titanaffe", "Titanaffe", "🦍", "erde"], ["windfalter", "Windfalter", "🦋", "luft"], ["voidalien", "Void-Alien", "👾", "schatten"], ["packeisrobbe", "Packeisrobbe", "🦭", "eis"],
+    ["urungetuem", "Ur-Ungetüm", "🐉", ""]];
+  MONSTERS.forEach(function (m) { SHOP.push({ id: "st:" + m[0], kind: "sticker", label: m[1] + "-Sticker", cost: m[0] === "urungetuem" ? 6000 : 3000, val: "emo:" + m[2], rar: "legend", den: m[1] }); });
   /* Rang-Figuren (v2.108): 12 Stufen mit je 1 Figur zur Wahl (gewöhnlich 3, selten 3, episch 3, legendär 3). Die gewählte Figur (ohne Sticker, der wird gekauft) wird
      geschenkt, die andere der Stufe ist ab diesem Rang im Shop kaufbar. Pass-Figuren bleiben nur über den Pass erlernbar. */
   var RANK_SLOTS = {
@@ -358,7 +364,7 @@
     "fr:eis": "Ice crystal frame", "fr:none": "No frame", "fr:gold": "Gold frame", "fr:rainbow": "Rainbow frame", "fr:fire": "Flame frame", "fr:neon": "Neon frame", "fr:pirat": "Pirate frame", "fr:sterne": "Stardust frame", "fr:kristall": "Ice crystal frame",
     "ti:none": "No title", "ti:wort": "Word hunter", "ti:streber": "Straight-A student", "ti:freund": "Chubby friend", "ti:profi": "Vocab pro", "ti:genie": "Language genius", "ti:champ": "Word champion", "ti:vninja": "Vocab ninja", "ti:quassel": "Chatterbox", "ti:klug": "Smarty-pants", "ti:gladiator": "Grammar gladiator", "ti:blitz": "Lightning brain", "ti:wolf": "Word wolf", "ti:sheriff": "Sentence sheriff", "ti:boss": "Boss beater", "ti:virtuose": "Vocab virtuoso", "ti:samurai": "Language samurai", "ti:eroberer": "English conqueror", "ti:titan": "Word titan", "ti:unbesiegbar": "Unbeatable", "ti:herrscher": "Ruler of vocabulary", "ti:legende": "Legend of words", "ti:pixel": "Pixel pro", "ti:schatz": "Treasure hunter", "ti:zauber": "Word wizard", "ti:eis": "Icebreaker",
     "bg:none": "Plain", "bg:stars": "Stars", "bg:clouds": "Clouds", "bg:space": "Outer space",
-    "av:funkendrache": "Spark dragon", "av:hortdrache": "Hoard guardian dragon", "av:aurex": "Aurex, the world dragon", "st:weltenschlange": "World serpent sticker", "st:nebelhydra": "Mist hydra sticker", "st:aschewyrm": "Ash wyrm sticker", "st:sturmleviathan": "Storm leviathan sticker", "st:kristalldrache": "Crystal dragon sticker", "st:schattenbasilisk": "Shadow basilisk sticker", "ac:tarn": "Bandit mask", "ac:pflaster": "Plaster", "ac:stirnband": "Headband", "ac:kaugummi": "Bubble gum", "ac:buds": "Earbuds", "ac:lolli": "Lollipop", "ac:lanyard": "Lanyard", "ac:flipflop": "Flip-flops", "ac:piratentuch": "Pirate bandana", "ac:glitzer": "Glitter stars", "ac:taucher": "Diving mask", "ac:cowboy": "Cowboy hat", "ac:koch": "Chef hat", "ac:mikro": "Headset", "ac:kamera": "Camera", "ac:rucksack": "Backpack", "ac:sneaker": "Neon sneakers", "ac:taschenlampe": "Flashlight", "ac:ballon": "Balloons", "ac:augenklappe": "Eye patch", "ac:vr": "VR headset", "ac:ritter": "Knight helmet", "ac:zauberhut": "Wizard hat", "ac:dj": "DJ headphones", "ac:jetpack": "Jetpack", "ac:drohne": "Drone", "ac:cape": "Hero cape", "ac:raketenschuh": "Rocket shoes", "ac:raumhelm": "Space helmet", "ac:ninja": "Ninja mask", "ac:eiskrone": "Ice crown", "ac:drachenflug": "Dragon wings", "ac:cyberauge": "Cyber visor", "ac:flammenhaar": "Flame hair", "ac:hoverboard": "Hoverboard", "ac:diamant": "Diamond necklace", "ac:engel": "Angel wings", "ac:laser": "Laser eyes", "ac:schwebeschuh": "Hover shoes", "ac:diadem": "Tiara", "fr:glut": "Ember frame", "fr:drachenschuppen": "Dragon scale frame", "fx:funkenregen": "Spark rain", "dn:feuerwirbel": "Fire whirl",
+    "av:funkendrache": "Spark dragon", "av:hortdrache": "Hoard guardian dragon", "av:aurex": "Aurex, the world dragon", "ac:tarn": "Bandit mask", "ac:pflaster": "Plaster", "ac:stirnband": "Headband", "ac:kaugummi": "Bubble gum", "ac:buds": "Earbuds", "ac:lolli": "Lollipop", "ac:lanyard": "Lanyard", "ac:flipflop": "Flip-flops", "ac:piratentuch": "Pirate bandana", "ac:glitzer": "Glitter stars", "ac:taucher": "Diving mask", "ac:cowboy": "Cowboy hat", "ac:koch": "Chef hat", "ac:mikro": "Headset", "ac:kamera": "Camera", "ac:rucksack": "Backpack", "ac:sneaker": "Neon sneakers", "ac:taschenlampe": "Flashlight", "ac:ballon": "Balloons", "ac:augenklappe": "Eye patch", "ac:vr": "VR headset", "ac:ritter": "Knight helmet", "ac:zauberhut": "Wizard hat", "ac:dj": "DJ headphones", "ac:jetpack": "Jetpack", "ac:drohne": "Drone", "ac:cape": "Hero cape", "ac:raketenschuh": "Rocket shoes", "ac:raumhelm": "Space helmet", "ac:ninja": "Ninja mask", "ac:eiskrone": "Ice crown", "ac:drachenflug": "Dragon wings", "ac:cyberauge": "Cyber visor", "ac:flammenhaar": "Flame hair", "ac:hoverboard": "Hoverboard", "ac:diamant": "Diamond necklace", "ac:engel": "Angel wings", "ac:laser": "Laser eyes", "ac:schwebeschuh": "Hover shoes", "ac:diadem": "Tiara", "fr:glut": "Ember frame", "fr:drachenschuppen": "Dragon scale frame", "fx:funkenregen": "Spark rain", "dn:feuerwirbel": "Fire whirl",
     "fx:none": "No effects", "fx:confetti": "Confetti", "fx:stars": "Star rain", "fx:sparks": "Sparks", "fx:schnee": "Snowfall", "fx:firework": "Fireworks", "fx:pixel": "Pixel rain", "fx:gold": "Gold rain", "fx:magie": "Magic sparks",
     "dn:wackler": "Wiggler", "dn:huepfer": "Hopper", "dn:drehung": "Spin", "dn:roboter": "Robot", "dn:moonwalk": "Moonwalk", "dn:eislauf": "Ice skating", "dn:sieg": "Epic victory",
     "kt:muenchen": "Munich · red and white", "kt:barcelona": "Barcelona · blue and red", "kt:turin": "Turin · black and white", "kt:deutschland": "Germany · white", "kt:argentinien": "Argentina · sky blue and white", "kt:portugal": "Portugal · red and green",
@@ -1149,18 +1155,21 @@
     return { ok: true, lvl: l + 1, price: pr, master: hoardInfo().master };
   }
   /* 3. Raid „Weltenschlange“: ein Boss pro Tag, 3 Herzen (Feld wk speichert den Tag) */
-  var RAID_BOSSES = ["Weltenschlange", "Nebelhydra", "Aschewyrm", "Sturmleviathan", "Kristalldrache", "Schattenbasilisk"];
+  var RAID_BOSSES = MONSTERS.filter(function (m) { return m[3]; }).map(function (m) { return m[1]; }), UR = "Ur-Ungetüm";   // Ur-Ungetüm kommt nicht in die Reihe, sondern erst nach 30 ausgewachsenen Tieren
+  function monOf(name) { for (var i = 0; i < MONSTERS.length; i++) if (MONSTERS[i][1] === name) return MONSTERS[i]; return null; }
+  function urReady() { var p = eg().pen; return RAID_BOSSES.every(function (n) { return penStage(p.b[n]) >= 3; }); }
   function raidInfo() {
     var r = eg().raid, wk = today();
     if (r.wk !== wk) { r.wk = wk; r.won = 0; r.tries = 0; }
-    var lvl = Math.min(10, r.wins || 0), bidx = r.won ? Math.max(0, (r.wins || 1) - 1) : (r.wins || 0);
-    return { on: egOn("raid"), wk: wk, won: !!r.won, wins: r.wins || 0, tries: r.tries, best: r.best || 0, lvl: lvl, boss: RAID_BOSSES[bidx % RAID_BOSSES.length], next: RAID_BOSSES[(bidx + 1) % RAID_BOSSES.length],
+    var lvl = Math.min(10, r.wins || 0), bidx = r.won ? Math.max(0, (r.wins || 1) - 1) : (r.wins || 0), pb = eg().pen.b, boss = RAID_BOSSES[bidx % RAID_BOSSES.length], nxt = RAID_BOSSES[(bidx + 1) % RAID_BOSSES.length];
+    if (urReady() && !(pb[UR] && pb[UR].wins)) { if (!r.won) boss = UR; else nxt = UR; }   // Ur-Ungetüm: erster Kampf, sobald alle 30 ausgewachsen sind
+    return { on: egOn("raid"), wk: wk, won: !!r.won, wins: r.wins || 0, tries: r.tries, best: r.best || 0, lvl: lvl, boss: boss, next: nxt,
       target: Math.min(150, 50 + 10 * lvl), lives: 3, qms: Math.max(6000, 9000 - 300 * lvl), coins: 2500 };
   }
   function raidDone(res) {
     var r = eg().raid, i = raidInfo(), out = { first: false, coins: 0 };
     r.tries++; r.best = Math.max(r.best || 0, res.correct || 0);
-    if (res.won && !r.won) { eg(); var pb = eg().pen.b; (pb[i.boss] = pb[i.boss] || { wins: 0, fed: 0 }).wins++; r.won = 1; r.wins = (r.wins || 0) + 1; out.first = true; out.coins = i.coins; addCoins(i.coins); }
+    if (res.won && !r.won) { eg(); var pb = eg().pen.b; (pb[i.boss] = pb[i.boss] || { wins: 0, fed: 0 }).wins++; r.won = 1; r.wins = (r.wins || 0) + 1; out.first = true; out.coins = i.coins; addCoins(i.coins); var mb = penMaster(); if (mb) { out.master = true; out.bonus = mb; } }
     ev("eg", { k: "raid", won: res.won ? 1 : 0, correct: res.correct || 0, target: i.target, coins: out.coins }); save(true);
     return out;
   }
@@ -1180,15 +1189,18 @@
   /* 5. Drachengehege: jeder besiegte Boss zieht ein und wächst (Ei, Baby, Jung, Alt). Wachstum = Siege + Futter (500 🪙), Gehege-Gold fällt täglich an (höchstens 3 Tage Vorrat) */
   var PEN_FEED = 500, PEN_GOLD = [0, 10, 20, 30], PEN_STAGE = ["Ei", "Baby", "Jung", "Alt"], PEN_CAP = 3, PEN_DONE = 25000;
   function penStage(b) { if (!b || !b.wins) return 0; var sc = b.wins + (b.fed || 0); return sc >= 9 ? 3 : sc >= 4 ? 2 : 1; }
+  function awayNames() { var o = {}, r = eg().exp && eg().exp.run || {}; Object.keys(r).forEach(function (k) { (r[k].team || []).forEach(function (n) { o[n] = k; }); }); return o; }
   function penInfo() {
-    var p = eg().pen, rows = RAID_BOSSES.map(function (n) {
-      var b = p.b[n] || { wins: 0, fed: 0 }, st = penStage(b), sc = b.wins + (b.fed || 0), lo = st === 0 ? 0 : st === 1 ? 1 : st === 2 ? 4 : 9, hi = st === 0 ? 1 : st === 1 ? 4 : st === 2 ? 9 : 9;
-      return { name: n, wins: b.wins, fed: b.fed || 0, stage: st, stageName: PEN_STAGE[st], gold: PEN_GOLD[st], pct: st === 3 ? 100 : Math.round(Math.max(0, sc - lo) * 100 / (hi - lo)), max: st === 3, hatched: st > 0 };
+    var p = eg().pen, away = awayNames(), ur = urReady(), rows = MONSTERS.map(function (m) {
+      var n = m[1], b = p.b[n] || { wins: 0, fed: 0 }, st = penStage(b), sc = b.wins + (b.fed || 0), lo = st === 0 ? 0 : st === 1 ? 1 : st === 2 ? 4 : 9, hi = st === 0 ? 1 : st === 1 ? 4 : st === 2 ? 9 : 9;
+      return { id: m[0], name: n, emo: m[2], el: m[3], wins: b.wins, fed: b.fed || 0, stage: st, stageName: PEN_STAGE[st], gold: away[n] ? 0 : PEN_GOLD[st], away: away[n] || "", pct: st === 3 ? 100 : Math.round(Math.max(0, sc - lo) * 100 / (hi - lo)), max: st === 3, hatched: st > 0, locked: m[0] === "urungetuem" && !ur && st === 0 };
     });
     var perDay = rows.reduce(function (a, r) { return a + r.gold; }, 0), days = Math.max(0, Math.min(PEN_CAP, dayDiff(p.last || today(), today())));
     var inn = rows.filter(function (r) { return r.hatched; }).length, alt = rows.filter(function (r) { return r.max; }).length;
-    return { on: egOn("pen"), rows: rows, perDay: perDay, wait: perDay * days, days: days, inn: inn, alt: alt, all: alt === rows.length, done: !!p.done, doneCoins: PEN_DONE, feed: PEN_FEED };
+    return { on: egOn("pen"), rows: rows, perDay: perDay, wait: perDay * days, days: days, inn: inn, alt: alt, all: alt === rows.length, done: !!p.done31, doneCoins: PEN_DONE, feed: PEN_FEED, ur: ur };
   }
+  /* Abschluss: alle 31 ausgewachsen = einmalig 25.000 🪙 (egal ob durch Siege oder Futter) */
+  function penMaster() { var p = eg().pen; if (p.done31 || !penInfo().all) return 0; p.done31 = 1; addCoins(PEN_DONE); ev("eg", { k: "pen", a: "master", bonus: PEN_DONE }); return PEN_DONE; }
   function penCollect() {
     var i = penInfo(); if (!i.on) return { ok: false, why: "off" };
     var p = eg().pen; p.last = today();
@@ -1200,13 +1212,58 @@
     if (!egOn("pen")) return { ok: false, why: "off" };
     var p = eg().pen, b = p.b[name]; if (!b || !b.wins) return { ok: false, why: "egg" };
     if (penStage(b) >= 3) return { ok: false, why: "max" };
-    if (state.coins < PEN_FEED) return { ok: false, why: "coins", need: PEN_FEED };
+    var free = (p.free || 0) > 0;
+    if (!free && state.coins < PEN_FEED) return { ok: false, why: "coins", need: PEN_FEED };
     var before = penStage(b), pre = penInfo().wait;
     p.last = p.last || today();
-    state.coins -= PEN_FEED; b.fed = (b.fed || 0) + 1;
+    if (free) p.free--; else state.coins -= PEN_FEED; b.fed = (b.fed || 0) + 1;
     var after = penStage(b), out = { ok: true, grew: after > before, stage: PEN_STAGE[after], name: name, master: false, bonus: 0 };
-    if (after === 3 && !p.done && penInfo().all) { p.done = 1; out.master = true; out.bonus = PEN_DONE; addCoins(PEN_DONE); }
-    ev("eg", { k: "pen", a: "feed", boss: name, stage: after, price: PEN_FEED, bonus: out.bonus }); save(true);
+    var mb2 = after === 3 ? penMaster() : 0; if (mb2) { out.master = true; out.bonus = mb2; }
+    ev("eg", { k: "pen", a: "feed", boss: name, stage: after, price: free ? 0 : PEN_FEED }); save(true);
+    return out;
+  }
+  /* 6. Expeditionen (v2.212): ein Gebiet je Element; 1–3 ausgewachsene oder geschlüpfte Tiere losschicken. Dauer in echten Lernminuten (30/60/90) → 50/100/150 🪙,
+     +50 % wenn ALLE Tiere zum Element des Gebiets gehören; bei 90 Min. gibt es eine feste Zusatzbeute je Element. Höchstens 2 Starts am Tag, Tiere unterwegs bringen kein Gehege-Gold. */
+  var EXP_MIN = [30, 60, 90], EXP_COINS = { 30: 50, 60: 100, 90: 150 }, EXP_DAY = 2;
+  var EXP_EXTRA = { feuer: "🪙 Münz-Booster ×2 (15 Min.)", wasser: "⚡ 1 XP-Booster", erde: "🍖 1× Gratis-Futter", luft: "🌬️ 1 Tag Gehege-Gold dazu", schatten: "🛡️ 1 Streakretter", eis: "⭐ 200 XP" };
+  function expState() { var p = eg(); if (!p.exp) p.exp = { run: {}, day: "", n: 0, done: 0 }; if (p.exp.day !== today()) { p.exp.day = today(); p.exp.n = 0; } return p.exp; }
+  function expInfo() {
+    var x = expState(), pi = penInfo(), areas = ELEMENTS.map(function (el) {
+      var rows = pi.rows.filter(function (r) { return r.el === el.k; }), r = x.run[el.k], open = rows.some(function (q) { return q.max; });
+      return { k: el.k, n: el.n, ic: el.ic, area: el.area, c: el.c, open: open, extra: EXP_EXTRA[el.k], run: r ? { team: r.team.slice(), min: r.min, left: Math.max(0, Math.round(r.left)), ready: r.left <= 0, pct: Math.round(100 * (1 - Math.max(0, r.left) / (r.min * 60))), coins: r.coins, all: r.all } : null };
+    });
+    return { on: egOn("pen"), areas: areas, startsLeft: Math.max(0, EXP_DAY - x.n), mins: EXP_MIN, coinsBy: EXP_COINS, rows: pi.rows };
+  }
+  function expStart(el, team, min) {
+    if (!egOn("pen")) return { ok: false, why: "off" };
+    var x = expState(), info = expInfo(), a = info.areas.filter(function (q) { return q.k === el; })[0];
+    if (!a || !a.open) return { ok: false, why: "closed" };
+    if (x.run[el]) return { ok: false, why: "busy" };
+    if (x.n >= EXP_DAY) return { ok: false, why: "limit" };
+    if (EXP_MIN.indexOf(min) < 0) return { ok: false, why: "min" };
+    team = (team || []).filter(function (n, i, l) { return l.indexOf(n) === i; });
+    if (team.length < 1 || team.length > 3) return { ok: false, why: "team" };
+    var away = awayNames(), ok = team.every(function (n) { var r = info.rows.filter(function (q) { return q.name === n; })[0]; return r && r.hatched && !away[n]; });
+    if (!ok) return { ok: false, why: "team" };
+    var all = team.every(function (n) { var m = monOf(n); return m && m[3] === el; }), coins = Math.round(EXP_COINS[min] * (all ? 1.5 : 1));
+    x.run[el] = { team: team, min: min, left: min * 60, all: all, coins: coins }; x.n++;
+    ev("eg", { k: "exp", a: "start", el: el, n: team.length, min: min, all: all ? 1 : 0 }); save(true);
+    return { ok: true, coins: coins, all: all };
+  }
+  function expTick(sec) { var x = state && state.eg && state.eg.exp; if (!x || !sec) return; Object.keys(x.run).forEach(function (k) { if (x.run[k].left > 0) x.run[k].left = Math.max(0, x.run[k].left - sec); }); }
+  function expCollect(el) {
+    var x = expState(), r = x.run[el]; if (!r || r.left > 0) return { ok: false, why: "wait" };
+    var out = { ok: true, coins: r.coins, extra: "", all: r.all, min: r.min }; addCoins(r.coins);
+    if (r.min === 90) {
+      out.extra = EXP_EXTRA[el];
+      if (el === "feuer") { cbState().stock.push({ left: 900, x: 2 }); }
+      else if (el === "wasser") { pathState().boost.stock++; }
+      else if (el === "erde") { var p = eg().pen; p.free = (p.free || 0) + 1; }
+      else if (el === "luft") { var pd = penInfo().perDay; if (pd) { out.coins += pd; addCoins(pd); } }
+      else if (el === "schatten") { var sk = state.streak || (state.streak = {}); sk.freezes = Math.min(STREAK_FREEZE_MAX, (sk.freezes || 0) + 1); }
+      else if (el === "eis") { addXp(200); }
+    }
+    delete x.run[el]; ev("eg", { k: "exp", a: "collect", el: el, coins: out.coins, min: r.min, all: r.all ? 1 : 0 }); save(true);
     return out;
   }
   function realUnreal() { return !!(state && rankOf(state.xp || 0).rank.t === "real-unreal"); }
@@ -1667,7 +1724,7 @@
   function finishSession(res) {
     var bst = state.path && state.path.boost;
     if (bst && bst.on) { bst.left = Math.max(0, bst.left - (res.sec || 0)); if (bst.left <= 0) { bst.on = false; ev("boost", { k: "end", extra: bst.extra || 0, left: bst.stock }); } }   // Booster zählt echte Übungszeit
-    cbTick(res.sec || 0);
+    cbTick(res.sec || 0); expTick(res.sec || 0);
     // res: {items, correct, sec, maxChain, newSeen, boxSolved}
     var d = state.daily;
     d.items += res.items; d.correct += res.correct; d.sec += res.sec; d.newSeen += res.newSeen || 0; d.deep = (d.deep || 0) + (res.deep || 0);
@@ -2262,6 +2319,7 @@
   }
   function welcomeNeeded() { if (state.welcome) return false; if (isFresh()) return true; state.welcome = 1; save(true); return false; }
 
+  function denBeaten(it) { var b = state.eg && state.eg.pen && state.eg.pen.b && state.eg.pen.b[it.den]; return !!(b && b.wins > 0); }
   function buy(id) {
     var it = itemById(id);
     if (!it) return { error: "Unbekannt." };
@@ -2270,6 +2328,7 @@
     if (it.reward) return { error: "Diese Belohnung gibt es nur für das komplette Set." };
     if (it.pass) return { error: "Das gibt es nur im " + it.pass + "-Pass." };
     if (!shopVisible(it)) return { error: "Das kommt später in den Shop." };
+    if (it.den && !denBeaten(it)) return { error: "Besiege zuerst den " + it.den + " im Tages-Boss." };
     var price = priceOf(it);
     if (state.coins < price) return { error: "Dafür fehlen noch " + (price - state.coins) + " Münzen." };
     state.coins -= price; state.profile.owned.push(id);
@@ -2343,6 +2402,6 @@
     profiles: profiles, addProfile: addProfile, switchProfile: switchProfile, renameProfile: renameProfile, deleteProfile: deleteProfile,
     exportProgress: exportProgress, importProgress: importProgress, exportCsv: exportCsv,
     hbHarvest: hbHarvest, hbShroom: hbShroom, hbMushLeft: hbMushLeft, hbPile: hbPile, hbHog: hbHog, hbLantern: hbLantern, hbInfo: hbInfo, arcHit: arcHit, arcBeam: arcBeam, arcInfo: arcInfo,
-    grantItem: function (id) { return passGrant({ items: [id] }); }, resetProgress: resetProgress, stampNew: stampNew, passStamp: passStamp, shopVisible: shopVisible, shopWeeks: shopWeeks, shopCatalog: shopCatalog, shopTeasers: shopTeasers, shopNow: shopNow, shopRel: shopRel, WELCOME: WELCOME, welcomeGrant: welcomeGrant, welcomeNeeded: welcomeNeeded, steered: steered, pathUnitList: pathUnitList, buy: buy, equip: equip, wish: wish, setWish: setWish, coinsToday: coinsToday, parentCoins: parentCoins, stickers: stickers, pathState: pathState, pathLock: pathLock, adventInfo: adventInfo, advPlan: advPlan, advCan: advCan, advWin: advWin, pathStations: pathStations, goalMin: goalMin, freeDay: freeDay, planMin: planMin, weekPlan: weekPlan, pathProgress: pathProgress, bossNeedFor: bossNeedFor, bossRecord: bossRecord, bossLog: bossLog, pathSections: pathSections, pathSync: pathSync, pathComplete: pathComplete, claimChest: claimChest, boostStart: boostStart, boostInfo: boostInfo, boostActive: boostActive, stickerSlots: stickerSlots, buySlot: buySlot, SLOT_COST: STICKER_SLOT_COST, owns: owns, isActive: isActive, boost: boost, cbInfo: cbInfo, egOn: egOn, egMode: egMode, egAny: egAny, ascInfo: ascInfo, ascCheck: ascCheck, ascCoins: ascCoins, hoardInfo: hoardInfo, hoardBuy: hoardBuy, raidInfo: raidInfo, raidDone: raidDone, flawlessInfo: flawlessInfo, flawlessDone: flawlessDone, penInfo: penInfo, penFeed: penFeed, penCollect: penCollect, confusable: confusable, coinFactor: coinFactor, realUnreal: realUnreal, coinBoostOn: coinBoostOn, avgCoins: avgCoins, dealItem: dealItem, priceOf: priceOf, passInfo: passInfo, favs: favs, toggleFav: toggleFav, collection: collection, findCollItem: findCollItem, CUP_TIERS: CUP_TIERS, claimPassWeek: claimPassWeek, claimPassTier: claimPassTier, claimPassCrew: claimPassCrew, claimPassFinale: claimPassFinale, passMeta: passMeta, rarityOf: rarityOf, shopList: shopList, activeSetDeal: activeSetDeal, buySet: buySet, takeNews: takeNews, SETS: SETS, itemById: itemById, minXp: minXp, defaultOf: defaultOf
+    grantItem: function (id) { return passGrant({ items: [id] }); }, resetProgress: resetProgress, stampNew: stampNew, passStamp: passStamp, shopVisible: shopVisible, shopWeeks: shopWeeks, shopCatalog: shopCatalog, shopTeasers: shopTeasers, shopNow: shopNow, shopRel: shopRel, WELCOME: WELCOME, welcomeGrant: welcomeGrant, welcomeNeeded: welcomeNeeded, steered: steered, pathUnitList: pathUnitList, buy: buy, equip: equip, wish: wish, setWish: setWish, coinsToday: coinsToday, parentCoins: parentCoins, stickers: stickers, pathState: pathState, pathLock: pathLock, adventInfo: adventInfo, advPlan: advPlan, advCan: advCan, advWin: advWin, pathStations: pathStations, goalMin: goalMin, freeDay: freeDay, planMin: planMin, weekPlan: weekPlan, pathProgress: pathProgress, bossNeedFor: bossNeedFor, bossRecord: bossRecord, bossLog: bossLog, pathSections: pathSections, pathSync: pathSync, pathComplete: pathComplete, claimChest: claimChest, boostStart: boostStart, boostInfo: boostInfo, boostActive: boostActive, stickerSlots: stickerSlots, buySlot: buySlot, SLOT_COST: STICKER_SLOT_COST, owns: owns, isActive: isActive, boost: boost, cbInfo: cbInfo, egOn: egOn, egMode: egMode, egAny: egAny, ascInfo: ascInfo, ascCheck: ascCheck, ascCoins: ascCoins, hoardInfo: hoardInfo, hoardBuy: hoardBuy, raidInfo: raidInfo, raidDone: raidDone, flawlessInfo: flawlessInfo, flawlessDone: flawlessDone, penInfo: penInfo, expInfo: expInfo, expStart: expStart, expCollect: expCollect, expTick: expTick, ELEMENTS: ELEMENTS, MONSTERS: MONSTERS, denBeaten: denBeaten, penFeed: penFeed, penCollect: penCollect, confusable: confusable, coinFactor: coinFactor, realUnreal: realUnreal, coinBoostOn: coinBoostOn, avgCoins: avgCoins, dealItem: dealItem, priceOf: priceOf, passInfo: passInfo, favs: favs, toggleFav: toggleFav, collection: collection, findCollItem: findCollItem, CUP_TIERS: CUP_TIERS, claimPassWeek: claimPassWeek, claimPassTier: claimPassTier, claimPassCrew: claimPassCrew, claimPassFinale: claimPassFinale, passMeta: passMeta, rarityOf: rarityOf, shopList: shopList, activeSetDeal: activeSetDeal, buySet: buySet, takeNews: takeNews, SETS: SETS, itemById: itemById, minXp: minXp, defaultOf: defaultOf
   };
 })(window);

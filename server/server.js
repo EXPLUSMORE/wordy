@@ -368,7 +368,7 @@ function report(pid, days) {
   const evs = q.events.all(pid, now - Math.max(days, 15) * 86400000).map(r => ({ ts: r.ts, k: r.k, d: JSON.parse(r.d) }));
   const perDay = {};
   const day = ts => (perDay[dayOf(ts)] = perDay[dayOf(ts)] || { date: dayOf(ts), sec: 0, items: 0, correct: 0, neu: 0, coins: 0, xp: 0, sessions: 0 });
-  const boosts = [], bad = {}, sessions = [], buys = [], unitEarn = {}, wordEarn = { xp: 0, coins: 0, runs: 0 }, malRuns = [], hort = { xp: 0, coins: 0, spent: 0, runs: 0, raidWins: 0, flawlessWins: 0, stars: 0, penGold: 0, bonus: 0 }, bonus = { timeCoins: 0, weekCoins: 0, timeDays: 0, weekN: 0, rankCoins: 0, rankN: 0 };
+  const boosts = [], bad = {}, sessions = [], buys = [], unitEarn = {}, wordEarn = { xp: 0, coins: 0, runs: 0 }, malRuns = [], hort = { xp: 0, coins: 0, spent: 0, runs: 0, raidWins: 0, flawlessWins: 0, stars: 0, penGold: 0, bonus: 0, exp: 0, expCoins: 0 }, bonus = { timeCoins: 0, weekCoins: 0, timeDays: 0, weekN: 0, rankCoins: 0, rankN: 0 };
   for (const e of evs) {
     const d = e.d;
     if (e.ts < from) continue;       // die Zeitraum-Auswahl gilt für Tagesbalken, Problemwörter und Runden
@@ -399,6 +399,7 @@ function report(pid, days) {
       const x = day(e.ts), cn = Math.max(0, Math.min(100000, +d.coins || 0)), bn = Math.max(0, Math.min(100000, +d.bonus || 0)), pr = Math.max(0, Math.min(100000, +d.price || 0));
       let earn = 0;
       if (d.k === "star") { earn = cn; hort.stars += cn; } else if (d.k === "raid") { earn = cn; if (d.won) hort.raidWins++; } else if (d.k === "flawless") { earn = cn; if (d.won) hort.flawlessWins++; }
+      else if (d.k === "exp") { if (d.a === "collect") { earn = cn; hort.exp++; hort.expCoins += cn; } }
       else if (d.k === "pen") { if (d.a === "gold") { earn = cn; hort.penGold += cn; } else { earn = bn; hort.bonus += bn; } }
       if (d.k === "hoard" || (d.k === "pen" && d.a === "feed")) { x.hortSpent = (x.hortSpent || 0) + pr; hort.spent += pr; }
       if (earn) { x.coins += earn; x.hortCoins = (x.hortCoins || 0) + earn; hort.coins += earn; }

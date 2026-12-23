@@ -2038,11 +2038,13 @@
     document.body.appendChild(ov); ov.addEventListener("click", function (e) { if (e.target === ov || (e.target.closest && e.target.closest("[data-ph]"))) ov.remove(); });
   }
   /* ===== Endgame (v2.201): Hort, Weltenschlange, Flawless, Sterne ===== */
-  var EG_ICON = { "Weltenschlange": "🐍", "Nebelhydra": "🐙", "Aschewyrm": "🪱", "Sturmleviathan": "🐋", "Kristalldrache": "🐲", "Schattenbasilisk": "🦎" };
+  var EG_ICON = {}; S.MONSTERS.forEach(function (m) { EG_ICON[m[1]] = m[2]; });
   function egFigure() { var av = S.state.profile.avatar; return global.VTA && global.VTA.has(av) ? global.VTA.full(av, {}) : avatarHtml(av, true); }
   function egEmbers(n) { var h = ""; for (var i = 0; i < n; i++) h += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;animation-delay:' + (Math.random() * 6).toFixed(2) + 's;animation-duration:' + (4 + Math.random() * 5).toFixed(2) + 's;font-size:' + (8 + Math.random() * 10 | 0) + 'px">' + (i % 4 ? "🔥" : "✨") + '</i>'; return h; }
   function egStars(n) { var h = ""; for (var i = 0; i < Math.min(n, 12); i++) h += '<span style="animation-delay:' + (i * 0.12) + 's">★</span>'; return h + (n > 12 ? '<small>+' + (n - 12) + '</small>' : ""); }
-  var penGrew = "";
+  var penGrew = "", expSel = null;
+  function penGroups(pi) { var g = S.ELEMENTS.map(function (el) { var rs = pi.rows.filter(function (r) { return r.el === el.k; }); return { t: el.ic + " " + el.n, c: el.c, n: rs.filter(function (r) { return r.max; }).length + " / " + rs.length + " ausgewachsen · Gebiet " + el.area, rows: rs }; });
+    var ur = pi.rows.filter(function (r) { return !r.el; }); if (ur.length) g.push({ t: "🐉 Ur-Ungetüm", c: "#f2a132", n: "das 31. Tier", rows: ur }); return g; }
   function viewHort(top) {
     var st = S.state, as = S.ascInfo(), hi = S.hoardInfo(), ri = S.raidInfo(), fi = S.flawlessInfo(), pi = S.penInfo(), h = "";
     h += '<section class="card hort-hero"><div class="hh-emb">' + egEmbers(18) + '</div><div class="hh-glow"></div>' +
@@ -2070,17 +2072,34 @@
     if (pi.on) {
       var PN = function (n) { return n.toLocaleString("de-DE"); };
       h += '<section class="card pg-card"><div class="pg-hd"><div class="eg-ey">Dein Drachenhort</div><h3>Drachengehege</h3><p>Jeder besiegte Boss zieht bei dir ein – und wächst mit jedem Sieg und jedem Futter.</p></div>' +
-        '<div class="pg-sc"><span class="pg-pill">' + pi.inn + ' von ' + pi.rows.length + ' eingezogen</span>' + pi.rows.map(function (r) {
-          return '<div class="pg-pen s' + r.stage + (penGrew === r.name ? " grow" : "") + '"><div class="pg-d" aria-hidden="true">' + (r.hatched ? (EG_ICON[r.name] || "🐲") : "🥚") + '</div><div class="pg-n">' + esc(r.name) + '</div><div class="pg-s">' + (r.hatched ? "★".repeat(r.stage) + " " + r.stageName : "noch ein Ei") + '</div></div>';
-        }).join("") + '</div>' +
+        '<div class="pg-sc"><span class="pg-pill">' + pi.inn + ' von ' + pi.rows.length + ' eingezogen</span>' + pi.rows.filter(function (r) { return r.hatched; }).map(function (r) {
+          return '<div class="pg-pen s' + r.stage + (penGrew === r.name ? " grow" : "") + '"><div class="pg-d" aria-hidden="true">' + (EG_ICON[r.name] || "🐲") + '</div><div class="pg-n">' + esc(r.name) + '</div><div class="pg-s">' + "★".repeat(r.stage) + " " + r.stageName + '</div></div>';
+        }).join("") + (pi.inn ? "" : '<div class="pg-pen s0"><div class="pg-d">🥚</div><div class="pg-n">Noch leer</div><div class="pg-s">Besiege einen Boss</div></div>') + '</div>' +
         '<div class="pg-stats"><div><b>🪙 ' + PN(pi.wait) + '</b><span>wartet im Gehege</span></div><div><b>' + pi.inn + '</b><span>Drachen</span></div><div><b>+' + PN(pi.perDay) + '/Tag</b><span>Gehege-Gold</span></div></div>' +
         '<button class="btn wide lg eg-go" data-act="pencollect"' + (pi.wait ? "" : " disabled") + '>' + (pi.wait ? "🪙 Gehege-Gold einsammeln (+" + PN(pi.wait) + ")" : (pi.perDay ? "Heute ist alles eingesammelt" : "Besiege Bosse, damit Eier schlüpfen")) + '</button>' +
-        '<div class="pg-list">' + pi.rows.map(function (r) {
-          if (!r.hatched) return '<div class="pg-it egg"><div class="pg-e" style="filter:grayscale(1)">🥚</div><div class="pg-t"><b>' + esc(r.name) + '</b><div>Wird im Tages-Boss besiegt, dann schlüpft er.</div></div><span class="pg-fd g">🔒</span></div>';
-          return '<div class="pg-it"><div class="pg-e">' + (EG_ICON[r.name] || "🐲") + '</div><div class="pg-t"><b>' + esc(r.name) + ' · ' + r.stageName + '</b><div>' + r.wins + (r.wins === 1 ? " Sieg" : " Siege") + (r.fed ? " · " + r.fed + "× gefüttert" : "") + ' · gibt +' + r.gold + ' 🪙/Tag</div><div class="pg-bar"><i style="width:' + Math.max(6, r.pct) + '%"></i></div></div>' +
+        '<div class="pg-list">' + penGroups(pi).map(function (g) { return '<div class="pg-grp" style="--ec:' + g.c + '"><b>' + g.t + '</b><small>' + g.n + '</small></div>' + g.rows.map(function (r) {
+          if (!r.hatched) return r.locked ? '<div class="pg-it egg"><div class="pg-e" style="filter:grayscale(1)">❔</div><div class="pg-t"><b>???</b><div>Erscheint, wenn alle 30 anderen ausgewachsen sind.</div></div><span class="pg-fd g">🔒</span></div>' : '<div class="pg-it egg"><div class="pg-e" style="filter:grayscale(1)">🥚</div><div class="pg-t"><b>' + esc(r.name) + '</b><div>Wird im Tages-Boss besiegt, dann schlüpft er.</div></div><span class="pg-fd g">🔒</span></div>';
+          return '<div class="pg-it"><div class="pg-e">' + (EG_ICON[r.name] || "🐲") + '</div><div class="pg-t"><b>' + esc(r.name) + ' · ' + r.stageName + '</b><div>' + r.wins + (r.wins === 1 ? " Sieg" : " Siege") + (r.fed ? " · " + r.fed + "× gefüttert" : "") + ' · ' + (r.away ? "🧭 auf Expedition" : "gibt +" + r.gold + " 🪙/Tag") + '</div><div class="pg-bar"><i style="width:' + Math.max(6, r.pct) + '%"></i></div></div>' +
             (r.max ? '<span class="pg-fd g">Max</span>' : '<button class="pg-fd" data-act="penfeed" data-id="' + esc(r.name) + '">Füttern ' + PN(pi.feed) + ' 🪙</button>') + '</div>';
-        }).join("") + '</div>' +
-        '<p class="pg-foot">' + (pi.done ? "👑 Alle sechs sind ausgewachsen – du bist Drachenhüter!" : "Alle 6 eingezogen und ausgewachsen: einmalig +" + PN(pi.doneCoins) + " 🪙 und der Drachenhüter-Ruhm 🐉") + '</p></section>';
+        }).join(""); }).join("") + '</div>' +
+        '<p class="pg-foot">' + (pi.done ? "👑 Alle 31 sind ausgewachsen – du bist Hortkönig!" : "Alle 31 eingezogen und ausgewachsen: einmalig +" + PN(pi.doneCoins) + " 🪙 und der Drachenhüter-Ruhm 🐉") + '</p></section>';
+    }
+    if (pi.on && pi.alt) {
+      var xi = S.expInfo(), fmt = function (s) { var m = Math.ceil(s / 60); return m + " Min."; };
+      h += '<section class="card pg-card xp-card"><div class="pg-hd"><div class="eg-ey">Neu</div><h3>🧭 Expeditionen</h3><p>Schicke 1–3 Tiere los. Die Zeit läuft, wenn du lernst. Gehören <b>alle</b> zum Element des Gebiets, gibt es <b>+50 % 🪙</b>. Heute noch ' + xi.startsLeft + ' Start' + (xi.startsLeft === 1 ? "" : "s") + '.</p></div><div class="xp-list">' + xi.areas.map(function (a) {
+        var body;
+        if (!a.open) body = '<div class="xp-sub">🔒 Ein ausgewachsenes ' + esc(a.n) + '-Tier öffnet das Gebiet.</div>';
+        else if (a.run) body = '<div class="xp-sub">' + a.run.team.map(function (n) { return EG_ICON[n] || ""; }).join(" ") + ' · ' + a.run.min + ' Min. · ' + (a.run.all ? "+50 % " : "") + a.run.coins + ' 🪙' + (a.run.min === 90 ? " + " + esc(a.extra) : "") + '</div>' +
+          (a.run.ready ? '<button class="btn wide xp-go" data-act="expcollect" data-k="' + a.k + '">🎁 Beute abholen</button>' : '<div class="pg-bar"><i style="width:' + Math.max(4, a.run.pct) + '%"></i></div><div class="xp-sub">noch ' + fmt(a.run.left) + ' Lernzeit</div>');
+        else if (expSel && expSel.k === a.k) {
+          var all = expSel.team.length && expSel.team.every(function (n) { return xi.rows.filter(function (q) { return q.name === n; })[0].el === a.k; });
+          body = '<div class="xp-pick">' + xi.rows.filter(function (q) { return q.hatched && !q.away; }).map(function (q) { return '<button class="xp-chip' + (expSel.team.indexOf(q.name) >= 0 ? " on" : "") + (q.el === a.k ? " fit" : "") + '" data-act="expteam" data-id="' + esc(q.name) + '">' + q.emo + '<small>' + esc(q.name) + '</small></button>'; }).join("") + '</div>' +
+            '<div class="xp-mins">' + xi.mins.map(function (m) { return '<button class="xp-m' + (expSel.min === m ? " on" : "") + '" data-act="expmin" data-n="' + m + '">' + m + ' Min.<small>' + Math.round(xi.coinsBy[m] * (all ? 1.5 : 1)) + ' 🪙</small></button>'; }).join("") + '</div>' +
+            '<div class="xp-sub">' + (all ? "✨ Alle passen: +50 %" : "Nur " + esc(a.n) + "-Tiere geben den Bonus") + (expSel.min === 90 ? " · Extra: " + esc(a.extra) : "") + '</div>' +
+            '<button class="btn wide xp-go" data-act="expgo"' + (expSel.team.length ? "" : " disabled") + '>🧭 Losschicken</button>';
+        } else body = '<div class="xp-sub">Bereit · 90 Min. bringen: ' + esc(a.extra) + '</div><button class="btn wide xp-go" data-act="expopen" data-k="' + a.k + '"' + (xi.startsLeft ? "" : " disabled") + '>Team wählen</button>';
+        return '<div class="xp-area" style="--ec:' + a.c + '"><div class="xp-h"><b>' + a.ic + ' ' + esc(a.area) + '</b><small>' + esc(a.n) + '</small></div>' + body + '</div>';
+      }).join("") + '</div></section>';
     }
     if (hi.on) {
       h += '<section class="card eg-card eg-hoard"><div class="eg-head"><div class="eg-ht"><div class="eg-ey">Münzen sinnvoll ausgeben</div><h3>Schatzkammer</h3></div><div class="eg-lv tnum">' + hi.total + ' / ' + hi.max + '</div></div>' +
@@ -2094,7 +2113,7 @@
     }
     view.innerHTML = '<div class="stack">' + top + h + '</div>';
   }
-  function RAID_NEXT(ri) { var L = ["Nebelhydra", "Aschewyrm", "Sturmleviathan", "Kristalldrache", "Schattenbasilisk", "Weltenschlange"], i = L.indexOf(ri.boss); return L[(i + 1) % L.length]; }
+  function RAID_NEXT(ri) { return ri.next; }
   function egStart(kind) {
     var p = S.pools(), list = p.all, info = kind === "raid" ? S.raidInfo() : S.flawlessInfo();
     if (kind === "flawless") { var lr = list.filter(function (w) { var r = S.state.w[w.id]; return r && r.reps > 0; }); if (lr.length >= 60) list = lr; }
@@ -2786,6 +2805,7 @@
     var action = own ? '<button class="rbtn' + (act ? " on" : "") + '" data-act="equip" data-id="' + esc(it.id) + '">' + (act ? "✓ aktiv" : "Auswählen") + '</button>'
       : it.pass === "Advent" ? '<span class="rpill">🎄 Wichtel-Kalender</span>' : it.pass ? '<span class="rpill">🎁 ' + esc(it.pass) + '-Pass</span>' : it.reward ? '<span class="rpill">🎁 ' + esc(setName) + '</span>'
       : soon ? '<span class="rpill">🕒 Kommt bald</span>'
+      : it.den && !S.denBeaten(it) ? '<span class="rpill">🔒 Besiege den ' + esc(it.den) + '</span>'
       : locked ? '<span class="rpill">🔒 ab ' + esc(it.rank) + '</span>'
       : '<div class="small tnum" style="margin-bottom:4px">🪙 ' + (deal ? '<s style="opacity:.55">' + it.cost + '</s> ' : "") + '<b>' + price + '</b></div><button class="rbtn buy" data-act="dealview" data-id="' + esc(it.id) + '">👀 Ansehen</button>';
     var sub = KIND_NAME[it.kind] + (it.bundle ? " · ❄️ Eis-Set" : "") + (it.rank && !own && (!locked || soon) ? " · ab " + esc(it.rank) : "");
@@ -4565,9 +4585,14 @@
       var pc = S.penCollect();
       if (pc.ok) { toast("🪙 +" + pc.coins.toLocaleString("de-DE") + " Gehege-Gold eingesammelt!", 2400); renderHeader(); render(); } else toast("Gerade liegt nichts im Gehege.");
     }
+    else if (a === "expopen") { expSel = { k: act.getAttribute("data-k"), team: [], min: 30 }; var sy9 = view.scrollTop; render(); view.scrollTop = sy9; }
+    else if (a === "expteam" && expSel) { var tn = act.getAttribute("data-id"), ti = expSel.team.indexOf(tn); if (ti >= 0) expSel.team.splice(ti, 1); else if (expSel.team.length < 3) expSel.team.push(tn); var sy8 = view.scrollTop; render(); view.scrollTop = sy8; }
+    else if (a === "expmin" && expSel) { expSel.min = +act.getAttribute("data-n"); var sy7 = view.scrollTop; render(); view.scrollTop = sy7; }
+    else if (a === "expgo" && expSel) { var xr = S.expStart(expSel.k, expSel.team, expSel.min); expSel = null; if (xr.ok) toast("🧭 Auf Expedition! " + (xr.all ? "Alle passen: +50 %" : ""), 2600); else toast("Das geht gerade nicht."); var sy6 = view.scrollTop; render(); view.scrollTop = sy6; }
+    else if (a === "expcollect") { var xc = S.expCollect(act.getAttribute("data-k")); if (xc.ok) { toast("🎁 +" + xc.coins + " 🪙" + (xc.extra ? " · " + xc.extra : ""), 3600); renderHeader(); } var sy4 = view.scrollTop; render(); view.scrollTop = sy4; }
     else if (a === "penfeed") {
       var pf2 = S.penFeed(act.getAttribute("data-id"));
-      if (pf2.ok) { penGrew = pf2.grew ? pf2.name : ""; toast(pf2.master ? "👑 Drachenhüter! Alle sechs sind ausgewachsen: +" + pf2.bonus.toLocaleString("de-DE") + " 🪙" : pf2.grew ? "✨ " + pf2.name + " ist jetzt " + pf2.stage + "!" : "Mmmh, lecker! 🔥", 2800); renderHeader(); render(); penGrew = ""; }
+      if (pf2.ok) { penGrew = pf2.grew ? pf2.name : ""; toast(pf2.master ? "👑 Hortkönig! Alle 31 sind ausgewachsen: +" + pf2.bonus.toLocaleString("de-DE") + " 🪙" : pf2.grew ? "✨ " + pf2.name + " ist jetzt " + pf2.stage + "!" : "Mmmh, lecker! 🔥", 2800); renderHeader(); render(); penGrew = ""; }
       else toast(pf2.why === "coins" ? "Dafür fehlen dir noch " + (pf2.need - S.state.coins).toLocaleString("de-DE") + " 🪙." : "Das geht gerade nicht.");
     }
     else if (a === "passclaim") { openPassReward(act.getAttribute("data-n")); }

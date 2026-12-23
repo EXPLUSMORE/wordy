@@ -2053,9 +2053,13 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
 .pg-card{background:linear-gradient(#1c0b07,#2d1008);color:#fff;border:3px solid #f2a132;overflow:hidden;padding:0}
 .pg-hd{padding:14px 16px 4px}.pg-hd .eg-ey{font-size:11px;letter-spacing:.14em;color:#ffcf6b;font-weight:800;text-transform:uppercase}
 .pg-hd h3{margin:2px 0 0;font-size:22px;color:#fff}.pg-hd p{margin:2px 0 0;font-size:13px;color:#ffd9a8}
-.pg-sc{position:relative;margin-top:10px;padding:34px 6px 34px;background:radial-gradient(ellipse at 50% 105%,#ff7a1a 0,#b9300f 28%,#3a0f0a 60%,#180806 100%);display:grid;grid-template-columns:repeat(3,1fr);row-gap:6px}
+.pg-sc{position:relative;margin-top:10px;padding:34px 6px 34px;max-height:520px;overflow-y:auto;background:radial-gradient(ellipse at 50% 105%,#ff7a1a 0,#b9300f 28%,#3a0f0a 60%,#180806 100%);display:grid;grid-template-columns:repeat(3,1fr);row-gap:6px}
 .pg-sc:before{content:"";position:absolute;left:0;right:0;top:0;height:60px;background:radial-gradient(circle at 18% 40%,#ffd27a66 0 2px,transparent 3px),radial-gradient(circle at 80% 30%,#ffd27a66 0 2px,transparent 3px),radial-gradient(circle at 55% 60%,#fff6 0 1.5px,transparent 3px)}
 .pg-sc:after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:linear-gradient(90deg,#ff5a14,#ffb02e,#ff5a14);filter:blur(1px);opacity:.9}
+.pg-grp{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 4px;padding:6px 10px;border-radius:10px;background:var(--ec,#444);color:#fff}.pg-grp small{opacity:.9;font-size:11px}
+.xp-list{padding:0 14px 10px;display:grid;gap:10px}.xp-area{border-radius:14px;padding:10px;background:#ffffff10;border-left:6px solid var(--ec)}.xp-h{display:flex;justify-content:space-between;align-items:baseline}.xp-sub{font-size:12px;opacity:.85;margin:6px 0}
+.xp-pick{display:flex;flex-wrap:wrap;gap:6px;max-height:190px;overflow-y:auto;margin:6px 0}.xp-chip{display:flex;flex-direction:column;align-items:center;min-width:62px;padding:4px 6px;border-radius:10px;border:2px solid transparent;background:#ffffff14;color:inherit;font-size:24px}.xp-chip small{font-size:9px}.xp-chip.fit{background:#ffffff26}.xp-chip.on{border-color:#ffcf6b;background:#ffcf6b33}
+.xp-mins{display:flex;gap:6px}.xp-m{flex:1;padding:6px;border-radius:10px;border:2px solid transparent;background:#ffffff14;color:inherit;font-weight:800}.xp-m small{display:block;font-weight:600}.xp-m.on{border-color:#ffcf6b}.xp-go{margin-top:6px}
 .pg-pill{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:#ffcf6b;color:#3a1204;border-radius:99px;padding:4px 12px;font-weight:800;font-size:12px;z-index:2;white-space:nowrap}
 .pg-pen{position:relative;text-align:center;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
 .pg-pen:before{content:"";position:absolute;left:8px;right:8px;bottom:34px;height:30px;border-top:6px solid #8a4c24;border-radius:3px;background:repeating-linear-gradient(90deg,#6b3a1c 0 8px,transparent 8px 22px)}
@@ -2095,7 +2099,7 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
 </style>
 
 
-<script>window.WORDY_VERSION="2.210.1";window.WORDY_BUILD="ce99c56a59";</script>
+<script>window.WORDY_VERSION="2.210.1";window.WORDY_BUILD="dd54875be8";</script>
 </head>
 <body>
 <div id="app">
@@ -7907,10 +7911,16 @@ window.SENTENCES = (window.SENTENCES || []).concat([
   /* Sets: Wer alle Teile hat, bekommt die Belohnung geschenkt */
   var SETS = [{ id: "eis", name: "Eis-Set", icon: "❄️", fig: "svg:eisbaer", items: ["av:eisbaer", "of:polar", "dn:eislauf", "fx:schnee"], reward: "fr:eis" }];
   SHOP.forEach(function (x) { if (x.id === "st:clombo") x.cost = 300; });
-  /* Gehegetiere (v2.210.1): nur als Sticker (Emoji wie im Gehege, groß), 3.000 🪙, legendär; keine Figur */
-  [["weltenschlange", "Weltenschlange", "🐍"], ["nebelhydra", "Nebelhydra", "🐙"], ["aschewyrm", "Aschewyrm", "🪱"], ["sturmleviathan", "Sturmleviathan", "🐋"], ["kristalldrache", "Kristalldrache", "🐲"], ["schattenbasilisk", "Schattenbasilisk", "🦎"]].forEach(function (a) {
-    SHOP.push({ id: "st:" + a[0], kind: "sticker", label: a[1] + "-Sticker", cost: 3000, val: "emo:" + a[2], rar: "legend" });
-  });
+  /* Ungetüme (v2.211): 30 Tiere in 6 Elementen (je 5) + das Ur-Ungetüm. [id, Name, Emoji, Element]; Reihenfolge = Reihenfolge im Tages-Raid (nur anhängen!). Sticker nur kaufbar, wenn das Tier besiegt ist (`den`). */
+  var ELEMENTS = [{ k: "feuer", n: "Feuer", ic: "🔥", area: "Vulkankamm", c: "#c2410c" }, { k: "wasser", n: "Wasser", ic: "🌊", area: "Tiefsee", c: "#1d6fb8" }, { k: "erde", n: "Erde", ic: "🌿", area: "Sumpf & Fels", c: "#3f7d2e" },
+    { k: "luft", n: "Luft", ic: "💨", area: "Felsgipfel", c: "#7a8cc0" }, { k: "schatten", n: "Schatten", ic: "🌑", area: "Schattenwald", c: "#5b3a8c" }, { k: "eis", n: "Eis", ic: "❄️", area: "Eishöhle", c: "#3aa9c9" }];
+  var MONSTERS = [["weltenschlange", "Weltenschlange", "🐍", "erde"], ["nebelhydra", "Nebelhydra", "🐙", "wasser"], ["aschewyrm", "Aschewyrm", "🪱", "feuer"], ["sturmleviathan", "Sturmleviathan", "🐋", "luft"], ["kristalldrache", "Kristalldrache", "🐲", "eis"], ["schattenbasilisk", "Schattenbasilisk", "🦎", "schatten"],
+    ["magmarex", "Magmarex", "🦖", "feuer"], ["tiefenhai", "Tiefenhai", "🦈", "wasser"], ["sumpfkoloss", "Sumpfkoloss", "🦕", "erde"], ["sturmadler", "Sturmadler", "🦅", "luft"], ["schattenspinne", "Schattenspinne", "🕷️", "schatten"], ["frostbaer", "Frostbär", "🐻‍❄️", "eis"],
+    ["glutskorpion", "Glutskorpion", "🦂", "feuer"], ["kraken", "Kraken", "🦑", "wasser"], ["eberkoenig", "Eberkönig", "🐗", "erde"], ["donnereule", "Donnereule", "🦉", "luft"], ["nachtschwinge", "Nachtschwinge", "🦇", "schatten"], ["eismammut", "Eismammut", "🦣", "eis"],
+    ["hoellenoni", "Höllenoni", "👹", "feuer"], ["flusskaiman", "Flusskaiman", "🐊", "wasser"], ["felshorn", "Felshorn", "🦏", "erde"], ["wirbelmuecke", "Wirbelmücke", "🦟", "luft"], ["mondwolf", "Mondwolf", "🐺", "schatten"], ["gletschertroll", "Gletschertroll", "🧌", "eis"],
+    ["hoellenhund", "Höllenhund", "🐕", "feuer"], ["brandungskrabbe", "Brandungskrabbe", "🦀", "wasser"], ["titanaffe", "Titanaffe", "🦍", "erde"], ["windfalter", "Windfalter", "🦋", "luft"], ["voidalien", "Void-Alien", "👾", "schatten"], ["packeisrobbe", "Packeisrobbe", "🦭", "eis"],
+    ["urungetuem", "Ur-Ungetüm", "🐉", ""]];
+  MONSTERS.forEach(function (m) { SHOP.push({ id: "st:" + m[0], kind: "sticker", label: m[1] + "-Sticker", cost: m[0] === "urungetuem" ? 6000 : 3000, val: "emo:" + m[2], rar: "legend", den: m[1] }); });
   /* Rang-Figuren (v2.108): 12 Stufen mit je 1 Figur zur Wahl (gewöhnlich 3, selten 3, episch 3, legendär 3). Die gewählte Figur (ohne Sticker, der wird gekauft) wird
      geschenkt, die andere der Stufe ist ab diesem Rang im Shop kaufbar. Pass-Figuren bleiben nur über den Pass erlernbar. */
   var RANK_SLOTS = {
@@ -8011,7 +8021,7 @@ window.SENTENCES = (window.SENTENCES || []).concat([
     "fr:eis": "Ice crystal frame", "fr:none": "No frame", "fr:gold": "Gold frame", "fr:rainbow": "Rainbow frame", "fr:fire": "Flame frame", "fr:neon": "Neon frame", "fr:pirat": "Pirate frame", "fr:sterne": "Stardust frame", "fr:kristall": "Ice crystal frame",
     "ti:none": "No title", "ti:wort": "Word hunter", "ti:streber": "Straight-A student", "ti:freund": "Chubby friend", "ti:profi": "Vocab pro", "ti:genie": "Language genius", "ti:champ": "Word champion", "ti:vninja": "Vocab ninja", "ti:quassel": "Chatterbox", "ti:klug": "Smarty-pants", "ti:gladiator": "Grammar gladiator", "ti:blitz": "Lightning brain", "ti:wolf": "Word wolf", "ti:sheriff": "Sentence sheriff", "ti:boss": "Boss beater", "ti:virtuose": "Vocab virtuoso", "ti:samurai": "Language samurai", "ti:eroberer": "English conqueror", "ti:titan": "Word titan", "ti:unbesiegbar": "Unbeatable", "ti:herrscher": "Ruler of vocabulary", "ti:legende": "Legend of words", "ti:pixel": "Pixel pro", "ti:schatz": "Treasure hunter", "ti:zauber": "Word wizard", "ti:eis": "Icebreaker",
     "bg:none": "Plain", "bg:stars": "Stars", "bg:clouds": "Clouds", "bg:space": "Outer space",
-    "av:funkendrache": "Spark dragon", "av:hortdrache": "Hoard guardian dragon", "av:aurex": "Aurex, the world dragon", "st:weltenschlange": "World serpent sticker", "st:nebelhydra": "Mist hydra sticker", "st:aschewyrm": "Ash wyrm sticker", "st:sturmleviathan": "Storm leviathan sticker", "st:kristalldrache": "Crystal dragon sticker", "st:schattenbasilisk": "Shadow basilisk sticker", "ac:tarn": "Bandit mask", "ac:pflaster": "Plaster", "ac:stirnband": "Headband", "ac:kaugummi": "Bubble gum", "ac:buds": "Earbuds", "ac:lolli": "Lollipop", "ac:lanyard": "Lanyard", "ac:flipflop": "Flip-flops", "ac:piratentuch": "Pirate bandana", "ac:glitzer": "Glitter stars", "ac:taucher": "Diving mask", "ac:cowboy": "Cowboy hat", "ac:koch": "Chef hat", "ac:mikro": "Headset", "ac:kamera": "Camera", "ac:rucksack": "Backpack", "ac:sneaker": "Neon sneakers", "ac:taschenlampe": "Flashlight", "ac:ballon": "Balloons", "ac:augenklappe": "Eye patch", "ac:vr": "VR headset", "ac:ritter": "Knight helmet", "ac:zauberhut": "Wizard hat", "ac:dj": "DJ headphones", "ac:jetpack": "Jetpack", "ac:drohne": "Drone", "ac:cape": "Hero cape", "ac:raketenschuh": "Rocket shoes", "ac:raumhelm": "Space helmet", "ac:ninja": "Ninja mask", "ac:eiskrone": "Ice crown", "ac:drachenflug": "Dragon wings", "ac:cyberauge": "Cyber visor", "ac:flammenhaar": "Flame hair", "ac:hoverboard": "Hoverboard", "ac:diamant": "Diamond necklace", "ac:engel": "Angel wings", "ac:laser": "Laser eyes", "ac:schwebeschuh": "Hover shoes", "ac:diadem": "Tiara", "fr:glut": "Ember frame", "fr:drachenschuppen": "Dragon scale frame", "fx:funkenregen": "Spark rain", "dn:feuerwirbel": "Fire whirl",
+    "av:funkendrache": "Spark dragon", "av:hortdrache": "Hoard guardian dragon", "av:aurex": "Aurex, the world dragon", "ac:tarn": "Bandit mask", "ac:pflaster": "Plaster", "ac:stirnband": "Headband", "ac:kaugummi": "Bubble gum", "ac:buds": "Earbuds", "ac:lolli": "Lollipop", "ac:lanyard": "Lanyard", "ac:flipflop": "Flip-flops", "ac:piratentuch": "Pirate bandana", "ac:glitzer": "Glitter stars", "ac:taucher": "Diving mask", "ac:cowboy": "Cowboy hat", "ac:koch": "Chef hat", "ac:mikro": "Headset", "ac:kamera": "Camera", "ac:rucksack": "Backpack", "ac:sneaker": "Neon sneakers", "ac:taschenlampe": "Flashlight", "ac:ballon": "Balloons", "ac:augenklappe": "Eye patch", "ac:vr": "VR headset", "ac:ritter": "Knight helmet", "ac:zauberhut": "Wizard hat", "ac:dj": "DJ headphones", "ac:jetpack": "Jetpack", "ac:drohne": "Drone", "ac:cape": "Hero cape", "ac:raketenschuh": "Rocket shoes", "ac:raumhelm": "Space helmet", "ac:ninja": "Ninja mask", "ac:eiskrone": "Ice crown", "ac:drachenflug": "Dragon wings", "ac:cyberauge": "Cyber visor", "ac:flammenhaar": "Flame hair", "ac:hoverboard": "Hoverboard", "ac:diamant": "Diamond necklace", "ac:engel": "Angel wings", "ac:laser": "Laser eyes", "ac:schwebeschuh": "Hover shoes", "ac:diadem": "Tiara", "fr:glut": "Ember frame", "fr:drachenschuppen": "Dragon scale frame", "fx:funkenregen": "Spark rain", "dn:feuerwirbel": "Fire whirl",
     "fx:none": "No effects", "fx:confetti": "Confetti", "fx:stars": "Star rain", "fx:sparks": "Sparks", "fx:schnee": "Snowfall", "fx:firework": "Fireworks", "fx:pixel": "Pixel rain", "fx:gold": "Gold rain", "fx:magie": "Magic sparks",
     "dn:wackler": "Wiggler", "dn:huepfer": "Hopper", "dn:drehung": "Spin", "dn:roboter": "Robot", "dn:moonwalk": "Moonwalk", "dn:eislauf": "Ice skating", "dn:sieg": "Epic victory",
     "kt:muenchen": "Munich · red and white", "kt:barcelona": "Barcelona · blue and red", "kt:turin": "Turin · black and white", "kt:deutschland": "Germany · white", "kt:argentinien": "Argentina · sky blue and white", "kt:portugal": "Portugal · red and green",
@@ -8802,18 +8812,21 @@ window.SENTENCES = (window.SENTENCES || []).concat([
     return { ok: true, lvl: l + 1, price: pr, master: hoardInfo().master };
   }
   /* 3. Raid „Weltenschlange“: ein Boss pro Tag, 3 Herzen (Feld wk speichert den Tag) */
-  var RAID_BOSSES = ["Weltenschlange", "Nebelhydra", "Aschewyrm", "Sturmleviathan", "Kristalldrache", "Schattenbasilisk"];
+  var RAID_BOSSES = MONSTERS.filter(function (m) { return m[3]; }).map(function (m) { return m[1]; }), UR = "Ur-Ungetüm";   // Ur-Ungetüm kommt nicht in die Reihe, sondern erst nach 30 ausgewachsenen Tieren
+  function monOf(name) { for (var i = 0; i < MONSTERS.length; i++) if (MONSTERS[i][1] === name) return MONSTERS[i]; return null; }
+  function urReady() { var p = eg().pen; return RAID_BOSSES.every(function (n) { return penStage(p.b[n]) >= 3; }); }
   function raidInfo() {
     var r = eg().raid, wk = today();
     if (r.wk !== wk) { r.wk = wk; r.won = 0; r.tries = 0; }
-    var lvl = Math.min(10, r.wins || 0), bidx = r.won ? Math.max(0, (r.wins || 1) - 1) : (r.wins || 0);
-    return { on: egOn("raid"), wk: wk, won: !!r.won, wins: r.wins || 0, tries: r.tries, best: r.best || 0, lvl: lvl, boss: RAID_BOSSES[bidx % RAID_BOSSES.length], next: RAID_BOSSES[(bidx + 1) % RAID_BOSSES.length],
+    var lvl = Math.min(10, r.wins || 0), bidx = r.won ? Math.max(0, (r.wins || 1) - 1) : (r.wins || 0), pb = eg().pen.b, boss = RAID_BOSSES[bidx % RAID_BOSSES.length], nxt = RAID_BOSSES[(bidx + 1) % RAID_BOSSES.length];
+    if (urReady() && !(pb[UR] && pb[UR].wins)) { if (!r.won) boss = UR; else nxt = UR; }   // Ur-Ungetüm: erster Kampf, sobald alle 30 ausgewachsen sind
+    return { on: egOn("raid"), wk: wk, won: !!r.won, wins: r.wins || 0, tries: r.tries, best: r.best || 0, lvl: lvl, boss: boss, next: nxt,
       target: Math.min(150, 50 + 10 * lvl), lives: 3, qms: Math.max(6000, 9000 - 300 * lvl), coins: 2500 };
   }
   function raidDone(res) {
     var r = eg().raid, i = raidInfo(), out = { first: false, coins: 0 };
     r.tries++; r.best = Math.max(r.best || 0, res.correct || 0);
-    if (res.won && !r.won) { eg(); var pb = eg().pen.b; (pb[i.boss] = pb[i.boss] || { wins: 0, fed: 0 }).wins++; r.won = 1; r.wins = (r.wins || 0) + 1; out.first = true; out.coins = i.coins; addCoins(i.coins); }
+    if (res.won && !r.won) { eg(); var pb = eg().pen.b; (pb[i.boss] = pb[i.boss] || { wins: 0, fed: 0 }).wins++; r.won = 1; r.wins = (r.wins || 0) + 1; out.first = true; out.coins = i.coins; addCoins(i.coins); var mb = penMaster(); if (mb) { out.master = true; out.bonus = mb; } }
     ev("eg", { k: "raid", won: res.won ? 1 : 0, correct: res.correct || 0, target: i.target, coins: out.coins }); save(true);
     return out;
   }
@@ -8833,15 +8846,18 @@ window.SENTENCES = (window.SENTENCES || []).concat([
   /* 5. Drachengehege: jeder besiegte Boss zieht ein und wächst (Ei, Baby, Jung, Alt). Wachstum = Siege + Futter (500 🪙), Gehege-Gold fällt täglich an (höchstens 3 Tage Vorrat) */
   var PEN_FEED = 500, PEN_GOLD = [0, 10, 20, 30], PEN_STAGE = ["Ei", "Baby", "Jung", "Alt"], PEN_CAP = 3, PEN_DONE = 25000;
   function penStage(b) { if (!b || !b.wins) return 0; var sc = b.wins + (b.fed || 0); return sc >= 9 ? 3 : sc >= 4 ? 2 : 1; }
+  function awayNames() { var o = {}, r = eg().exp && eg().exp.run || {}; Object.keys(r).forEach(function (k) { (r[k].team || []).forEach(function (n) { o[n] = k; }); }); return o; }
   function penInfo() {
-    var p = eg().pen, rows = RAID_BOSSES.map(function (n) {
-      var b = p.b[n] || { wins: 0, fed: 0 }, st = penStage(b), sc = b.wins + (b.fed || 0), lo = st === 0 ? 0 : st === 1 ? 1 : st === 2 ? 4 : 9, hi = st === 0 ? 1 : st === 1 ? 4 : st === 2 ? 9 : 9;
-      return { name: n, wins: b.wins, fed: b.fed || 0, stage: st, stageName: PEN_STAGE[st], gold: PEN_GOLD[st], pct: st === 3 ? 100 : Math.round(Math.max(0, sc - lo) * 100 / (hi - lo)), max: st === 3, hatched: st > 0 };
+    var p = eg().pen, away = awayNames(), ur = urReady(), rows = MONSTERS.map(function (m) {
+      var n = m[1], b = p.b[n] || { wins: 0, fed: 0 }, st = penStage(b), sc = b.wins + (b.fed || 0), lo = st === 0 ? 0 : st === 1 ? 1 : st === 2 ? 4 : 9, hi = st === 0 ? 1 : st === 1 ? 4 : st === 2 ? 9 : 9;
+      return { id: m[0], name: n, emo: m[2], el: m[3], wins: b.wins, fed: b.fed || 0, stage: st, stageName: PEN_STAGE[st], gold: away[n] ? 0 : PEN_GOLD[st], away: away[n] || "", pct: st === 3 ? 100 : Math.round(Math.max(0, sc - lo) * 100 / (hi - lo)), max: st === 3, hatched: st > 0, locked: m[0] === "urungetuem" && !ur && st === 0 };
     });
     var perDay = rows.reduce(function (a, r) { return a + r.gold; }, 0), days = Math.max(0, Math.min(PEN_CAP, dayDiff(p.last || today(), today())));
     var inn = rows.filter(function (r) { return r.hatched; }).length, alt = rows.filter(function (r) { return r.max; }).length;
-    return { on: egOn("pen"), rows: rows, perDay: perDay, wait: perDay * days, days: days, inn: inn, alt: alt, all: alt === rows.length, done: !!p.done, doneCoins: PEN_DONE, feed: PEN_FEED };
+    return { on: egOn("pen"), rows: rows, perDay: perDay, wait: perDay * days, days: days, inn: inn, alt: alt, all: alt === rows.length, done: !!p.done31, doneCoins: PEN_DONE, feed: PEN_FEED, ur: ur };
   }
+  /* Abschluss: alle 31 ausgewachsen = einmalig 25.000 🪙 (egal ob durch Siege oder Futter) */
+  function penMaster() { var p = eg().pen; if (p.done31 || !penInfo().all) return 0; p.done31 = 1; addCoins(PEN_DONE); ev("eg", { k: "pen", a: "master", bonus: PEN_DONE }); return PEN_DONE; }
   function penCollect() {
     var i = penInfo(); if (!i.on) return { ok: false, why: "off" };
     var p = eg().pen; p.last = today();
@@ -8853,13 +8869,58 @@ window.SENTENCES = (window.SENTENCES || []).concat([
     if (!egOn("pen")) return { ok: false, why: "off" };
     var p = eg().pen, b = p.b[name]; if (!b || !b.wins) return { ok: false, why: "egg" };
     if (penStage(b) >= 3) return { ok: false, why: "max" };
-    if (state.coins < PEN_FEED) return { ok: false, why: "coins", need: PEN_FEED };
+    var free = (p.free || 0) > 0;
+    if (!free && state.coins < PEN_FEED) return { ok: false, why: "coins", need: PEN_FEED };
     var before = penStage(b), pre = penInfo().wait;
     p.last = p.last || today();
-    state.coins -= PEN_FEED; b.fed = (b.fed || 0) + 1;
+    if (free) p.free--; else state.coins -= PEN_FEED; b.fed = (b.fed || 0) + 1;
     var after = penStage(b), out = { ok: true, grew: after > before, stage: PEN_STAGE[after], name: name, master: false, bonus: 0 };
-    if (after === 3 && !p.done && penInfo().all) { p.done = 1; out.master = true; out.bonus = PEN_DONE; addCoins(PEN_DONE); }
-    ev("eg", { k: "pen", a: "feed", boss: name, stage: after, price: PEN_FEED, bonus: out.bonus }); save(true);
+    var mb2 = after === 3 ? penMaster() : 0; if (mb2) { out.master = true; out.bonus = mb2; }
+    ev("eg", { k: "pen", a: "feed", boss: name, stage: after, price: free ? 0 : PEN_FEED }); save(true);
+    return out;
+  }
+  /* 6. Expeditionen (v2.212): ein Gebiet je Element; 1–3 ausgewachsene oder geschlüpfte Tiere losschicken. Dauer in echten Lernminuten (30/60/90) → 50/100/150 🪙,
+     +50 % wenn ALLE Tiere zum Element des Gebiets gehören; bei 90 Min. gibt es eine feste Zusatzbeute je Element. Höchstens 2 Starts am Tag, Tiere unterwegs bringen kein Gehege-Gold. */
+  var EXP_MIN = [30, 60, 90], EXP_COINS = { 30: 50, 60: 100, 90: 150 }, EXP_DAY = 2;
+  var EXP_EXTRA = { feuer: "🪙 Münz-Booster ×2 (15 Min.)", wasser: "⚡ 1 XP-Booster", erde: "🍖 1× Gratis-Futter", luft: "🌬️ 1 Tag Gehege-Gold dazu", schatten: "🛡️ 1 Streakretter", eis: "⭐ 200 XP" };
+  function expState() { var p = eg(); if (!p.exp) p.exp = { run: {}, day: "", n: 0, done: 0 }; if (p.exp.day !== today()) { p.exp.day = today(); p.exp.n = 0; } return p.exp; }
+  function expInfo() {
+    var x = expState(), pi = penInfo(), areas = ELEMENTS.map(function (el) {
+      var rows = pi.rows.filter(function (r) { return r.el === el.k; }), r = x.run[el.k], open = rows.some(function (q) { return q.max; });
+      return { k: el.k, n: el.n, ic: el.ic, area: el.area, c: el.c, open: open, extra: EXP_EXTRA[el.k], run: r ? { team: r.team.slice(), min: r.min, left: Math.max(0, Math.round(r.left)), ready: r.left <= 0, pct: Math.round(100 * (1 - Math.max(0, r.left) / (r.min * 60))), coins: r.coins, all: r.all } : null };
+    });
+    return { on: egOn("pen"), areas: areas, startsLeft: Math.max(0, EXP_DAY - x.n), mins: EXP_MIN, coinsBy: EXP_COINS, rows: pi.rows };
+  }
+  function expStart(el, team, min) {
+    if (!egOn("pen")) return { ok: false, why: "off" };
+    var x = expState(), info = expInfo(), a = info.areas.filter(function (q) { return q.k === el; })[0];
+    if (!a || !a.open) return { ok: false, why: "closed" };
+    if (x.run[el]) return { ok: false, why: "busy" };
+    if (x.n >= EXP_DAY) return { ok: false, why: "limit" };
+    if (EXP_MIN.indexOf(min) < 0) return { ok: false, why: "min" };
+    team = (team || []).filter(function (n, i, l) { return l.indexOf(n) === i; });
+    if (team.length < 1 || team.length > 3) return { ok: false, why: "team" };
+    var away = awayNames(), ok = team.every(function (n) { var r = info.rows.filter(function (q) { return q.name === n; })[0]; return r && r.hatched && !away[n]; });
+    if (!ok) return { ok: false, why: "team" };
+    var all = team.every(function (n) { var m = monOf(n); return m && m[3] === el; }), coins = Math.round(EXP_COINS[min] * (all ? 1.5 : 1));
+    x.run[el] = { team: team, min: min, left: min * 60, all: all, coins: coins }; x.n++;
+    ev("eg", { k: "exp", a: "start", el: el, n: team.length, min: min, all: all ? 1 : 0 }); save(true);
+    return { ok: true, coins: coins, all: all };
+  }
+  function expTick(sec) { var x = state && state.eg && state.eg.exp; if (!x || !sec) return; Object.keys(x.run).forEach(function (k) { if (x.run[k].left > 0) x.run[k].left = Math.max(0, x.run[k].left - sec); }); }
+  function expCollect(el) {
+    var x = expState(), r = x.run[el]; if (!r || r.left > 0) return { ok: false, why: "wait" };
+    var out = { ok: true, coins: r.coins, extra: "", all: r.all, min: r.min }; addCoins(r.coins);
+    if (r.min === 90) {
+      out.extra = EXP_EXTRA[el];
+      if (el === "feuer") { cbState().stock.push({ left: 900, x: 2 }); }
+      else if (el === "wasser") { pathState().boost.stock++; }
+      else if (el === "erde") { var p = eg().pen; p.free = (p.free || 0) + 1; }
+      else if (el === "luft") { var pd = penInfo().perDay; if (pd) { out.coins += pd; addCoins(pd); } }
+      else if (el === "schatten") { var sk = state.streak || (state.streak = {}); sk.freezes = Math.min(STREAK_FREEZE_MAX, (sk.freezes || 0) + 1); }
+      else if (el === "eis") { addXp(200); }
+    }
+    delete x.run[el]; ev("eg", { k: "exp", a: "collect", el: el, coins: out.coins, min: r.min, all: r.all ? 1 : 0 }); save(true);
     return out;
   }
   function realUnreal() { return !!(state && rankOf(state.xp || 0).rank.t === "real-unreal"); }
@@ -9320,7 +9381,7 @@ window.SENTENCES = (window.SENTENCES || []).concat([
   function finishSession(res) {
     var bst = state.path && state.path.boost;
     if (bst && bst.on) { bst.left = Math.max(0, bst.left - (res.sec || 0)); if (bst.left <= 0) { bst.on = false; ev("boost", { k: "end", extra: bst.extra || 0, left: bst.stock }); } }   // Booster zählt echte Übungszeit
-    cbTick(res.sec || 0);
+    cbTick(res.sec || 0); expTick(res.sec || 0);
     // res: {items, correct, sec, maxChain, newSeen, boxSolved}
     var d = state.daily;
     d.items += res.items; d.correct += res.correct; d.sec += res.sec; d.newSeen += res.newSeen || 0; d.deep = (d.deep || 0) + (res.deep || 0);
@@ -9915,6 +9976,7 @@ window.SENTENCES = (window.SENTENCES || []).concat([
   }
   function welcomeNeeded() { if (state.welcome) return false; if (isFresh()) return true; state.welcome = 1; save(true); return false; }
 
+  function denBeaten(it) { var b = state.eg && state.eg.pen && state.eg.pen.b && state.eg.pen.b[it.den]; return !!(b && b.wins > 0); }
   function buy(id) {
     var it = itemById(id);
     if (!it) return { error: "Unbekannt." };
@@ -9923,6 +9985,7 @@ window.SENTENCES = (window.SENTENCES || []).concat([
     if (it.reward) return { error: "Diese Belohnung gibt es nur für das komplette Set." };
     if (it.pass) return { error: "Das gibt es nur im " + it.pass + "-Pass." };
     if (!shopVisible(it)) return { error: "Das kommt später in den Shop." };
+    if (it.den && !denBeaten(it)) return { error: "Besiege zuerst den " + it.den + " im Tages-Boss." };
     var price = priceOf(it);
     if (state.coins < price) return { error: "Dafür fehlen noch " + (price - state.coins) + " Münzen." };
     state.coins -= price; state.profile.owned.push(id);
@@ -9996,7 +10059,7 @@ window.SENTENCES = (window.SENTENCES || []).concat([
     profiles: profiles, addProfile: addProfile, switchProfile: switchProfile, renameProfile: renameProfile, deleteProfile: deleteProfile,
     exportProgress: exportProgress, importProgress: importProgress, exportCsv: exportCsv,
     hbHarvest: hbHarvest, hbShroom: hbShroom, hbMushLeft: hbMushLeft, hbPile: hbPile, hbHog: hbHog, hbLantern: hbLantern, hbInfo: hbInfo, arcHit: arcHit, arcBeam: arcBeam, arcInfo: arcInfo,
-    grantItem: function (id) { return passGrant({ items: [id] }); }, resetProgress: resetProgress, stampNew: stampNew, passStamp: passStamp, shopVisible: shopVisible, shopWeeks: shopWeeks, shopCatalog: shopCatalog, shopTeasers: shopTeasers, shopNow: shopNow, shopRel: shopRel, WELCOME: WELCOME, welcomeGrant: welcomeGrant, welcomeNeeded: welcomeNeeded, steered: steered, pathUnitList: pathUnitList, buy: buy, equip: equip, wish: wish, setWish: setWish, coinsToday: coinsToday, parentCoins: parentCoins, stickers: stickers, pathState: pathState, pathLock: pathLock, adventInfo: adventInfo, advPlan: advPlan, advCan: advCan, advWin: advWin, pathStations: pathStations, goalMin: goalMin, freeDay: freeDay, planMin: planMin, weekPlan: weekPlan, pathProgress: pathProgress, bossNeedFor: bossNeedFor, bossRecord: bossRecord, bossLog: bossLog, pathSections: pathSections, pathSync: pathSync, pathComplete: pathComplete, claimChest: claimChest, boostStart: boostStart, boostInfo: boostInfo, boostActive: boostActive, stickerSlots: stickerSlots, buySlot: buySlot, SLOT_COST: STICKER_SLOT_COST, owns: owns, isActive: isActive, boost: boost, cbInfo: cbInfo, egOn: egOn, egMode: egMode, egAny: egAny, ascInfo: ascInfo, ascCheck: ascCheck, ascCoins: ascCoins, hoardInfo: hoardInfo, hoardBuy: hoardBuy, raidInfo: raidInfo, raidDone: raidDone, flawlessInfo: flawlessInfo, flawlessDone: flawlessDone, penInfo: penInfo, penFeed: penFeed, penCollect: penCollect, confusable: confusable, coinFactor: coinFactor, realUnreal: realUnreal, coinBoostOn: coinBoostOn, avgCoins: avgCoins, dealItem: dealItem, priceOf: priceOf, passInfo: passInfo, favs: favs, toggleFav: toggleFav, collection: collection, findCollItem: findCollItem, CUP_TIERS: CUP_TIERS, claimPassWeek: claimPassWeek, claimPassTier: claimPassTier, claimPassCrew: claimPassCrew, claimPassFinale: claimPassFinale, passMeta: passMeta, rarityOf: rarityOf, shopList: shopList, activeSetDeal: activeSetDeal, buySet: buySet, takeNews: takeNews, SETS: SETS, itemById: itemById, minXp: minXp, defaultOf: defaultOf
+    grantItem: function (id) { return passGrant({ items: [id] }); }, resetProgress: resetProgress, stampNew: stampNew, passStamp: passStamp, shopVisible: shopVisible, shopWeeks: shopWeeks, shopCatalog: shopCatalog, shopTeasers: shopTeasers, shopNow: shopNow, shopRel: shopRel, WELCOME: WELCOME, welcomeGrant: welcomeGrant, welcomeNeeded: welcomeNeeded, steered: steered, pathUnitList: pathUnitList, buy: buy, equip: equip, wish: wish, setWish: setWish, coinsToday: coinsToday, parentCoins: parentCoins, stickers: stickers, pathState: pathState, pathLock: pathLock, adventInfo: adventInfo, advPlan: advPlan, advCan: advCan, advWin: advWin, pathStations: pathStations, goalMin: goalMin, freeDay: freeDay, planMin: planMin, weekPlan: weekPlan, pathProgress: pathProgress, bossNeedFor: bossNeedFor, bossRecord: bossRecord, bossLog: bossLog, pathSections: pathSections, pathSync: pathSync, pathComplete: pathComplete, claimChest: claimChest, boostStart: boostStart, boostInfo: boostInfo, boostActive: boostActive, stickerSlots: stickerSlots, buySlot: buySlot, SLOT_COST: STICKER_SLOT_COST, owns: owns, isActive: isActive, boost: boost, cbInfo: cbInfo, egOn: egOn, egMode: egMode, egAny: egAny, ascInfo: ascInfo, ascCheck: ascCheck, ascCoins: ascCoins, hoardInfo: hoardInfo, hoardBuy: hoardBuy, raidInfo: raidInfo, raidDone: raidDone, flawlessInfo: flawlessInfo, flawlessDone: flawlessDone, penInfo: penInfo, expInfo: expInfo, expStart: expStart, expCollect: expCollect, expTick: expTick, ELEMENTS: ELEMENTS, MONSTERS: MONSTERS, denBeaten: denBeaten, penFeed: penFeed, penCollect: penCollect, confusable: confusable, coinFactor: coinFactor, realUnreal: realUnreal, coinBoostOn: coinBoostOn, avgCoins: avgCoins, dealItem: dealItem, priceOf: priceOf, passInfo: passInfo, favs: favs, toggleFav: toggleFav, collection: collection, findCollItem: findCollItem, CUP_TIERS: CUP_TIERS, claimPassWeek: claimPassWeek, claimPassTier: claimPassTier, claimPassCrew: claimPassCrew, claimPassFinale: claimPassFinale, passMeta: passMeta, rarityOf: rarityOf, shopList: shopList, activeSetDeal: activeSetDeal, buySet: buySet, takeNews: takeNews, SETS: SETS, itemById: itemById, minXp: minXp, defaultOf: defaultOf
   };
 })(window);
 </script>
@@ -16301,11 +16364,13 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     document.body.appendChild(ov); ov.addEventListener("click", function (e) { if (e.target === ov || (e.target.closest && e.target.closest("[data-ph]"))) ov.remove(); });
   }
   /* ===== Endgame (v2.201): Hort, Weltenschlange, Flawless, Sterne ===== */
-  var EG_ICON = { "Weltenschlange": "🐍", "Nebelhydra": "🐙", "Aschewyrm": "🪱", "Sturmleviathan": "🐋", "Kristalldrache": "🐲", "Schattenbasilisk": "🦎" };
+  var EG_ICON = {}; S.MONSTERS.forEach(function (m) { EG_ICON[m[1]] = m[2]; });
   function egFigure() { var av = S.state.profile.avatar; return global.VTA && global.VTA.has(av) ? global.VTA.full(av, {}) : avatarHtml(av, true); }
   function egEmbers(n) { var h = ""; for (var i = 0; i < n; i++) h += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;animation-delay:' + (Math.random() * 6).toFixed(2) + 's;animation-duration:' + (4 + Math.random() * 5).toFixed(2) + 's;font-size:' + (8 + Math.random() * 10 | 0) + 'px">' + (i % 4 ? "🔥" : "✨") + '</i>'; return h; }
   function egStars(n) { var h = ""; for (var i = 0; i < Math.min(n, 12); i++) h += '<span style="animation-delay:' + (i * 0.12) + 's">★</span>'; return h + (n > 12 ? '<small>+' + (n - 12) + '</small>' : ""); }
-  var penGrew = "";
+  var penGrew = "", expSel = null;
+  function penGroups(pi) { var g = S.ELEMENTS.map(function (el) { var rs = pi.rows.filter(function (r) { return r.el === el.k; }); return { t: el.ic + " " + el.n, c: el.c, n: rs.filter(function (r) { return r.max; }).length + " / " + rs.length + " ausgewachsen · Gebiet " + el.area, rows: rs }; });
+    var ur = pi.rows.filter(function (r) { return !r.el; }); if (ur.length) g.push({ t: "🐉 Ur-Ungetüm", c: "#f2a132", n: "das 31. Tier", rows: ur }); return g; }
   function viewHort(top) {
     var st = S.state, as = S.ascInfo(), hi = S.hoardInfo(), ri = S.raidInfo(), fi = S.flawlessInfo(), pi = S.penInfo(), h = "";
     h += '<section class="card hort-hero"><div class="hh-emb">' + egEmbers(18) + '</div><div class="hh-glow"></div>' +
@@ -16333,17 +16398,34 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     if (pi.on) {
       var PN = function (n) { return n.toLocaleString("de-DE"); };
       h += '<section class="card pg-card"><div class="pg-hd"><div class="eg-ey">Dein Drachenhort</div><h3>Drachengehege</h3><p>Jeder besiegte Boss zieht bei dir ein – und wächst mit jedem Sieg und jedem Futter.</p></div>' +
-        '<div class="pg-sc"><span class="pg-pill">' + pi.inn + ' von ' + pi.rows.length + ' eingezogen</span>' + pi.rows.map(function (r) {
-          return '<div class="pg-pen s' + r.stage + (penGrew === r.name ? " grow" : "") + '"><div class="pg-d" aria-hidden="true">' + (r.hatched ? (EG_ICON[r.name] || "🐲") : "🥚") + '</div><div class="pg-n">' + esc(r.name) + '</div><div class="pg-s">' + (r.hatched ? "★".repeat(r.stage) + " " + r.stageName : "noch ein Ei") + '</div></div>';
-        }).join("") + '</div>' +
+        '<div class="pg-sc"><span class="pg-pill">' + pi.inn + ' von ' + pi.rows.length + ' eingezogen</span>' + pi.rows.filter(function (r) { return r.hatched; }).map(function (r) {
+          return '<div class="pg-pen s' + r.stage + (penGrew === r.name ? " grow" : "") + '"><div class="pg-d" aria-hidden="true">' + (EG_ICON[r.name] || "🐲") + '</div><div class="pg-n">' + esc(r.name) + '</div><div class="pg-s">' + "★".repeat(r.stage) + " " + r.stageName + '</div></div>';
+        }).join("") + (pi.inn ? "" : '<div class="pg-pen s0"><div class="pg-d">🥚</div><div class="pg-n">Noch leer</div><div class="pg-s">Besiege einen Boss</div></div>') + '</div>' +
         '<div class="pg-stats"><div><b>🪙 ' + PN(pi.wait) + '</b><span>wartet im Gehege</span></div><div><b>' + pi.inn + '</b><span>Drachen</span></div><div><b>+' + PN(pi.perDay) + '/Tag</b><span>Gehege-Gold</span></div></div>' +
         '<button class="btn wide lg eg-go" data-act="pencollect"' + (pi.wait ? "" : " disabled") + '>' + (pi.wait ? "🪙 Gehege-Gold einsammeln (+" + PN(pi.wait) + ")" : (pi.perDay ? "Heute ist alles eingesammelt" : "Besiege Bosse, damit Eier schlüpfen")) + '</button>' +
-        '<div class="pg-list">' + pi.rows.map(function (r) {
-          if (!r.hatched) return '<div class="pg-it egg"><div class="pg-e" style="filter:grayscale(1)">🥚</div><div class="pg-t"><b>' + esc(r.name) + '</b><div>Wird im Tages-Boss besiegt, dann schlüpft er.</div></div><span class="pg-fd g">🔒</span></div>';
-          return '<div class="pg-it"><div class="pg-e">' + (EG_ICON[r.name] || "🐲") + '</div><div class="pg-t"><b>' + esc(r.name) + ' · ' + r.stageName + '</b><div>' + r.wins + (r.wins === 1 ? " Sieg" : " Siege") + (r.fed ? " · " + r.fed + "× gefüttert" : "") + ' · gibt +' + r.gold + ' 🪙/Tag</div><div class="pg-bar"><i style="width:' + Math.max(6, r.pct) + '%"></i></div></div>' +
+        '<div class="pg-list">' + penGroups(pi).map(function (g) { return '<div class="pg-grp" style="--ec:' + g.c + '"><b>' + g.t + '</b><small>' + g.n + '</small></div>' + g.rows.map(function (r) {
+          if (!r.hatched) return r.locked ? '<div class="pg-it egg"><div class="pg-e" style="filter:grayscale(1)">❔</div><div class="pg-t"><b>???</b><div>Erscheint, wenn alle 30 anderen ausgewachsen sind.</div></div><span class="pg-fd g">🔒</span></div>' : '<div class="pg-it egg"><div class="pg-e" style="filter:grayscale(1)">🥚</div><div class="pg-t"><b>' + esc(r.name) + '</b><div>Wird im Tages-Boss besiegt, dann schlüpft er.</div></div><span class="pg-fd g">🔒</span></div>';
+          return '<div class="pg-it"><div class="pg-e">' + (EG_ICON[r.name] || "🐲") + '</div><div class="pg-t"><b>' + esc(r.name) + ' · ' + r.stageName + '</b><div>' + r.wins + (r.wins === 1 ? " Sieg" : " Siege") + (r.fed ? " · " + r.fed + "× gefüttert" : "") + ' · ' + (r.away ? "🧭 auf Expedition" : "gibt +" + r.gold + " 🪙/Tag") + '</div><div class="pg-bar"><i style="width:' + Math.max(6, r.pct) + '%"></i></div></div>' +
             (r.max ? '<span class="pg-fd g">Max</span>' : '<button class="pg-fd" data-act="penfeed" data-id="' + esc(r.name) + '">Füttern ' + PN(pi.feed) + ' 🪙</button>') + '</div>';
-        }).join("") + '</div>' +
-        '<p class="pg-foot">' + (pi.done ? "👑 Alle sechs sind ausgewachsen – du bist Drachenhüter!" : "Alle 6 eingezogen und ausgewachsen: einmalig +" + PN(pi.doneCoins) + " 🪙 und der Drachenhüter-Ruhm 🐉") + '</p></section>';
+        }).join(""); }).join("") + '</div>' +
+        '<p class="pg-foot">' + (pi.done ? "👑 Alle 31 sind ausgewachsen – du bist Hortkönig!" : "Alle 31 eingezogen und ausgewachsen: einmalig +" + PN(pi.doneCoins) + " 🪙 und der Drachenhüter-Ruhm 🐉") + '</p></section>';
+    }
+    if (pi.on && pi.alt) {
+      var xi = S.expInfo(), fmt = function (s) { var m = Math.ceil(s / 60); return m + " Min."; };
+      h += '<section class="card pg-card xp-card"><div class="pg-hd"><div class="eg-ey">Neu</div><h3>🧭 Expeditionen</h3><p>Schicke 1–3 Tiere los. Die Zeit läuft, wenn du lernst. Gehören <b>alle</b> zum Element des Gebiets, gibt es <b>+50 % 🪙</b>. Heute noch ' + xi.startsLeft + ' Start' + (xi.startsLeft === 1 ? "" : "s") + '.</p></div><div class="xp-list">' + xi.areas.map(function (a) {
+        var body;
+        if (!a.open) body = '<div class="xp-sub">🔒 Ein ausgewachsenes ' + esc(a.n) + '-Tier öffnet das Gebiet.</div>';
+        else if (a.run) body = '<div class="xp-sub">' + a.run.team.map(function (n) { return EG_ICON[n] || ""; }).join(" ") + ' · ' + a.run.min + ' Min. · ' + (a.run.all ? "+50 % " : "") + a.run.coins + ' 🪙' + (a.run.min === 90 ? " + " + esc(a.extra) : "") + '</div>' +
+          (a.run.ready ? '<button class="btn wide xp-go" data-act="expcollect" data-k="' + a.k + '">🎁 Beute abholen</button>' : '<div class="pg-bar"><i style="width:' + Math.max(4, a.run.pct) + '%"></i></div><div class="xp-sub">noch ' + fmt(a.run.left) + ' Lernzeit</div>');
+        else if (expSel && expSel.k === a.k) {
+          var all = expSel.team.length && expSel.team.every(function (n) { return xi.rows.filter(function (q) { return q.name === n; })[0].el === a.k; });
+          body = '<div class="xp-pick">' + xi.rows.filter(function (q) { return q.hatched && !q.away; }).map(function (q) { return '<button class="xp-chip' + (expSel.team.indexOf(q.name) >= 0 ? " on" : "") + (q.el === a.k ? " fit" : "") + '" data-act="expteam" data-id="' + esc(q.name) + '">' + q.emo + '<small>' + esc(q.name) + '</small></button>'; }).join("") + '</div>' +
+            '<div class="xp-mins">' + xi.mins.map(function (m) { return '<button class="xp-m' + (expSel.min === m ? " on" : "") + '" data-act="expmin" data-n="' + m + '">' + m + ' Min.<small>' + Math.round(xi.coinsBy[m] * (all ? 1.5 : 1)) + ' 🪙</small></button>'; }).join("") + '</div>' +
+            '<div class="xp-sub">' + (all ? "✨ Alle passen: +50 %" : "Nur " + esc(a.n) + "-Tiere geben den Bonus") + (expSel.min === 90 ? " · Extra: " + esc(a.extra) : "") + '</div>' +
+            '<button class="btn wide xp-go" data-act="expgo"' + (expSel.team.length ? "" : " disabled") + '>🧭 Losschicken</button>';
+        } else body = '<div class="xp-sub">Bereit · 90 Min. bringen: ' + esc(a.extra) + '</div><button class="btn wide xp-go" data-act="expopen" data-k="' + a.k + '"' + (xi.startsLeft ? "" : " disabled") + '>Team wählen</button>';
+        return '<div class="xp-area" style="--ec:' + a.c + '"><div class="xp-h"><b>' + a.ic + ' ' + esc(a.area) + '</b><small>' + esc(a.n) + '</small></div>' + body + '</div>';
+      }).join("") + '</div></section>';
     }
     if (hi.on) {
       h += '<section class="card eg-card eg-hoard"><div class="eg-head"><div class="eg-ht"><div class="eg-ey">Münzen sinnvoll ausgeben</div><h3>Schatzkammer</h3></div><div class="eg-lv tnum">' + hi.total + ' / ' + hi.max + '</div></div>' +
@@ -16357,7 +16439,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     }
     view.innerHTML = '<div class="stack">' + top + h + '</div>';
   }
-  function RAID_NEXT(ri) { var L = ["Nebelhydra", "Aschewyrm", "Sturmleviathan", "Kristalldrache", "Schattenbasilisk", "Weltenschlange"], i = L.indexOf(ri.boss); return L[(i + 1) % L.length]; }
+  function RAID_NEXT(ri) { return ri.next; }
   function egStart(kind) {
     var p = S.pools(), list = p.all, info = kind === "raid" ? S.raidInfo() : S.flawlessInfo();
     if (kind === "flawless") { var lr = list.filter(function (w) { var r = S.state.w[w.id]; return r && r.reps > 0; }); if (lr.length >= 60) list = lr; }
@@ -17049,6 +17131,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     var action = own ? '<button class="rbtn' + (act ? " on" : "") + '" data-act="equip" data-id="' + esc(it.id) + '">' + (act ? "✓ aktiv" : "Auswählen") + '</button>'
       : it.pass === "Advent" ? '<span class="rpill">🎄 Wichtel-Kalender</span>' : it.pass ? '<span class="rpill">🎁 ' + esc(it.pass) + '-Pass</span>' : it.reward ? '<span class="rpill">🎁 ' + esc(setName) + '</span>'
       : soon ? '<span class="rpill">🕒 Kommt bald</span>'
+      : it.den && !S.denBeaten(it) ? '<span class="rpill">🔒 Besiege den ' + esc(it.den) + '</span>'
       : locked ? '<span class="rpill">🔒 ab ' + esc(it.rank) + '</span>'
       : '<div class="small tnum" style="margin-bottom:4px">🪙 ' + (deal ? '<s style="opacity:.55">' + it.cost + '</s> ' : "") + '<b>' + price + '</b></div><button class="rbtn buy" data-act="dealview" data-id="' + esc(it.id) + '">👀 Ansehen</button>';
     var sub = KIND_NAME[it.kind] + (it.bundle ? " · ❄️ Eis-Set" : "") + (it.rank && !own && (!locked || soon) ? " · ab " + esc(it.rank) : "");
@@ -18828,9 +18911,14 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
       var pc = S.penCollect();
       if (pc.ok) { toast("🪙 +" + pc.coins.toLocaleString("de-DE") + " Gehege-Gold eingesammelt!", 2400); renderHeader(); render(); } else toast("Gerade liegt nichts im Gehege.");
     }
+    else if (a === "expopen") { expSel = { k: act.getAttribute("data-k"), team: [], min: 30 }; var sy9 = view.scrollTop; render(); view.scrollTop = sy9; }
+    else if (a === "expteam" && expSel) { var tn = act.getAttribute("data-id"), ti = expSel.team.indexOf(tn); if (ti >= 0) expSel.team.splice(ti, 1); else if (expSel.team.length < 3) expSel.team.push(tn); var sy8 = view.scrollTop; render(); view.scrollTop = sy8; }
+    else if (a === "expmin" && expSel) { expSel.min = +act.getAttribute("data-n"); var sy7 = view.scrollTop; render(); view.scrollTop = sy7; }
+    else if (a === "expgo" && expSel) { var xr = S.expStart(expSel.k, expSel.team, expSel.min); expSel = null; if (xr.ok) toast("🧭 Auf Expedition! " + (xr.all ? "Alle passen: +50 %" : ""), 2600); else toast("Das geht gerade nicht."); var sy6 = view.scrollTop; render(); view.scrollTop = sy6; }
+    else if (a === "expcollect") { var xc = S.expCollect(act.getAttribute("data-k")); if (xc.ok) { toast("🎁 +" + xc.coins + " 🪙" + (xc.extra ? " · " + xc.extra : ""), 3600); renderHeader(); } var sy4 = view.scrollTop; render(); view.scrollTop = sy4; }
     else if (a === "penfeed") {
       var pf2 = S.penFeed(act.getAttribute("data-id"));
-      if (pf2.ok) { penGrew = pf2.grew ? pf2.name : ""; toast(pf2.master ? "👑 Drachenhüter! Alle sechs sind ausgewachsen: +" + pf2.bonus.toLocaleString("de-DE") + " 🪙" : pf2.grew ? "✨ " + pf2.name + " ist jetzt " + pf2.stage + "!" : "Mmmh, lecker! 🔥", 2800); renderHeader(); render(); penGrew = ""; }
+      if (pf2.ok) { penGrew = pf2.grew ? pf2.name : ""; toast(pf2.master ? "👑 Hortkönig! Alle 31 sind ausgewachsen: +" + pf2.bonus.toLocaleString("de-DE") + " 🪙" : pf2.grew ? "✨ " + pf2.name + " ist jetzt " + pf2.stage + "!" : "Mmmh, lecker! 🔥", 2800); renderHeader(); render(); penGrew = ""; }
       else toast(pf2.why === "coins" ? "Dafür fehlen dir noch " + (pf2.need - S.state.coins).toLocaleString("de-DE") + " 🪙." : "Das geht gerade nicht.");
     }
     else if (a === "passclaim") { openPassReward(act.getAttribute("data-n")); }
@@ -19608,7 +19696,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
       '<div><b class="tnum">' + Math.max(rec.best, score) + '</b><span>Bestwert</span></div>' +
       '</div>' +
       (run.cfg && run.cfg.duel ? '<div id="arDuel" class="ar-duel">' + esc(run.cfg.duel.wait || "Ergebnis wird übertragen …") + '</div>' : '') +
-      (egRun ? '<p class="ar-note">' + (egWon ? (egRes && egRes.coins ? "🪙 +" + egRes.coins + " Münzen" + (egRes.first && egRun.kind === "flawless" ? " · erste Trophäe!" : "") : "Schon geholt – diesmal nur für den Ruhm.") : "Du kommst wieder – noch mal versuchen!") + '</p>' : '') +
+      (egRun ? '<p class="ar-note">' + (egWon ? (egRes && egRes.coins ? "🪙 +" + egRes.coins + " Münzen" + (egRes.master ? " · 👑 Alle ausgewachsen: +" + egRes.bonus + " 🪙!" : "") + (egRes.first && egRun.kind === "flawless" ? " · erste Trophäe!" : "") : "Schon geholt – diesmal nur für den Ruhm.") : "Du kommst wieder – noch mal versuchen!") + '</p>' : '') +
       (egRun ? '' : '<p class="ar-note">' + (run.boss ? (run.boss.advent ? (boss && boss.pass ? "Das Türchen geht auf!" : "Schaffe das Ziel, dann geht das Türchen auf") : boss && boss.pass ? "Die Münzen gibt es in der Truhe" : "Schaffst du das Ziel, wartet eine Truhe") : coins ? "🪙 " + coins + " Münzen" + (capped ? " (Tageslimit der Arena erreicht)" : "") : (capped ? "Arena-Münzen für heute sind voll – lerne neue Wörter für mehr" : (complete ? "Keine Münzen diesmal" : "Abgebrochen: keine Münzen, die XP für deine Antworten bleiben"))) +
       (boss ? " · Boss: " + run.correct + " von " + run.boss.need + " richtig nötig" + (boss.pass ? " " + "★".repeat(boss.stars) : "") : "") +
       (rw.goalReached ? " · Tagesziel erreicht" : "") +
