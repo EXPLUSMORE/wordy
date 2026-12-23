@@ -1156,12 +1156,16 @@
   }
   /* 3. Raid „Weltenschlange“: ein Boss pro Tag, 3 Herzen (Feld wk speichert den Tag) */
   var RAID_BOSSES = MONSTERS.filter(function (m) { return m[3]; }).map(function (m) { return m[1]; }), UR = "Ur-Ungetüm";   // Ur-Ungetüm kommt nicht in die Reihe, sondern erst nach 30 ausgewachsenen Tieren
+  /* Reihenfolge der Tages-Bosse (v2.213): Element für Element (Feuer → Wasser → Erde → Luft → Schatten → Eis), innerhalb eines Elements wie in MONSTERS; nächster Boss = erstes noch nicht besiegtes Tier, danach reihum */
+  var RAID_ORDER = ELEMENTS.reduce(function (a, el) { return a.concat(MONSTERS.filter(function (m) { return m[3] === el.k; }).map(function (m) { return m[1]; })); }, []);
+  function nextBoss(skip) { var pb = eg().pen.b; for (var i = 0; i < RAID_ORDER.length; i++) { var n = RAID_ORDER[i]; if (n !== skip && !(pb[n] && pb[n].wins)) return n; } var w = eg().raid.wins || 0; return RAID_ORDER[w % RAID_ORDER.length]; }
+  function elOpenIdx() { var pb = eg().pen.b; for (var i = 0; i < ELEMENTS.length; i++) if (MONSTERS.some(function (m) { return m[3] === ELEMENTS[i].k && !(pb[m[1]] && pb[m[1]].wins); })) return i; return ELEMENTS.length; }
   function monOf(name) { for (var i = 0; i < MONSTERS.length; i++) if (MONSTERS[i][1] === name) return MONSTERS[i]; return null; }
   function urReady() { var p = eg().pen; return RAID_BOSSES.every(function (n) { return penStage(p.b[n]) >= 3; }); }
   function raidInfo() {
     var r = eg().raid, wk = today();
     if (r.wk !== wk) { r.wk = wk; r.won = 0; r.tries = 0; }
-    var lvl = Math.min(10, r.wins || 0), bidx = r.won ? Math.max(0, (r.wins || 1) - 1) : (r.wins || 0), pb = eg().pen.b, boss = RAID_BOSSES[bidx % RAID_BOSSES.length], nxt = RAID_BOSSES[(bidx + 1) % RAID_BOSSES.length];
+    var lvl = Math.min(10, r.wins || 0), pb = eg().pen.b, boss = r.won && r.boss ? r.boss : nextBoss(), nxt = nextBoss(boss);
     if (urReady() && !(pb[UR] && pb[UR].wins)) { if (!r.won) boss = UR; else nxt = UR; }   // Ur-Ungetüm: erster Kampf, sobald alle 30 ausgewachsen sind
     return { on: egOn("raid"), wk: wk, won: !!r.won, wins: r.wins || 0, tries: r.tries, best: r.best || 0, lvl: lvl, boss: boss, next: nxt,
       target: Math.min(150, 50 + 10 * lvl), lives: 3, qms: Math.max(6000, 9000 - 300 * lvl), coins: 2500 };
@@ -1169,7 +1173,7 @@
   function raidDone(res) {
     var r = eg().raid, i = raidInfo(), out = { first: false, coins: 0 };
     r.tries++; r.best = Math.max(r.best || 0, res.correct || 0);
-    if (res.won && !r.won) { eg(); var pb = eg().pen.b; (pb[i.boss] = pb[i.boss] || { wins: 0, fed: 0 }).wins++; r.won = 1; r.wins = (r.wins || 0) + 1; out.first = true; out.coins = i.coins; addCoins(i.coins); var mb = penMaster(); if (mb) { out.master = true; out.bonus = mb; } }
+    if (res.won && !r.won) { eg(); var pb = eg().pen.b; (pb[i.boss] = pb[i.boss] || { wins: 0, fed: 0 }).wins++; r.won = 1; r.boss = i.boss; r.wins = (r.wins || 0) + 1; out.first = true; out.coins = i.coins; addCoins(i.coins); var mb = penMaster(); if (mb) { out.master = true; out.bonus = mb; } }
     ev("eg", { k: "raid", won: res.won ? 1 : 0, correct: res.correct || 0, target: i.target, coins: out.coins }); save(true);
     return out;
   }
@@ -1193,7 +1197,7 @@
   function penInfo() {
     var p = eg().pen, away = awayNames(), ur = urReady(), rows = MONSTERS.map(function (m) {
       var n = m[1], b = p.b[n] || { wins: 0, fed: 0 }, st = penStage(b), sc = b.wins + (b.fed || 0), lo = st === 0 ? 0 : st === 1 ? 1 : st === 2 ? 4 : 9, hi = st === 0 ? 1 : st === 1 ? 4 : st === 2 ? 9 : 9;
-      return { id: m[0], name: n, emo: m[2], el: m[3], wins: b.wins, fed: b.fed || 0, stage: st, stageName: PEN_STAGE[st], gold: away[n] ? 0 : PEN_GOLD[st], away: away[n] || "", pct: st === 3 ? 100 : Math.round(Math.max(0, sc - lo) * 100 / (hi - lo)), max: st === 3, hatched: st > 0, locked: m[0] === "urungetuem" && !ur && st === 0 };
+      return { id: m[0], name: n, emo: m[2], el: m[3], wins: b.wins, fed: b.fed || 0, stage: st, stageName: PEN_STAGE[st], gold: away[n] ? 0 : PEN_GOLD[st], away: away[n] || "", pct: st === 3 ? 100 : Math.round(Math.max(0, sc - lo) * 100 / (hi - lo)), max: st === 3, hatched: st > 0, locked: m[0] === "urungetuem" && !ur && st === 0, elLocked: !!m[3] && ELEMENTS.map(function (x) { return x.k; }).indexOf(m[3]) > elOpenIdx() && !b.wins };
     });
     var perDay = rows.reduce(function (a, r) { return a + r.gold; }, 0), days = Math.max(0, Math.min(PEN_CAP, dayDiff(p.last || today(), today())));
     var inn = rows.filter(function (r) { return r.hatched; }).length, alt = rows.filter(function (r) { return r.max; }).length;

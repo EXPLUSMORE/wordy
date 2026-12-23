@@ -2043,7 +2043,8 @@
   function egEmbers(n) { var h = ""; for (var i = 0; i < n; i++) h += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;animation-delay:' + (Math.random() * 6).toFixed(2) + 's;animation-duration:' + (4 + Math.random() * 5).toFixed(2) + 's;font-size:' + (8 + Math.random() * 10 | 0) + 'px">' + (i % 4 ? "🔥" : "✨") + '</i>'; return h; }
   function egStars(n) { var h = ""; for (var i = 0; i < Math.min(n, 12); i++) h += '<span style="animation-delay:' + (i * 0.12) + 's">★</span>'; return h + (n > 12 ? '<small>+' + (n - 12) + '</small>' : ""); }
   var penGrew = "", expSel = null;
-  function penGroups(pi) { var g = S.ELEMENTS.map(function (el) { var rs = pi.rows.filter(function (r) { return r.el === el.k; }); return { t: el.ic + " " + el.n, c: el.c, n: rs.filter(function (r) { return r.max; }).length + " / " + rs.length + " ausgewachsen · Gebiet " + el.area, rows: rs }; });
+  function penGroups(pi) { var g = S.ELEMENTS.map(function (el) { var rs = pi.rows.filter(function (r) { return r.el === el.k; }), lk = rs.every(function (r) { return r.elLocked; });
+      return { t: el.ic + " " + el.n + (lk ? " 🔒" : ""), c: lk ? "#555" : el.c, lock: lk, n: lk ? "wird freigeschaltet, wenn das vorige Element besiegt ist" : rs.filter(function (r) { return r.max; }).length + " / " + rs.length + " ausgewachsen · Gebiet " + el.area, rows: lk ? [] : rs }; });
     var ur = pi.rows.filter(function (r) { return !r.el; }); if (ur.length) g.push({ t: "🐉 Ur-Ungetüm", c: "#f2a132", n: "das 31. Tier", rows: ur }); return g; }
   function mascotHtml(mi) {
     if (!mi.has) return "";

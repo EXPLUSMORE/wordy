@@ -1,3 +1,8 @@
+## 2.212.1 – Elemente schalten sich nach und nach frei
+
+- Der Tages-Boss geht jetzt Element für Element (Feuer → Wasser → Erde → Luft → Schatten → Eis → Ur-Ungetüm): als Nächstes kommt immer das erste noch nicht besiegte Tier. Schon Besiegte bleiben besiegt, niemand verliert Lernstand.
+- Im Gehege sind spätere Elemente als 🔒 verborgen („wird freigeschaltet, wenn das vorige Element besiegt ist“), bis ein Tier daraus besiegt wurde.
+
 ## 2.212.0 – Maskottchen
 
 - Beute › Hort: Ein ausgewachsenes Tier lässt sich als **Maskottchen** wählen (Wechsel gratis). Es steht animiert neben der Figur im Hort: glücklich (hüpft, Herzchen), hungrig, traurig (Tränchen), winzig und schlafend.
