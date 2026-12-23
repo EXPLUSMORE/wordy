@@ -1,9 +1,13 @@
+## 2.211.1 – Expeditionen: 30/45/60 Minuten
+
+- Expeditionsdauer jetzt 30, 45 oder 60 Lernminuten (Beute weiter 50/100/150 🪙, Zusatzbeute bei 60 Min.). Laufende Expeditionen behalten ihre alte Dauer.
+
 ## 2.211.0 – 31 Ungetüme, Elemente, Expeditionen
 
 - Das Drachengehege hat jetzt **31 Tiere in 6 Elementen** (Feuer, Wasser, Erde, Luft, Schatten, Eis; je 5) plus das **Ur-Ungetüm**, das erst erscheint, wenn alle 30 anderen ausgewachsen sind. Der Tages-Boss geht reihum durch alle (neue Tiere nur hinten angehängt, Lernstand der ersten 6 bleibt).
 - **Sticker-Sperre:** Jedes Tier-Sticker (3.000 🪙, Ur-Ungetüm 6.000 🪙) ist erst kaufbar, wenn das Tier besiegt wurde (also höchstens ein neues pro Tag). Schon gekaufte bleiben.
 - **Abschluss:** Alle 31 ausgewachsen = einmalig 25.000 🪙 und Titel Hortkönig.
-- **Expeditionen** (Beute › Hort): ein Gebiet je Element, 1–3 Tiere, 30/60/90 echte Lernminuten für 50/100/150 🪙, **+50 %, wenn alle Tiere zum Element passen**; bei 90 Min. Zusatzbeute (Münz-Booster, XP-Booster, Gratis-Futter, 1 Tag Gehege-Gold, Streakretter, 200 XP). Höchstens 2 Starts am Tag, Tiere unterwegs bringen kein Gehege-Gold.
+- **Expeditionen** (Beute › Hort): ein Gebiet je Element, 1–3 Tiere, 30/45/60 echte Lernminuten für 50/100/150 🪙, **+50 %, wenn alle Tiere zum Element passen**; bei 60 Min. Zusatzbeute (Münz-Booster, XP-Booster, Gratis-Futter, 1 Tag Gehege-Gold, Streakretter, 200 XP). Höchstens 2 Starts am Tag, Tiere unterwegs bringen kein Gehege-Gold.
 - Dashboard: Expeditionen in der Hort-Zeile (Ereignis `eg` Art `exp`).
 
 ## 2.210.1 – Gehegetiere nur noch als Sticker

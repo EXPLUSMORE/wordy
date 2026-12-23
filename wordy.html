@@ -2099,7 +2099,7 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
 </style>
 
 
-<script>window.WORDY_VERSION="2.210.1";window.WORDY_BUILD="dd54875be8";</script>
+<script>window.WORDY_VERSION="2.211.1";window.WORDY_BUILD="9f4bb76158";</script>
 </head>
 <body>
 <div id="app">
@@ -8879,9 +8879,9 @@ window.SENTENCES = (window.SENTENCES || []).concat([
     ev("eg", { k: "pen", a: "feed", boss: name, stage: after, price: free ? 0 : PEN_FEED }); save(true);
     return out;
   }
-  /* 6. Expeditionen (v2.212): ein Gebiet je Element; 1–3 ausgewachsene oder geschlüpfte Tiere losschicken. Dauer in echten Lernminuten (30/60/90) → 50/100/150 🪙,
-     +50 % wenn ALLE Tiere zum Element des Gebiets gehören; bei 90 Min. gibt es eine feste Zusatzbeute je Element. Höchstens 2 Starts am Tag, Tiere unterwegs bringen kein Gehege-Gold. */
-  var EXP_MIN = [30, 60, 90], EXP_COINS = { 30: 50, 60: 100, 90: 150 }, EXP_DAY = 2;
+  /* 6. Expeditionen (v2.212): ein Gebiet je Element; 1–3 ausgewachsene oder geschlüpfte Tiere losschicken. Dauer in echten Lernminuten (30/45/60) → 50/100/150 🪙,
+     +50 % wenn ALLE Tiere zum Element des Gebiets gehören; bei 60 Min. gibt es eine feste Zusatzbeute je Element. Höchstens 2 Starts am Tag, Tiere unterwegs bringen kein Gehege-Gold. */
+  var EXP_MIN = [30, 45, 60], EXP_COINS = { 30: 50, 45: 100, 60: 150 }, EXP_DAY = 2;
   var EXP_EXTRA = { feuer: "🪙 Münz-Booster ×2 (15 Min.)", wasser: "⚡ 1 XP-Booster", erde: "🍖 1× Gratis-Futter", luft: "🌬️ 1 Tag Gehege-Gold dazu", schatten: "🛡️ 1 Streakretter", eis: "⭐ 200 XP" };
   function expState() { var p = eg(); if (!p.exp) p.exp = { run: {}, day: "", n: 0, done: 0 }; if (p.exp.day !== today()) { p.exp.day = today(); p.exp.n = 0; } return p.exp; }
   function expInfo() {
@@ -8911,7 +8911,7 @@ window.SENTENCES = (window.SENTENCES || []).concat([
   function expCollect(el) {
     var x = expState(), r = x.run[el]; if (!r || r.left > 0) return { ok: false, why: "wait" };
     var out = { ok: true, coins: r.coins, extra: "", all: r.all, min: r.min }; addCoins(r.coins);
-    if (r.min === 90) {
+    if (r.min === 60) {
       out.extra = EXP_EXTRA[el];
       if (el === "feuer") { cbState().stock.push({ left: 900, x: 2 }); }
       else if (el === "wasser") { pathState().boost.stock++; }
@@ -16415,15 +16415,15 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
       h += '<section class="card pg-card xp-card"><div class="pg-hd"><div class="eg-ey">Neu</div><h3>🧭 Expeditionen</h3><p>Schicke 1–3 Tiere los. Die Zeit läuft, wenn du lernst. Gehören <b>alle</b> zum Element des Gebiets, gibt es <b>+50 % 🪙</b>. Heute noch ' + xi.startsLeft + ' Start' + (xi.startsLeft === 1 ? "" : "s") + '.</p></div><div class="xp-list">' + xi.areas.map(function (a) {
         var body;
         if (!a.open) body = '<div class="xp-sub">🔒 Ein ausgewachsenes ' + esc(a.n) + '-Tier öffnet das Gebiet.</div>';
-        else if (a.run) body = '<div class="xp-sub">' + a.run.team.map(function (n) { return EG_ICON[n] || ""; }).join(" ") + ' · ' + a.run.min + ' Min. · ' + (a.run.all ? "+50 % " : "") + a.run.coins + ' 🪙' + (a.run.min === 90 ? " + " + esc(a.extra) : "") + '</div>' +
+        else if (a.run) body = '<div class="xp-sub">' + a.run.team.map(function (n) { return EG_ICON[n] || ""; }).join(" ") + ' · ' + a.run.min + ' Min. · ' + (a.run.all ? "+50 % " : "") + a.run.coins + ' 🪙' + (a.run.min === 60 ? " + " + esc(a.extra) : "") + '</div>' +
           (a.run.ready ? '<button class="btn wide xp-go" data-act="expcollect" data-k="' + a.k + '">🎁 Beute abholen</button>' : '<div class="pg-bar"><i style="width:' + Math.max(4, a.run.pct) + '%"></i></div><div class="xp-sub">noch ' + fmt(a.run.left) + ' Lernzeit</div>');
         else if (expSel && expSel.k === a.k) {
           var all = expSel.team.length && expSel.team.every(function (n) { return xi.rows.filter(function (q) { return q.name === n; })[0].el === a.k; });
           body = '<div class="xp-pick">' + xi.rows.filter(function (q) { return q.hatched && !q.away; }).map(function (q) { return '<button class="xp-chip' + (expSel.team.indexOf(q.name) >= 0 ? " on" : "") + (q.el === a.k ? " fit" : "") + '" data-act="expteam" data-id="' + esc(q.name) + '">' + q.emo + '<small>' + esc(q.name) + '</small></button>'; }).join("") + '</div>' +
             '<div class="xp-mins">' + xi.mins.map(function (m) { return '<button class="xp-m' + (expSel.min === m ? " on" : "") + '" data-act="expmin" data-n="' + m + '">' + m + ' Min.<small>' + Math.round(xi.coinsBy[m] * (all ? 1.5 : 1)) + ' 🪙</small></button>'; }).join("") + '</div>' +
-            '<div class="xp-sub">' + (all ? "✨ Alle passen: +50 %" : "Nur " + esc(a.n) + "-Tiere geben den Bonus") + (expSel.min === 90 ? " · Extra: " + esc(a.extra) : "") + '</div>' +
+            '<div class="xp-sub">' + (all ? "✨ Alle passen: +50 %" : "Nur " + esc(a.n) + "-Tiere geben den Bonus") + (expSel.min === 60 ? " · Extra: " + esc(a.extra) : "") + '</div>' +
             '<button class="btn wide xp-go" data-act="expgo"' + (expSel.team.length ? "" : " disabled") + '>🧭 Losschicken</button>';
-        } else body = '<div class="xp-sub">Bereit · 90 Min. bringen: ' + esc(a.extra) + '</div><button class="btn wide xp-go" data-act="expopen" data-k="' + a.k + '"' + (xi.startsLeft ? "" : " disabled") + '>Team wählen</button>';
+        } else body = '<div class="xp-sub">Bereit · 60 Min. bringen: ' + esc(a.extra) + '</div><button class="btn wide xp-go" data-act="expopen" data-k="' + a.k + '"' + (xi.startsLeft ? "" : " disabled") + '>Team wählen</button>';
         return '<div class="xp-area" style="--ec:' + a.c + '"><div class="xp-h"><b>' + a.ic + ' ' + esc(a.area) + '</b><small>' + esc(a.n) + '</small></div>' + body + '</div>';
       }).join("") + '</div></section>';
     }

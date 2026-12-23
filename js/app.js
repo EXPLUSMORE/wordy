@@ -2089,15 +2089,15 @@
       h += '<section class="card pg-card xp-card"><div class="pg-hd"><div class="eg-ey">Neu</div><h3>🧭 Expeditionen</h3><p>Schicke 1–3 Tiere los. Die Zeit läuft, wenn du lernst. Gehören <b>alle</b> zum Element des Gebiets, gibt es <b>+50 % 🪙</b>. Heute noch ' + xi.startsLeft + ' Start' + (xi.startsLeft === 1 ? "" : "s") + '.</p></div><div class="xp-list">' + xi.areas.map(function (a) {
         var body;
         if (!a.open) body = '<div class="xp-sub">🔒 Ein ausgewachsenes ' + esc(a.n) + '-Tier öffnet das Gebiet.</div>';
-        else if (a.run) body = '<div class="xp-sub">' + a.run.team.map(function (n) { return EG_ICON[n] || ""; }).join(" ") + ' · ' + a.run.min + ' Min. · ' + (a.run.all ? "+50 % " : "") + a.run.coins + ' 🪙' + (a.run.min === 90 ? " + " + esc(a.extra) : "") + '</div>' +
+        else if (a.run) body = '<div class="xp-sub">' + a.run.team.map(function (n) { return EG_ICON[n] || ""; }).join(" ") + ' · ' + a.run.min + ' Min. · ' + (a.run.all ? "+50 % " : "") + a.run.coins + ' 🪙' + (a.run.min === 60 ? " + " + esc(a.extra) : "") + '</div>' +
           (a.run.ready ? '<button class="btn wide xp-go" data-act="expcollect" data-k="' + a.k + '">🎁 Beute abholen</button>' : '<div class="pg-bar"><i style="width:' + Math.max(4, a.run.pct) + '%"></i></div><div class="xp-sub">noch ' + fmt(a.run.left) + ' Lernzeit</div>');
         else if (expSel && expSel.k === a.k) {
           var all = expSel.team.length && expSel.team.every(function (n) { return xi.rows.filter(function (q) { return q.name === n; })[0].el === a.k; });
           body = '<div class="xp-pick">' + xi.rows.filter(function (q) { return q.hatched && !q.away; }).map(function (q) { return '<button class="xp-chip' + (expSel.team.indexOf(q.name) >= 0 ? " on" : "") + (q.el === a.k ? " fit" : "") + '" data-act="expteam" data-id="' + esc(q.name) + '">' + q.emo + '<small>' + esc(q.name) + '</small></button>'; }).join("") + '</div>' +
             '<div class="xp-mins">' + xi.mins.map(function (m) { return '<button class="xp-m' + (expSel.min === m ? " on" : "") + '" data-act="expmin" data-n="' + m + '">' + m + ' Min.<small>' + Math.round(xi.coinsBy[m] * (all ? 1.5 : 1)) + ' 🪙</small></button>'; }).join("") + '</div>' +
-            '<div class="xp-sub">' + (all ? "✨ Alle passen: +50 %" : "Nur " + esc(a.n) + "-Tiere geben den Bonus") + (expSel.min === 90 ? " · Extra: " + esc(a.extra) : "") + '</div>' +
+            '<div class="xp-sub">' + (all ? "✨ Alle passen: +50 %" : "Nur " + esc(a.n) + "-Tiere geben den Bonus") + (expSel.min === 60 ? " · Extra: " + esc(a.extra) : "") + '</div>' +
             '<button class="btn wide xp-go" data-act="expgo"' + (expSel.team.length ? "" : " disabled") + '>🧭 Losschicken</button>';
-        } else body = '<div class="xp-sub">Bereit · 90 Min. bringen: ' + esc(a.extra) + '</div><button class="btn wide xp-go" data-act="expopen" data-k="' + a.k + '"' + (xi.startsLeft ? "" : " disabled") + '>Team wählen</button>';
+        } else body = '<div class="xp-sub">Bereit · 60 Min. bringen: ' + esc(a.extra) + '</div><button class="btn wide xp-go" data-act="expopen" data-k="' + a.k + '"' + (xi.startsLeft ? "" : " disabled") + '>Team wählen</button>';
         return '<div class="xp-area" style="--ec:' + a.c + '"><div class="xp-h"><b>' + a.ic + ' ' + esc(a.area) + '</b><small>' + esc(a.n) + '</small></div>' + body + '</div>';
       }).join("") + '</div></section>';
     }

@@ -1222,9 +1222,9 @@
     ev("eg", { k: "pen", a: "feed", boss: name, stage: after, price: free ? 0 : PEN_FEED }); save(true);
     return out;
   }
-  /* 6. Expeditionen (v2.212): ein Gebiet je Element; 1–3 ausgewachsene oder geschlüpfte Tiere losschicken. Dauer in echten Lernminuten (30/60/90) → 50/100/150 🪙,
-     +50 % wenn ALLE Tiere zum Element des Gebiets gehören; bei 90 Min. gibt es eine feste Zusatzbeute je Element. Höchstens 2 Starts am Tag, Tiere unterwegs bringen kein Gehege-Gold. */
-  var EXP_MIN = [30, 60, 90], EXP_COINS = { 30: 50, 60: 100, 90: 150 }, EXP_DAY = 2;
+  /* 6. Expeditionen (v2.212): ein Gebiet je Element; 1–3 ausgewachsene oder geschlüpfte Tiere losschicken. Dauer in echten Lernminuten (30/45/60) → 50/100/150 🪙,
+     +50 % wenn ALLE Tiere zum Element des Gebiets gehören; bei 60 Min. gibt es eine feste Zusatzbeute je Element. Höchstens 2 Starts am Tag, Tiere unterwegs bringen kein Gehege-Gold. */
+  var EXP_MIN = [30, 45, 60], EXP_COINS = { 30: 50, 45: 100, 60: 150 }, EXP_DAY = 2;
   var EXP_EXTRA = { feuer: "🪙 Münz-Booster ×2 (15 Min.)", wasser: "⚡ 1 XP-Booster", erde: "🍖 1× Gratis-Futter", luft: "🌬️ 1 Tag Gehege-Gold dazu", schatten: "🛡️ 1 Streakretter", eis: "⭐ 200 XP" };
   function expState() { var p = eg(); if (!p.exp) p.exp = { run: {}, day: "", n: 0, done: 0 }; if (p.exp.day !== today()) { p.exp.day = today(); p.exp.n = 0; } return p.exp; }
   function expInfo() {
@@ -1254,7 +1254,7 @@
   function expCollect(el) {
     var x = expState(), r = x.run[el]; if (!r || r.left > 0) return { ok: false, why: "wait" };
     var out = { ok: true, coins: r.coins, extra: "", all: r.all, min: r.min }; addCoins(r.coins);
-    if (r.min === 90) {
+    if (r.min === 60) {
       out.extra = EXP_EXTRA[el];
       if (el === "feuer") { cbState().stock.push({ left: 900, x: 2 }); }
       else if (el === "wasser") { pathState().boost.stock++; }
