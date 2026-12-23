@@ -1,3 +1,8 @@
+## 2.213.2 – Hort-Eingangsbild mit Bühne
+
+- Drachenhort-Kopf: Text oben über die volle Breite, darunter eine Bühne mit Maskottchen links und Figur rechts; nichts liegt mehr über dem Text.
+- Neuer Füttern-Knopf direkt unter dem Maskottchen (pulsiert, solange Füttern möglich ist); sonst „satt und glücklich“, „heute gefüttert“ oder Hinweis, ein Maskottchen zu wählen.
+
 ## 2.213.1 – Wochenboss im Dashboard
 
 - Dashboard-Hortzeile zeigt „x Wochenboss (Münzen)“ getrennt von den Tages-Raids.

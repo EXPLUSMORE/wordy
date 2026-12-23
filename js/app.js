@@ -2046,6 +2046,12 @@
   function penGroups(pi) { var g = S.ELEMENTS.map(function (el) { var rs = pi.rows.filter(function (r) { return r.el === el.k; }), lk = rs.every(function (r) { return r.elLocked; });
       return { t: el.ic + " " + el.n + (lk ? " 🔒" : ""), c: lk ? "#555" : el.c, lock: lk, n: lk ? "wird freigeschaltet, wenn das vorige Element besiegt ist" : rs.filter(function (r) { return r.max; }).length + " / " + rs.length + " ausgewachsen · Gebiet " + el.area, rows: lk ? [] : rs }; });
     var ur = pi.rows.filter(function (r) { return !r.el; }); if (ur.length) g.push({ t: "🐉 Ur-Ungetüm", c: "#f2a132", n: "das 31. Tier", rows: ur }); return g; }
+  function mascotFeedBtn(mi) {
+    if (!mi.has) return '<div class="hh-feed none">Wähle unten ein Maskottchen 🐲</div>';
+    if (mi.lvl >= 3) return '<div class="hh-feed ok">😊 satt und glücklich</div>';
+    if (mi.fedToday) return '<div class="hh-feed ok">✅ heute gefüttert</div>';
+    return '<button class="hh-feed go' + (mi.canFeed ? "" : " dis") + '" data-act="mascotfeed">🍖 Füttern · ' + mi.price.toLocaleString("de-DE") + ' 🪙</button>';
+  }
   function mascotHtml(mi) {
     if (!mi.has) return "";
     var fx = mi.lvl === 3 ? '<i class="mc-fx" style="animation:mcHeart 2.2s infinite">❤️</i><i class="mc-fx" style="left:60%;animation:mcHeart 2.2s 1s infinite">✨</i>' : mi.lvl === 2 ? '<i class="mc-bub">🍖?</i>' : mi.lvl === 1 ? '<i class="mc-fx" style="animation:mcTear 1.7s infinite;top:55%">💧</i>' : '<i class="mc-fx" style="animation:mcZz 2.4s infinite">💤</i>';
@@ -2063,11 +2069,10 @@
   function viewHort(top) {
     var st = S.state, as = S.ascInfo(), hi = S.hoardInfo(), ri = S.raidInfo(), fi = S.flawlessInfo(), pi = S.penInfo(), mi = S.mascotInfo(), h = "";
     h += '<section class="card hort-hero"><div class="hh-emb">' + egEmbers(18) + '</div><div class="hh-glow"></div>' +
-      '<div class="hh-fig">' + egFigure() + '</div>' + mascotHtml(mi) +
       '<div class="hh-txt"><div class="hh-ey">🐉 Für Vokabelprofis</div><h2>Dein Drachenhort</h2>' +
       (as.on ? '<div class="hh-star' + (as.n ? "" : " zero") + '"><div class="hh-sn">' + (as.n ? '<b>★ ' + as.n + '</b>' : '<b>Noch kein Stern</b>') + '</div>' + (as.n ? '<div class="hh-sr">' + egStars(as.n) + '</div>' : "") +
         '<div class="hh-bar"><i style="width:' + Math.round(as.into * 100 / as.step) + '%"></i></div><small>Noch ' + (as.step - as.into).toLocaleString("de-DE") + ' XP bis ★ ' + (as.n + 1) + ' · dann +' + as.next.toLocaleString("de-DE") + ' 🪙</small></div>' : '<p class="small">Münzen in Räume stecken, Bosse besiegen, Prüfungen bestehen.</p>') +
-      '</div></section>';
+      '</div><div class="hh-stage"><div class="hh-gr l"></div><div class="hh-gr r"></div>' + mascotHtml(mi) + mascotFeedBtn(mi) + '<div class="hh-fig">' + egFigure() + '</div></div></section>';
     if (ri.on) {
       var bi = EG_ICON[ri.boss] || "🐍";
       h += '<section class="card eg-card eg-raid' + (ri.won ? " won" : "") + '"><div class="eg-head"><div class="eg-boss" aria-hidden="true">' + bi + '</div><div class="eg-ht"><div class="eg-ey">Tages-Boss' + (ri.wins ? ' · Stufe ' + (ri.lvl + 1) : '') + '</div><h3>' + esc(ri.boss) + '</h3>' +
