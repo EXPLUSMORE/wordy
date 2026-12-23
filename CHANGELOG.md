@@ -1,3 +1,7 @@
+## 2.213.1 – Wochenboss im Dashboard
+
+- Dashboard-Hortzeile zeigt „x Wochenboss (Münzen)“ getrennt von den Tages-Raids.
+
 ## 2.213.0 – Boss-Besonderheiten und Wochenboss
 
 - Jedes Element hat eine Besonderheit: Feuer (Fehler halbiert die Serie), Wasser (Antworten wechseln die Plätze), Erde (Steinschild fängt den ersten Fehler), Luft (zufällige Zeit je Wort), Schatten (Wort verschwindet nach 1,5 s), Eis (jede 10. Aufgabe wird getippt). Das Ur-Ungetüm kombiniert Feuer und Eis.
