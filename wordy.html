@@ -2095,7 +2095,7 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
 </style>
 
 
-<script>window.WORDY_VERSION="2.210.0";window.WORDY_BUILD="1077429e22";</script>
+<script>window.WORDY_VERSION="2.210.1";window.WORDY_BUILD="ce99c56a59";</script>
 </head>
 <body>
 <div id="app">
@@ -7888,12 +7888,6 @@ window.SENTENCES = (window.SENTENCES || []).concat([
     /* Drachenhort-Pass (v2.199): alles nur über den Pass; Aurex und sein Sticker bleiben für immer Pass-exklusiv (excl) */
     { id: "av:funkendrache", kind: "avatar", label: "Funken-Drache",       cost: 600,  val: "svg:funkendrache", pass: "Drachenhort", rar: "rare" },
     { id: "av:hortdrache",   kind: "avatar", label: "Hortwächter-Drache",  cost: 1200, val: "svg:hortdrache",   pass: "Drachenhort", rar: "epic" },
-    { id: "av:weltenschlange", kind: "avatar", label: "Weltenschlange", cost: 4500, val: "svg:weltenschlange", rar: "legend" },
-    { id: "av:nebelhydra", kind: "avatar", label: "Nebelhydra", cost: 4500, val: "svg:nebelhydra", rar: "legend" },
-    { id: "av:aschewyrm", kind: "avatar", label: "Aschewyrm", cost: 4500, val: "svg:aschewyrm", rar: "legend" },
-    { id: "av:sturmleviathan", kind: "avatar", label: "Sturmleviathan", cost: 4500, val: "svg:sturmleviathan", rar: "legend" },
-    { id: "av:kristalldrache", kind: "avatar", label: "Kristalldrache", cost: 4500, val: "svg:kristalldrache", rar: "legend" },
-    { id: "av:schattenbasilisk", kind: "avatar", label: "Schattenbasilisk", cost: 4500, val: "svg:schattenbasilisk", rar: "legend" },
     { id: "av:aurex",        kind: "avatar", label: "Aurex, der Weltendrache", cost: 4000, val: "svg:aurex",    pass: "Drachenhort", rar: "legend", excl: true },
     { id: "fr:glut",         kind: "frame",  label: "Glut-Rahmen",         cost: 200,  val: "glut",  pass: "Drachenhort", rar: "common" },
     { id: "fr:drachenschuppen", kind: "frame", label: "Drachenschuppen-Rahmen", cost: 900, val: "drachenschuppen", pass: "Drachenhort", rar: "legend" },
@@ -7913,8 +7907,10 @@ window.SENTENCES = (window.SENTENCES || []).concat([
   /* Sets: Wer alle Teile hat, bekommt die Belohnung geschenkt */
   var SETS = [{ id: "eis", name: "Eis-Set", icon: "❄️", fig: "svg:eisbaer", items: ["av:eisbaer", "of:polar", "dn:eislauf", "fx:schnee"], reward: "fr:eis" }];
   SHOP.forEach(function (x) { if (x.id === "st:clombo") x.cost = 300; });
-  /* Gehegetiere (v2.210): als teure Sticker kaufbar (Figur = Sticker-Motiv, Preis 4.500 / 3.000 🪙) */
-  SHOP.forEach(function (x) { if (/^st:(weltenschlange|nebelhydra|aschewyrm|sturmleviathan|kristalldrache|schattenbasilisk)$/.test(x.id)) { x.cost = 3000; x.rar = "legend"; } });   // Clombo als Sticker: gleicher Preis und gleicher Mindestrang wie die Figur
+  /* Gehegetiere (v2.210.1): nur als Sticker (Emoji wie im Gehege, groß), 3.000 🪙, legendär; keine Figur */
+  [["weltenschlange", "Weltenschlange", "🐍"], ["nebelhydra", "Nebelhydra", "🐙"], ["aschewyrm", "Aschewyrm", "🪱"], ["sturmleviathan", "Sturmleviathan", "🐋"], ["kristalldrache", "Kristalldrache", "🐲"], ["schattenbasilisk", "Schattenbasilisk", "🦎"]].forEach(function (a) {
+    SHOP.push({ id: "st:" + a[0], kind: "sticker", label: a[1] + "-Sticker", cost: 3000, val: "emo:" + a[2], rar: "legend" });
+  });
   /* Rang-Figuren (v2.108): 12 Stufen mit je 1 Figur zur Wahl (gewöhnlich 3, selten 3, episch 3, legendär 3). Die gewählte Figur (ohne Sticker, der wird gekauft) wird
      geschenkt, die andere der Stufe ist ab diesem Rang im Shop kaufbar. Pass-Figuren bleiben nur über den Pass erlernbar. */
   var RANK_SLOTS = {
@@ -8015,7 +8011,7 @@ window.SENTENCES = (window.SENTENCES || []).concat([
     "fr:eis": "Ice crystal frame", "fr:none": "No frame", "fr:gold": "Gold frame", "fr:rainbow": "Rainbow frame", "fr:fire": "Flame frame", "fr:neon": "Neon frame", "fr:pirat": "Pirate frame", "fr:sterne": "Stardust frame", "fr:kristall": "Ice crystal frame",
     "ti:none": "No title", "ti:wort": "Word hunter", "ti:streber": "Straight-A student", "ti:freund": "Chubby friend", "ti:profi": "Vocab pro", "ti:genie": "Language genius", "ti:champ": "Word champion", "ti:vninja": "Vocab ninja", "ti:quassel": "Chatterbox", "ti:klug": "Smarty-pants", "ti:gladiator": "Grammar gladiator", "ti:blitz": "Lightning brain", "ti:wolf": "Word wolf", "ti:sheriff": "Sentence sheriff", "ti:boss": "Boss beater", "ti:virtuose": "Vocab virtuoso", "ti:samurai": "Language samurai", "ti:eroberer": "English conqueror", "ti:titan": "Word titan", "ti:unbesiegbar": "Unbeatable", "ti:herrscher": "Ruler of vocabulary", "ti:legende": "Legend of words", "ti:pixel": "Pixel pro", "ti:schatz": "Treasure hunter", "ti:zauber": "Word wizard", "ti:eis": "Icebreaker",
     "bg:none": "Plain", "bg:stars": "Stars", "bg:clouds": "Clouds", "bg:space": "Outer space",
-    "av:funkendrache": "Spark dragon", "av:hortdrache": "Hoard guardian dragon", "av:aurex": "Aurex, the world dragon", "ac:tarn": "Bandit mask", "ac:pflaster": "Plaster", "ac:stirnband": "Headband", "ac:kaugummi": "Bubble gum", "ac:buds": "Earbuds", "ac:lolli": "Lollipop", "ac:lanyard": "Lanyard", "ac:flipflop": "Flip-flops", "ac:piratentuch": "Pirate bandana", "ac:glitzer": "Glitter stars", "ac:taucher": "Diving mask", "ac:cowboy": "Cowboy hat", "ac:koch": "Chef hat", "ac:mikro": "Headset", "ac:kamera": "Camera", "ac:rucksack": "Backpack", "ac:sneaker": "Neon sneakers", "ac:taschenlampe": "Flashlight", "ac:ballon": "Balloons", "ac:augenklappe": "Eye patch", "ac:vr": "VR headset", "ac:ritter": "Knight helmet", "ac:zauberhut": "Wizard hat", "ac:dj": "DJ headphones", "ac:jetpack": "Jetpack", "ac:drohne": "Drone", "ac:cape": "Hero cape", "ac:raketenschuh": "Rocket shoes", "ac:raumhelm": "Space helmet", "ac:ninja": "Ninja mask", "ac:eiskrone": "Ice crown", "ac:drachenflug": "Dragon wings", "ac:cyberauge": "Cyber visor", "ac:flammenhaar": "Flame hair", "ac:hoverboard": "Hoverboard", "ac:diamant": "Diamond necklace", "ac:engel": "Angel wings", "ac:laser": "Laser eyes", "ac:schwebeschuh": "Hover shoes", "ac:diadem": "Tiara", "av:weltenschlange": "World serpent", "av:nebelhydra": "Mist hydra", "av:aschewyrm": "Ash wyrm", "av:sturmleviathan": "Storm leviathan", "av:kristalldrache": "Crystal dragon", "av:schattenbasilisk": "Shadow basilisk", "fr:glut": "Ember frame", "fr:drachenschuppen": "Dragon scale frame", "fx:funkenregen": "Spark rain", "dn:feuerwirbel": "Fire whirl",
+    "av:funkendrache": "Spark dragon", "av:hortdrache": "Hoard guardian dragon", "av:aurex": "Aurex, the world dragon", "st:weltenschlange": "World serpent sticker", "st:nebelhydra": "Mist hydra sticker", "st:aschewyrm": "Ash wyrm sticker", "st:sturmleviathan": "Storm leviathan sticker", "st:kristalldrache": "Crystal dragon sticker", "st:schattenbasilisk": "Shadow basilisk sticker", "ac:tarn": "Bandit mask", "ac:pflaster": "Plaster", "ac:stirnband": "Headband", "ac:kaugummi": "Bubble gum", "ac:buds": "Earbuds", "ac:lolli": "Lollipop", "ac:lanyard": "Lanyard", "ac:flipflop": "Flip-flops", "ac:piratentuch": "Pirate bandana", "ac:glitzer": "Glitter stars", "ac:taucher": "Diving mask", "ac:cowboy": "Cowboy hat", "ac:koch": "Chef hat", "ac:mikro": "Headset", "ac:kamera": "Camera", "ac:rucksack": "Backpack", "ac:sneaker": "Neon sneakers", "ac:taschenlampe": "Flashlight", "ac:ballon": "Balloons", "ac:augenklappe": "Eye patch", "ac:vr": "VR headset", "ac:ritter": "Knight helmet", "ac:zauberhut": "Wizard hat", "ac:dj": "DJ headphones", "ac:jetpack": "Jetpack", "ac:drohne": "Drone", "ac:cape": "Hero cape", "ac:raketenschuh": "Rocket shoes", "ac:raumhelm": "Space helmet", "ac:ninja": "Ninja mask", "ac:eiskrone": "Ice crown", "ac:drachenflug": "Dragon wings", "ac:cyberauge": "Cyber visor", "ac:flammenhaar": "Flame hair", "ac:hoverboard": "Hoverboard", "ac:diamant": "Diamond necklace", "ac:engel": "Angel wings", "ac:laser": "Laser eyes", "ac:schwebeschuh": "Hover shoes", "ac:diadem": "Tiara", "fr:glut": "Ember frame", "fr:drachenschuppen": "Dragon scale frame", "fx:funkenregen": "Spark rain", "dn:feuerwirbel": "Fire whirl",
     "fx:none": "No effects", "fx:confetti": "Confetti", "fx:stars": "Star rain", "fx:sparks": "Sparks", "fx:schnee": "Snowfall", "fx:firework": "Fireworks", "fx:pixel": "Pixel rain", "fx:gold": "Gold rain", "fx:magie": "Magic sparks",
     "dn:wackler": "Wiggler", "dn:huepfer": "Hopper", "dn:drehung": "Spin", "dn:roboter": "Robot", "dn:moonwalk": "Moonwalk", "dn:eislauf": "Ice skating", "dn:sieg": "Epic victory",
     "kt:muenchen": "Munich · red and white", "kt:barcelona": "Barcelona · blue and red", "kt:turin": "Turin · black and white", "kt:deutschland": "Germany · white", "kt:argentinien": "Argentina · sky blue and white", "kt:portugal": "Portugal · red and green",
@@ -10228,48 +10224,6 @@ window.SENTENCES = (window.SENTENCES || []).concat([
       front: '<ellipse cx="32" cy="47" rx="11" ry="7" fill="#FFB02E"/><path d="M24 46h16M26 50h12" stroke="#C07A00" stroke-width="1" opacity=".8"/><path d="M24 15l4-7 4 5 4-5 4 7z" fill="#FFD25A" stroke="#8A5A00" stroke-width="1" stroke-linejoin="round"/><circle cx="32" cy="12" r="1.6" fill="#7DF0B0"/>',
       face: '<path d="M28 50q4 3 8 0" fill="none" stroke="#2B0500" stroke-width="1.6" stroke-linecap="round"/>'
     }),
-    weltenschlange: pummel({
-      body: "#2FBF8F", shade: "#0E5F4A", eye: "#FFF6C8", pupil: "#0B3B2A",
-      behind: '<path d="M2 40Q-6 18 8 8Q10 24 20 32z" fill="#0E5F4A" stroke="#FFD25A" stroke-width="1.2"/><path d="M62 40Q70 18 56 8Q54 24 44 32z" fill="#0E5F4A" stroke="#FFD25A" stroke-width="1.2"/>',
-      ears: '<path d="M15 26L9 3l15 11z" fill="#FFD25A" stroke="#0E5F4A" stroke-width="1" stroke-linejoin="round"/><path d="M49 26l6-23-15 11z" fill="#FFD25A" stroke="#0E5F4A" stroke-width="1" stroke-linejoin="round"/>',
-      front: '<ellipse cx="32" cy="47" rx="11" ry="7" fill="#E8FFD0"/><path d="M24 15l4-7 4 5 4-5 4 7z" fill="#FFD25A" stroke="#0E5F4A" stroke-width="1" stroke-linejoin="round"/>',
-      face: '<path d="M28 50q4 3 8 0" fill="none" stroke="#0B3B2A" stroke-width="1.6" stroke-linecap="round"/>'
-    }),
-    nebelhydra: pummel({
-      body: "#8E6BD8", shade: "#3B2478", eye: "#F3EEFF", pupil: "#2A1060",
-      behind: '<path d="M2 40Q-6 18 8 8Q10 24 20 32z" fill="#3B2478" stroke="#C9B8FF" stroke-width="1.2"/><path d="M62 40Q70 18 56 8Q54 24 44 32z" fill="#3B2478" stroke="#C9B8FF" stroke-width="1.2"/>',
-      ears: '<path d="M15 26L9 3l15 11z" fill="#C9B8FF" stroke="#3B2478" stroke-width="1" stroke-linejoin="round"/><path d="M49 26l6-23-15 11z" fill="#C9B8FF" stroke="#3B2478" stroke-width="1" stroke-linejoin="round"/>',
-      front: '<ellipse cx="32" cy="47" rx="11" ry="7" fill="#E6DBFF"/><path d="M24 15l4-7 4 5 4-5 4 7z" fill="#C9B8FF" stroke="#3B2478" stroke-width="1" stroke-linejoin="round"/>',
-      face: '<path d="M28 50q4 3 8 0" fill="none" stroke="#2A1060" stroke-width="1.6" stroke-linecap="round"/>'
-    }),
-    aschewyrm: pummel({
-      body: "#7B7F8E", shade: "#2E3040", eye: "#FFE9B0", pupil: "#5A1400",
-      behind: '<path d="M2 40Q-6 18 8 8Q10 24 20 32z" fill="#2E3040" stroke="#FF7A2E" stroke-width="1.2"/><path d="M62 40Q70 18 56 8Q54 24 44 32z" fill="#2E3040" stroke="#FF7A2E" stroke-width="1.2"/>',
-      ears: '<path d="M15 26L9 3l15 11z" fill="#FF7A2E" stroke="#2E3040" stroke-width="1" stroke-linejoin="round"/><path d="M49 26l6-23-15 11z" fill="#FF7A2E" stroke="#2E3040" stroke-width="1" stroke-linejoin="round"/>',
-      front: '<ellipse cx="32" cy="47" rx="11" ry="7" fill="#FFD0A0"/><path d="M24 15l4-7 4 5 4-5 4 7z" fill="#FF7A2E" stroke="#2E3040" stroke-width="1" stroke-linejoin="round"/>',
-      face: '<path d="M28 50q4 3 8 0" fill="none" stroke="#5A1400" stroke-width="1.6" stroke-linecap="round"/>'
-    }),
-    sturmleviathan: pummel({
-      body: "#2F7BE8", shade: "#12306E", eye: "#F0FAFF", pupil: "#0A1E4A",
-      behind: '<path d="M2 40Q-6 18 8 8Q10 24 20 32z" fill="#12306E" stroke="#FFE27A" stroke-width="1.2"/><path d="M62 40Q70 18 56 8Q54 24 44 32z" fill="#12306E" stroke="#FFE27A" stroke-width="1.2"/>',
-      ears: '<path d="M15 26L9 3l15 11z" fill="#FFE27A" stroke="#12306E" stroke-width="1" stroke-linejoin="round"/><path d="M49 26l6-23-15 11z" fill="#FFE27A" stroke="#12306E" stroke-width="1" stroke-linejoin="round"/>',
-      front: '<ellipse cx="32" cy="47" rx="11" ry="7" fill="#CFE9FF"/><path d="M24 15l4-7 4 5 4-5 4 7z" fill="#FFE27A" stroke="#12306E" stroke-width="1" stroke-linejoin="round"/>',
-      face: '<path d="M28 50q4 3 8 0" fill="none" stroke="#0A1E4A" stroke-width="1.6" stroke-linecap="round"/>'
-    }),
-    kristalldrache: pummel({
-      body: "#5FD8F0", shade: "#1B6A86", eye: "#FFFFFF", pupil: "#0D4A66",
-      behind: '<path d="M2 40Q-6 18 8 8Q10 24 20 32z" fill="#1B6A86" stroke="#FFFFFF" stroke-width="1.2"/><path d="M62 40Q70 18 56 8Q54 24 44 32z" fill="#1B6A86" stroke="#FFFFFF" stroke-width="1.2"/>',
-      ears: '<path d="M15 26L9 3l15 11z" fill="#FFFFFF" stroke="#1B6A86" stroke-width="1" stroke-linejoin="round"/><path d="M49 26l6-23-15 11z" fill="#FFFFFF" stroke="#1B6A86" stroke-width="1" stroke-linejoin="round"/>',
-      front: '<ellipse cx="32" cy="47" rx="11" ry="7" fill="#F2FFFF"/><path d="M24 15l4-7 4 5 4-5 4 7z" fill="#FFFFFF" stroke="#1B6A86" stroke-width="1" stroke-linejoin="round"/>',
-      face: '<path d="M28 50q4 3 8 0" fill="none" stroke="#0D4A66" stroke-width="1.6" stroke-linecap="round"/>'
-    }),
-    schattenbasilisk: pummel({
-      body: "#4A3B6E", shade: "#17102E", eye: "#7DF0B0", pupil: "#0A2A18",
-      behind: '<path d="M2 40Q-6 18 8 8Q10 24 20 32z" fill="#17102E" stroke="#7DF0B0" stroke-width="1.2"/><path d="M62 40Q70 18 56 8Q54 24 44 32z" fill="#17102E" stroke="#7DF0B0" stroke-width="1.2"/>',
-      ears: '<path d="M15 26L9 3l15 11z" fill="#7DF0B0" stroke="#17102E" stroke-width="1" stroke-linejoin="round"/><path d="M49 26l6-23-15 11z" fill="#7DF0B0" stroke="#17102E" stroke-width="1" stroke-linejoin="round"/>',
-      front: '<ellipse cx="32" cy="47" rx="11" ry="7" fill="#B8A6E8"/><path d="M24 15l4-7 4 5 4-5 4 7z" fill="#7DF0B0" stroke="#17102E" stroke-width="1" stroke-linejoin="round"/>',
-      face: '<path d="M28 50q4 3 8 0" fill="none" stroke="#0A2A18" stroke-width="1.6" stroke-linecap="round"/>'
-    }),
     aurex: pummel({
       defs: '<linearGradient id="pmAu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".5" stop-color="#FF9A2E"/><stop offset="1" stop-color="#D42A14"/></linearGradient><radialGradient id="pmAg" cx=".5" cy=".5"><stop offset="0" stop-color="#FFF6B0"/><stop offset="1" stop-color="#FF7A1E" stop-opacity="0"/></radialGradient>',
       body: "url(#pmAu)", shade: "#8A1408", eye: "#FFF6B0", pupil: "#C21A00",
@@ -10726,13 +10680,14 @@ window.SENTENCES = (window.SENTENCES || []).concat([
   /* size in px; shine = Glanz (nur für gezeichnete Figuren); tilt = Neigung in Grad */
   function stickerHtml(val, size, tilt, shine, esc, acc) {
     ensureCutFilters();
-    var drawn = /^svg:/.test(val) || !!ART[val], big = size >= 90;
+    var emo = /^emo:/.test(val); if (emo) val = val.slice(4);
+    var drawn = !emo && (/^svg:/.test(val) || !!ART[val]), big = size >= 90;
     var inner = drawn ? (ART[/^svg:/.test(val) ? val.slice(4) : val] || ART.pummel) : (esc ? esc(val) : String(val));
     var worn = drawn && acc && Object.keys(acc).length && global.VTA && global.VTA.has(val);
     if (worn) inner = global.VTA.headA(val, acc).replace('viewBox="0 -52 220 232"', 'viewBox="22 -46 176 222"').replace("width:1.25em;height:1.25em", "width:1.7em;height:1.7em");   // Zubehör der Figur auch auf dem Sticker
     var holo = drawn && !worn && shine && size >= 44 ? '<span class="stk-holo" style="-webkit-mask-image:' + maskUrl(val) + ';mask-image:' + maskUrl(val) + '"></span>' : "";
     return '<span class="stk' + (worn ? " stk-worn" : "") + '" style="--s:' + size + 'px;--r:' + (tilt || 0) + 'deg;--f:' + (drawn ? 1 : 0.62) + '">' +
-      '<span class="stk-cut" style="filter:url(#' + (big ? "cutL" : "cutS") + ')">' + inner + '</span>' + holo + '</span>';
+      '<span class="stk-cut" style="filter:url(#' + (big ? "cutL" : "cutS") + ')' + (emo ? ';inset:calc(var(--s) * .02);font-size:calc(var(--s) * .92)' : '') + '">' + inner + '</span>' + holo + '</span>';
   }
 
   /* Siegertanz: Figur tanzt kurz auf einer Bühne; Tippen beendet ihn. Bei „Bewegung reduzieren“ nur ein kleiner Hüpfer. */
@@ -11940,12 +11895,6 @@ window.SENTENCES = (window.SENTENCES || []).concat([
     "svg:golem": ["fur", "#6B7088", "#4A4F66", "#3C4055", "dino", "#6B7088", "spikes", "#FF8A1F"],
     "svg:funkendrache": ["fur", "#FF8A3D", "#FFE3B0", "#C2410C", "dino", "#FF8A3D", "spikes", "#FFD25A"],
     "svg:hortdrache": ["fur", "#C2261A", "#FFD9A0", "#6E0E08", "dino", "#C2261A", "wings", "#FFB02E"],
-    "svg:weltenschlange": ["fur", "#2FBF8F", "#E8FFD0", "#0E5F4A", "dino", "#2FBF8F", "wings", "#FFD25A"],
-    "svg:nebelhydra": ["fur", "#8E6BD8", "#E6DBFF", "#3B2478", "dino", "#8E6BD8", "wings", "#C9B8FF"],
-    "svg:aschewyrm": ["fur", "#7B7F8E", "#FFD0A0", "#2E3040", "dino", "#7B7F8E", "wings", "#FF7A2E"],
-    "svg:sturmleviathan": ["fur", "#2F7BE8", "#CFE9FF", "#12306E", "dino", "#2F7BE8", "wings", "#FFE27A"],
-    "svg:kristalldrache": ["fur", "#5FD8F0", "#F2FFFF", "#1B6A86", "dino", "#5FD8F0", "wings", "#FFFFFF"],
-    "svg:schattenbasilisk": ["fur", "#4A3B6E", "#B8A6E8", "#17102E", "dino", "#4A3B6E", "wings", "#7DF0B0"],
     "svg:aurex": ["fur", "#FFB02E", "#FFF1C2", "#B5230E", "dino", "#FFB02E", "wings", "#E0341C"],
     "svg:prisma": ["fur", "#9BE8A8", "#FFFFFF", "#FFD27A", "dino", "#9BE8A8", "spikes", "#8ED0F8"],
     "svg:nebelwal": ["fur", "#4660E8", "#DFE9FF", "#1F2A8F", "fish", "#4660E8", "fin", "#3B4FD0"],
@@ -12485,30 +12434,6 @@ return '<svg class="afs" viewBox="0 0 220 300" xmlns="http://www.w3.org/2000/svg
       back: wings("#7a1210", "#ffb02e") + tail("#c2261a", "#ffd25a"),
       hback: '<path d="M56 66L34 0l56 36z" fill="#ffd25a" stroke="' + L + '" stroke-width="5" stroke-linejoin="round"/><path d="M164 66L186 0l-56 36z" fill="#ffd25a" stroke="' + L + '" stroke-width="5" stroke-linejoin="round"/>',
       hfront: '<path d="M78 40l8-26l12 14l12-22l12 22l12-14l8 26q-32 10-64 0z" fill="#ffd25a" stroke="' + L + '" stroke-width="4.5" stroke-linejoin="round"/><circle cx="110" cy="26" r="5" fill="#7df0b0" stroke="' + L + '" stroke-width="2.5"/>', badge: "#ffd25a" }, ["#c2261a", "#4a0a06"]],
-    "svg:weltenschlange": ["weltenschlange", { fur: ["#2FBF8F", "#2FBF8F", "#0E5F4A"], belly: "#E8FFD0", ears: "", face: "dino", cheek: false, eyes: "big", sclera: "#FFF6C8", pupil: "#0B3B2A", hand: "#2FBF8F", pants: "#0E5F4A", shoe: "#FFD25A",
-      back: wings("#0E5F4A", "#FFD25A") + tail("#2FBF8F", "#FFD25A"),
-      hback: '<path d="M56 66L38 6l52 34z" fill="#FFD25A" stroke="' + L + '" stroke-width="5" stroke-linejoin="round"/><path d="M164 66L182 6l-52 34z" fill="#FFD25A" stroke="' + L + '" stroke-width="5" stroke-linejoin="round"/>',
-      hfront: '<path d="M80 40l8-22l11 12l11-20l11 20l11-12l8 22q-30 8-60 0z" fill="#FFD25A" stroke="' + L + '" stroke-width="4.5" stroke-linejoin="round"/>', badge: "#FFD25A" }, ["#2FBF8F", "#0E5F4A"]],
-    "svg:nebelhydra": ["nebelhydra", { fur: ["#8E6BD8", "#8E6BD8", "#3B2478"], belly: "#E6DBFF", ears: "", face: "dino", cheek: false, eyes: "big", sclera: "#F3EEFF", pupil: "#2A1060", hand: "#8E6BD8", pants: "#3B2478", shoe: "#C9B8FF",
-      back: wings("#3B2478", "#C9B8FF") + tail("#8E6BD8", "#C9B8FF"),
-      hback: '<path d="M56 66L38 6l52 34z" fill="#C9B8FF" stroke="' + L + '" stroke-width="5" stroke-linejoin="round"/><path d="M164 66L182 6l-52 34z" fill="#C9B8FF" stroke="' + L + '" stroke-width="5" stroke-linejoin="round"/>',
-      hfront: '<path d="M80 40l8-22l11 12l11-20l11 20l11-12l8 22q-30 8-60 0z" fill="#C9B8FF" stroke="' + L + '" stroke-width="4.5" stroke-linejoin="round"/>', badge: "#C9B8FF" }, ["#8E6BD8", "#3B2478"]],
-    "svg:aschewyrm": ["aschewyrm", { fur: ["#7B7F8E", "#7B7F8E", "#2E3040"], belly: "#FFD0A0", ears: "", face: "dino", cheek: false, eyes: "big", sclera: "#FFE9B0", pupil: "#5A1400", hand: "#7B7F8E", pants: "#2E3040", shoe: "#FF7A2E",
-      back: wings("#2E3040", "#FF7A2E") + tail("#7B7F8E", "#FF7A2E"),
-      hback: '<path d="M56 66L38 6l52 34z" fill="#FF7A2E" stroke="' + L + '" stroke-width="5" stroke-linejoin="round"/><path d="M164 66L182 6l-52 34z" fill="#FF7A2E" stroke="' + L + '" stroke-width="5" stroke-linejoin="round"/>',
-      hfront: '<path d="M80 40l8-22l11 12l11-20l11 20l11-12l8 22q-30 8-60 0z" fill="#FF7A2E" stroke="' + L + '" stroke-width="4.5" stroke-linejoin="round"/>', badge: "#FF7A2E" }, ["#7B7F8E", "#2E3040"]],
-    "svg:sturmleviathan": ["sturmleviathan", { fur: ["#2F7BE8", "#2F7BE8", "#12306E"], belly: "#CFE9FF", ears: "", face: "dino", cheek: false, eyes: "big", sclera: "#F0FAFF", pupil: "#0A1E4A", hand: "#2F7BE8", pants: "#12306E", shoe: "#FFE27A",
-      back: wings("#12306E", "#FFE27A") + tail("#2F7BE8", "#FFE27A"),
-      hback: '<path d="M56 66L38 6l52 34z" fill="#FFE27A" stroke="' + L + '" stroke-width="5" stroke-linejoin="round"/><path d="M164 66L182 6l-52 34z" fill="#FFE27A" stroke="' + L + '" stroke-width="5" stroke-linejoin="round"/>',
-      hfront: '<path d="M80 40l8-22l11 12l11-20l11 20l11-12l8 22q-30 8-60 0z" fill="#FFE27A" stroke="' + L + '" stroke-width="4.5" stroke-linejoin="round"/>', badge: "#FFE27A" }, ["#2F7BE8", "#12306E"]],
-    "svg:kristalldrache": ["kristalldrache", { fur: ["#5FD8F0", "#5FD8F0", "#1B6A86"], belly: "#F2FFFF", ears: "", face: "dino", cheek: false, eyes: "big", sclera: "#FFFFFF", pupil: "#0D4A66", hand: "#5FD8F0", pants: "#1B6A86", shoe: "#FFFFFF",
-      back: wings("#1B6A86", "#FFFFFF") + tail("#5FD8F0", "#FFFFFF"),
-      hback: '<path d="M56 66L38 6l52 34z" fill="#FFFFFF" stroke="' + L + '" stroke-width="5" stroke-linejoin="round"/><path d="M164 66L182 6l-52 34z" fill="#FFFFFF" stroke="' + L + '" stroke-width="5" stroke-linejoin="round"/>',
-      hfront: '<path d="M80 40l8-22l11 12l11-20l11 20l11-12l8 22q-30 8-60 0z" fill="#FFFFFF" stroke="' + L + '" stroke-width="4.5" stroke-linejoin="round"/>', badge: "#FFFFFF" }, ["#5FD8F0", "#1B6A86"]],
-    "svg:schattenbasilisk": ["schattenbasilisk", { fur: ["#4A3B6E", "#4A3B6E", "#17102E"], belly: "#B8A6E8", ears: "", face: "dino", cheek: false, eyes: "big", sclera: "#7DF0B0", pupil: "#0A2A18", hand: "#4A3B6E", pants: "#17102E", shoe: "#7DF0B0",
-      back: wings("#17102E", "#7DF0B0") + tail("#4A3B6E", "#7DF0B0"),
-      hback: '<path d="M56 66L38 6l52 34z" fill="#7DF0B0" stroke="' + L + '" stroke-width="5" stroke-linejoin="round"/><path d="M164 66L182 6l-52 34z" fill="#7DF0B0" stroke="' + L + '" stroke-width="5" stroke-linejoin="round"/>',
-      hfront: '<path d="M80 40l8-22l11 12l11-20l11 20l11-12l8 22q-30 8-60 0z" fill="#7DF0B0" stroke="' + L + '" stroke-width="4.5" stroke-linejoin="round"/>', badge: "#7DF0B0" }, ["#4A3B6E", "#17102E"]],
     "svg:aurex": ["aurex", { fur: ["#fff1a8", "#ff9a2e", "#d42a14"], belly: "#fff1c2", ears: "", face: "dino", cheek: false, eyes: "big", sclera: "#fffbe0", pupil: "#c21a00", hand: "#ff9a2e", pants: "#7a1608", shoe: "#ffd25a", badge: "#fff1a8",
       under: star(60, 70, 7, "#fff6b0") + star(160, 64, 8, "#fff6b0") + star(172, 112, 6, "#ffe27a") + star(52, 118, 5, "#ffe27a") + '<circle cx="110" cy="170" r="52" fill="#ffcf5a" opacity=".22"/>',
       back: '<g opacity=".95">' + wings("#ff7a1e", "#fff1a8") + '</g>' + tail("#ff9a2e", "#fff1a8") +

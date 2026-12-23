@@ -1,3 +1,8 @@
+## 2.210.1 – Gehegetiere nur noch als Sticker
+
+- Die sechs Gehegetier-Figuren sind wieder aus dem Shop. Es bleiben die **Sticker** (je 3.000 🪙, legendär), exakt wie die Tiere im Gehege (🐍 🐙 🪱 🐋 🐲 🦎), nur groß auf dem Aufkleber (Wert `emo:<Emoji>` in `stickerHtml`).
+- Kaufbare Dinge ohne Pass/Belohnung: 306 (Medaille „300 Schätze“ bleibt erreichbar).
+
 ## 2.210.0 – 40 neue Gadgets und die Gehegetiere als Sticker
 
 - **40 neue Zubehör-Teile** (je 10 gewöhnlich, selten, episch, legendär; Kopf, Gesicht, Ohren, Hals, Beine, „Dabei“), u. a. Taucherbrille, Cowboyhut, Jetpack, Drohne, VR-Brille, Raketenschuhe, Eiskrone, Drachenflügel, Hoverboard, Laseraugen, Diamant-Kette. Preise 30–200 🪙. Zeichnungen in `js/acc2.js`.

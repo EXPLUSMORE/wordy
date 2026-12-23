@@ -222,48 +222,6 @@
       front: '<ellipse cx="32" cy="47" rx="11" ry="7" fill="#FFB02E"/><path d="M24 46h16M26 50h12" stroke="#C07A00" stroke-width="1" opacity=".8"/><path d="M24 15l4-7 4 5 4-5 4 7z" fill="#FFD25A" stroke="#8A5A00" stroke-width="1" stroke-linejoin="round"/><circle cx="32" cy="12" r="1.6" fill="#7DF0B0"/>',
       face: '<path d="M28 50q4 3 8 0" fill="none" stroke="#2B0500" stroke-width="1.6" stroke-linecap="round"/>'
     }),
-    weltenschlange: pummel({
-      body: "#2FBF8F", shade: "#0E5F4A", eye: "#FFF6C8", pupil: "#0B3B2A",
-      behind: '<path d="M2 40Q-6 18 8 8Q10 24 20 32z" fill="#0E5F4A" stroke="#FFD25A" stroke-width="1.2"/><path d="M62 40Q70 18 56 8Q54 24 44 32z" fill="#0E5F4A" stroke="#FFD25A" stroke-width="1.2"/>',
-      ears: '<path d="M15 26L9 3l15 11z" fill="#FFD25A" stroke="#0E5F4A" stroke-width="1" stroke-linejoin="round"/><path d="M49 26l6-23-15 11z" fill="#FFD25A" stroke="#0E5F4A" stroke-width="1" stroke-linejoin="round"/>',
-      front: '<ellipse cx="32" cy="47" rx="11" ry="7" fill="#E8FFD0"/><path d="M24 15l4-7 4 5 4-5 4 7z" fill="#FFD25A" stroke="#0E5F4A" stroke-width="1" stroke-linejoin="round"/>',
-      face: '<path d="M28 50q4 3 8 0" fill="none" stroke="#0B3B2A" stroke-width="1.6" stroke-linecap="round"/>'
-    }),
-    nebelhydra: pummel({
-      body: "#8E6BD8", shade: "#3B2478", eye: "#F3EEFF", pupil: "#2A1060",
-      behind: '<path d="M2 40Q-6 18 8 8Q10 24 20 32z" fill="#3B2478" stroke="#C9B8FF" stroke-width="1.2"/><path d="M62 40Q70 18 56 8Q54 24 44 32z" fill="#3B2478" stroke="#C9B8FF" stroke-width="1.2"/>',
-      ears: '<path d="M15 26L9 3l15 11z" fill="#C9B8FF" stroke="#3B2478" stroke-width="1" stroke-linejoin="round"/><path d="M49 26l6-23-15 11z" fill="#C9B8FF" stroke="#3B2478" stroke-width="1" stroke-linejoin="round"/>',
-      front: '<ellipse cx="32" cy="47" rx="11" ry="7" fill="#E6DBFF"/><path d="M24 15l4-7 4 5 4-5 4 7z" fill="#C9B8FF" stroke="#3B2478" stroke-width="1" stroke-linejoin="round"/>',
-      face: '<path d="M28 50q4 3 8 0" fill="none" stroke="#2A1060" stroke-width="1.6" stroke-linecap="round"/>'
-    }),
-    aschewyrm: pummel({
-      body: "#7B7F8E", shade: "#2E3040", eye: "#FFE9B0", pupil: "#5A1400",
-      behind: '<path d="M2 40Q-6 18 8 8Q10 24 20 32z" fill="#2E3040" stroke="#FF7A2E" stroke-width="1.2"/><path d="M62 40Q70 18 56 8Q54 24 44 32z" fill="#2E3040" stroke="#FF7A2E" stroke-width="1.2"/>',
-      ears: '<path d="M15 26L9 3l15 11z" fill="#FF7A2E" stroke="#2E3040" stroke-width="1" stroke-linejoin="round"/><path d="M49 26l6-23-15 11z" fill="#FF7A2E" stroke="#2E3040" stroke-width="1" stroke-linejoin="round"/>',
-      front: '<ellipse cx="32" cy="47" rx="11" ry="7" fill="#FFD0A0"/><path d="M24 15l4-7 4 5 4-5 4 7z" fill="#FF7A2E" stroke="#2E3040" stroke-width="1" stroke-linejoin="round"/>',
-      face: '<path d="M28 50q4 3 8 0" fill="none" stroke="#5A1400" stroke-width="1.6" stroke-linecap="round"/>'
-    }),
-    sturmleviathan: pummel({
-      body: "#2F7BE8", shade: "#12306E", eye: "#F0FAFF", pupil: "#0A1E4A",
-      behind: '<path d="M2 40Q-6 18 8 8Q10 24 20 32z" fill="#12306E" stroke="#FFE27A" stroke-width="1.2"/><path d="M62 40Q70 18 56 8Q54 24 44 32z" fill="#12306E" stroke="#FFE27A" stroke-width="1.2"/>',
-      ears: '<path d="M15 26L9 3l15 11z" fill="#FFE27A" stroke="#12306E" stroke-width="1" stroke-linejoin="round"/><path d="M49 26l6-23-15 11z" fill="#FFE27A" stroke="#12306E" stroke-width="1" stroke-linejoin="round"/>',
-      front: '<ellipse cx="32" cy="47" rx="11" ry="7" fill="#CFE9FF"/><path d="M24 15l4-7 4 5 4-5 4 7z" fill="#FFE27A" stroke="#12306E" stroke-width="1" stroke-linejoin="round"/>',
-      face: '<path d="M28 50q4 3 8 0" fill="none" stroke="#0A1E4A" stroke-width="1.6" stroke-linecap="round"/>'
-    }),
-    kristalldrache: pummel({
-      body: "#5FD8F0", shade: "#1B6A86", eye: "#FFFFFF", pupil: "#0D4A66",
-      behind: '<path d="M2 40Q-6 18 8 8Q10 24 20 32z" fill="#1B6A86" stroke="#FFFFFF" stroke-width="1.2"/><path d="M62 40Q70 18 56 8Q54 24 44 32z" fill="#1B6A86" stroke="#FFFFFF" stroke-width="1.2"/>',
-      ears: '<path d="M15 26L9 3l15 11z" fill="#FFFFFF" stroke="#1B6A86" stroke-width="1" stroke-linejoin="round"/><path d="M49 26l6-23-15 11z" fill="#FFFFFF" stroke="#1B6A86" stroke-width="1" stroke-linejoin="round"/>',
-      front: '<ellipse cx="32" cy="47" rx="11" ry="7" fill="#F2FFFF"/><path d="M24 15l4-7 4 5 4-5 4 7z" fill="#FFFFFF" stroke="#1B6A86" stroke-width="1" stroke-linejoin="round"/>',
-      face: '<path d="M28 50q4 3 8 0" fill="none" stroke="#0D4A66" stroke-width="1.6" stroke-linecap="round"/>'
-    }),
-    schattenbasilisk: pummel({
-      body: "#4A3B6E", shade: "#17102E", eye: "#7DF0B0", pupil: "#0A2A18",
-      behind: '<path d="M2 40Q-6 18 8 8Q10 24 20 32z" fill="#17102E" stroke="#7DF0B0" stroke-width="1.2"/><path d="M62 40Q70 18 56 8Q54 24 44 32z" fill="#17102E" stroke="#7DF0B0" stroke-width="1.2"/>',
-      ears: '<path d="M15 26L9 3l15 11z" fill="#7DF0B0" stroke="#17102E" stroke-width="1" stroke-linejoin="round"/><path d="M49 26l6-23-15 11z" fill="#7DF0B0" stroke="#17102E" stroke-width="1" stroke-linejoin="round"/>',
-      front: '<ellipse cx="32" cy="47" rx="11" ry="7" fill="#B8A6E8"/><path d="M24 15l4-7 4 5 4-5 4 7z" fill="#7DF0B0" stroke="#17102E" stroke-width="1" stroke-linejoin="round"/>',
-      face: '<path d="M28 50q4 3 8 0" fill="none" stroke="#0A2A18" stroke-width="1.6" stroke-linecap="round"/>'
-    }),
     aurex: pummel({
       defs: '<linearGradient id="pmAu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".5" stop-color="#FF9A2E"/><stop offset="1" stop-color="#D42A14"/></linearGradient><radialGradient id="pmAg" cx=".5" cy=".5"><stop offset="0" stop-color="#FFF6B0"/><stop offset="1" stop-color="#FF7A1E" stop-opacity="0"/></radialGradient>',
       body: "url(#pmAu)", shade: "#8A1408", eye: "#FFF6B0", pupil: "#C21A00",
@@ -720,13 +678,14 @@
   /* size in px; shine = Glanz (nur für gezeichnete Figuren); tilt = Neigung in Grad */
   function stickerHtml(val, size, tilt, shine, esc, acc) {
     ensureCutFilters();
-    var drawn = /^svg:/.test(val) || !!ART[val], big = size >= 90;
+    var emo = /^emo:/.test(val); if (emo) val = val.slice(4);
+    var drawn = !emo && (/^svg:/.test(val) || !!ART[val]), big = size >= 90;
     var inner = drawn ? (ART[/^svg:/.test(val) ? val.slice(4) : val] || ART.pummel) : (esc ? esc(val) : String(val));
     var worn = drawn && acc && Object.keys(acc).length && global.VTA && global.VTA.has(val);
     if (worn) inner = global.VTA.headA(val, acc).replace('viewBox="0 -52 220 232"', 'viewBox="22 -46 176 222"').replace("width:1.25em;height:1.25em", "width:1.7em;height:1.7em");   // Zubehör der Figur auch auf dem Sticker
     var holo = drawn && !worn && shine && size >= 44 ? '<span class="stk-holo" style="-webkit-mask-image:' + maskUrl(val) + ';mask-image:' + maskUrl(val) + '"></span>' : "";
     return '<span class="stk' + (worn ? " stk-worn" : "") + '" style="--s:' + size + 'px;--r:' + (tilt || 0) + 'deg;--f:' + (drawn ? 1 : 0.62) + '">' +
-      '<span class="stk-cut" style="filter:url(#' + (big ? "cutL" : "cutS") + ')">' + inner + '</span>' + holo + '</span>';
+      '<span class="stk-cut" style="filter:url(#' + (big ? "cutL" : "cutS") + ')' + (emo ? ';inset:calc(var(--s) * .02);font-size:calc(var(--s) * .92)' : '') + '">' + inner + '</span>' + holo + '</span>';
   }
 
   /* Siegertanz: Figur tanzt kurz auf einer Bühne; Tippen beendet ihn. Bei „Bewegung reduzieren“ nur ein kleiner Hüpfer. */
