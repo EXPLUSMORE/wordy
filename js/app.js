@@ -2039,7 +2039,7 @@
   }
   /* ===== Endgame (v2.201): Hort, Weltenschlange, Flawless, Sterne ===== */
   var EG_ICON = {}; S.MONSTERS.forEach(function (m) { EG_ICON[m[1]] = m[2]; });
-  function egFigure() { var av = S.state.profile.avatar; return global.VTA && global.VTA.has(av) ? global.VTA.full(av, {}) : avatarHtml(av, true); }
+  function egFigure() { return heroHtml(S.state.profile.avatar, 0); }
   function egEmbers(n) { var h = ""; for (var i = 0; i < n; i++) h += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;animation-delay:' + (Math.random() * 6).toFixed(2) + 's;animation-duration:' + (4 + Math.random() * 5).toFixed(2) + 's;font-size:' + (8 + Math.random() * 10 | 0) + 'px">' + (i % 4 ? "🔥" : "✨") + '</i>'; return h; }
   function egStars(n) { var h = ""; for (var i = 0; i < Math.min(n, 12); i++) h += '<span style="animation-delay:' + (i * 0.12) + 's">★</span>'; return h + (n > 12 ? '<small>+' + (n - 12) + '</small>' : ""); }
   var penGrew = "", expSel = null;

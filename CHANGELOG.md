@@ -1,3 +1,7 @@
+## 2.213.3 – Hort zeigt die ausgewählte Figur
+
+- Die Figur im Drachenhort wird wie auf der Startseite gezeichnet (mit Outfit und Zubehör) statt als nackte Grundfigur.
+
 ## 2.213.2 – Hort-Eingangsbild mit Bühne
 
 - Drachenhort-Kopf: Text oben über die volle Breite, darunter eine Bühne mit Maskottchen links und Figur rechts; nichts liegt mehr über dem Text.
