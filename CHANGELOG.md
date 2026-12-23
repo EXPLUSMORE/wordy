@@ -1,3 +1,10 @@
+## 2.210.0 – 40 neue Gadgets und die Gehegetiere als Sticker
+
+- **40 neue Zubehör-Teile** (je 10 gewöhnlich, selten, episch, legendär; Kopf, Gesicht, Ohren, Hals, Beine, „Dabei“), u. a. Taucherbrille, Cowboyhut, Jetpack, Drohne, VR-Brille, Raketenschuhe, Eiskrone, Drachenflügel, Hoverboard, Laseraugen, Diamant-Kette. Preise 30–200 🪙. Zeichnungen in `js/acc2.js`.
+- Damit sind es **312 kaufbare Dinge** (ohne reine Pass-/Belohnungs-Teile): die Sammler-Medaille „300 Schätze“ ist jetzt erreichbar.
+- **Gehegetiere als teure Sticker (und Figuren):** Weltenschlange, Nebelhydra, Aschewyrm, Sturmleviathan, Kristalldrache, Schattenbasilisk, Sticker je 3.000 🪙, Figur 4.500 🪙 (legendär), eigene Zeichnung je Tier.
+- Dashboard-Look-Bilder (`server/look.js`) laden `acc2.js` mit. Kein Server-Schritt nötig außer dem Update von `look.js`.
+
 ## 2.209.0 – Drachenhort im Dashboard
 
 - Dashboard: **Hort-XP und Hort-Münzen** stehen jetzt in den vorhandenen Statistiken, gekennzeichnet mit 🐉: bei Heute und Woche (Zusatz unter Münzen/XP), im Verlauf je Tag (Zeile „davon im Drachenhort“, Hort-Ausgaben im Tagesdetail) und in „Verdient mit Wörtern“ (Zeile Drachenhort: XP aus Raid/Flawless-Runden, Münzen aus Sternen, Raid, Flawless, Gehege-Gold und Gehege-Bonus, im Hort ausgegebene Münzen). Hort-Runden heißen in der Rundenliste „🐉 Hort-Raid“ bzw. „🐉 Hort-Flawless“.

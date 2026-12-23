@@ -14,7 +14,7 @@ function load() {
     c.VT = { itemById: id => { const v = String(id).replace(/^ac:/, ""); return slot[v] ? { slot: slot[v] } : null; }, accOf: () => ({}) };
     vm.createContext(c);
     try { vm.runInContext(fs.readFileSync(path.join(ROOT, "js", "cosmetics.js"), "utf8"), c, { filename: "cosmetics.js", timeout: 5000 }); } catch (e) { console.error("cosmetics.js nicht geladen (Sticker wie Clombo ohne Bild):", e.message); }   // Köpfe wie Clombo stehen nur dort
-    for (const f of ["stila.js", "stilb.js", "acc.js"]) vm.runInContext(fs.readFileSync(path.join(ROOT, "js", f), "utf8"), c, { filename: f, timeout: 5000 });
+    for (const f of ["stila.js", "stilb.js", "acc.js", "acc2.js"]) vm.runInContext(fs.readFileSync(path.join(ROOT, "js", f), "utf8"), c, { filename: f, timeout: 5000 });
     ctx = c.VTA && c.VTA.headA ? c : false;
   } catch (e) { console.error("Dashboard-Bilder nicht verfügbar:", e.message); ctx = false; }
   return ctx;

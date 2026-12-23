@@ -113,5 +113,6 @@
       global.requestAnimationFrame(tick);
     })();
   }
-  global.VTACC = { setOver: function (o) { over = o; }, thumb: thumb, has: function (v) { return !!ACCS[v]; } };
+  function add(m, v) { Object.keys(m).forEach(function (k) { ACCS[k] = m[k]; }); Object.keys(v || {}).forEach(function (k) { VBV[k] = v[k]; }); }
+  global.VTACC = { add: add, setOver: function (o) { over = o; }, thumb: thumb, has: function (v) { return !!ACCS[v]; } };
 })(window);

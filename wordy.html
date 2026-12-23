@@ -2095,7 +2095,7 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
 </style>
 
 
-<script>window.WORDY_VERSION="2.209.0";window.WORDY_BUILD="df7273b645";</script>
+<script>window.WORDY_VERSION="2.210.0";window.WORDY_BUILD="1077429e22";</script>
 </head>
 <body>
 <div id="app">
@@ -7888,6 +7888,12 @@ window.SENTENCES = (window.SENTENCES || []).concat([
     /* Drachenhort-Pass (v2.199): alles nur über den Pass; Aurex und sein Sticker bleiben für immer Pass-exklusiv (excl) */
     { id: "av:funkendrache", kind: "avatar", label: "Funken-Drache",       cost: 600,  val: "svg:funkendrache", pass: "Drachenhort", rar: "rare" },
     { id: "av:hortdrache",   kind: "avatar", label: "Hortwächter-Drache",  cost: 1200, val: "svg:hortdrache",   pass: "Drachenhort", rar: "epic" },
+    { id: "av:weltenschlange", kind: "avatar", label: "Weltenschlange", cost: 4500, val: "svg:weltenschlange", rar: "legend" },
+    { id: "av:nebelhydra", kind: "avatar", label: "Nebelhydra", cost: 4500, val: "svg:nebelhydra", rar: "legend" },
+    { id: "av:aschewyrm", kind: "avatar", label: "Aschewyrm", cost: 4500, val: "svg:aschewyrm", rar: "legend" },
+    { id: "av:sturmleviathan", kind: "avatar", label: "Sturmleviathan", cost: 4500, val: "svg:sturmleviathan", rar: "legend" },
+    { id: "av:kristalldrache", kind: "avatar", label: "Kristalldrache", cost: 4500, val: "svg:kristalldrache", rar: "legend" },
+    { id: "av:schattenbasilisk", kind: "avatar", label: "Schattenbasilisk", cost: 4500, val: "svg:schattenbasilisk", rar: "legend" },
     { id: "av:aurex",        kind: "avatar", label: "Aurex, der Weltendrache", cost: 4000, val: "svg:aurex",    pass: "Drachenhort", rar: "legend", excl: true },
     { id: "fr:glut",         kind: "frame",  label: "Glut-Rahmen",         cost: 200,  val: "glut",  pass: "Drachenhort", rar: "common" },
     { id: "fr:drachenschuppen", kind: "frame", label: "Drachenschuppen-Rahmen", cost: 900, val: "drachenschuppen", pass: "Drachenhort", rar: "legend" },
@@ -7906,7 +7912,9 @@ window.SENTENCES = (window.SENTENCES || []).concat([
   var OLD_PRICES = {"av:🦊": 0, "av:🐼": 40, "av:🐢": 50, "av:🦉": 60, "av:🐙": 80, "av:🦕": 120, "av:🦈": 160, "av:🦄": 220, "av:pbaer": 150, "av:phase": 180, "av:pkatze": 200, "av:pummel": 250, "av:pdrache": 300, "av:clombo": 300, "av:pphoenix": 600, "av:pgold": 800, "av:pregen": 1200, "av:pgalaxie": 2000, "av:fnhuhn": 150, "av:fnschwein": 200, "av:fnfrosch": 200, "av:fnwolf": 250, "av:fnraptor": 300, "av:fnllama": 350, "av:fnelite": 800, "av:fnchamp": 1200, "av:fnkristall": 1500, "av:fnunreal": 2500, "fr:none": 0, "fr:gold": 120, "fr:rainbow": 220, "fr:fire": 300, "ti:none": 0, "ti:wort": 80, "ti:streber": 100, "ti:freund": 120, "ti:profi": 150, "ti:genie": 300, "ti:champ": 500, "bg:none": 0, "bg:stars": 150, "bg:clouds": 150, "bg:space": 250, "fx:none": 0, "fx:confetti": 100, "fx:stars": 150, "fx:sparks": 200, "fx:firework": 300, "dn:wackler": 0, "dn:huepfer": 120, "dn:drehung": 150, "dn:roboter": 200, "dn:moonwalk": 250, "dn:sieg": 400, "of:natur": 0, "of:shirt": 60, "of:hoodie": 90, "of:trikot": 110, "of:held": 160, "of:raum": 220, "of:rock": 260, "sn:none": 0, "sn:bell": 80, "sn:arcade": 120, "sn:harp": 160, "th:paper": 0, "th:mint": 90, "th:plum": 90, "th:amber": 140};
   /* Sets: Wer alle Teile hat, bekommt die Belohnung geschenkt */
   var SETS = [{ id: "eis", name: "Eis-Set", icon: "❄️", fig: "svg:eisbaer", items: ["av:eisbaer", "of:polar", "dn:eislauf", "fx:schnee"], reward: "fr:eis" }];
-  SHOP.forEach(function (x) { if (x.id === "st:clombo") x.cost = 300; });   // Clombo als Sticker: gleicher Preis und gleicher Mindestrang wie die Figur
+  SHOP.forEach(function (x) { if (x.id === "st:clombo") x.cost = 300; });
+  /* Gehegetiere (v2.210): als teure Sticker kaufbar (Figur = Sticker-Motiv, Preis 4.500 / 3.000 🪙) */
+  SHOP.forEach(function (x) { if (/^st:(weltenschlange|nebelhydra|aschewyrm|sturmleviathan|kristalldrache|schattenbasilisk)$/.test(x.id)) { x.cost = 3000; x.rar = "legend"; } });   // Clombo als Sticker: gleicher Preis und gleicher Mindestrang wie die Figur
   /* Rang-Figuren (v2.108): 12 Stufen mit je 1 Figur zur Wahl (gewöhnlich 3, selten 3, episch 3, legendär 3). Die gewählte Figur (ohne Sticker, der wird gekauft) wird
      geschenkt, die andere der Stufe ist ab diesem Rang im Shop kaufbar. Pass-Figuren bleiben nur über den Pass erlernbar. */
   var RANK_SLOTS = {
@@ -7949,6 +7957,49 @@ window.SENTENCES = (window.SENTENCES || []).concat([
     ["nikolaus", "head", "Nikolaus-Mütze", 70], ["xschal", "neck", "Weihnachts-Schal", 50], ["geweih", "ears", "Rentier-Geweih", 100], ["schlitten", "gear", "Schlitten", 150], ["socken", "legs", "Weihnachtssocken", 60],
     ["gummistiefel", "legs", "Gummistiefel", 60], ["schirm", "gear", "Regenschirm", 70], ["herbstschal", "neck", "Herbstschal", 50], ["strickmuetze", "head", "Strickmütze", 70], ["laterne", "gear", "Laterne", 80],
     ["pixelbrille", "face", "Pixel-Brille", 90], ["joystick", "gear", "Joystick", 120]];
+  /* v2.210: 40 weitere Zubehör-Teile (je 10 pro Stufe, Zeichnungen in acc2.js) */
+  ACC = ACC.concat([
+    ["tarn", "face", "Banditenmaske", 40],
+    ["pflaster", "face", "Pflaster", 30],
+    ["stirnband", "head", "Stirnband", 35],
+    ["kaugummi", "face", "Kaugummiblase", 35],
+    ["buds", "ears", "Ohrstöpsel", 40],
+    ["lolli", "face", "Lolli", 35],
+    ["lanyard", "neck", "Schlüsselband", 40],
+    ["flipflop", "legs", "Flip-Flops", 35],
+    ["piratentuch", "head", "Piratenkopftuch", 40],
+    ["glitzer", "face", "Glitzersterne", 30],
+    ["taucher", "face", "Taucherbrille", 60],
+    ["cowboy", "head", "Cowboyhut", 65],
+    ["koch", "head", "Kochmütze", 55],
+    ["mikro", "ears", "Headset", 70],
+    ["kamera", "neck", "Fotokamera", 65],
+    ["rucksack", "gear", "Rucksack", 60],
+    ["sneaker", "legs", "Neon-Sneaker", 55],
+    ["taschenlampe", "gear", "Taschenlampe", 50],
+    ["ballon", "gear", "Luftballons", 70],
+    ["augenklappe", "face", "Augenklappe", 45],
+    ["vr", "face", "VR-Brille", 95],
+    ["ritter", "head", "Ritterhelm", 100],
+    ["zauberhut", "head", "Zauberhut", 90],
+    ["dj", "ears", "DJ-Kopfhörer", 95],
+    ["jetpack", "gear", "Jetpack", 100],
+    ["drohne", "gear", "Drohne", 90],
+    ["cape", "neck", "Heldencape", 85],
+    ["raketenschuh", "legs", "Raketenschuhe", 95],
+    ["raumhelm", "head", "Raumhelm", 100],
+    ["ninja", "face", "Ninja-Maske", 80],
+    ["eiskrone", "head", "Eiskrone", 160],
+    ["drachenflug", "gear", "Drachenflügel", 180],
+    ["cyberauge", "face", "Cyber-Visier", 120],
+    ["flammenhaar", "head", "Flammenhaar", 130],
+    ["hoverboard", "gear", "Hoverboard", 150],
+    ["diamant", "neck", "Diamant-Kette", 200],
+    ["engel", "gear", "Engelsflügel", 140],
+    ["laser", "face", "Laseraugen", 110],
+    ["schwebeschuh", "legs", "Schwebeschuhe", 120],
+    ["diadem", "head", "Diadem", 125]
+  ]);
   SHOP = SHOP.concat(ACC.map(function (a) { return { id: "ac:" + a[0], kind: "acc", slot: a[1], label: a[2], cost: a[3], val: a[0], rar: a[3] <= 40 ? "common" : a[3] <= 70 ? "rare" : a[3] <= 100 ? "epic" : "legend" }; }));
   SHOP.forEach(function (x) { if (x.id === "ac:nikolaus" || x.id === "ac:xschal" || x.id === "ac:geweih" || x.id === "ac:schlitten") x.pass = "Advent"; if (x.id === "ac:strickmuetze" || x.id === "ac:laterne") x.pass = "Herbst"; if (x.id === "ac:pixelbrille" || x.id === "ac:joystick") x.pass = "Arcade"; });   // nur im Wichtel-Kalender (v2.160)
   /* v2.154: Unreal-Preise halbiert (alter Preis in `was`, für die einmalige Gutschrift in priceMigrate) */
@@ -7964,7 +8015,7 @@ window.SENTENCES = (window.SENTENCES || []).concat([
     "fr:eis": "Ice crystal frame", "fr:none": "No frame", "fr:gold": "Gold frame", "fr:rainbow": "Rainbow frame", "fr:fire": "Flame frame", "fr:neon": "Neon frame", "fr:pirat": "Pirate frame", "fr:sterne": "Stardust frame", "fr:kristall": "Ice crystal frame",
     "ti:none": "No title", "ti:wort": "Word hunter", "ti:streber": "Straight-A student", "ti:freund": "Chubby friend", "ti:profi": "Vocab pro", "ti:genie": "Language genius", "ti:champ": "Word champion", "ti:vninja": "Vocab ninja", "ti:quassel": "Chatterbox", "ti:klug": "Smarty-pants", "ti:gladiator": "Grammar gladiator", "ti:blitz": "Lightning brain", "ti:wolf": "Word wolf", "ti:sheriff": "Sentence sheriff", "ti:boss": "Boss beater", "ti:virtuose": "Vocab virtuoso", "ti:samurai": "Language samurai", "ti:eroberer": "English conqueror", "ti:titan": "Word titan", "ti:unbesiegbar": "Unbeatable", "ti:herrscher": "Ruler of vocabulary", "ti:legende": "Legend of words", "ti:pixel": "Pixel pro", "ti:schatz": "Treasure hunter", "ti:zauber": "Word wizard", "ti:eis": "Icebreaker",
     "bg:none": "Plain", "bg:stars": "Stars", "bg:clouds": "Clouds", "bg:space": "Outer space",
-    "av:funkendrache": "Spark dragon", "av:hortdrache": "Hoard guardian dragon", "av:aurex": "Aurex, the world dragon", "fr:glut": "Ember frame", "fr:drachenschuppen": "Dragon scale frame", "fx:funkenregen": "Spark rain", "dn:feuerwirbel": "Fire whirl",
+    "av:funkendrache": "Spark dragon", "av:hortdrache": "Hoard guardian dragon", "av:aurex": "Aurex, the world dragon", "ac:tarn": "Bandit mask", "ac:pflaster": "Plaster", "ac:stirnband": "Headband", "ac:kaugummi": "Bubble gum", "ac:buds": "Earbuds", "ac:lolli": "Lollipop", "ac:lanyard": "Lanyard", "ac:flipflop": "Flip-flops", "ac:piratentuch": "Pirate bandana", "ac:glitzer": "Glitter stars", "ac:taucher": "Diving mask", "ac:cowboy": "Cowboy hat", "ac:koch": "Chef hat", "ac:mikro": "Headset", "ac:kamera": "Camera", "ac:rucksack": "Backpack", "ac:sneaker": "Neon sneakers", "ac:taschenlampe": "Flashlight", "ac:ballon": "Balloons", "ac:augenklappe": "Eye patch", "ac:vr": "VR headset", "ac:ritter": "Knight helmet", "ac:zauberhut": "Wizard hat", "ac:dj": "DJ headphones", "ac:jetpack": "Jetpack", "ac:drohne": "Drone", "ac:cape": "Hero cape", "ac:raketenschuh": "Rocket shoes", "ac:raumhelm": "Space helmet", "ac:ninja": "Ninja mask", "ac:eiskrone": "Ice crown", "ac:drachenflug": "Dragon wings", "ac:cyberauge": "Cyber visor", "ac:flammenhaar": "Flame hair", "ac:hoverboard": "Hoverboard", "ac:diamant": "Diamond necklace", "ac:engel": "Angel wings", "ac:laser": "Laser eyes", "ac:schwebeschuh": "Hover shoes", "ac:diadem": "Tiara", "av:weltenschlange": "World serpent", "av:nebelhydra": "Mist hydra", "av:aschewyrm": "Ash wyrm", "av:sturmleviathan": "Storm leviathan", "av:kristalldrache": "Crystal dragon", "av:schattenbasilisk": "Shadow basilisk", "fr:glut": "Ember frame", "fr:drachenschuppen": "Dragon scale frame", "fx:funkenregen": "Spark rain", "dn:feuerwirbel": "Fire whirl",
     "fx:none": "No effects", "fx:confetti": "Confetti", "fx:stars": "Star rain", "fx:sparks": "Sparks", "fx:schnee": "Snowfall", "fx:firework": "Fireworks", "fx:pixel": "Pixel rain", "fx:gold": "Gold rain", "fx:magie": "Magic sparks",
     "dn:wackler": "Wiggler", "dn:huepfer": "Hopper", "dn:drehung": "Spin", "dn:roboter": "Robot", "dn:moonwalk": "Moonwalk", "dn:eislauf": "Ice skating", "dn:sieg": "Epic victory",
     "kt:muenchen": "Munich · red and white", "kt:barcelona": "Barcelona · blue and red", "kt:turin": "Turin · black and white", "kt:deutschland": "Germany · white", "kt:argentinien": "Argentina · sky blue and white", "kt:portugal": "Portugal · red and green",
@@ -10177,6 +10228,48 @@ window.SENTENCES = (window.SENTENCES || []).concat([
       front: '<ellipse cx="32" cy="47" rx="11" ry="7" fill="#FFB02E"/><path d="M24 46h16M26 50h12" stroke="#C07A00" stroke-width="1" opacity=".8"/><path d="M24 15l4-7 4 5 4-5 4 7z" fill="#FFD25A" stroke="#8A5A00" stroke-width="1" stroke-linejoin="round"/><circle cx="32" cy="12" r="1.6" fill="#7DF0B0"/>',
       face: '<path d="M28 50q4 3 8 0" fill="none" stroke="#2B0500" stroke-width="1.6" stroke-linecap="round"/>'
     }),
+    weltenschlange: pummel({
+      body: "#2FBF8F", shade: "#0E5F4A", eye: "#FFF6C8", pupil: "#0B3B2A",
+      behind: '<path d="M2 40Q-6 18 8 8Q10 24 20 32z" fill="#0E5F4A" stroke="#FFD25A" stroke-width="1.2"/><path d="M62 40Q70 18 56 8Q54 24 44 32z" fill="#0E5F4A" stroke="#FFD25A" stroke-width="1.2"/>',
+      ears: '<path d="M15 26L9 3l15 11z" fill="#FFD25A" stroke="#0E5F4A" stroke-width="1" stroke-linejoin="round"/><path d="M49 26l6-23-15 11z" fill="#FFD25A" stroke="#0E5F4A" stroke-width="1" stroke-linejoin="round"/>',
+      front: '<ellipse cx="32" cy="47" rx="11" ry="7" fill="#E8FFD0"/><path d="M24 15l4-7 4 5 4-5 4 7z" fill="#FFD25A" stroke="#0E5F4A" stroke-width="1" stroke-linejoin="round"/>',
+      face: '<path d="M28 50q4 3 8 0" fill="none" stroke="#0B3B2A" stroke-width="1.6" stroke-linecap="round"/>'
+    }),
+    nebelhydra: pummel({
+      body: "#8E6BD8", shade: "#3B2478", eye: "#F3EEFF", pupil: "#2A1060",
+      behind: '<path d="M2 40Q-6 18 8 8Q10 24 20 32z" fill="#3B2478" stroke="#C9B8FF" stroke-width="1.2"/><path d="M62 40Q70 18 56 8Q54 24 44 32z" fill="#3B2478" stroke="#C9B8FF" stroke-width="1.2"/>',
+      ears: '<path d="M15 26L9 3l15 11z" fill="#C9B8FF" stroke="#3B2478" stroke-width="1" stroke-linejoin="round"/><path d="M49 26l6-23-15 11z" fill="#C9B8FF" stroke="#3B2478" stroke-width="1" stroke-linejoin="round"/>',
+      front: '<ellipse cx="32" cy="47" rx="11" ry="7" fill="#E6DBFF"/><path d="M24 15l4-7 4 5 4-5 4 7z" fill="#C9B8FF" stroke="#3B2478" stroke-width="1" stroke-linejoin="round"/>',
+      face: '<path d="M28 50q4 3 8 0" fill="none" stroke="#2A1060" stroke-width="1.6" stroke-linecap="round"/>'
+    }),
+    aschewyrm: pummel({
+      body: "#7B7F8E", shade: "#2E3040", eye: "#FFE9B0", pupil: "#5A1400",
+      behind: '<path d="M2 40Q-6 18 8 8Q10 24 20 32z" fill="#2E3040" stroke="#FF7A2E" stroke-width="1.2"/><path d="M62 40Q70 18 56 8Q54 24 44 32z" fill="#2E3040" stroke="#FF7A2E" stroke-width="1.2"/>',
+      ears: '<path d="M15 26L9 3l15 11z" fill="#FF7A2E" stroke="#2E3040" stroke-width="1" stroke-linejoin="round"/><path d="M49 26l6-23-15 11z" fill="#FF7A2E" stroke="#2E3040" stroke-width="1" stroke-linejoin="round"/>',
+      front: '<ellipse cx="32" cy="47" rx="11" ry="7" fill="#FFD0A0"/><path d="M24 15l4-7 4 5 4-5 4 7z" fill="#FF7A2E" stroke="#2E3040" stroke-width="1" stroke-linejoin="round"/>',
+      face: '<path d="M28 50q4 3 8 0" fill="none" stroke="#5A1400" stroke-width="1.6" stroke-linecap="round"/>'
+    }),
+    sturmleviathan: pummel({
+      body: "#2F7BE8", shade: "#12306E", eye: "#F0FAFF", pupil: "#0A1E4A",
+      behind: '<path d="M2 40Q-6 18 8 8Q10 24 20 32z" fill="#12306E" stroke="#FFE27A" stroke-width="1.2"/><path d="M62 40Q70 18 56 8Q54 24 44 32z" fill="#12306E" stroke="#FFE27A" stroke-width="1.2"/>',
+      ears: '<path d="M15 26L9 3l15 11z" fill="#FFE27A" stroke="#12306E" stroke-width="1" stroke-linejoin="round"/><path d="M49 26l6-23-15 11z" fill="#FFE27A" stroke="#12306E" stroke-width="1" stroke-linejoin="round"/>',
+      front: '<ellipse cx="32" cy="47" rx="11" ry="7" fill="#CFE9FF"/><path d="M24 15l4-7 4 5 4-5 4 7z" fill="#FFE27A" stroke="#12306E" stroke-width="1" stroke-linejoin="round"/>',
+      face: '<path d="M28 50q4 3 8 0" fill="none" stroke="#0A1E4A" stroke-width="1.6" stroke-linecap="round"/>'
+    }),
+    kristalldrache: pummel({
+      body: "#5FD8F0", shade: "#1B6A86", eye: "#FFFFFF", pupil: "#0D4A66",
+      behind: '<path d="M2 40Q-6 18 8 8Q10 24 20 32z" fill="#1B6A86" stroke="#FFFFFF" stroke-width="1.2"/><path d="M62 40Q70 18 56 8Q54 24 44 32z" fill="#1B6A86" stroke="#FFFFFF" stroke-width="1.2"/>',
+      ears: '<path d="M15 26L9 3l15 11z" fill="#FFFFFF" stroke="#1B6A86" stroke-width="1" stroke-linejoin="round"/><path d="M49 26l6-23-15 11z" fill="#FFFFFF" stroke="#1B6A86" stroke-width="1" stroke-linejoin="round"/>',
+      front: '<ellipse cx="32" cy="47" rx="11" ry="7" fill="#F2FFFF"/><path d="M24 15l4-7 4 5 4-5 4 7z" fill="#FFFFFF" stroke="#1B6A86" stroke-width="1" stroke-linejoin="round"/>',
+      face: '<path d="M28 50q4 3 8 0" fill="none" stroke="#0D4A66" stroke-width="1.6" stroke-linecap="round"/>'
+    }),
+    schattenbasilisk: pummel({
+      body: "#4A3B6E", shade: "#17102E", eye: "#7DF0B0", pupil: "#0A2A18",
+      behind: '<path d="M2 40Q-6 18 8 8Q10 24 20 32z" fill="#17102E" stroke="#7DF0B0" stroke-width="1.2"/><path d="M62 40Q70 18 56 8Q54 24 44 32z" fill="#17102E" stroke="#7DF0B0" stroke-width="1.2"/>',
+      ears: '<path d="M15 26L9 3l15 11z" fill="#7DF0B0" stroke="#17102E" stroke-width="1" stroke-linejoin="round"/><path d="M49 26l6-23-15 11z" fill="#7DF0B0" stroke="#17102E" stroke-width="1" stroke-linejoin="round"/>',
+      front: '<ellipse cx="32" cy="47" rx="11" ry="7" fill="#B8A6E8"/><path d="M24 15l4-7 4 5 4-5 4 7z" fill="#7DF0B0" stroke="#17102E" stroke-width="1" stroke-linejoin="round"/>',
+      face: '<path d="M28 50q4 3 8 0" fill="none" stroke="#0A2A18" stroke-width="1.6" stroke-linecap="round"/>'
+    }),
     aurex: pummel({
       defs: '<linearGradient id="pmAu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".5" stop-color="#FF9A2E"/><stop offset="1" stop-color="#D42A14"/></linearGradient><radialGradient id="pmAg" cx=".5" cy=".5"><stop offset="0" stop-color="#FFF6B0"/><stop offset="1" stop-color="#FF7A1E" stop-opacity="0"/></radialGradient>',
       body: "url(#pmAu)", shade: "#8A1408", eye: "#FFF6B0", pupil: "#C21A00",
@@ -11847,6 +11940,12 @@ window.SENTENCES = (window.SENTENCES || []).concat([
     "svg:golem": ["fur", "#6B7088", "#4A4F66", "#3C4055", "dino", "#6B7088", "spikes", "#FF8A1F"],
     "svg:funkendrache": ["fur", "#FF8A3D", "#FFE3B0", "#C2410C", "dino", "#FF8A3D", "spikes", "#FFD25A"],
     "svg:hortdrache": ["fur", "#C2261A", "#FFD9A0", "#6E0E08", "dino", "#C2261A", "wings", "#FFB02E"],
+    "svg:weltenschlange": ["fur", "#2FBF8F", "#E8FFD0", "#0E5F4A", "dino", "#2FBF8F", "wings", "#FFD25A"],
+    "svg:nebelhydra": ["fur", "#8E6BD8", "#E6DBFF", "#3B2478", "dino", "#8E6BD8", "wings", "#C9B8FF"],
+    "svg:aschewyrm": ["fur", "#7B7F8E", "#FFD0A0", "#2E3040", "dino", "#7B7F8E", "wings", "#FF7A2E"],
+    "svg:sturmleviathan": ["fur", "#2F7BE8", "#CFE9FF", "#12306E", "dino", "#2F7BE8", "wings", "#FFE27A"],
+    "svg:kristalldrache": ["fur", "#5FD8F0", "#F2FFFF", "#1B6A86", "dino", "#5FD8F0", "wings", "#FFFFFF"],
+    "svg:schattenbasilisk": ["fur", "#4A3B6E", "#B8A6E8", "#17102E", "dino", "#4A3B6E", "wings", "#7DF0B0"],
     "svg:aurex": ["fur", "#FFB02E", "#FFF1C2", "#B5230E", "dino", "#FFB02E", "wings", "#E0341C"],
     "svg:prisma": ["fur", "#9BE8A8", "#FFFFFF", "#FFD27A", "dino", "#9BE8A8", "spikes", "#8ED0F8"],
     "svg:nebelwal": ["fur", "#4660E8", "#DFE9FF", "#1F2A8F", "fish", "#4660E8", "fin", "#3B4FD0"],
@@ -12386,6 +12485,30 @@ return '<svg class="afs" viewBox="0 0 220 300" xmlns="http://www.w3.org/2000/svg
       back: wings("#7a1210", "#ffb02e") + tail("#c2261a", "#ffd25a"),
       hback: '<path d="M56 66L34 0l56 36z" fill="#ffd25a" stroke="' + L + '" stroke-width="5" stroke-linejoin="round"/><path d="M164 66L186 0l-56 36z" fill="#ffd25a" stroke="' + L + '" stroke-width="5" stroke-linejoin="round"/>',
       hfront: '<path d="M78 40l8-26l12 14l12-22l12 22l12-14l8 26q-32 10-64 0z" fill="#ffd25a" stroke="' + L + '" stroke-width="4.5" stroke-linejoin="round"/><circle cx="110" cy="26" r="5" fill="#7df0b0" stroke="' + L + '" stroke-width="2.5"/>', badge: "#ffd25a" }, ["#c2261a", "#4a0a06"]],
+    "svg:weltenschlange": ["weltenschlange", { fur: ["#2FBF8F", "#2FBF8F", "#0E5F4A"], belly: "#E8FFD0", ears: "", face: "dino", cheek: false, eyes: "big", sclera: "#FFF6C8", pupil: "#0B3B2A", hand: "#2FBF8F", pants: "#0E5F4A", shoe: "#FFD25A",
+      back: wings("#0E5F4A", "#FFD25A") + tail("#2FBF8F", "#FFD25A"),
+      hback: '<path d="M56 66L38 6l52 34z" fill="#FFD25A" stroke="' + L + '" stroke-width="5" stroke-linejoin="round"/><path d="M164 66L182 6l-52 34z" fill="#FFD25A" stroke="' + L + '" stroke-width="5" stroke-linejoin="round"/>',
+      hfront: '<path d="M80 40l8-22l11 12l11-20l11 20l11-12l8 22q-30 8-60 0z" fill="#FFD25A" stroke="' + L + '" stroke-width="4.5" stroke-linejoin="round"/>', badge: "#FFD25A" }, ["#2FBF8F", "#0E5F4A"]],
+    "svg:nebelhydra": ["nebelhydra", { fur: ["#8E6BD8", "#8E6BD8", "#3B2478"], belly: "#E6DBFF", ears: "", face: "dino", cheek: false, eyes: "big", sclera: "#F3EEFF", pupil: "#2A1060", hand: "#8E6BD8", pants: "#3B2478", shoe: "#C9B8FF",
+      back: wings("#3B2478", "#C9B8FF") + tail("#8E6BD8", "#C9B8FF"),
+      hback: '<path d="M56 66L38 6l52 34z" fill="#C9B8FF" stroke="' + L + '" stroke-width="5" stroke-linejoin="round"/><path d="M164 66L182 6l-52 34z" fill="#C9B8FF" stroke="' + L + '" stroke-width="5" stroke-linejoin="round"/>',
+      hfront: '<path d="M80 40l8-22l11 12l11-20l11 20l11-12l8 22q-30 8-60 0z" fill="#C9B8FF" stroke="' + L + '" stroke-width="4.5" stroke-linejoin="round"/>', badge: "#C9B8FF" }, ["#8E6BD8", "#3B2478"]],
+    "svg:aschewyrm": ["aschewyrm", { fur: ["#7B7F8E", "#7B7F8E", "#2E3040"], belly: "#FFD0A0", ears: "", face: "dino", cheek: false, eyes: "big", sclera: "#FFE9B0", pupil: "#5A1400", hand: "#7B7F8E", pants: "#2E3040", shoe: "#FF7A2E",
+      back: wings("#2E3040", "#FF7A2E") + tail("#7B7F8E", "#FF7A2E"),
+      hback: '<path d="M56 66L38 6l52 34z" fill="#FF7A2E" stroke="' + L + '" stroke-width="5" stroke-linejoin="round"/><path d="M164 66L182 6l-52 34z" fill="#FF7A2E" stroke="' + L + '" stroke-width="5" stroke-linejoin="round"/>',
+      hfront: '<path d="M80 40l8-22l11 12l11-20l11 20l11-12l8 22q-30 8-60 0z" fill="#FF7A2E" stroke="' + L + '" stroke-width="4.5" stroke-linejoin="round"/>', badge: "#FF7A2E" }, ["#7B7F8E", "#2E3040"]],
+    "svg:sturmleviathan": ["sturmleviathan", { fur: ["#2F7BE8", "#2F7BE8", "#12306E"], belly: "#CFE9FF", ears: "", face: "dino", cheek: false, eyes: "big", sclera: "#F0FAFF", pupil: "#0A1E4A", hand: "#2F7BE8", pants: "#12306E", shoe: "#FFE27A",
+      back: wings("#12306E", "#FFE27A") + tail("#2F7BE8", "#FFE27A"),
+      hback: '<path d="M56 66L38 6l52 34z" fill="#FFE27A" stroke="' + L + '" stroke-width="5" stroke-linejoin="round"/><path d="M164 66L182 6l-52 34z" fill="#FFE27A" stroke="' + L + '" stroke-width="5" stroke-linejoin="round"/>',
+      hfront: '<path d="M80 40l8-22l11 12l11-20l11 20l11-12l8 22q-30 8-60 0z" fill="#FFE27A" stroke="' + L + '" stroke-width="4.5" stroke-linejoin="round"/>', badge: "#FFE27A" }, ["#2F7BE8", "#12306E"]],
+    "svg:kristalldrache": ["kristalldrache", { fur: ["#5FD8F0", "#5FD8F0", "#1B6A86"], belly: "#F2FFFF", ears: "", face: "dino", cheek: false, eyes: "big", sclera: "#FFFFFF", pupil: "#0D4A66", hand: "#5FD8F0", pants: "#1B6A86", shoe: "#FFFFFF",
+      back: wings("#1B6A86", "#FFFFFF") + tail("#5FD8F0", "#FFFFFF"),
+      hback: '<path d="M56 66L38 6l52 34z" fill="#FFFFFF" stroke="' + L + '" stroke-width="5" stroke-linejoin="round"/><path d="M164 66L182 6l-52 34z" fill="#FFFFFF" stroke="' + L + '" stroke-width="5" stroke-linejoin="round"/>',
+      hfront: '<path d="M80 40l8-22l11 12l11-20l11 20l11-12l8 22q-30 8-60 0z" fill="#FFFFFF" stroke="' + L + '" stroke-width="4.5" stroke-linejoin="round"/>', badge: "#FFFFFF" }, ["#5FD8F0", "#1B6A86"]],
+    "svg:schattenbasilisk": ["schattenbasilisk", { fur: ["#4A3B6E", "#4A3B6E", "#17102E"], belly: "#B8A6E8", ears: "", face: "dino", cheek: false, eyes: "big", sclera: "#7DF0B0", pupil: "#0A2A18", hand: "#4A3B6E", pants: "#17102E", shoe: "#7DF0B0",
+      back: wings("#17102E", "#7DF0B0") + tail("#4A3B6E", "#7DF0B0"),
+      hback: '<path d="M56 66L38 6l52 34z" fill="#7DF0B0" stroke="' + L + '" stroke-width="5" stroke-linejoin="round"/><path d="M164 66L182 6l-52 34z" fill="#7DF0B0" stroke="' + L + '" stroke-width="5" stroke-linejoin="round"/>',
+      hfront: '<path d="M80 40l8-22l11 12l11-20l11 20l11-12l8 22q-30 8-60 0z" fill="#7DF0B0" stroke="' + L + '" stroke-width="4.5" stroke-linejoin="round"/>', badge: "#7DF0B0" }, ["#4A3B6E", "#17102E"]],
     "svg:aurex": ["aurex", { fur: ["#fff1a8", "#ff9a2e", "#d42a14"], belly: "#fff1c2", ears: "", face: "dino", cheek: false, eyes: "big", sclera: "#fffbe0", pupil: "#c21a00", hand: "#ff9a2e", pants: "#7a1608", shoe: "#ffd25a", badge: "#fff1a8",
       under: star(60, 70, 7, "#fff6b0") + star(160, 64, 8, "#fff6b0") + star(172, 112, 6, "#ffe27a") + star(52, 118, 5, "#ffe27a") + '<circle cx="110" cy="170" r="52" fill="#ffcf5a" opacity=".22"/>',
       back: '<g opacity=".95">' + wings("#ff7a1e", "#fff1a8") + '</g>' + tail("#ff9a2e", "#fff1a8") +
@@ -12664,7 +12787,90 @@ return '<svg class="afs" viewBox="0 0 220 300" xmlns="http://www.w3.org/2000/svg
       global.requestAnimationFrame(tick);
     })();
   }
-  global.VTACC = { setOver: function (o) { over = o; }, thumb: thumb, has: function (v) { return !!ACCS[v]; } };
+  function add(m, v) { Object.keys(m).forEach(function (k) { ACCS[k] = m[k]; }); Object.keys(v || {}).forEach(function (k) { VBV[k] = v[k]; }); }
+  global.VTACC = { add: add, setOver: function (o) { over = o; }, thumb: thumb, has: function (v) { return !!ACCS[v]; } };
+})(window);
+</script>
+<script>/* Zubehör-Nachschub (v2.210): 40 weitere Teile (je 10 pro Stufe), damit die Sammler-Medaille „300 Schätze“ erreichbar ist.
+   Zeichnung im selben Raum wie acc.js (viewBox 0 0 220 300, Kopf um 110/100, Augen y≈88, Mund y≈122, Hals ab y≈158, Füße um 91/129, y 256–282).
+   Katalog (Preise, Plätze, englische Namen): ACC_NEW in engine.js. Anmeldung bei acc.js über VTACC.add. */
+(function (global) {
+  "use strict";
+  if (!global.VTACC || !global.VTACC.add) return;
+  var L = "#14213d", O = ' stroke="' + L + '" stroke-width="5" stroke-linejoin="round"', O4 = ' stroke="' + L + '" stroke-width="4" stroke-linejoin="round"';
+  /* Umriss rund um mehrere Formen (Vereinigung): erst dicke Kontur, dann die Füllung ohne Rand obendrauf */
+  function ol(shapes, fill, w) { return '<g fill="' + L + '" stroke="' + L + '" stroke-width="' + (w || 10) + '" stroke-linejoin="round">' + shapes + '</g><g fill="' + fill + '">' + shapes + '</g>'; }
+  function star(x, y, r, c) { var p = []; for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; p.push((x + Math.cos(a) * rr).toFixed(1) + " " + (y + Math.sin(a) * rr).toFixed(1)); } return '<path d="M' + p.join("L") + 'z" fill="' + c + '" stroke="' + L + '" stroke-width="2.6" stroke-linejoin="round"/>'; }
+  function flame(x, y, s, c1, c2) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path d="M0 0Q-18-12-12-34Q-6-24 2-28Q0-46 14-62Q24-38 22-20Q28-28 30-32Q40-8 20 0z" fill="' + c1 + '"' + O4 + '/><path d="M4-2Q-6-10-2-24Q4-18 8-22Q8-34 14-42Q20-26 18-14Q20-8 4-2z" fill="' + c2 + '"/></g>'; }
+  function shoe(cx, c1, c2, extra) {
+    return '<path d="M' + (cx - 20) + ' 278q-2-18 10-22l14 4q22 2 26 14q2 8-6 8h-40q-4 0-4-4z" fill="' + c1 + '" stroke="' + L + '" stroke-width="3.6" stroke-linejoin="round"/>' +
+      '<path d="M' + (cx - 22)
+      + ' 280h48" stroke="' + c2 + '" stroke-width="6" stroke-linecap="round"/><path d="M' + (cx - 8) + ' 261l8 4M' + (cx - 2) + ' 258l8 4" stroke="#fff" stroke-width="3" stroke-linecap="round"/>' + (extra || "");
+  }
+  var A = {
+    /* ===== gewöhnlich ===== */
+    tarn: ['<path fill-rule="evenodd" d="M46 82Q110 54 174 82Q182 110 150 112Q130 102 110 106Q90 102 70 112Q38 110 46 82zM62 90a17 11 0 1 0 34 0a17 11 0 1 0-34 0zM124 90a17 11 0 1 0 34 0a17 11 0 1 0-34 0z" fill="#e8123c"' + O + '/>'],
+    pflaster: ['<g transform="rotate(-18 110 114)"><rect x="84" y="104" width="52" height="20" rx="10" fill="#f6c9a0"' + O4 + '/><rect x="101" y="104" width="18" height="20" fill="#e4a878"/><g fill="#c98a5c"><circle cx="92" cy="114" r="1.8"/><circle cx="98" cy="110" r="1.8"/><circle cx="98" cy="118" r="1.8"/><circle cx="122" cy="110" r="1.8"/><circle cx="122" cy="118" r="1.8"/><circle cx="128" cy="114" r="1.8"/></g></g>'],
+    stirnband: ['<path d="M52 76Q110 50 168 76L166 94Q110 68 54 94z" fill="#e8123c"' + O + '/><path d="M56 85Q110 59 164 85" stroke="#fff" stroke-width="5" fill="none"/>'],
+    kaugummi: ['<circle cx="114" cy="138" r="25" fill="#ff8fc7" fill-opacity=".93"' + O4 + '/><ellipse cx="105" cy="128" rx="8" ry="5" fill="#fff" opacity=".75"/><path d="M96 124q14 6 28 0" stroke="' + L + '" stroke-width="4" fill="none" stroke-linecap="round"/>'],
+    buds: ['<g' + O4 + '><circle cx="46" cy="114" r="10" fill="#fff"/><circle cx="174" cy="114" r="10" fill="#fff"/></g><g fill="#59c8ff"><circle cx="46" cy="114" r="3.5"/><circle cx="174" cy="114" r="3.5"/></g><path d="M44 124q-8 26 12 40M176 124q8 26-12 40" fill="none" stroke="' + L + '" stroke-width="3.4" stroke-linecap="round"/>'],
+    lolli: ['<path d="M118 128L176 194" stroke="' + L + '" stroke-width="10" stroke-linecap="round"/><path d="M118 128L176 194" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><circle cx="172" cy="188" r="24" fill="#ff5e8f"' + O + '/><path d="M172 188m-3 0a3 3 0 1 1 6 0a8 8 0 1 1-16 0a13 13 0 1 1 26 0a18 18 0 1 1-36 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'],
+    lanyard: ['<path d="M70 156L110 218M150 156L110 218" stroke="' + L + '" stroke-width="15" stroke-linecap="round"/><path d="M70 156L110 218M150 156L110 218" stroke="#2f7be8" stroke-width="8" stroke-linecap="round"/><rect x="108" y="214" width="6" height="10" fill="#9aa3b5"/><rect x="88" y="222" width="44" height="54" rx="7" fill="#fff"' + O4 + '/><circle cx="110" cy="243" r="9" fill="#ffd2b0"' + O4.replace("4", "3") + '/><path d="M96 262h28M100 269h20" stroke="#8593ab" stroke-width="3.4" stroke-linecap="round"/>'],
+    flipflop: [(function () {
+      function ff(cx) { return '<path d="M' + (cx - 17) + ' 270q0-14 17-14q17 0 17 14q0 14-17 14q-17 0-17-14z" fill="#59c8ff" stroke="' + L + '" stroke-width="3.6"/><path d="M' + (cx - 11) + ' 262L' + cx + ' 254L' + (cx + 11) + ' 262M' + cx + ' 254V264" fill="none" stroke="#ffd34d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'; }
+      return ff(91) + ff(129);
+    })()],
+    piratentuch: ['<path d="M52 74Q110 42 168 74L164 94Q110 66 56 94z" fill="#d8202f"' + O + '/><g fill="#fff"><circle cx="80" cy="76" r="3.4"/><circle cx="110" cy="68" r="3.4"/><circle cx="140" cy="76" r="3.4"/><circle cx="95" cy="82" r="2.6"/><circle cx="125" cy="82" r="2.6"/></g><path d="M164 80L196 66L188 92L200 112L168 98z" fill="#d8202f"' + O4 + '/>'],
+    glitzer: [star(66, 120, 10, "#ffe27a") + star(154, 120, 10, "#ffe27a") + star(150, 74, 7, "#ffffff") + star(72, 70, 6, "#ff9ec9")],
+    /* ===== selten ===== */
+    taucher: ['<rect x="44" y="64" width="132" height="56" rx="22" fill="#7be9ff" fill-opacity=".5"' + O + '/><path d="M44 92H26M176 92H194" stroke="' + L + '" stroke-width="9" stroke-linecap="round"/><path d="M98 120q12 18 24 0" fill="#2b2f45"' + O4 + '/><path d="M58 76q14-6 30-4" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/><path d="M194 92q16-6 12-52" fill="none" stroke="' + L + '" stroke-width="9" stroke-linecap="round"/><path d="M194 92q16-6 12-52" fill="none" stroke="#ff8a1f" stroke-width="4.5" stroke-linecap="round"/>'],
+    cowboy: ['<path d="M30 66Q60 86 110 80Q160 86 190 66Q178 50 160 58Q110 70 60 58Q42 50 30 66z" fill="#a9703a"' + O + '/><path d="M64 62Q58 14 82 8Q96 22 110 14Q124 22 138 8Q162 14 156 62Q110 74 64 62z" fill="#b97d44"' + O + '/><path d="M64 54Q110 68 156 54" stroke="#5a3417" stroke-width="9" fill="none"/>' + star(110, 62, 8, "#ffd34d")],
+    koch: [ol('<circle cx="74" cy="22" r="26"/><circle cx="110" cy="6" r="30"/><circle cx="146" cy="22" r="26"/><rect x="66" y="26" width="88" height="46" rx="6"/>', "#ffffff", 10) + '<path d="M66 58h88" stroke="#cbd5e6" stroke-width="4"/><path d="M84 30v20M110 30v20M136 30v20" stroke="#e1e8f3" stroke-width="3"/>'],
+    mikro: ['<path d="M44 104Q40 10 110 10Q180 10 176 104" fill="none" stroke="' + L + '" stroke-width="14" stroke-linecap="round"/><path d="M44 104Q40 10 110 10Q180 10 176 104" fill="none" stroke="#7b5cff" stroke-width="7" stroke-linecap="round"/><g' + O4 + '><rect x="30" y="96" width="24" height="40" rx="10" fill="#7b5cff"/><rect x="166" y="96" width="24" height="40" rx="10" fill="#7b5cff"/></g><path d="M178 136Q180 170 136 148" fill="none" stroke="' + L + '" stroke-width="7" stroke-linecap="round"/><circle cx="132" cy="146" r="9" fill="#2b2f45"' + O4 + '/>'],
+    kamera: ['<path d="M70 156L96 208M150 156L124 208" stroke="' + L + '" stroke-width="12" stroke-linecap="round"/><path d="M70 156L96 208M150 156L124 208" stroke="#8a5a34" stroke-width="6" stroke-linecap="round"/><rect x="68" y="204" width="84" height="54" rx="10" fill="#d9dde8"' + O + '/><rect x="68" y="204" width="84" height="16" rx="8" fill="#2b2f45"' + O + '/><circle cx="110" cy="236" r="17" fill="#2b2f45"' + O + '/><circle cx="110" cy="236" r="9" fill="#59c8ff"/><circle cx="105" cy="231" r="3" fill="#fff"/><rect x="76" y="194" width="16" height="10" rx="3" fill="#e8123c"' + O4 + '/>'],
+    rucksack: ['<rect x="42" y="146" width="136" height="124" rx="34" fill="#ff8a1f"' + O + '/><rect x="30" y="196" width="34" height="56" rx="12" fill="#e5700a"' + O + '/><rect x="156" y="196" width="34" height="56" rx="12" fill="#e5700a"' + O + '/><path d="M90 146Q90 128 110 128Q130 128 130 146" fill="none" stroke="' + L + '" stroke-width="9" stroke-linecap="round"/><path d="M62 178h96" stroke="' + L + '" stroke-width="5"/>'],
+    sneaker: [shoe(91, "#39ff88", "#ffffff") + shoe(129, "#39ff88", "#ffffff")],
+    taschenlampe: ['<g transform="translate(186 216) rotate(24)"><path d="M-22-58L-60-150H44L22-58z" fill="#fff3a0" opacity=".4"/><rect x="-10" y="-30" width="20" height="64" rx="6" fill="#ffd34d"' + O4 + '/><path d="M-16-30h32l8-26h-48z" fill="#4a4f66"' + O4 + '/><rect x="-5" y="-12" width="10" height="16" rx="4" fill="#e8123c"/></g>'],
+    ballon: ['<g' + O4 + '><path d="M178 236Q166 130 160 88" fill="none"/><path d="M178 236Q196 140 202 76" fill="none"/><path d="M178 236Q150 150 140 60" fill="none"/></g><ellipse cx="160" cy="68" rx="20" ry="26" fill="#e8123c"' + O4 + '/><ellipse cx="204" cy="54" rx="20" ry="26" fill="#2f7be8"' + O4 + '/><ellipse cx="140" cy="38" rx="20" ry="26" fill="#ffd34d"' + O4 + '/><g fill="#fff" opacity=".7"><ellipse cx="153" cy="58" rx="4" ry="7"/><ellipse cx="197" cy="44" rx="4" ry="7"/><ellipse cx="133" cy="28" rx="4" ry="7"/></g><circle cx="178" cy="238" r="5" fill="' + L + '"/>'],
+    augenklappe: ['<path d="M50 80Q110 60 172 78M96 86Q80 70 62 64" fill="none" stroke="' + L + '" stroke-width="5" stroke-linecap="round"/><ellipse cx="78" cy="90" rx="25" ry="20" fill="#2b2f45"' + O + '/><path d="M64 84q8-6 18-4" stroke="#6b7288" stroke-width="3.4" fill="none" stroke-linecap="round"/>'],
+    /* ===== episch ===== */
+    vr: ['<rect x="36" y="62" width="148" height="60" rx="20" fill="#2b2f45"' + O + '/><rect x="46" y="70" width="128" height="44" rx="14" fill="#14213d"/><circle cx="80" cy="92" r="15" fill="#00e5ff" fill-opacity=".55" stroke="#7be9ff" stroke-width="3"/><circle cx="140" cy="92" r="15" fill="#00e5ff" fill-opacity=".55" stroke="#7be9ff" stroke-width="3"/><path d="M36 92H24M184 92H196" stroke="' + L + '" stroke-width="9" stroke-linecap="round"/><circle cx="110" cy="76" r="3" fill="#39ff88"/>'],
+    ritter: ['<path d="M50 82Q46 6 110 4Q174 6 170 82z" fill="#b8c2d6"' + O + '/><path d="M50 68h120v16H50z" fill="#8f9bb3"' + O4 + '/><path d="M104 84h12v38q-6 6-12 0z" fill="#b8c2d6"' + O4 + '/><path d="M50 84h18v34q-14-2-18-14z" fill="#b8c2d6"' + O4 + '/><path d="M170 84h-18v34q14-2 18-14z" fill="#b8c2d6"' + O4 + '/><path d="M110 6Q92-34 130-38Q150-20 122 6z" fill="#e8123c"' + O4 + '/><path d="M70 40Q74 20 96 14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>'],
+    zauberhut: ['<ellipse cx="110" cy="64" rx="82" ry="16" fill="#5b2fb0"' + O + '/><path d="M70 62L96-24Q108-60 140-42Q118-38 126-8L150 62z" fill="#7b4be0"' + O + '/><path d="M72 56Q110 68 148 56" stroke="#ffd34d" stroke-width="9" fill="none"/>' + star(106, 14, 9, "#ffe27a") + star(128, 36, 6, "#ffe27a") + star(92, 40, 5, "#fff")],
+    dj: ['<path d="M42 110Q36 6 110 6Q184 6 178 110" fill="none" stroke="' + L + '" stroke-width="19" stroke-linecap="round"/><path d="M42 110Q36 6 110 6Q184 6 178 110" fill="none" stroke="#14213d" stroke-width="9" stroke-linecap="round"/><g' + O + '><ellipse cx="42" cy="118" rx="22" ry="32" fill="#2b2f45"/><ellipse cx="178" cy="118" rx="22" ry="32" fill="#2b2f45"/></g><g fill="none" stroke="#00e5ff" stroke-width="5"><ellipse cx="42" cy="118" rx="12" ry="20"/><ellipse cx="178" cy="118" rx="12" ry="20"/></g>'],
+    jetpack: ['<g' + O + '><rect x="34" y="146" width="44" height="100" rx="20" fill="#9aa3b5"/><rect x="142" y="146" width="44" height="100" rx="20" fill="#9aa3b5"/></g><g fill="#e8123c"' + O4 + '><path d="M34 164Q56 134 78 164z"/><path d="M142 164Q164 134 186 164z"/></g><path d="M56 246l-14 40 14-8 14 8zM164 246l-14 40 14-8 14 8z" fill="#ff8a1f"' + O4 + '/><path d="M56 246l-6 22 6-4 6 4zM164 246l-6 22 6-4 6 4z" fill="#ffe27a"/>'],
+    drohne: ['<g transform="translate(176 56)"><g' + O4 + '><path d="M-34-10L-10 0M34-10L10 0" fill="none" stroke-width="6"/><rect x="-16" y="-6" width="32" height="18" rx="8" fill="#e8eef8"/></g><g fill="#7be9ff" fill-opacity=".55" stroke="' + L + '" stroke-width="3"><ellipse cx="-36" cy="-14" rx="18" ry="5"/><ellipse cx="36" cy="-14" rx="18" ry="5"/></g><circle cx="0" cy="16" r="6" fill="#2b2f45"' + O4 + '/><circle cx="0" cy="16" r="2.4" fill="#e8123c"/></g>'],
+    cape: ['<path d="M56 160L26 270Q54 252 84 268L94 180z" fill="#e8123c"' + O + '/><path d="M164 160L194 270Q166 252 136 268L126 180z" fill="#e8123c"' + O + '/><path d="M52 158Q110 192 168 158L164 176Q110 206 56 176z" fill="#b01030"' + O + '/><circle cx="110" cy="190" r="10" fill="#ffd34d"' + O4 + '/>' + star(110, 190, 6, "#fff3a0")],
+    raketenschuh: [shoe(91, "#9aa3b5", "#e8123c", '<path d="M' + 79 + ' 284q12 30 12 30q12-30 12-30z" fill="#ff8a1f"' + O4 + '/>').replace(/M79 284q12 30 12 30q12-30 12-30z/, "M79 282q12 24 12 24q12-24 12-24z") + shoe(129, "#9aa3b5", "#e8123c", '<path d="M117 282q12 24 12 24q12-24 12-24z" fill="#ff8a1f"' + O4 + '/>')],
+    raumhelm: ['<ellipse cx="110" cy="94" rx="78" ry="82" fill="#bfe9ff" fill-opacity=".2"' + O + '/><path d="M54 52Q74 18 112 14" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/><rect x="46" y="154" width="128" height="20" rx="10" fill="#dfe6f2"' + O + '/><rect x="104" y="-4" width="12" height="20" rx="4" fill="#9aa3b5"' + O4 + '/><circle cx="110" cy="-8" r="6" fill="#e8123c"' + O4 + '/>'],
+    ninja: ['<path d="M50 106Q110 94 170 106Q172 152 110 162Q48 152 50 106z" fill="#1d1d3a"' + O + '/><path d="M46 62Q110 40 174 62L172 82Q110 60 48 82z" fill="#2b2f45"' + O + '/><rect x="92" y="54" width="36" height="18" rx="4" fill="#b8c2d6"' + O4 + '/><path d="M170 72q24 4 32 28M168 78q20 14 22 38" fill="none" stroke="#2b2f45" stroke-width="9" stroke-linecap="round"/>'],
+    /* ===== legendär ===== */
+    eiskrone: ['<path d="M54 66L48 4L76 38L98-20L110 34L122-20L144 38L172 4L166 66Q110 78 54 66z" fill="#bff0ff"' + O + '/><path d="M70 40L62 18M98 6L96-4M122 6L124-4M150 40L158 18" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M60 58Q110 70 160 58" stroke="#59c8ff" stroke-width="9" fill="none"/><circle cx="110" cy="60" r="7" fill="#e8123c"' + O4 + '/>' + star(110, 14, 7, "#fff")],
+    drachenflug: [(function () {
+      function w(s) { var x = function (v) { return s < 0 ? 220 - v : v; }; return '<path d="M' + x(70) + ' 196L' + x(40) + ' 80Q' + x(24) + ' 70 ' + x(4) + ' 62Q' + x(18) + ' 98 ' + x(8) + ' 128Q' + x(24) + ' 122 ' + x(24) + ' 146Q' + x(38) + ' 144 ' + x(40) + ' 170Q' + x(54) + ' 170 ' + x(70) + ' 206z" fill="#7b2cbf"' + O + '/><path d="M' + x(70) + ' 196L' + x(40) + ' 80M' + x(66) + ' 190L' + x(8) + ' 128M' + x(66) + ' 196L' + x(40) + ' 170" stroke="#e8123c" stroke-width="4" fill="none" stroke-linecap="round"/>'; }
+      return w(1) + w(-1);
+    })()],
+    cyberauge: ['<path d="M40 76Q110 58 180 76L184 100Q110 110 36 100z" fill="#12122a"' + O + '/><path d="M54 90Q110 98 166 90" stroke="#00e5ff" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M54 90Q110 98 166 90" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="172" cy="88" r="11" fill="#e8123c"' + O4 + '/><circle cx="172" cy="88" r="4" fill="#ffb3b3"/>'],
+    flammenhaar: [flame(70, 70, 1.1, "#e8123c", "#ff8a1f") + flame(150, 70, 1.1, "#e8123c", "#ff8a1f") + flame(110, 66, 1.5, "#ff8a1f", "#ffe27a") + flame(86, 66, .8, "#ffb347", "#fff3a0") + flame(134, 66, .8, "#ffb347", "#fff3a0")],
+    hoverboard: ['<g transform="translate(40 218) rotate(-76)"><ellipse cx="0" cy="32" rx="58" ry="9" fill="#00e5ff" opacity=".35"/><rect x="-56" y="-12" width="112" height="24" rx="12" fill="#2b2f45"' + O4 + '/><rect x="-46" y="-6" width="92" height="6" rx="3" fill="#00e5ff"/><circle cx="-34" cy="20" r="9" fill="#7be9ff" stroke="' + L + '" stroke-width="3.4"/><circle cx="34" cy="20" r="9" fill="#7be9ff" stroke="' + L + '" stroke-width="3.4"/></g>'],
+    diamant: ['<path d="M62 158Q110 202 158 158" fill="none" stroke="' + L + '" stroke-width="9" stroke-linecap="round"/><path d="M62 158Q110 202 158 158" fill="none" stroke="#e8f4ff" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="6 3"/><path d="M110 186l24 24-24 40-24-40z" fill="#7be9ff"' + O + '/><path d="M86 210h48M110 186l-10 24 10 40 10-40z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><circle cx="76" cy="176" r="4" fill="#fff"/><circle cx="144" cy="176" r="4" fill="#fff"/>'],
+    engel: [(function () {
+      function w(s) {
+        var out = "", i, x = function (v) { return s < 0 ? 220 - v : v; }, ell = '';
+        for (i = 0; i < 6; i++) ell += '<ellipse cx="' + x(62 - i * 6) + '" cy="' + (112 + i * 22) + '" rx="46" ry="15" transform="rotate(' + (s * (-24 + i * 6)) + ' ' + x(62 - i * 6) + ' ' + (112 + i * 22) + ')"/>';
+        return ol(ell, "#ffffff", 9) + '<path d="M' + x(30) + ' 124Q' + x(50) + ' 150 ' + x(60) + ' 190" stroke="#e1e8f3" stroke-width="4" fill="none"/>';
+      }
+      return w(1) + w(-1);
+    })()],
+    laser: ['<g stroke-linecap="round"><path d="M80 90L6 196M140 90L214 196" stroke="#ff2a2a" stroke-width="16" opacity=".3"/><path d="M80 90L6 196M140 90L214 196" stroke="#ff2a2a" stroke-width="7"/><path d="M80 90L6 196M140 90L214 196" stroke="#fff" stroke-width="2.4"/></g><circle cx="80" cy="90" r="11" fill="#ff6b6b" fill-opacity=".8"/><circle cx="140" cy="90" r="11" fill="#ff6b6b" fill-opacity=".8"/>'],
+    schwebeschuh: [shoe(91, "#ffffff", "#00e5ff") + shoe(129, "#ffffff", "#00e5ff") + '<ellipse cx="91" cy="292" rx="28" ry="6" fill="#00e5ff" opacity=".5"/><ellipse cx="129" cy="292" rx="28" ry="6" fill="#00e5ff" opacity=".5"/><ellipse cx="91" cy="292" rx="16" ry="3.4" fill="#fff" opacity=".8"/><ellipse cx="129" cy="292" rx="16" ry="3.4" fill="#fff" opacity=".8"/>'],
+    diadem: ['<path d="M56 72Q110 36 164 72" fill="none" stroke="' + L + '" stroke-width="10" stroke-linecap="round"/><path d="M56 72Q110 36 164 72" fill="none" stroke="#ffd34d" stroke-width="5" stroke-linecap="round"/><path d="M90 52L110 6L130 52z" fill="#ff5ec9"' + O4 + '/>' + star(110, 30, 9, "#fff3a0") + '<circle cx="76" cy="62" r="5" fill="#7be9ff"' + O4.replace("4", "3") + '/><circle cx="144" cy="62" r="5" fill="#7be9ff"' + O4.replace("4", "3") + '/>']
+  };
+  /* Ausschnitt je Teil für Vorschaubilder (Shop, Showroom); fehlende Teile nutzen den Standard des Platzes */
+  var V = { taucher: "20 40 200 140", laser: "0 50 220 170", ritter: "30 -50 160 190", raumhelm: "20 -20 180 200", zauberhut: "30 -70 160 150", koch: "30 -40 160 120", eiskrone: "30 -40 160 120", flammenhaar: "30 -20 160 110",
+    lolli: "60 60 150 160", kaugummi: "60 100 120 80", ballon: "120 0 100 250", drohne: "130 10 100 90", taschenlampe: "120 100 100 160", rucksack: "20 120 180 160", jetpack: "20 130 180 180",
+    hoverboard: "-4 152 96 138", drachenflug: "0 50 220 180", engel: "0 90 220 170", raketenschuh: "56 216 108 100", schwebeschuh: "56 216 108 90", flipflop: "56 230 108 60", sneaker: "56 230 108 60", cape: "10 140 200 140" };
+  global.VTACC.add(A, V);
 })(window);
 </script>
 <script>/* Beute-Animationen: fünf Öffnungs-Szenen (Piñata, Nachschub-Kiste, Tresor, Kapsel, Eisblock). Vektor + CSS + Partikel, kein Bild. */

@@ -235,6 +235,12 @@
     /* Drachenhort-Pass (v2.199): alles nur über den Pass; Aurex und sein Sticker bleiben für immer Pass-exklusiv (excl) */
     { id: "av:funkendrache", kind: "avatar", label: "Funken-Drache",       cost: 600,  val: "svg:funkendrache", pass: "Drachenhort", rar: "rare" },
     { id: "av:hortdrache",   kind: "avatar", label: "Hortwächter-Drache",  cost: 1200, val: "svg:hortdrache",   pass: "Drachenhort", rar: "epic" },
+    { id: "av:weltenschlange", kind: "avatar", label: "Weltenschlange", cost: 4500, val: "svg:weltenschlange", rar: "legend" },
+    { id: "av:nebelhydra", kind: "avatar", label: "Nebelhydra", cost: 4500, val: "svg:nebelhydra", rar: "legend" },
+    { id: "av:aschewyrm", kind: "avatar", label: "Aschewyrm", cost: 4500, val: "svg:aschewyrm", rar: "legend" },
+    { id: "av:sturmleviathan", kind: "avatar", label: "Sturmleviathan", cost: 4500, val: "svg:sturmleviathan", rar: "legend" },
+    { id: "av:kristalldrache", kind: "avatar", label: "Kristalldrache", cost: 4500, val: "svg:kristalldrache", rar: "legend" },
+    { id: "av:schattenbasilisk", kind: "avatar", label: "Schattenbasilisk", cost: 4500, val: "svg:schattenbasilisk", rar: "legend" },
     { id: "av:aurex",        kind: "avatar", label: "Aurex, der Weltendrache", cost: 4000, val: "svg:aurex",    pass: "Drachenhort", rar: "legend", excl: true },
     { id: "fr:glut",         kind: "frame",  label: "Glut-Rahmen",         cost: 200,  val: "glut",  pass: "Drachenhort", rar: "common" },
     { id: "fr:drachenschuppen", kind: "frame", label: "Drachenschuppen-Rahmen", cost: 900, val: "drachenschuppen", pass: "Drachenhort", rar: "legend" },
@@ -253,7 +259,9 @@
   var OLD_PRICES = {"av:🦊": 0, "av:🐼": 40, "av:🐢": 50, "av:🦉": 60, "av:🐙": 80, "av:🦕": 120, "av:🦈": 160, "av:🦄": 220, "av:pbaer": 150, "av:phase": 180, "av:pkatze": 200, "av:pummel": 250, "av:pdrache": 300, "av:clombo": 300, "av:pphoenix": 600, "av:pgold": 800, "av:pregen": 1200, "av:pgalaxie": 2000, "av:fnhuhn": 150, "av:fnschwein": 200, "av:fnfrosch": 200, "av:fnwolf": 250, "av:fnraptor": 300, "av:fnllama": 350, "av:fnelite": 800, "av:fnchamp": 1200, "av:fnkristall": 1500, "av:fnunreal": 2500, "fr:none": 0, "fr:gold": 120, "fr:rainbow": 220, "fr:fire": 300, "ti:none": 0, "ti:wort": 80, "ti:streber": 100, "ti:freund": 120, "ti:profi": 150, "ti:genie": 300, "ti:champ": 500, "bg:none": 0, "bg:stars": 150, "bg:clouds": 150, "bg:space": 250, "fx:none": 0, "fx:confetti": 100, "fx:stars": 150, "fx:sparks": 200, "fx:firework": 300, "dn:wackler": 0, "dn:huepfer": 120, "dn:drehung": 150, "dn:roboter": 200, "dn:moonwalk": 250, "dn:sieg": 400, "of:natur": 0, "of:shirt": 60, "of:hoodie": 90, "of:trikot": 110, "of:held": 160, "of:raum": 220, "of:rock": 260, "sn:none": 0, "sn:bell": 80, "sn:arcade": 120, "sn:harp": 160, "th:paper": 0, "th:mint": 90, "th:plum": 90, "th:amber": 140};
   /* Sets: Wer alle Teile hat, bekommt die Belohnung geschenkt */
   var SETS = [{ id: "eis", name: "Eis-Set", icon: "❄️", fig: "svg:eisbaer", items: ["av:eisbaer", "of:polar", "dn:eislauf", "fx:schnee"], reward: "fr:eis" }];
-  SHOP.forEach(function (x) { if (x.id === "st:clombo") x.cost = 300; });   // Clombo als Sticker: gleicher Preis und gleicher Mindestrang wie die Figur
+  SHOP.forEach(function (x) { if (x.id === "st:clombo") x.cost = 300; });
+  /* Gehegetiere (v2.210): als teure Sticker kaufbar (Figur = Sticker-Motiv, Preis 4.500 / 3.000 🪙) */
+  SHOP.forEach(function (x) { if (/^st:(weltenschlange|nebelhydra|aschewyrm|sturmleviathan|kristalldrache|schattenbasilisk)$/.test(x.id)) { x.cost = 3000; x.rar = "legend"; } });   // Clombo als Sticker: gleicher Preis und gleicher Mindestrang wie die Figur
   /* Rang-Figuren (v2.108): 12 Stufen mit je 1 Figur zur Wahl (gewöhnlich 3, selten 3, episch 3, legendär 3). Die gewählte Figur (ohne Sticker, der wird gekauft) wird
      geschenkt, die andere der Stufe ist ab diesem Rang im Shop kaufbar. Pass-Figuren bleiben nur über den Pass erlernbar. */
   var RANK_SLOTS = {
@@ -296,6 +304,49 @@
     ["nikolaus", "head", "Nikolaus-Mütze", 70], ["xschal", "neck", "Weihnachts-Schal", 50], ["geweih", "ears", "Rentier-Geweih", 100], ["schlitten", "gear", "Schlitten", 150], ["socken", "legs", "Weihnachtssocken", 60],
     ["gummistiefel", "legs", "Gummistiefel", 60], ["schirm", "gear", "Regenschirm", 70], ["herbstschal", "neck", "Herbstschal", 50], ["strickmuetze", "head", "Strickmütze", 70], ["laterne", "gear", "Laterne", 80],
     ["pixelbrille", "face", "Pixel-Brille", 90], ["joystick", "gear", "Joystick", 120]];
+  /* v2.210: 40 weitere Zubehör-Teile (je 10 pro Stufe, Zeichnungen in acc2.js) */
+  ACC = ACC.concat([
+    ["tarn", "face", "Banditenmaske", 40],
+    ["pflaster", "face", "Pflaster", 30],
+    ["stirnband", "head", "Stirnband", 35],
+    ["kaugummi", "face", "Kaugummiblase", 35],
+    ["buds", "ears", "Ohrstöpsel", 40],
+    ["lolli", "face", "Lolli", 35],
+    ["lanyard", "neck", "Schlüsselband", 40],
+    ["flipflop", "legs", "Flip-Flops", 35],
+    ["piratentuch", "head", "Piratenkopftuch", 40],
+    ["glitzer", "face", "Glitzersterne", 30],
+    ["taucher", "face", "Taucherbrille", 60],
+    ["cowboy", "head", "Cowboyhut", 65],
+    ["koch", "head", "Kochmütze", 55],
+    ["mikro", "ears", "Headset", 70],
+    ["kamera", "neck", "Fotokamera", 65],
+    ["rucksack", "gear", "Rucksack", 60],
+    ["sneaker", "legs", "Neon-Sneaker", 55],
+    ["taschenlampe", "gear", "Taschenlampe", 50],
+    ["ballon", "gear", "Luftballons", 70],
+    ["augenklappe", "face", "Augenklappe", 45],
+    ["vr", "face", "VR-Brille", 95],
+    ["ritter", "head", "Ritterhelm", 100],
+    ["zauberhut", "head", "Zauberhut", 90],
+    ["dj", "ears", "DJ-Kopfhörer", 95],
+    ["jetpack", "gear", "Jetpack", 100],
+    ["drohne", "gear", "Drohne", 90],
+    ["cape", "neck", "Heldencape", 85],
+    ["raketenschuh", "legs", "Raketenschuhe", 95],
+    ["raumhelm", "head", "Raumhelm", 100],
+    ["ninja", "face", "Ninja-Maske", 80],
+    ["eiskrone", "head", "Eiskrone", 160],
+    ["drachenflug", "gear", "Drachenflügel", 180],
+    ["cyberauge", "face", "Cyber-Visier", 120],
+    ["flammenhaar", "head", "Flammenhaar", 130],
+    ["hoverboard", "gear", "Hoverboard", 150],
+    ["diamant", "neck", "Diamant-Kette", 200],
+    ["engel", "gear", "Engelsflügel", 140],
+    ["laser", "face", "Laseraugen", 110],
+    ["schwebeschuh", "legs", "Schwebeschuhe", 120],
+    ["diadem", "head", "Diadem", 125]
+  ]);
   SHOP = SHOP.concat(ACC.map(function (a) { return { id: "ac:" + a[0], kind: "acc", slot: a[1], label: a[2], cost: a[3], val: a[0], rar: a[3] <= 40 ? "common" : a[3] <= 70 ? "rare" : a[3] <= 100 ? "epic" : "legend" }; }));
   SHOP.forEach(function (x) { if (x.id === "ac:nikolaus" || x.id === "ac:xschal" || x.id === "ac:geweih" || x.id === "ac:schlitten") x.pass = "Advent"; if (x.id === "ac:strickmuetze" || x.id === "ac:laterne") x.pass = "Herbst"; if (x.id === "ac:pixelbrille" || x.id === "ac:joystick") x.pass = "Arcade"; });   // nur im Wichtel-Kalender (v2.160)
   /* v2.154: Unreal-Preise halbiert (alter Preis in `was`, für die einmalige Gutschrift in priceMigrate) */
@@ -311,7 +362,7 @@
     "fr:eis": "Ice crystal frame", "fr:none": "No frame", "fr:gold": "Gold frame", "fr:rainbow": "Rainbow frame", "fr:fire": "Flame frame", "fr:neon": "Neon frame", "fr:pirat": "Pirate frame", "fr:sterne": "Stardust frame", "fr:kristall": "Ice crystal frame",
     "ti:none": "No title", "ti:wort": "Word hunter", "ti:streber": "Straight-A student", "ti:freund": "Chubby friend", "ti:profi": "Vocab pro", "ti:genie": "Language genius", "ti:champ": "Word champion", "ti:vninja": "Vocab ninja", "ti:quassel": "Chatterbox", "ti:klug": "Smarty-pants", "ti:gladiator": "Grammar gladiator", "ti:blitz": "Lightning brain", "ti:wolf": "Word wolf", "ti:sheriff": "Sentence sheriff", "ti:boss": "Boss beater", "ti:virtuose": "Vocab virtuoso", "ti:samurai": "Language samurai", "ti:eroberer": "English conqueror", "ti:titan": "Word titan", "ti:unbesiegbar": "Unbeatable", "ti:herrscher": "Ruler of vocabulary", "ti:legende": "Legend of words", "ti:pixel": "Pixel pro", "ti:schatz": "Treasure hunter", "ti:zauber": "Word wizard", "ti:eis": "Icebreaker",
     "bg:none": "Plain", "bg:stars": "Stars", "bg:clouds": "Clouds", "bg:space": "Outer space",
-    "av:funkendrache": "Spark dragon", "av:hortdrache": "Hoard guardian dragon", "av:aurex": "Aurex, the world dragon", "fr:glut": "Ember frame", "fr:drachenschuppen": "Dragon scale frame", "fx:funkenregen": "Spark rain", "dn:feuerwirbel": "Fire whirl",
+    "av:funkendrache": "Spark dragon", "av:hortdrache": "Hoard guardian dragon", "av:aurex": "Aurex, the world dragon", "ac:tarn": "Bandit mask", "ac:pflaster": "Plaster", "ac:stirnband": "Headband", "ac:kaugummi": "Bubble gum", "ac:buds": "Earbuds", "ac:lolli": "Lollipop", "ac:lanyard": "Lanyard", "ac:flipflop": "Flip-flops", "ac:piratentuch": "Pirate bandana", "ac:glitzer": "Glitter stars", "ac:taucher": "Diving mask", "ac:cowboy": "Cowboy hat", "ac:koch": "Chef hat", "ac:mikro": "Headset", "ac:kamera": "Camera", "ac:rucksack": "Backpack", "ac:sneaker": "Neon sneakers", "ac:taschenlampe": "Flashlight", "ac:ballon": "Balloons", "ac:augenklappe": "Eye patch", "ac:vr": "VR headset", "ac:ritter": "Knight helmet", "ac:zauberhut": "Wizard hat", "ac:dj": "DJ headphones", "ac:jetpack": "Jetpack", "ac:drohne": "Drone", "ac:cape": "Hero cape", "ac:raketenschuh": "Rocket shoes", "ac:raumhelm": "Space helmet", "ac:ninja": "Ninja mask", "ac:eiskrone": "Ice crown", "ac:drachenflug": "Dragon wings", "ac:cyberauge": "Cyber visor", "ac:flammenhaar": "Flame hair", "ac:hoverboard": "Hoverboard", "ac:diamant": "Diamond necklace", "ac:engel": "Angel wings", "ac:laser": "Laser eyes", "ac:schwebeschuh": "Hover shoes", "ac:diadem": "Tiara", "av:weltenschlange": "World serpent", "av:nebelhydra": "Mist hydra", "av:aschewyrm": "Ash wyrm", "av:sturmleviathan": "Storm leviathan", "av:kristalldrache": "Crystal dragon", "av:schattenbasilisk": "Shadow basilisk", "fr:glut": "Ember frame", "fr:drachenschuppen": "Dragon scale frame", "fx:funkenregen": "Spark rain", "dn:feuerwirbel": "Fire whirl",
     "fx:none": "No effects", "fx:confetti": "Confetti", "fx:stars": "Star rain", "fx:sparks": "Sparks", "fx:schnee": "Snowfall", "fx:firework": "Fireworks", "fx:pixel": "Pixel rain", "fx:gold": "Gold rain", "fx:magie": "Magic sparks",
     "dn:wackler": "Wiggler", "dn:huepfer": "Hopper", "dn:drehung": "Spin", "dn:roboter": "Robot", "dn:moonwalk": "Moonwalk", "dn:eislauf": "Ice skating", "dn:sieg": "Epic victory",
     "kt:muenchen": "Munich · red and white", "kt:barcelona": "Barcelona · blue and red", "kt:turin": "Turin · black and white", "kt:deutschland": "Germany · white", "kt:argentinien": "Argentina · sky blue and white", "kt:portugal": "Portugal · red and green",
