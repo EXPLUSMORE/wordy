@@ -1168,13 +1168,36 @@
     for (var i = 0; i < st.length; i++) { var n = (120 - st[i][1]) / 10 + 1; if (w < n) return { qms: st[i][0], target: st[i][1] + 10 * w }; w -= n; }
     return { qms: 6000, target: 120 };
   }
+  /* Boss-Besonderheiten je Element (v2.213) */
+  var BOSS_MODS = {
+    feuer: { ic: "🔥", n: "Flammenschaden", d: "Jeder Fehler brennt die Hälfte deiner aktuellen Serie weg." },
+    wasser: { ic: "🌊", n: "Strömung", d: "Die Antworten wechseln ständig ihre Plätze." },
+    erde: { ic: "🛡️", n: "Steinschild", d: "Der erste Fehler kostet kein Herz: das Schild fängt ihn ab." },
+    luft: { ic: "💨", n: "Sturmböen", d: "Die Zeit je Wort ist jedes Mal anders, mal kurz, mal lang." },
+    schatten: { ic: "🌑", n: "Dunkelheit", d: "Das Wort verschwindet nach anderthalb Sekunden." },
+    eis: { ic: "❄️", n: "Eisfessel", d: "Jede zehnte Aufgabe musst du eintippen." }
+  };
+  function modsOf(name) { if (name === UR) return ["feuer", "eis"]; var m = monOf(name); return m && m[3] ? [m[3]] : []; }
+  /* Wochenboss (v2.213): einmal pro Woche, 150 Treffer, 6 s, 3 Herzen; das Element wechselt mit der Woche */
+  function weekInfo() {
+    var w = eg().week, mon = weekMon(today()); if (!w) w = eg().week = { wk: "", won: 0, tries: 0, wins: 0 };
+    if (w.wk !== mon) { w.wk = mon; w.won = 0; w.tries = 0; }
+    var idx = Math.floor(dayDiff("2026-01-05", mon) / 7), el = ELEMENTS[((idx % 6) + 6) % 6];
+    return { on: egOn("raid"), won: !!w.won, tries: w.tries, wins: w.wins || 0, el: el.k, ic: el.ic, name: "Titan des Elements " + el.n, target: 150, lives: 3, qms: 6000, coins: 7500, mods: [el.k] };
+  }
+  function weekDone(res) {
+    var w = eg().week, i = weekInfo(), out = { coins: 0, first: false }; w.tries++;
+    if (res.won && !w.won) { w.won = 1; w.wins = (w.wins || 0) + 1; out.first = true; out.coins = i.coins; addCoins(i.coins); }
+    ev("eg", { k: "raid", won: res.won ? 1 : 0, correct: res.correct || 0, target: 150, coins: out.coins, week: 1 }); save(true);
+    return out;
+  }
   function raidInfo() {
     var r = eg().raid, wk = today();
     if (r.wk !== wk) { r.wk = wk; r.won = 0; r.tries = 0; }
     var lvl = Math.min(20, r.wins || 0), pb = eg().pen.b, boss = r.won && r.boss ? r.boss : nextBoss(), nxt = nextBoss(boss);
     if (urReady() && !(pb[UR] && pb[UR].wins)) { if (!r.won) boss = UR; else nxt = UR; }   // Ur-Ungetüm: erster Kampf, sobald alle 30 ausgewachsen sind
     return { on: egOn("raid"), wk: wk, won: !!r.won, wins: r.wins || 0, tries: r.tries, best: r.best || 0, lvl: lvl, boss: boss, next: nxt,
-      target: raidTune(r.wins || 0).target, lives: 3, qms: raidTune(r.wins || 0).qms, coins: 2500 };
+      mods: modsOf(boss), target: raidTune(r.wins || 0).target, lives: 3, qms: raidTune(r.wins || 0).qms, coins: 2500 };
   }
   function raidDone(res) {
     var r = eg().raid, i = raidInfo(), out = { first: false, coins: 0 };
@@ -2444,6 +2467,6 @@
     profiles: profiles, addProfile: addProfile, switchProfile: switchProfile, renameProfile: renameProfile, deleteProfile: deleteProfile,
     exportProgress: exportProgress, importProgress: importProgress, exportCsv: exportCsv,
     hbHarvest: hbHarvest, hbShroom: hbShroom, hbMushLeft: hbMushLeft, hbPile: hbPile, hbHog: hbHog, hbLantern: hbLantern, hbInfo: hbInfo, arcHit: arcHit, arcBeam: arcBeam, arcInfo: arcInfo,
-    grantItem: function (id) { return passGrant({ items: [id] }); }, resetProgress: resetProgress, stampNew: stampNew, passStamp: passStamp, shopVisible: shopVisible, shopWeeks: shopWeeks, shopCatalog: shopCatalog, shopTeasers: shopTeasers, shopNow: shopNow, shopRel: shopRel, WELCOME: WELCOME, welcomeGrant: welcomeGrant, welcomeNeeded: welcomeNeeded, steered: steered, pathUnitList: pathUnitList, buy: buy, equip: equip, wish: wish, setWish: setWish, coinsToday: coinsToday, parentCoins: parentCoins, stickers: stickers, pathState: pathState, pathLock: pathLock, adventInfo: adventInfo, advPlan: advPlan, advCan: advCan, advWin: advWin, pathStations: pathStations, goalMin: goalMin, freeDay: freeDay, planMin: planMin, weekPlan: weekPlan, pathProgress: pathProgress, bossNeedFor: bossNeedFor, bossRecord: bossRecord, bossLog: bossLog, pathSections: pathSections, pathSync: pathSync, pathComplete: pathComplete, claimChest: claimChest, boostStart: boostStart, boostInfo: boostInfo, boostActive: boostActive, stickerSlots: stickerSlots, buySlot: buySlot, SLOT_COST: STICKER_SLOT_COST, owns: owns, isActive: isActive, boost: boost, cbInfo: cbInfo, egOn: egOn, egMode: egMode, egAny: egAny, ascInfo: ascInfo, ascCheck: ascCheck, ascCoins: ascCoins, hoardInfo: hoardInfo, hoardBuy: hoardBuy, raidInfo: raidInfo, raidDone: raidDone, flawlessInfo: flawlessInfo, flawlessDone: flawlessDone, penInfo: penInfo, mascotInfo: mascotInfo, mascotPick: mascotPick, mascotFeed: mascotFeed, expInfo: expInfo, expStart: expStart, expCollect: expCollect, expTick: expTick, ELEMENTS: ELEMENTS, MONSTERS: MONSTERS, denBeaten: denBeaten, penFeed: penFeed, penCollect: penCollect, confusable: confusable, coinFactor: coinFactor, realUnreal: realUnreal, coinBoostOn: coinBoostOn, avgCoins: avgCoins, dealItem: dealItem, priceOf: priceOf, passInfo: passInfo, favs: favs, toggleFav: toggleFav, collection: collection, findCollItem: findCollItem, CUP_TIERS: CUP_TIERS, claimPassWeek: claimPassWeek, claimPassTier: claimPassTier, claimPassCrew: claimPassCrew, claimPassFinale: claimPassFinale, passMeta: passMeta, rarityOf: rarityOf, shopList: shopList, activeSetDeal: activeSetDeal, buySet: buySet, takeNews: takeNews, SETS: SETS, itemById: itemById, minXp: minXp, defaultOf: defaultOf
+    grantItem: function (id) { return passGrant({ items: [id] }); }, resetProgress: resetProgress, stampNew: stampNew, passStamp: passStamp, shopVisible: shopVisible, shopWeeks: shopWeeks, shopCatalog: shopCatalog, shopTeasers: shopTeasers, shopNow: shopNow, shopRel: shopRel, WELCOME: WELCOME, welcomeGrant: welcomeGrant, welcomeNeeded: welcomeNeeded, steered: steered, pathUnitList: pathUnitList, buy: buy, equip: equip, wish: wish, setWish: setWish, coinsToday: coinsToday, parentCoins: parentCoins, stickers: stickers, pathState: pathState, pathLock: pathLock, adventInfo: adventInfo, advPlan: advPlan, advCan: advCan, advWin: advWin, pathStations: pathStations, goalMin: goalMin, freeDay: freeDay, planMin: planMin, weekPlan: weekPlan, pathProgress: pathProgress, bossNeedFor: bossNeedFor, bossRecord: bossRecord, bossLog: bossLog, pathSections: pathSections, pathSync: pathSync, pathComplete: pathComplete, claimChest: claimChest, boostStart: boostStart, boostInfo: boostInfo, boostActive: boostActive, stickerSlots: stickerSlots, buySlot: buySlot, SLOT_COST: STICKER_SLOT_COST, owns: owns, isActive: isActive, boost: boost, cbInfo: cbInfo, egOn: egOn, egMode: egMode, egAny: egAny, ascInfo: ascInfo, ascCheck: ascCheck, ascCoins: ascCoins, hoardInfo: hoardInfo, hoardBuy: hoardBuy, raidInfo: raidInfo, raidDone: raidDone, flawlessInfo: flawlessInfo, flawlessDone: flawlessDone, penInfo: penInfo, BOSS_MODS: BOSS_MODS, weekInfo: weekInfo, weekDone: weekDone, mascotInfo: mascotInfo, mascotPick: mascotPick, mascotFeed: mascotFeed, expInfo: expInfo, expStart: expStart, expCollect: expCollect, expTick: expTick, ELEMENTS: ELEMENTS, MONSTERS: MONSTERS, denBeaten: denBeaten, penFeed: penFeed, penCollect: penCollect, confusable: confusable, coinFactor: coinFactor, realUnreal: realUnreal, coinBoostOn: coinBoostOn, avgCoins: avgCoins, dealItem: dealItem, priceOf: priceOf, passInfo: passInfo, favs: favs, toggleFav: toggleFav, collection: collection, findCollItem: findCollItem, CUP_TIERS: CUP_TIERS, claimPassWeek: claimPassWeek, claimPassTier: claimPassTier, claimPassCrew: claimPassCrew, claimPassFinale: claimPassFinale, passMeta: passMeta, rarityOf: rarityOf, shopList: shopList, activeSetDeal: activeSetDeal, buySet: buySet, takeNews: takeNews, SETS: SETS, itemById: itemById, minXp: minXp, defaultOf: defaultOf
   };
 })(window);

@@ -159,7 +159,7 @@
         }
         if (run.qLeft <= 0) {
           miss(run.cur);
-          if (run.eg && run.lives > 1) { run.lives--; run.qLeft = run.qTotal; paintHud(); run.locked = true; setTimeout(function () { if (!run || run.done) return; run.locked = false; renderCard(); }, 450); return; }
+          if (run.eg && !egMiss()) { run.qLeft = run.qTotal; paintHud(); run.locked = true; setTimeout(function () { if (!run || run.done) return; run.locked = false; renderCard(); }, 450); return; }
           run.lives = 0; return finish("timeout");
         }
         var c = $("#arClock"); if (c) c.textContent = run.correct;
@@ -171,7 +171,7 @@
     }
   }
   var hbStorm = false;   // Herbst: Gewitter-Arena, je weniger Zeit, desto stärker der Wind
-  function stopClock() { if (timer) clearInterval(timer); timer = null; if (hbStorm) { hbStorm = false; global.VTS2.storm(0); } }
+  function stopClock() { if (shufTimer) { clearInterval(shufTimer); shufTimer = null; } if (timer) clearInterval(timer); timer = null; if (hbStorm) { hbStorm = false; global.VTS2.storm(0); } }
 
   /* ================= Modus 1: Match-Rausch ================= */
   function renderMatch() {
@@ -235,6 +235,48 @@
   }
 
   /* ================= Modus 2 & 4: Karten mit Auswahl ================= */
+  /* Boss-Besonderheiten (v2.213): Fehlerfolgen zentral. Gibt true zurück, wenn die Runde verloren ist */
+  function hasMod(k) { return !!(run && run.eg && run.eg.mods && run.eg.mods.indexOf(k) >= 0); }
+  function egMiss() {
+    var cut = 0;
+    if (hasMod("feuer") && run.chain > 1) { cut = Math.floor(run.chain / 2); run.correct = Math.max(0, run.correct - cut); }
+    run.chain = 0;
+    if (cut) flash("🔥 −" + cut, "combo");
+    if (hasMod("erde") && !run.shieldUsed) { run.shieldUsed = true; flash("🛡️ geschützt!", "ok"); return false; }
+    if (run.eg && run.lives > 1) { run.lives--; return false; }
+    return true;
+  }
+  var shufTimer = null;
+  function egFx() {
+    if (shufTimer) { clearInterval(shufTimer); shufTimer = null; }
+    if (!run || !run.eg) return;
+    if (hasMod("wasser")) shufTimer = setInterval(function () { var box = $(".ar-opts"); if (!box || !run || run.locked) return; var k = Array.prototype.slice.call(box.children); S.shuffle(k).forEach(function (n) { box.appendChild(n); }); }, 1800);
+    if (hasMod("schatten")) setTimeout(function () { var w = $(".ar-word"); if (w) w.classList.add("ar-dark"); }, 1500);
+  }
+  function typeNorm(s) { return String(s || "").toLowerCase().replace(/\([^)]*\)/g, " ").replace(/^to\s+/, "").replace(/[^a-zäöüß0-9 ]/g, " ").replace(/\s+/g, " ").trim(); }
+  function typeOk(w, v) { var n = typeNorm(v); if (!n) return false; return String(w.en).split("/").some(function (a) { return typeNorm(a) === n; }) || typeNorm(w.en) === n; }
+  function renderType(w) {
+    run.cur = w; run.opts = []; run.ask = "de";
+    var qb = '<div class="ar-qbar"><i id="arQbar" style="width:100%"></i></div>';
+    var inner = '<div class="ar-card"><div class="ar-ask">❄️ Eisfessel: tippe es auf Englisch</div><div class="ar-word">' + esc(w.de) + '</div>' + qb +
+      '<div class="ar-type"><input id="arTy" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="englisches Wort"><button class="btn lg" data-ty="go">OK</button></div></div>';
+    if ($("#arBoard")) $("#arBoard").innerHTML = inner; else el.innerHTML = chrome(inner);
+    run.qLeft = run.qTotal = Math.round(run.eg.qms * 1.8); paintHud();
+    var inp = $("#arTy"); if (inp) { try { inp.focus(); } catch (e) {} inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") typeSubmit(); }); }
+  }
+  function typeSubmit() {
+    if (!run || run.locked) return; var inp = $("#arTy"), w = run.cur; if (!inp || !w) return;
+    var ok = typeOk(w, inp.value); run.locked = true;
+    if (ok) {
+      hit(w, 1); run.chain = (run.chain || 0) + 1; inp.classList.add("ok");
+      if (run.correct >= run.eg.target) { paintHud(); return setTimeout(function () { finish("won"); }, 650); }
+    } else {
+      inp.classList.add("bad"); inp.value = w.en; miss(w);
+      if (egMiss()) { run.lives = 0; paintHud(); return setTimeout(function () { finish("dead"); }, 900); }
+    }
+    paintHud();
+    setTimeout(function () { if (!run || run.done) return; run.locked = false; renderCard(); }, ok ? 300 : 1100);
+  }
   function renderCard() {
     var w = nextWord();
     if (!w && run.mode !== "hunt") { run.queue = S.shuffle(run.all.slice()); w = run.queue.shift(); }   // Stapel leer: neu mischen
@@ -243,7 +285,8 @@
       if (!run.targets.length) return finish("cleared");
       w = run.targets[Math.floor(Math.random() * run.targets.length)];
     }
-    run.cur = w;
+    run.cur = w; run.asked = (run.asked || 0) + 1;
+    if (run.eg && hasMod("eis") && run.asked % 10 === 0) { egFx(); return renderType(w); }
     var ask = Math.random() < 0.5 ? "en" : "de";
     run.ask = ask;
     var opts = S.shuffle(distractors(w, 3).map(function (x) { return { t: ask === "en" ? x.de : x.en, ok: false }; })
@@ -259,7 +302,8 @@
       }).join("") + '</div></div>';
     if ($("#arBoard")) { $("#arBoard").innerHTML = inner; }
     else el.innerHTML = chrome(inner);
-    if (run.mode === "survival") { run.qLeft = run.qTotal; var c = $("#arClock"); if (c) c.textContent = run.correct; }
+    if (run.mode === "survival") { if (run.eg && hasMod("luft")) run.qTotal = Math.round(run.eg.qms * (0.55 + Math.random() * 0.5)); run.qLeft = run.qTotal; var c = $("#arClock"); if (c) c.textContent = run.correct; }
+    egFx();
     paintHud();
   }
   function tapOpt(i) {   // Absicherung: ein Fehler in der Auswertung darf die Runde nie festhalten
@@ -274,7 +318,7 @@
     var btns = $$(".ar-opt");
     if (o.ok) {
       btns[i].classList.add("right");
-      hit(w, run.mode === "hunt" ? 1.4 : 1);
+      hit(w, run.mode === "hunt" ? 1.4 : 1); run.chain = (run.chain || 0) + 1;
       if (run.mode === "blitz") run.left = Math.min(run.cap, run.left + 1500);
       if (run.mode === "survival") {
         if (!run.eg && run.correct % 5 === 0) run.qTotal = Math.max(2800, run.qTotal - 300);
@@ -296,7 +340,7 @@
       if (run.mode === "blitz") run.left -= 3000;
       if (run.mode === "hunt") { run.hits[w.id] = 0; run.left -= 2000; }
       if (run.mode === "survival") {
-        if (run.eg && run.lives > 1) { run.lives--; if (global.VTC && S.state.settings.audio) try { global.VTC.sound(S.state.profile.snd, false); } catch (e) {} }
+        if (run.eg) { if (egMiss()) { run.lives = 0; paintHud(); run.locked = true; return setTimeout(function () { finish("dead"); }, 600); } if (global.VTC && S.state.settings.audio) try { global.VTC.sound(S.state.profile.snd, false); } catch (e) {} }
         else { run.lives = 0; paintHud(); run.locked = true; return setTimeout(function () { finish("dead"); }, 600); }
       }
     }
@@ -366,7 +410,7 @@
     S.state.daily.arenaCoins = (S.state.daily.arenaCoins || 0) + coins;
     coins = S.boost(coins);
     S.addCoins(coins);
-    var egRes = complete && egRun ? (egRun.kind === "raid" ? S.raidDone({ correct: run.correct, won: egWon }) : S.flawlessDone({ correct: run.correct, won: egWon })) : null;
+    var egRes = complete && egRun ? (egRun.kind === "raid" ? S.raidDone({ correct: run.correct, won: egWon }) : egRun.kind === "week" ? S.weekDone({ correct: run.correct, won: egWon }) : S.flawlessDone({ correct: run.correct, won: egWon })) : null;
     var boss = complete && run.boss && global.VTUI && global.VTUI.bossFinish ? global.VTUI.bossFinish(run.boss, run.correct) : null;
     var rw = S.finishSession({ items: run.items, correct: run.correct, sec: sec, maxChain: run.maxCombo, newSeen: 0, boxSolved: run.cleared, mastered: 0, sentOk: 0, arena: true, complete: complete });
     var fresh = [];
@@ -381,7 +425,7 @@
     if (run.maxCombo >= 15) give("combo15");
     var acc = run.items ? Math.round(run.correct * 100 / run.items) : 0;
     var head = !complete ? "Runde beendet"
-      : egRun ? (egWon ? (egRun.kind === "raid" ? egRun.name + " besiegt!" : "FLAWLESS!") : egRun.kind === "raid" ? egRun.name + " war stärker." : "Flawless gerissen.")
+      : egRun ? (egWon ? (egRun.kind === "raid" || egRun.kind === "week" ? egRun.name + " besiegt!" : "FLAWLESS!") : egRun.kind === "raid" || egRun.kind === "week" ? egRun.name + " war stärker." : "Flawless gerissen.")
       : boss ? (boss.pass ? (boss.advent ? "Türchen-Spiel geschafft!" : "Boss besiegt!") : "Knapp daneben – noch ein Versuch")
       : reason === "cleared" ? "Kartei leer geräumt!"
       : isRecord ? "Neuer Bestwert!"
@@ -494,6 +538,7 @@
     var l = e.target.closest("[data-l]"), r = e.target.closest("[data-r]");
     if (l) return tapMatch(+l.getAttribute("data-l"), null);
     if (r) return tapMatch(null, +r.getAttribute("data-r"));
+    if (e.target.closest("[data-ty]")) return typeSubmit();
     var o = e.target.closest("[data-o]");
     if (o) return tapOpt(+o.getAttribute("data-o"));
   });

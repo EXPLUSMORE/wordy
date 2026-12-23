@@ -1,3 +1,9 @@
+## 2.213.0 – Boss-Besonderheiten und Wochenboss
+
+- Jedes Element hat eine Besonderheit: Feuer (Fehler halbiert die Serie), Wasser (Antworten wechseln die Plätze), Erde (Steinschild fängt den ersten Fehler), Luft (zufällige Zeit je Wort), Schatten (Wort verschwindet nach 1,5 s), Eis (jede 10. Aufgabe wird getippt). Das Ur-Ungetüm kombiniert Feuer und Eis.
+- Vor dem ersten Kampf mit einer Besonderheit erscheint eine animierte Erklärung; danach jederzeit über die Knöpfe an der Bosskarte (ℹ️).
+- Neu: Wochenboss „Titan des Elements …“ (Element wechselt wöchentlich), 150 Treffer, 6 s, 3 Herzen, einmal pro Woche +7.500 🪙.
+
 ## 2.212.2 – Tages-Boss: neue Schwierigkeitsstufen
 
 - Treffer und Zeit je Wort steigen mit den bisherigen Siegen: 9 s: 50→120 Treffer, 8 s: 70→120, 7 s: 90→120, 6 s: 110→120, danach dauerhaft 120 Treffer / 6 s (vorher bis 150).

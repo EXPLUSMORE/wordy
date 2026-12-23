@@ -2072,10 +2072,17 @@
       var bi = EG_ICON[ri.boss] || "🐍";
       h += '<section class="card eg-card eg-raid' + (ri.won ? " won" : "") + '"><div class="eg-head"><div class="eg-boss" aria-hidden="true">' + bi + '</div><div class="eg-ht"><div class="eg-ey">Tages-Boss' + (ri.wins ? ' · Stufe ' + (ri.lvl + 1) : '') + '</div><h3>' + esc(ri.boss) + '</h3>' +
         '<div class="eg-hp"><i></i><span>' + ri.target + ' Treffer</span></div></div></div>' +
-        '<p class="small eg-rules">' + ri.target + ' Wörter aus all deinen Einheiten · ❤️❤️❤️ drei Herzen · je Wort nur ' + Math.round(ri.qms / 1000) + ' Sekunden. Besiegst du ihn heute, gibt es <b>+' + ri.coins.toLocaleString("de-DE") + ' 🪙</b>.</p>' +
+        modLine(ri.mods) + '<p class="small eg-rules">' + ri.target + ' Wörter aus all deinen Einheiten · ❤️❤️❤️ drei Herzen · je Wort nur ' + Math.round(ri.qms / 1000) + ' Sekunden. Besiegst du ihn heute, gibt es <b>+' + ri.coins.toLocaleString("de-DE") + ' 🪙</b>.</p>' +
         '<div class="eg-stats"><div><b class="tnum">' + ri.wins + '</b><span>Siege</span></div><div><b class="tnum">' + ri.best + '</b><span>Bestleistung</span></div><div><b class="tnum">' + ri.tries + '</b><span>Versuche heute</span></div></div>' +
         (ri.won ? '<div class="eg-done">✅ Heute besiegt – morgen wartet ' + esc(ri.next) + '.</div>' : '') +
         '<button class="btn wide lg eg-go" data-act="egstart" data-k="raid">' + (ri.won ? '⚔️ Rematch (nur Ruhm)' : '⚔️ Kampf beginnen') + '</button></section>';
+    }
+    if (ri.on) {
+      var wi = S.weekInfo();
+      h += '<section class="card eg-card eg-week' + (wi.won ? " won" : "") + '"><div class="eg-head"><div class="eg-boss" aria-hidden="true">' + wi.ic + '</div><div class="eg-ht"><div class="eg-ey">Wochenboss</div><h3>' + esc(wi.name) + '</h3><div class="eg-hp"><i></i><span>' + wi.target + ' Treffer</span></div></div></div>' + modLine(wi.mods) +
+        '<p class="small eg-rules">' + wi.target + ' Wörter · ❤️❤️❤️ · je Wort nur ' + Math.round(wi.qms / 1000) + ' Sekunden. Einmal pro Woche: <b>+' + wi.coins.toLocaleString("de-DE") + ' 🪙</b>.</p>' +
+        (wi.won ? '<div class="eg-done">✅ Diese Woche besiegt – nächste Woche kommt ein neuer Titan.</div>' : '') +
+        '<button class="btn wide lg eg-go" data-act="egstart" data-k="week">' + (wi.won ? '⚔️ Rematch (nur Ruhm)' : '⚔️ Kampf beginnen') + '</button></section>';
     }
     if (fi.on) {
       h += '<section class="card eg-card eg-flaw' + (fi.wins ? " won" : "") + '"><div class="eg-head"><div class="eg-boss eg-troph" aria-hidden="true">🏆</div><div class="eg-ht"><div class="eg-ey">Die Königsprüfung</div><h3>Flawless</h3><p class="small" style="margin:2px 0 0">100 Wörter. 0 Fehler. 1 Leben.</p></div></div>' +
@@ -2130,14 +2137,34 @@
     view.innerHTML = '<div class="stack">' + top + h + '</div>';
   }
   function RAID_NEXT(ri) { return ri.next; }
-  function egStart(kind) {
-    var p = S.pools(), list = p.all, info = kind === "raid" ? S.raidInfo() : S.flawlessInfo();
+  function egStart(kind, skipIntro) {
+    var p = S.pools(), list = p.all, info = kind === "raid" ? S.raidInfo() : kind === "week" ? S.weekInfo() : S.flawlessInfo();
     if (kind === "flawless") { var lr = list.filter(function (w) { var r = S.state.w[w.id]; return r && r.reps > 0; }); if (lr.length >= 60) list = lr; }
     var sd = {}, se = {}; list = list.filter(function (w) { if (sd[w.de] || se[w.en]) return false; sd[w.de] = se[w.en] = 1; return true; });
     if (list.length < 30) return toast("Dafür brauchst du mindestens 30 Wörter im gewählten Bereich.");
-    var cfg = kind === "raid" ? { kind: "raid", name: info.boss, icon: EG_ICON[info.boss] || "🐍", target: info.target, lives: 3, qms: info.qms } : { kind: "flawless", name: "Flawless", icon: "🏆", target: 100, lives: 1, qms: info.qms };
+    var mods = info.mods || [];
+    if (!skipIntro && mods.length) { var seen = S.state.profile.bossIntro || (S.state.profile.bossIntro = {}), fresh = mods.filter(function (m) { return !seen[m]; }); if (fresh.length) { mods.forEach(function (m) { seen[m] = 1; }); S.save(true); return bossIntro(mods, function () { egStart(kind, true); }); } }
+    var cfg = kind === "raid" ? { kind: "raid", name: info.boss, icon: EG_ICON[info.boss] || "🐍", target: info.target, lives: 3, qms: info.qms, mods: mods }
+      : kind === "week" ? { kind: "week", name: info.name, icon: info.ic, target: info.target, lives: 3, qms: info.qms, mods: mods }
+      : { kind: "flawless", name: "Flawless", icon: "🏆", target: 100, lives: 1, qms: info.qms };
     global.ARENA.start("survival", { words: S.shuffle(list.slice()), eg: cfg });
   }
+  /* Animierte Erklärung der Boss-Besonderheiten */
+  var BI_ANIM = {
+    feuer: '<div class="bi-fire"><span>✅</span><span>✅</span><span>✅</span><span>✅</span><span>✅</span><span>✅</span><i>❌</i><b>🔥</b></div>',
+    wasser: '<div class="bi-water"><span>A</span><span>B</span><span>C</span><span>D</span></div>',
+    erde: '<div class="bi-earth"><u>❤️</u><s>🛡️</s><i>💥</i></div>',
+    luft: '<div class="bi-air"><i style="--w:90%"></i><i style="--w:45%"></i><i style="--w:70%"></i></div>',
+    schatten: '<div class="bi-dark"><b>apple</b></div>',
+    eis: '<div class="bi-ice"><span>1</span><span>2</span><span>…</span><span>9</span><span class="k">10 ⌨️</span></div>'
+  };
+  function bossIntro(mods, go) {
+    var ov = document.createElement("div"); ov.className = "bi-ov"; ov.id = "biOv";
+    ov.innerHTML = '<div class="bi-in"><div class="eg-ey">Besonderheit dieses Bosses</div>' + mods.map(function (m) { var d = S.BOSS_MODS[m]; return '<div class="bi-card"><div class="bi-h"><b>' + d.ic + ' ' + esc(d.n) + '</b></div>' + BI_ANIM[m] + '<p>' + esc(d.d) + '</p></div>'; }).join("") + '<button class="btn wide lg" data-bi="go">' + (go ? "Verstanden – los!" : "Okay") + '</button></div>';
+    document.body.appendChild(ov);
+    ov.addEventListener("click", function (e) { if (e.target.closest("[data-bi]")) { ov.remove(); if (go) go(); } });
+  }
+  function modLine(mods) { return mods && mods.length ? '<div class="eg-mods">' + mods.map(function (m) { var d = S.BOSS_MODS[m]; return '<button class="eg-mod" data-act="bossmod" data-m="' + m + '">' + d.ic + ' ' + esc(d.n) + ' <small>ℹ️</small></button>'; }).join("") + '</div>' : ""; }
   /* Zeremonien: Sieg gegen den Boss, Flawless-Trophäe, neuer Stern */
   function egOverlay(cls, inner, burstN) {
     if (document.getElementById("egOv")) document.getElementById("egOv").remove();
@@ -4592,6 +4619,7 @@
     else if (a === "passcrew") { var cr2 = S.claimPassCrew(+act.getAttribute("data-n")); if (cr2.error) toast(cr2.error); else { toast("👥 Crew-Bonus! +" + cr2.coins + " 🪙"); renderHeader(); render(); } }
     else if (a === "passshare") { sharePass(); }
     else if (a === "egstart") egStart(act.getAttribute("data-k"));
+    else if (a === "bossmod") bossIntro([act.getAttribute("data-m")], null);
     else if (a === "hortbuy") {
       var hb = S.hoardBuy(act.getAttribute("data-id"));
       if (hb.ok) { toast(hb.master ? "👑 Hortmeister! Dein Hort ist komplett." : "Ausgebaut! Stufe " + hb.lvl + " 🔥", 2600); renderHeader(); render(); }

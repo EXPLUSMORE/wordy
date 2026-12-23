@@ -2065,7 +2065,23 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
 .mc-fx{position:absolute;left:62%;top:0;font-size:20px;font-style:normal;pointer-events:none}.mc-bub{position:absolute;left:55%;top:0;background:#fff;color:#222;border-radius:10px;padding:2px 6px;font-size:11px;font-style:normal;animation:mcBub 1.4s infinite}
 @keyframes mcHop{0%,100%{transform:translateY(0) scale(1)}20%{transform:scale(1.1,.88)}45%{transform:translateY(-18px) scale(.94,1.1)}70%{transform:scale(1.08,.92)}}@keyframes mcSway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}@keyframes mcSag{0%,100%{transform:scale(1,1)}50%{transform:scale(1.03,.96)}}
 @keyframes mcHeart{0%{transform:translateY(0) scale(.5);opacity:0}25%{opacity:1}100%{transform:translateY(-50px) scale(1.2);opacity:0}}@keyframes mcTear{0%{transform:translateY(0);opacity:1}100%{transform:translateY(26px);opacity:0}}@keyframes mcZz{0%{transform:translate(0,10px) scale(.6);opacity:0}30%{opacity:1}100%{transform:translate(10px,-30px) scale(1.2);opacity:0}}@keyframes mcBub{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.mc-body{padding:0 14px 12px}.mc-st{margin-bottom:8px}.pg-pill{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:#ffcf6b;color:#3a1204;border-radius:99px;padding:4px 12px;font-weight:800;font-size:12px;z-index:2;white-space:nowrap}
+.mc-body{padding:0 14px 12px}.mc-st{margin-bottom:8px}/* BOSS-BESONDERHEITEN */
+.eg-mods{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.eg-mod{border:2px solid #ffcf6b88;background:#ffffff14;color:inherit;border-radius:99px;padding:5px 12px;font-weight:800;font-size:13px}
+.bi-ov{position:fixed;inset:0;z-index:99999;background:#000c;display:grid;place-items:center;padding:14px;overflow-y:auto}.bi-in{background:#2a0f07;border:2px solid #f2a132;border-radius:18px;padding:16px;max-width:420px;width:100%;color:#fff}
+.bi-card{background:#ffffff10;border-radius:14px;padding:10px;margin:10px 0}.bi-card p{margin:8px 0 0;font-size:14px}.bi-h b{font-size:17px}
+.bi-fire,.bi-water,.bi-ice,.bi-dark,.bi-earth,.bi-air{height:64px;display:flex;align-items:center;justify-content:center;gap:6px;position:relative;font-size:24px;overflow:hidden}
+.bi-fire span{animation:biBurn 3.2s infinite}.bi-fire span:nth-child(n+4){animation-name:biBurn2}.bi-fire i{font-style:normal;animation:biWrong 3.2s infinite}.bi-fire b{position:absolute;right:30%;animation:biFlame 3.2s infinite}
+@keyframes biBurn{0%,60%{opacity:1}70%,100%{opacity:1}}@keyframes biBurn2{0%,60%{opacity:1;transform:none}72%{opacity:0;transform:translateY(-14px) scale(.4)}100%{opacity:0}}@keyframes biWrong{0%,55%{opacity:0}60%,100%{opacity:1}}@keyframes biFlame{0%,58%{opacity:0;transform:scale(.3)}68%{opacity:1;transform:scale(1.5)}100%{opacity:0}}
+.bi-water span{width:44px;height:44px;border-radius:12px;background:#1d6fb8;display:grid;place-items:center;font-weight:800;font-size:18px;animation:biSwap 2.4s infinite}.bi-water span:nth-child(2){animation-delay:.3s}.bi-water span:nth-child(3){animation-delay:.6s}.bi-water span:nth-child(4){animation-delay:.9s}
+@keyframes biSwap{0%,40%{transform:translateX(0)}50%{transform:translateX(52px) rotate(10deg)}60%,100%{transform:translateX(0)}}
+.bi-earth u{text-decoration:none;font-size:34px}.bi-earth s{text-decoration:none;position:absolute;left:46%;font-size:30px;animation:biShield 2.4s infinite}.bi-earth i{font-style:normal;position:absolute;left:62%;animation:biHit 2.4s infinite}
+@keyframes biShield{0%,30%{opacity:0;transform:scale(.4)}45%,100%{opacity:1;transform:scale(1)}}@keyframes biHit{0%,40%{transform:translateX(50px);opacity:0}55%{transform:translateX(0);opacity:1}100%{opacity:0;transform:translateX(0) scale(1.6)}}
+.bi-air{flex-direction:column;align-items:stretch;justify-content:center;gap:5px;padding:0 6%}.bi-air i{display:block;height:9px;border-radius:5px;background:#7a8cc0;width:var(--w);animation:biAir 2.6s infinite}.bi-air i:nth-child(2){animation-delay:.4s}.bi-air i:nth-child(3){animation-delay:.8s}@keyframes biAir{0%{width:100%}100%{width:var(--w)}}
+.bi-dark{background:radial-gradient(circle,#2b1a47,#0b0516)}.bi-dark b{font-size:30px;font-family:Georgia,serif;animation:biFade 2.8s infinite}@keyframes biFade{0%,35%{opacity:1}60%,100%{opacity:0}}
+.bi-ice span{width:30px;height:38px;border-radius:8px;background:#3aa9c9;display:grid;place-items:center;font-size:15px;font-weight:800}.bi-ice span.k{width:70px;animation:biKey 1.4s infinite}@keyframes biKey{50%{transform:scale(1.12);background:#8fe0f5}}
+.ar-word.ar-dark{opacity:0;transition:opacity .9s}.ar-type{display:flex;gap:8px;margin-top:10px}.ar-type input{flex:1;font-size:20px;padding:10px;border-radius:12px;border:2px solid #3aa9c9;background:#0c2a35;color:#fff}.ar-type input.ok{border-color:#4FC48C}.ar-type input.bad{border-color:#e5484d}
+.eg-week{border-color:#7a8cc0}
+.pg-pill{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:#ffcf6b;color:#3a1204;border-radius:99px;padding:4px 12px;font-weight:800;font-size:12px;z-index:2;white-space:nowrap}
 .pg-pen{position:relative;text-align:center;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
 .pg-pen:before{content:"";position:absolute;left:8px;right:8px;bottom:34px;height:30px;border-top:6px solid #8a4c24;border-radius:3px;background:repeating-linear-gradient(90deg,#6b3a1c 0 8px,transparent 8px 22px)}
 .pg-d{position:relative;z-index:1;line-height:1;filter:drop-shadow(0 6px 6px #000a);transition:transform .2s}
@@ -2104,7 +2120,7 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
 </style>
 
 
-<script>window.WORDY_VERSION="2.212.1";window.WORDY_BUILD="605601f981";</script>
+<script>window.WORDY_VERSION="2.212.2";window.WORDY_BUILD="9e6d39e8d5";</script>
 </head>
 <body>
 <div id="app">
@@ -8830,13 +8846,36 @@ window.SENTENCES = (window.SENTENCES || []).concat([
     for (var i = 0; i < st.length; i++) { var n = (120 - st[i][1]) / 10 + 1; if (w < n) return { qms: st[i][0], target: st[i][1] + 10 * w }; w -= n; }
     return { qms: 6000, target: 120 };
   }
+  /* Boss-Besonderheiten je Element (v2.213) */
+  var BOSS_MODS = {
+    feuer: { ic: "🔥", n: "Flammenschaden", d: "Jeder Fehler brennt die Hälfte deiner aktuellen Serie weg." },
+    wasser: { ic: "🌊", n: "Strömung", d: "Die Antworten wechseln ständig ihre Plätze." },
+    erde: { ic: "🛡️", n: "Steinschild", d: "Der erste Fehler kostet kein Herz: das Schild fängt ihn ab." },
+    luft: { ic: "💨", n: "Sturmböen", d: "Die Zeit je Wort ist jedes Mal anders, mal kurz, mal lang." },
+    schatten: { ic: "🌑", n: "Dunkelheit", d: "Das Wort verschwindet nach anderthalb Sekunden." },
+    eis: { ic: "❄️", n: "Eisfessel", d: "Jede zehnte Aufgabe musst du eintippen." }
+  };
+  function modsOf(name) { if (name === UR) return ["feuer", "eis"]; var m = monOf(name); return m && m[3] ? [m[3]] : []; }
+  /* Wochenboss (v2.213): einmal pro Woche, 150 Treffer, 6 s, 3 Herzen; das Element wechselt mit der Woche */
+  function weekInfo() {
+    var w = eg().week, mon = weekMon(today()); if (!w) w = eg().week = { wk: "", won: 0, tries: 0, wins: 0 };
+    if (w.wk !== mon) { w.wk = mon; w.won = 0; w.tries = 0; }
+    var idx = Math.floor(dayDiff("2026-01-05", mon) / 7), el = ELEMENTS[((idx % 6) + 6) % 6];
+    return { on: egOn("raid"), won: !!w.won, tries: w.tries, wins: w.wins || 0, el: el.k, ic: el.ic, name: "Titan des Elements " + el.n, target: 150, lives: 3, qms: 6000, coins: 7500, mods: [el.k] };
+  }
+  function weekDone(res) {
+    var w = eg().week, i = weekInfo(), out = { coins: 0, first: false }; w.tries++;
+    if (res.won && !w.won) { w.won = 1; w.wins = (w.wins || 0) + 1; out.first = true; out.coins = i.coins; addCoins(i.coins); }
+    ev("eg", { k: "raid", won: res.won ? 1 : 0, correct: res.correct || 0, target: 150, coins: out.coins, week: 1 }); save(true);
+    return out;
+  }
   function raidInfo() {
     var r = eg().raid, wk = today();
     if (r.wk !== wk) { r.wk = wk; r.won = 0; r.tries = 0; }
     var lvl = Math.min(20, r.wins || 0), pb = eg().pen.b, boss = r.won && r.boss ? r.boss : nextBoss(), nxt = nextBoss(boss);
     if (urReady() && !(pb[UR] && pb[UR].wins)) { if (!r.won) boss = UR; else nxt = UR; }   // Ur-Ungetüm: erster Kampf, sobald alle 30 ausgewachsen sind
     return { on: egOn("raid"), wk: wk, won: !!r.won, wins: r.wins || 0, tries: r.tries, best: r.best || 0, lvl: lvl, boss: boss, next: nxt,
-      target: raidTune(r.wins || 0).target, lives: 3, qms: raidTune(r.wins || 0).qms, coins: 2500 };
+      mods: modsOf(boss), target: raidTune(r.wins || 0).target, lives: 3, qms: raidTune(r.wins || 0).qms, coins: 2500 };
   }
   function raidDone(res) {
     var r = eg().raid, i = raidInfo(), out = { first: false, coins: 0 };
@@ -10106,7 +10145,7 @@ window.SENTENCES = (window.SENTENCES || []).concat([
     profiles: profiles, addProfile: addProfile, switchProfile: switchProfile, renameProfile: renameProfile, deleteProfile: deleteProfile,
     exportProgress: exportProgress, importProgress: importProgress, exportCsv: exportCsv,
     hbHarvest: hbHarvest, hbShroom: hbShroom, hbMushLeft: hbMushLeft, hbPile: hbPile, hbHog: hbHog, hbLantern: hbLantern, hbInfo: hbInfo, arcHit: arcHit, arcBeam: arcBeam, arcInfo: arcInfo,
-    grantItem: function (id) { return passGrant({ items: [id] }); }, resetProgress: resetProgress, stampNew: stampNew, passStamp: passStamp, shopVisible: shopVisible, shopWeeks: shopWeeks, shopCatalog: shopCatalog, shopTeasers: shopTeasers, shopNow: shopNow, shopRel: shopRel, WELCOME: WELCOME, welcomeGrant: welcomeGrant, welcomeNeeded: welcomeNeeded, steered: steered, pathUnitList: pathUnitList, buy: buy, equip: equip, wish: wish, setWish: setWish, coinsToday: coinsToday, parentCoins: parentCoins, stickers: stickers, pathState: pathState, pathLock: pathLock, adventInfo: adventInfo, advPlan: advPlan, advCan: advCan, advWin: advWin, pathStations: pathStations, goalMin: goalMin, freeDay: freeDay, planMin: planMin, weekPlan: weekPlan, pathProgress: pathProgress, bossNeedFor: bossNeedFor, bossRecord: bossRecord, bossLog: bossLog, pathSections: pathSections, pathSync: pathSync, pathComplete: pathComplete, claimChest: claimChest, boostStart: boostStart, boostInfo: boostInfo, boostActive: boostActive, stickerSlots: stickerSlots, buySlot: buySlot, SLOT_COST: STICKER_SLOT_COST, owns: owns, isActive: isActive, boost: boost, cbInfo: cbInfo, egOn: egOn, egMode: egMode, egAny: egAny, ascInfo: ascInfo, ascCheck: ascCheck, ascCoins: ascCoins, hoardInfo: hoardInfo, hoardBuy: hoardBuy, raidInfo: raidInfo, raidDone: raidDone, flawlessInfo: flawlessInfo, flawlessDone: flawlessDone, penInfo: penInfo, mascotInfo: mascotInfo, mascotPick: mascotPick, mascotFeed: mascotFeed, expInfo: expInfo, expStart: expStart, expCollect: expCollect, expTick: expTick, ELEMENTS: ELEMENTS, MONSTERS: MONSTERS, denBeaten: denBeaten, penFeed: penFeed, penCollect: penCollect, confusable: confusable, coinFactor: coinFactor, realUnreal: realUnreal, coinBoostOn: coinBoostOn, avgCoins: avgCoins, dealItem: dealItem, priceOf: priceOf, passInfo: passInfo, favs: favs, toggleFav: toggleFav, collection: collection, findCollItem: findCollItem, CUP_TIERS: CUP_TIERS, claimPassWeek: claimPassWeek, claimPassTier: claimPassTier, claimPassCrew: claimPassCrew, claimPassFinale: claimPassFinale, passMeta: passMeta, rarityOf: rarityOf, shopList: shopList, activeSetDeal: activeSetDeal, buySet: buySet, takeNews: takeNews, SETS: SETS, itemById: itemById, minXp: minXp, defaultOf: defaultOf
+    grantItem: function (id) { return passGrant({ items: [id] }); }, resetProgress: resetProgress, stampNew: stampNew, passStamp: passStamp, shopVisible: shopVisible, shopWeeks: shopWeeks, shopCatalog: shopCatalog, shopTeasers: shopTeasers, shopNow: shopNow, shopRel: shopRel, WELCOME: WELCOME, welcomeGrant: welcomeGrant, welcomeNeeded: welcomeNeeded, steered: steered, pathUnitList: pathUnitList, buy: buy, equip: equip, wish: wish, setWish: setWish, coinsToday: coinsToday, parentCoins: parentCoins, stickers: stickers, pathState: pathState, pathLock: pathLock, adventInfo: adventInfo, advPlan: advPlan, advCan: advCan, advWin: advWin, pathStations: pathStations, goalMin: goalMin, freeDay: freeDay, planMin: planMin, weekPlan: weekPlan, pathProgress: pathProgress, bossNeedFor: bossNeedFor, bossRecord: bossRecord, bossLog: bossLog, pathSections: pathSections, pathSync: pathSync, pathComplete: pathComplete, claimChest: claimChest, boostStart: boostStart, boostInfo: boostInfo, boostActive: boostActive, stickerSlots: stickerSlots, buySlot: buySlot, SLOT_COST: STICKER_SLOT_COST, owns: owns, isActive: isActive, boost: boost, cbInfo: cbInfo, egOn: egOn, egMode: egMode, egAny: egAny, ascInfo: ascInfo, ascCheck: ascCheck, ascCoins: ascCoins, hoardInfo: hoardInfo, hoardBuy: hoardBuy, raidInfo: raidInfo, raidDone: raidDone, flawlessInfo: flawlessInfo, flawlessDone: flawlessDone, penInfo: penInfo, BOSS_MODS: BOSS_MODS, weekInfo: weekInfo, weekDone: weekDone, mascotInfo: mascotInfo, mascotPick: mascotPick, mascotFeed: mascotFeed, expInfo: expInfo, expStart: expStart, expCollect: expCollect, expTick: expTick, ELEMENTS: ELEMENTS, MONSTERS: MONSTERS, denBeaten: denBeaten, penFeed: penFeed, penCollect: penCollect, confusable: confusable, coinFactor: coinFactor, realUnreal: realUnreal, coinBoostOn: coinBoostOn, avgCoins: avgCoins, dealItem: dealItem, priceOf: priceOf, passInfo: passInfo, favs: favs, toggleFav: toggleFav, collection: collection, findCollItem: findCollItem, CUP_TIERS: CUP_TIERS, claimPassWeek: claimPassWeek, claimPassTier: claimPassTier, claimPassCrew: claimPassCrew, claimPassFinale: claimPassFinale, passMeta: passMeta, rarityOf: rarityOf, shopList: shopList, activeSetDeal: activeSetDeal, buySet: buySet, takeNews: takeNews, SETS: SETS, itemById: itemById, minXp: minXp, defaultOf: defaultOf
   };
 })(window);
 </script>
@@ -16445,10 +16484,17 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
       var bi = EG_ICON[ri.boss] || "🐍";
       h += '<section class="card eg-card eg-raid' + (ri.won ? " won" : "") + '"><div class="eg-head"><div class="eg-boss" aria-hidden="true">' + bi + '</div><div class="eg-ht"><div class="eg-ey">Tages-Boss' + (ri.wins ? ' · Stufe ' + (ri.lvl + 1) : '') + '</div><h3>' + esc(ri.boss) + '</h3>' +
         '<div class="eg-hp"><i></i><span>' + ri.target + ' Treffer</span></div></div></div>' +
-        '<p class="small eg-rules">' + ri.target + ' Wörter aus all deinen Einheiten · ❤️❤️❤️ drei Herzen · je Wort nur ' + Math.round(ri.qms / 1000) + ' Sekunden. Besiegst du ihn heute, gibt es <b>+' + ri.coins.toLocaleString("de-DE") + ' 🪙</b>.</p>' +
+        modLine(ri.mods) + '<p class="small eg-rules">' + ri.target + ' Wörter aus all deinen Einheiten · ❤️❤️❤️ drei Herzen · je Wort nur ' + Math.round(ri.qms / 1000) + ' Sekunden. Besiegst du ihn heute, gibt es <b>+' + ri.coins.toLocaleString("de-DE") + ' 🪙</b>.</p>' +
         '<div class="eg-stats"><div><b class="tnum">' + ri.wins + '</b><span>Siege</span></div><div><b class="tnum">' + ri.best + '</b><span>Bestleistung</span></div><div><b class="tnum">' + ri.tries + '</b><span>Versuche heute</span></div></div>' +
         (ri.won ? '<div class="eg-done">✅ Heute besiegt – morgen wartet ' + esc(ri.next) + '.</div>' : '') +
         '<button class="btn wide lg eg-go" data-act="egstart" data-k="raid">' + (ri.won ? '⚔️ Rematch (nur Ruhm)' : '⚔️ Kampf beginnen') + '</button></section>';
+    }
+    if (ri.on) {
+      var wi = S.weekInfo();
+      h += '<section class="card eg-card eg-week' + (wi.won ? " won" : "") + '"><div class="eg-head"><div class="eg-boss" aria-hidden="true">' + wi.ic + '</div><div class="eg-ht"><div class="eg-ey">Wochenboss</div><h3>' + esc(wi.name) + '</h3><div class="eg-hp"><i></i><span>' + wi.target + ' Treffer</span></div></div></div>' + modLine(wi.mods) +
+        '<p class="small eg-rules">' + wi.target + ' Wörter · ❤️❤️❤️ · je Wort nur ' + Math.round(wi.qms / 1000) + ' Sekunden. Einmal pro Woche: <b>+' + wi.coins.toLocaleString("de-DE") + ' 🪙</b>.</p>' +
+        (wi.won ? '<div class="eg-done">✅ Diese Woche besiegt – nächste Woche kommt ein neuer Titan.</div>' : '') +
+        '<button class="btn wide lg eg-go" data-act="egstart" data-k="week">' + (wi.won ? '⚔️ Rematch (nur Ruhm)' : '⚔️ Kampf beginnen') + '</button></section>';
     }
     if (fi.on) {
       h += '<section class="card eg-card eg-flaw' + (fi.wins ? " won" : "") + '"><div class="eg-head"><div class="eg-boss eg-troph" aria-hidden="true">🏆</div><div class="eg-ht"><div class="eg-ey">Die Königsprüfung</div><h3>Flawless</h3><p class="small" style="margin:2px 0 0">100 Wörter. 0 Fehler. 1 Leben.</p></div></div>' +
@@ -16503,14 +16549,34 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     view.innerHTML = '<div class="stack">' + top + h + '</div>';
   }
   function RAID_NEXT(ri) { return ri.next; }
-  function egStart(kind) {
-    var p = S.pools(), list = p.all, info = kind === "raid" ? S.raidInfo() : S.flawlessInfo();
+  function egStart(kind, skipIntro) {
+    var p = S.pools(), list = p.all, info = kind === "raid" ? S.raidInfo() : kind === "week" ? S.weekInfo() : S.flawlessInfo();
     if (kind === "flawless") { var lr = list.filter(function (w) { var r = S.state.w[w.id]; return r && r.reps > 0; }); if (lr.length >= 60) list = lr; }
     var sd = {}, se = {}; list = list.filter(function (w) { if (sd[w.de] || se[w.en]) return false; sd[w.de] = se[w.en] = 1; return true; });
     if (list.length < 30) return toast("Dafür brauchst du mindestens 30 Wörter im gewählten Bereich.");
-    var cfg = kind === "raid" ? { kind: "raid", name: info.boss, icon: EG_ICON[info.boss] || "🐍", target: info.target, lives: 3, qms: info.qms } : { kind: "flawless", name: "Flawless", icon: "🏆", target: 100, lives: 1, qms: info.qms };
+    var mods = info.mods || [];
+    if (!skipIntro && mods.length) { var seen = S.state.profile.bossIntro || (S.state.profile.bossIntro = {}), fresh = mods.filter(function (m) { return !seen[m]; }); if (fresh.length) { mods.forEach(function (m) { seen[m] = 1; }); S.save(true); return bossIntro(mods, function () { egStart(kind, true); }); } }
+    var cfg = kind === "raid" ? { kind: "raid", name: info.boss, icon: EG_ICON[info.boss] || "🐍", target: info.target, lives: 3, qms: info.qms, mods: mods }
+      : kind === "week" ? { kind: "week", name: info.name, icon: info.ic, target: info.target, lives: 3, qms: info.qms, mods: mods }
+      : { kind: "flawless", name: "Flawless", icon: "🏆", target: 100, lives: 1, qms: info.qms };
     global.ARENA.start("survival", { words: S.shuffle(list.slice()), eg: cfg });
   }
+  /* Animierte Erklärung der Boss-Besonderheiten */
+  var BI_ANIM = {
+    feuer: '<div class="bi-fire"><span>✅</span><span>✅</span><span>✅</span><span>✅</span><span>✅</span><span>✅</span><i>❌</i><b>🔥</b></div>',
+    wasser: '<div class="bi-water"><span>A</span><span>B</span><span>C</span><span>D</span></div>',
+    erde: '<div class="bi-earth"><u>❤️</u><s>🛡️</s><i>💥</i></div>',
+    luft: '<div class="bi-air"><i style="--w:90%"></i><i style="--w:45%"></i><i style="--w:70%"></i></div>',
+    schatten: '<div class="bi-dark"><b>apple</b></div>',
+    eis: '<div class="bi-ice"><span>1</span><span>2</span><span>…</span><span>9</span><span class="k">10 ⌨️</span></div>'
+  };
+  function bossIntro(mods, go) {
+    var ov = document.createElement("div"); ov.className = "bi-ov"; ov.id = "biOv";
+    ov.innerHTML = '<div class="bi-in"><div class="eg-ey">Besonderheit dieses Bosses</div>' + mods.map(function (m) { var d = S.BOSS_MODS[m]; return '<div class="bi-card"><div class="bi-h"><b>' + d.ic + ' ' + esc(d.n) + '</b></div>' + BI_ANIM[m] + '<p>' + esc(d.d) + '</p></div>'; }).join("") + '<button class="btn wide lg" data-bi="go">' + (go ? "Verstanden – los!" : "Okay") + '</button></div>';
+    document.body.appendChild(ov);
+    ov.addEventListener("click", function (e) { if (e.target.closest("[data-bi]")) { ov.remove(); if (go) go(); } });
+  }
+  function modLine(mods) { return mods && mods.length ? '<div class="eg-mods">' + mods.map(function (m) { var d = S.BOSS_MODS[m]; return '<button class="eg-mod" data-act="bossmod" data-m="' + m + '">' + d.ic + ' ' + esc(d.n) + ' <small>ℹ️</small></button>'; }).join("") + '</div>' : ""; }
   /* Zeremonien: Sieg gegen den Boss, Flawless-Trophäe, neuer Stern */
   function egOverlay(cls, inner, burstN) {
     if (document.getElementById("egOv")) document.getElementById("egOv").remove();
@@ -18965,6 +19031,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     else if (a === "passcrew") { var cr2 = S.claimPassCrew(+act.getAttribute("data-n")); if (cr2.error) toast(cr2.error); else { toast("👥 Crew-Bonus! +" + cr2.coins + " 🪙"); renderHeader(); render(); } }
     else if (a === "passshare") { sharePass(); }
     else if (a === "egstart") egStart(act.getAttribute("data-k"));
+    else if (a === "bossmod") bossIntro([act.getAttribute("data-m")], null);
     else if (a === "hortbuy") {
       var hb = S.hoardBuy(act.getAttribute("data-id"));
       if (hb.ok) { toast(hb.master ? "👑 Hortmeister! Dein Hort ist komplett." : "Ausgebaut! Stufe " + hb.lvl + " 🔥", 2600); renderHeader(); render(); }
@@ -19518,7 +19585,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
         }
         if (run.qLeft <= 0) {
           miss(run.cur);
-          if (run.eg && run.lives > 1) { run.lives--; run.qLeft = run.qTotal; paintHud(); run.locked = true; setTimeout(function () { if (!run || run.done) return; run.locked = false; renderCard(); }, 450); return; }
+          if (run.eg && !egMiss()) { run.qLeft = run.qTotal; paintHud(); run.locked = true; setTimeout(function () { if (!run || run.done) return; run.locked = false; renderCard(); }, 450); return; }
           run.lives = 0; return finish("timeout");
         }
         var c = $("#arClock"); if (c) c.textContent = run.correct;
@@ -19530,7 +19597,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     }
   }
   var hbStorm = false;   // Herbst: Gewitter-Arena, je weniger Zeit, desto stärker der Wind
-  function stopClock() { if (timer) clearInterval(timer); timer = null; if (hbStorm) { hbStorm = false; global.VTS2.storm(0); } }
+  function stopClock() { if (shufTimer) { clearInterval(shufTimer); shufTimer = null; } if (timer) clearInterval(timer); timer = null; if (hbStorm) { hbStorm = false; global.VTS2.storm(0); } }
 
   /* ================= Modus 1: Match-Rausch ================= */
   function renderMatch() {
@@ -19594,6 +19661,48 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
   }
 
   /* ================= Modus 2 & 4: Karten mit Auswahl ================= */
+  /* Boss-Besonderheiten (v2.213): Fehlerfolgen zentral. Gibt true zurück, wenn die Runde verloren ist */
+  function hasMod(k) { return !!(run && run.eg && run.eg.mods && run.eg.mods.indexOf(k) >= 0); }
+  function egMiss() {
+    var cut = 0;
+    if (hasMod("feuer") && run.chain > 1) { cut = Math.floor(run.chain / 2); run.correct = Math.max(0, run.correct - cut); }
+    run.chain = 0;
+    if (cut) flash("🔥 −" + cut, "combo");
+    if (hasMod("erde") && !run.shieldUsed) { run.shieldUsed = true; flash("🛡️ geschützt!", "ok"); return false; }
+    if (run.eg && run.lives > 1) { run.lives--; return false; }
+    return true;
+  }
+  var shufTimer = null;
+  function egFx() {
+    if (shufTimer) { clearInterval(shufTimer); shufTimer = null; }
+    if (!run || !run.eg) return;
+    if (hasMod("wasser")) shufTimer = setInterval(function () { var box = $(".ar-opts"); if (!box || !run || run.locked) return; var k = Array.prototype.slice.call(box.children); S.shuffle(k).forEach(function (n) { box.appendChild(n); }); }, 1800);
+    if (hasMod("schatten")) setTimeout(function () { var w = $(".ar-word"); if (w) w.classList.add("ar-dark"); }, 1500);
+  }
+  function typeNorm(s) { return String(s || "").toLowerCase().replace(/\([^)]*\)/g, " ").replace(/^to\s+/, "").replace(/[^a-zäöüß0-9 ]/g, " ").replace(/\s+/g, " ").trim(); }
+  function typeOk(w, v) { var n = typeNorm(v); if (!n) return false; return String(w.en).split("/").some(function (a) { return typeNorm(a) === n; }) || typeNorm(w.en) === n; }
+  function renderType(w) {
+    run.cur = w; run.opts = []; run.ask = "de";
+    var qb = '<div class="ar-qbar"><i id="arQbar" style="width:100%"></i></div>';
+    var inner = '<div class="ar-card"><div class="ar-ask">❄️ Eisfessel: tippe es auf Englisch</div><div class="ar-word">' + esc(w.de) + '</div>' + qb +
+      '<div class="ar-type"><input id="arTy" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="englisches Wort"><button class="btn lg" data-ty="go">OK</button></div></div>';
+    if ($("#arBoard")) $("#arBoard").innerHTML = inner; else el.innerHTML = chrome(inner);
+    run.qLeft = run.qTotal = Math.round(run.eg.qms * 1.8); paintHud();
+    var inp = $("#arTy"); if (inp) { try { inp.focus(); } catch (e) {} inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") typeSubmit(); }); }
+  }
+  function typeSubmit() {
+    if (!run || run.locked) return; var inp = $("#arTy"), w = run.cur; if (!inp || !w) return;
+    var ok = typeOk(w, inp.value); run.locked = true;
+    if (ok) {
+      hit(w, 1); run.chain = (run.chain || 0) + 1; inp.classList.add("ok");
+      if (run.correct >= run.eg.target) { paintHud(); return setTimeout(function () { finish("won"); }, 650); }
+    } else {
+      inp.classList.add("bad"); inp.value = w.en; miss(w);
+      if (egMiss()) { run.lives = 0; paintHud(); return setTimeout(function () { finish("dead"); }, 900); }
+    }
+    paintHud();
+    setTimeout(function () { if (!run || run.done) return; run.locked = false; renderCard(); }, ok ? 300 : 1100);
+  }
   function renderCard() {
     var w = nextWord();
     if (!w && run.mode !== "hunt") { run.queue = S.shuffle(run.all.slice()); w = run.queue.shift(); }   // Stapel leer: neu mischen
@@ -19602,7 +19711,8 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
       if (!run.targets.length) return finish("cleared");
       w = run.targets[Math.floor(Math.random() * run.targets.length)];
     }
-    run.cur = w;
+    run.cur = w; run.asked = (run.asked || 0) + 1;
+    if (run.eg && hasMod("eis") && run.asked % 10 === 0) { egFx(); return renderType(w); }
     var ask = Math.random() < 0.5 ? "en" : "de";
     run.ask = ask;
     var opts = S.shuffle(distractors(w, 3).map(function (x) { return { t: ask === "en" ? x.de : x.en, ok: false }; })
@@ -19618,7 +19728,8 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
       }).join("") + '</div></div>';
     if ($("#arBoard")) { $("#arBoard").innerHTML = inner; }
     else el.innerHTML = chrome(inner);
-    if (run.mode === "survival") { run.qLeft = run.qTotal; var c = $("#arClock"); if (c) c.textContent = run.correct; }
+    if (run.mode === "survival") { if (run.eg && hasMod("luft")) run.qTotal = Math.round(run.eg.qms * (0.55 + Math.random() * 0.5)); run.qLeft = run.qTotal; var c = $("#arClock"); if (c) c.textContent = run.correct; }
+    egFx();
     paintHud();
   }
   function tapOpt(i) {   // Absicherung: ein Fehler in der Auswertung darf die Runde nie festhalten
@@ -19633,7 +19744,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     var btns = $$(".ar-opt");
     if (o.ok) {
       btns[i].classList.add("right");
-      hit(w, run.mode === "hunt" ? 1.4 : 1);
+      hit(w, run.mode === "hunt" ? 1.4 : 1); run.chain = (run.chain || 0) + 1;
       if (run.mode === "blitz") run.left = Math.min(run.cap, run.left + 1500);
       if (run.mode === "survival") {
         if (!run.eg && run.correct % 5 === 0) run.qTotal = Math.max(2800, run.qTotal - 300);
@@ -19655,7 +19766,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
       if (run.mode === "blitz") run.left -= 3000;
       if (run.mode === "hunt") { run.hits[w.id] = 0; run.left -= 2000; }
       if (run.mode === "survival") {
-        if (run.eg && run.lives > 1) { run.lives--; if (global.VTC && S.state.settings.audio) try { global.VTC.sound(S.state.profile.snd, false); } catch (e) {} }
+        if (run.eg) { if (egMiss()) { run.lives = 0; paintHud(); run.locked = true; return setTimeout(function () { finish("dead"); }, 600); } if (global.VTC && S.state.settings.audio) try { global.VTC.sound(S.state.profile.snd, false); } catch (e) {} }
         else { run.lives = 0; paintHud(); run.locked = true; return setTimeout(function () { finish("dead"); }, 600); }
       }
     }
@@ -19725,7 +19836,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     S.state.daily.arenaCoins = (S.state.daily.arenaCoins || 0) + coins;
     coins = S.boost(coins);
     S.addCoins(coins);
-    var egRes = complete && egRun ? (egRun.kind === "raid" ? S.raidDone({ correct: run.correct, won: egWon }) : S.flawlessDone({ correct: run.correct, won: egWon })) : null;
+    var egRes = complete && egRun ? (egRun.kind === "raid" ? S.raidDone({ correct: run.correct, won: egWon }) : egRun.kind === "week" ? S.weekDone({ correct: run.correct, won: egWon }) : S.flawlessDone({ correct: run.correct, won: egWon })) : null;
     var boss = complete && run.boss && global.VTUI && global.VTUI.bossFinish ? global.VTUI.bossFinish(run.boss, run.correct) : null;
     var rw = S.finishSession({ items: run.items, correct: run.correct, sec: sec, maxChain: run.maxCombo, newSeen: 0, boxSolved: run.cleared, mastered: 0, sentOk: 0, arena: true, complete: complete });
     var fresh = [];
@@ -19740,7 +19851,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     if (run.maxCombo >= 15) give("combo15");
     var acc = run.items ? Math.round(run.correct * 100 / run.items) : 0;
     var head = !complete ? "Runde beendet"
-      : egRun ? (egWon ? (egRun.kind === "raid" ? egRun.name + " besiegt!" : "FLAWLESS!") : egRun.kind === "raid" ? egRun.name + " war stärker." : "Flawless gerissen.")
+      : egRun ? (egWon ? (egRun.kind === "raid" || egRun.kind === "week" ? egRun.name + " besiegt!" : "FLAWLESS!") : egRun.kind === "raid" || egRun.kind === "week" ? egRun.name + " war stärker." : "Flawless gerissen.")
       : boss ? (boss.pass ? (boss.advent ? "Türchen-Spiel geschafft!" : "Boss besiegt!") : "Knapp daneben – noch ein Versuch")
       : reason === "cleared" ? "Kartei leer geräumt!"
       : isRecord ? "Neuer Bestwert!"
@@ -19853,6 +19964,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     var l = e.target.closest("[data-l]"), r = e.target.closest("[data-r]");
     if (l) return tapMatch(+l.getAttribute("data-l"), null);
     if (r) return tapMatch(null, +r.getAttribute("data-r"));
+    if (e.target.closest("[data-ty]")) return typeSubmit();
     var o = e.target.closest("[data-o]");
     if (o) return tapOpt(+o.getAttribute("data-o"));
   });
