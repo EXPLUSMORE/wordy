@@ -1266,6 +1266,38 @@
     delete x.run[el]; ev("eg", { k: "exp", a: "collect", el: el, coins: out.coins, min: r.min, all: r.all ? 1 : 0 }); save(true);
     return out;
   }
+  /* 7. Maskottchen (v2.213): ein ausgewachsenes Tier wählen; Stufe 3 glücklich, 2 hungrig, 1 traurig, 0 winzig. Jeder Tag ohne Futter = eine Stufe weniger, Füttern (500 🪙, einmal am Tag) = eine Stufe mehr. Wechseln ist gratis. Nur Zierde. */
+  var MASCOT_FEED = 500, MASCOT_NAME = ["Winziges Schläfchen", "Traurig", "Hungrig", "Glücklich"];
+  function mascotSettle() {
+    var m = eg().mascot; if (!m) return null;
+    var t = today(); if (!m.ref) m.ref = t;
+    if (m.ref < t) { var decay = dayDiff(m.ref, t) - (m.fed && m.fed > m.ref && m.fed <= t ? 1 : 0); if (decay > 0) m.lvl = Math.max(0, m.lvl - decay); m.ref = t; }
+    return m;
+  }
+  function mascotInfo() {
+    var on = egOn("pen"), m = on ? mascotSettle() : null, ok = penInfo().rows.filter(function (r) { return r.max; });
+    var r = m ? monOf(m.name) : null;
+    return { on: on, has: !!m, name: m && m.name, emo: r ? r[2] : "", el: r ? r[3] : "", lvl: m ? m.lvl : 0, stateName: m ? MASCOT_NAME[m.lvl] : "", fedToday: !!(m && m.fed === today()), canFeed: !!(m && m.lvl < 3 && m.fed !== today()), price: MASCOT_FEED, choices: ok.map(function (q) { return { name: q.name, emo: q.emo }; }) };
+  }
+  function mascotPick(name) {
+    if (!egOn("pen")) return { ok: false, why: "off" };
+    var r = penInfo().rows.filter(function (q) { return q.name === name && q.max; })[0]; if (!r) return { ok: false, why: "alt" };
+    var old = eg().mascot, t = today();
+    if (old && old.name === name) return { ok: true, same: true };
+    eg().mascot = { name: name, lvl: old ? old.lvl : 3, fed: old ? old.fed : "", ref: t }; if (old) mascotSettleSafe(); save(true);
+    return { ok: true };
+  }
+  function mascotSettleSafe() { }
+  function mascotFeed() {
+    var m = eg().mascot; if (!m || !egOn("pen")) return { ok: false, why: "none" };
+    mascotSettle();
+    if (m.lvl >= 3) return { ok: false, why: "full" };
+    if (m.fed === today()) return { ok: false, why: "done" };
+    if (state.coins < MASCOT_FEED) return { ok: false, why: "coins", need: MASCOT_FEED };
+    state.coins -= MASCOT_FEED; m.lvl++; m.fed = today(); m.ref = today();
+    ev("eg", { k: "mascot", a: "feed", boss: m.name, price: MASCOT_FEED }); save(true);
+    return { ok: true, lvl: m.lvl, stateName: MASCOT_NAME[m.lvl] };
+  }
   function realUnreal() { return !!(state && rankOf(state.xp || 0).rank.t === "real-unreal"); }
   /* Verwechslungsgefahr (v2.198): zwei Wörter dürfen nie zusammen in einer Auswahl-Aufgabe stehen, wenn eines als Alternativantwort des anderen gilt (data/alternativen.js)
      oder beide ein deutsches Wort (ab 4 Buchstaben) gemeinsam haben, z. B. „der Teppich“ bei rug und carpet. Wirkt nur auf die falschen Antworten. */
@@ -2402,6 +2434,6 @@
     profiles: profiles, addProfile: addProfile, switchProfile: switchProfile, renameProfile: renameProfile, deleteProfile: deleteProfile,
     exportProgress: exportProgress, importProgress: importProgress, exportCsv: exportCsv,
     hbHarvest: hbHarvest, hbShroom: hbShroom, hbMushLeft: hbMushLeft, hbPile: hbPile, hbHog: hbHog, hbLantern: hbLantern, hbInfo: hbInfo, arcHit: arcHit, arcBeam: arcBeam, arcInfo: arcInfo,
-    grantItem: function (id) { return passGrant({ items: [id] }); }, resetProgress: resetProgress, stampNew: stampNew, passStamp: passStamp, shopVisible: shopVisible, shopWeeks: shopWeeks, shopCatalog: shopCatalog, shopTeasers: shopTeasers, shopNow: shopNow, shopRel: shopRel, WELCOME: WELCOME, welcomeGrant: welcomeGrant, welcomeNeeded: welcomeNeeded, steered: steered, pathUnitList: pathUnitList, buy: buy, equip: equip, wish: wish, setWish: setWish, coinsToday: coinsToday, parentCoins: parentCoins, stickers: stickers, pathState: pathState, pathLock: pathLock, adventInfo: adventInfo, advPlan: advPlan, advCan: advCan, advWin: advWin, pathStations: pathStations, goalMin: goalMin, freeDay: freeDay, planMin: planMin, weekPlan: weekPlan, pathProgress: pathProgress, bossNeedFor: bossNeedFor, bossRecord: bossRecord, bossLog: bossLog, pathSections: pathSections, pathSync: pathSync, pathComplete: pathComplete, claimChest: claimChest, boostStart: boostStart, boostInfo: boostInfo, boostActive: boostActive, stickerSlots: stickerSlots, buySlot: buySlot, SLOT_COST: STICKER_SLOT_COST, owns: owns, isActive: isActive, boost: boost, cbInfo: cbInfo, egOn: egOn, egMode: egMode, egAny: egAny, ascInfo: ascInfo, ascCheck: ascCheck, ascCoins: ascCoins, hoardInfo: hoardInfo, hoardBuy: hoardBuy, raidInfo: raidInfo, raidDone: raidDone, flawlessInfo: flawlessInfo, flawlessDone: flawlessDone, penInfo: penInfo, expInfo: expInfo, expStart: expStart, expCollect: expCollect, expTick: expTick, ELEMENTS: ELEMENTS, MONSTERS: MONSTERS, denBeaten: denBeaten, penFeed: penFeed, penCollect: penCollect, confusable: confusable, coinFactor: coinFactor, realUnreal: realUnreal, coinBoostOn: coinBoostOn, avgCoins: avgCoins, dealItem: dealItem, priceOf: priceOf, passInfo: passInfo, favs: favs, toggleFav: toggleFav, collection: collection, findCollItem: findCollItem, CUP_TIERS: CUP_TIERS, claimPassWeek: claimPassWeek, claimPassTier: claimPassTier, claimPassCrew: claimPassCrew, claimPassFinale: claimPassFinale, passMeta: passMeta, rarityOf: rarityOf, shopList: shopList, activeSetDeal: activeSetDeal, buySet: buySet, takeNews: takeNews, SETS: SETS, itemById: itemById, minXp: minXp, defaultOf: defaultOf
+    grantItem: function (id) { return passGrant({ items: [id] }); }, resetProgress: resetProgress, stampNew: stampNew, passStamp: passStamp, shopVisible: shopVisible, shopWeeks: shopWeeks, shopCatalog: shopCatalog, shopTeasers: shopTeasers, shopNow: shopNow, shopRel: shopRel, WELCOME: WELCOME, welcomeGrant: welcomeGrant, welcomeNeeded: welcomeNeeded, steered: steered, pathUnitList: pathUnitList, buy: buy, equip: equip, wish: wish, setWish: setWish, coinsToday: coinsToday, parentCoins: parentCoins, stickers: stickers, pathState: pathState, pathLock: pathLock, adventInfo: adventInfo, advPlan: advPlan, advCan: advCan, advWin: advWin, pathStations: pathStations, goalMin: goalMin, freeDay: freeDay, planMin: planMin, weekPlan: weekPlan, pathProgress: pathProgress, bossNeedFor: bossNeedFor, bossRecord: bossRecord, bossLog: bossLog, pathSections: pathSections, pathSync: pathSync, pathComplete: pathComplete, claimChest: claimChest, boostStart: boostStart, boostInfo: boostInfo, boostActive: boostActive, stickerSlots: stickerSlots, buySlot: buySlot, SLOT_COST: STICKER_SLOT_COST, owns: owns, isActive: isActive, boost: boost, cbInfo: cbInfo, egOn: egOn, egMode: egMode, egAny: egAny, ascInfo: ascInfo, ascCheck: ascCheck, ascCoins: ascCoins, hoardInfo: hoardInfo, hoardBuy: hoardBuy, raidInfo: raidInfo, raidDone: raidDone, flawlessInfo: flawlessInfo, flawlessDone: flawlessDone, penInfo: penInfo, mascotInfo: mascotInfo, mascotPick: mascotPick, mascotFeed: mascotFeed, expInfo: expInfo, expStart: expStart, expCollect: expCollect, expTick: expTick, ELEMENTS: ELEMENTS, MONSTERS: MONSTERS, denBeaten: denBeaten, penFeed: penFeed, penCollect: penCollect, confusable: confusable, coinFactor: coinFactor, realUnreal: realUnreal, coinBoostOn: coinBoostOn, avgCoins: avgCoins, dealItem: dealItem, priceOf: priceOf, passInfo: passInfo, favs: favs, toggleFav: toggleFav, collection: collection, findCollItem: findCollItem, CUP_TIERS: CUP_TIERS, claimPassWeek: claimPassWeek, claimPassTier: claimPassTier, claimPassCrew: claimPassCrew, claimPassFinale: claimPassFinale, passMeta: passMeta, rarityOf: rarityOf, shopList: shopList, activeSetDeal: activeSetDeal, buySet: buySet, takeNews: takeNews, SETS: SETS, itemById: itemById, minXp: minXp, defaultOf: defaultOf
   };
 })(window);

@@ -1,3 +1,8 @@
+## 2.212.0 – Maskottchen
+
+- Beute › Hort: Ein ausgewachsenes Tier lässt sich als **Maskottchen** wählen (Wechsel gratis). Es steht animiert neben der Figur im Hort: glücklich (hüpft, Herzchen), hungrig, traurig (Tränchen), winzig und schlafend.
+- Jeder Tag ohne Futter = eine Stufe kleiner (nie weg), **Füttern kostet 500 🪙**, einmal am Tag, eine Stufe zurück. Nur Zierde, kein Bonus. Dashboard: Fütterungen zählen als Hort-Ausgaben.
+
 ## 2.211.1 – Expeditionen: 30/45/60 Minuten
 
 - Expeditionsdauer jetzt 30, 45 oder 60 Lernminuten (Beute weiter 50/100/150 🪙, Zusatzbeute bei 60 Min.). Laufende Expeditionen behalten ihre alte Dauer.

@@ -401,7 +401,7 @@ function report(pid, days) {
       if (d.k === "star") { earn = cn; hort.stars += cn; } else if (d.k === "raid") { earn = cn; if (d.won) hort.raidWins++; } else if (d.k === "flawless") { earn = cn; if (d.won) hort.flawlessWins++; }
       else if (d.k === "exp") { if (d.a === "collect") { earn = cn; hort.exp++; hort.expCoins += cn; } }
       else if (d.k === "pen") { if (d.a === "gold") { earn = cn; hort.penGold += cn; } else { earn = bn; hort.bonus += bn; } }
-      if (d.k === "hoard" || (d.k === "pen" && d.a === "feed")) { x.hortSpent = (x.hortSpent || 0) + pr; hort.spent += pr; }
+      if (d.k === "hoard" || d.k === "mascot" || (d.k === "pen" && d.a === "feed")) { x.hortSpent = (x.hortSpent || 0) + pr; hort.spent += pr; }
       if (earn) { x.coins += earn; x.hortCoins = (x.hortCoins || 0) + earn; hort.coins += earn; }
     } else if (e.k === "buy") buys.push({ ts: e.ts, name: d.name || d.id, cost: d.cost || 0 });
   }

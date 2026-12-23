@@ -2045,10 +2045,24 @@
   var penGrew = "", expSel = null;
   function penGroups(pi) { var g = S.ELEMENTS.map(function (el) { var rs = pi.rows.filter(function (r) { return r.el === el.k; }); return { t: el.ic + " " + el.n, c: el.c, n: rs.filter(function (r) { return r.max; }).length + " / " + rs.length + " ausgewachsen · Gebiet " + el.area, rows: rs }; });
     var ur = pi.rows.filter(function (r) { return !r.el; }); if (ur.length) g.push({ t: "🐉 Ur-Ungetüm", c: "#f2a132", n: "das 31. Tier", rows: ur }); return g; }
+  function mascotHtml(mi) {
+    if (!mi.has) return "";
+    var fx = mi.lvl === 3 ? '<i class="mc-fx" style="animation:mcHeart 2.2s infinite">❤️</i><i class="mc-fx" style="left:60%;animation:mcHeart 2.2s 1s infinite">✨</i>' : mi.lvl === 2 ? '<i class="mc-bub">🍖?</i>' : mi.lvl === 1 ? '<i class="mc-fx" style="animation:mcTear 1.7s infinite;top:55%">💧</i>' : '<i class="mc-fx" style="animation:mcZz 2.4s infinite">💤</i>';
+    return '<div class="hh-mc s' + mi.lvl + '" data-act="mascotinfo" aria-label="Maskottchen ' + esc(mi.name) + ': ' + mi.stateName + '"><span class="mc-t">' + mi.emo + '</span>' + fx + '</div>';
+  }
+  function mascotCard(mi) {
+    var PN = function (n) { return n.toLocaleString("de-DE"); };
+    var h = '<section class="card pg-card mc-card"><div class="pg-hd"><div class="eg-ey">Neu</div><h3>🐾 Dein Maskottchen</h3><p>Wähle ein ausgewachsenes Tier. Es steht bei deiner Figur und will täglich Futter: Jeder Tag ohne Futter lässt es eine Stufe schrumpfen. Es bleibt immer dein Tier.</p></div><div class="mc-body">';
+    if (!mi.choices.length) return h + '<div class="xp-sub">🔒 Sobald ein Tier ausgewachsen ist, kannst du es als Maskottchen wählen.</div></div></section>';
+    if (mi.has) h += '<div class="mc-st s' + mi.lvl + '"><b>' + mi.emo + ' ' + esc(mi.name) + ' · ' + mi.stateName + '</b><div class="pg-bar"><i style="width:' + Math.max(8, mi.lvl * 33.4) + '%"></i></div>' +
+      '<button class="btn wide xp-go" data-act="mascotfeed"' + (mi.canFeed ? "" : " disabled") + '>' + (mi.lvl >= 3 ? "😊 Glücklich und satt" : mi.fedToday ? "Heute schon gefüttert" : "🍖 Füttern · " + PN(mi.price) + " 🪙") + '</button></div>';
+    h += '<div class="xp-sub">' + (mi.has ? "Maskottchen wechseln (gratis):" : "Wen willst du dabeihaben?") + '</div><div class="xp-pick">' + mi.choices.map(function (c) { return '<button class="xp-chip' + (mi.name === c.name ? " on" : "") + '" data-act="mascotpick" data-id="' + esc(c.name) + '">' + c.emo + '<small>' + esc(c.name) + '</small></button>'; }).join("") + '</div></div></section>';
+    return h;
+  }
   function viewHort(top) {
-    var st = S.state, as = S.ascInfo(), hi = S.hoardInfo(), ri = S.raidInfo(), fi = S.flawlessInfo(), pi = S.penInfo(), h = "";
+    var st = S.state, as = S.ascInfo(), hi = S.hoardInfo(), ri = S.raidInfo(), fi = S.flawlessInfo(), pi = S.penInfo(), mi = S.mascotInfo(), h = "";
     h += '<section class="card hort-hero"><div class="hh-emb">' + egEmbers(18) + '</div><div class="hh-glow"></div>' +
-      '<div class="hh-fig">' + egFigure() + '</div>' +
+      '<div class="hh-fig">' + egFigure() + '</div>' + mascotHtml(mi) +
       '<div class="hh-txt"><div class="hh-ey">🐉 Für Vokabelprofis</div><h2>Dein Drachenhort</h2>' +
       (as.on ? '<div class="hh-star' + (as.n ? "" : " zero") + '"><div class="hh-sn">' + (as.n ? '<b>★ ' + as.n + '</b>' : '<b>Noch kein Stern</b>') + '</div>' + (as.n ? '<div class="hh-sr">' + egStars(as.n) + '</div>' : "") +
         '<div class="hh-bar"><i style="width:' + Math.round(as.into * 100 / as.step) + '%"></i></div><small>Noch ' + (as.step - as.into).toLocaleString("de-DE") + ' XP bis ★ ' + (as.n + 1) + ' · dann +' + as.next.toLocaleString("de-DE") + ' 🪙</small></div>' : '<p class="small">Münzen in Räume stecken, Bosse besiegen, Prüfungen bestehen.</p>') +
@@ -2084,6 +2098,7 @@
         }).join(""); }).join("") + '</div>' +
         '<p class="pg-foot">' + (pi.done ? "👑 Alle 31 sind ausgewachsen – du bist Hortkönig!" : "Alle 31 eingezogen und ausgewachsen: einmalig +" + PN(pi.doneCoins) + " 🪙 und der Drachenhüter-Ruhm 🐉") + '</p></section>';
     }
+    if (pi.on && mi.on) h += mascotCard(mi);
     if (pi.on && pi.alt) {
       var xi = S.expInfo(), fmt = function (s) { var m = Math.ceil(s / 60); return m + " Min."; };
       h += '<section class="card pg-card xp-card"><div class="pg-hd"><div class="eg-ey">Neu</div><h3>🧭 Expeditionen</h3><p>Schicke 1–3 Tiere los. Die Zeit läuft, wenn du lernst. Gehören <b>alle</b> zum Element des Gebiets, gibt es <b>+50 % 🪙</b>. Heute noch ' + xi.startsLeft + ' Start' + (xi.startsLeft === 1 ? "" : "s") + '.</p></div><div class="xp-list">' + xi.areas.map(function (a) {
@@ -4585,6 +4600,9 @@
       var pc = S.penCollect();
       if (pc.ok) { toast("🪙 +" + pc.coins.toLocaleString("de-DE") + " Gehege-Gold eingesammelt!", 2400); renderHeader(); render(); } else toast("Gerade liegt nichts im Gehege.");
     }
+    else if (a === "mascotpick") { S.mascotPick(act.getAttribute("data-id")); var sya = view.scrollTop; render(); view.scrollTop = sya; }
+    else if (a === "mascotfeed") { var mf = S.mascotFeed(); if (mf.ok) { toast("🍖 Mmmh! " + mf.stateName, 2600); renderHeader(); } else toast(mf.why === "coins" ? "Dafür fehlen dir noch " + (mf.need - S.state.coins).toLocaleString("de-DE") + " 🪙." : "Das geht gerade nicht."); var syb = view.scrollTop; render(); view.scrollTop = syb; }
+    else if (a === "mascotinfo") { var mm = S.mascotInfo(); toast(mm.emo + " " + mm.name + ": " + mm.stateName + (mm.canFeed ? " – füttern kostet " + mm.price + " 🪙" : ""), 3200); }
     else if (a === "expopen") { expSel = { k: act.getAttribute("data-k"), team: [], min: 30 }; var sy9 = view.scrollTop; render(); view.scrollTop = sy9; }
     else if (a === "expteam" && expSel) { var tn = act.getAttribute("data-id"), ti = expSel.team.indexOf(tn); if (ti >= 0) expSel.team.splice(ti, 1); else if (expSel.team.length < 3) expSel.team.push(tn); var sy8 = view.scrollTop; render(); view.scrollTop = sy8; }
     else if (a === "expmin" && expSel) { expSel.min = +act.getAttribute("data-n"); var sy7 = view.scrollTop; render(); view.scrollTop = sy7; }
