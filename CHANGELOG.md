@@ -1,3 +1,8 @@
+## 2.213.4 – Maskottchen im Hort-Kopf wählen
+
+- Maskottchen wählen und wechseln direkt im Hort-Kopf (Namensschild „Name ▾“ bzw. „Maskottchen wählen“ öffnet die Auswahl).
+- Status „satt ✓“ / „gefüttert ✓“ steht klein im Namensschild; Füttern-Knopf nur, wenn Füttern nötig ist. Maskottchen steht höher, nichts überlappt.
+
 ## 2.213.3 – Hort zeigt die ausgewählte Figur
 
 - Die Figur im Drachenhort wird wie auf der Startseite gezeichnet (mit Outfit und Zubehör) statt als nackte Grundfigur.

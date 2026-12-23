@@ -2047,10 +2047,18 @@
       return { t: el.ic + " " + el.n + (lk ? " 🔒" : ""), c: lk ? "#555" : el.c, lock: lk, n: lk ? "wird freigeschaltet, wenn das vorige Element besiegt ist" : rs.filter(function (r) { return r.max; }).length + " / " + rs.length + " ausgewachsen · Gebiet " + el.area, rows: lk ? [] : rs }; });
     var ur = pi.rows.filter(function (r) { return !r.el; }); if (ur.length) g.push({ t: "🐉 Ur-Ungetüm", c: "#f2a132", n: "das 31. Tier", rows: ur }); return g; }
   function mascotFeedBtn(mi) {
-    if (!mi.has) return '<div class="hh-feed none">Wähle unten ein Maskottchen 🐲</div>';
-    if (mi.lvl >= 3) return '<div class="hh-feed ok">😊 satt und glücklich</div>';
-    if (mi.fedToday) return '<div class="hh-feed ok">✅ heute gefüttert</div>';
-    return '<button class="hh-feed go' + (mi.canFeed ? "" : " dis") + '" data-act="mascotfeed">🍖 Füttern · ' + mi.price.toLocaleString("de-DE") + ' 🪙</button>';
+    var pick = (mi.choices && mi.choices.length) || mi.has;
+    if (!mi.has) return pick ? '<button class="hh-feed go" data-act="mascotchoose">🐲 Maskottchen wählen</button>' : '<div class="hh-feed none">🔒 Maskottchen ab dem ersten ausgewachsenen Tier</div>';
+    var st = mi.lvl >= 3 ? '<span class="hh-ok">satt ✓</span>' : mi.fedToday ? '<span class="hh-ok">gefüttert ✓</span>' : "";
+    return '<button class="hh-name" data-act="mascotchoose">' + esc(mi.name) + ' ▾' + st + '</button>' +
+      (mi.lvl < 3 && !mi.fedToday ? '<button class="hh-feed go' + (mi.canFeed ? "" : " dis") + '" data-act="mascotfeed">🍖 Füttern · ' + mi.price.toLocaleString("de-DE") + ' 🪙</button>' : "");
+  }
+  function mascotSheet() {
+    var mi = S.mascotInfo(); if (!mi.choices.length) return toast("Sobald ein Tier ausgewachsen ist, kannst du es als Maskottchen wählen.");
+    var ov = document.createElement("div"); ov.className = "bi-ov"; ov.id = "mcOv";
+    ov.innerHTML = '<div class="bi-in"><div class="eg-ey">' + (mi.has ? "Maskottchen wechseln (gratis)" : "Wen willst du dabeihaben?") + '</div><div class="xp-pick" style="max-height:320px">' + mi.choices.map(function (c) { return '<button class="xp-chip' + (mi.name === c.name ? " on" : "") + '" data-mp="' + esc(c.name) + '">' + c.emo + '<small>' + esc(c.name) + '</small></button>'; }).join("") + '</div><button class="btn wide" data-mp="">Schließen</button></div>';
+    document.body.appendChild(ov);
+    ov.addEventListener("click", function (e) { var b = e.target.closest("[data-mp]"); if (!b && e.target !== ov) return; ov.remove(); var n = b && b.getAttribute("data-mp"); if (n) { S.mascotPick(n); var sy = view.scrollTop; render(); view.scrollTop = sy; } });
   }
   function mascotHtml(mi) {
     if (!mi.has) return "";
@@ -4634,6 +4642,7 @@
       var pc = S.penCollect();
       if (pc.ok) { toast("🪙 +" + pc.coins.toLocaleString("de-DE") + " Gehege-Gold eingesammelt!", 2400); renderHeader(); render(); } else toast("Gerade liegt nichts im Gehege.");
     }
+    else if (a === "mascotchoose") mascotSheet();
     else if (a === "mascotpick") { S.mascotPick(act.getAttribute("data-id")); var sya = view.scrollTop; render(); view.scrollTop = sya; }
     else if (a === "mascotfeed") { var mf = S.mascotFeed(); if (mf.ok) { toast("🍖 Mmmh! " + mf.stateName, 2600); renderHeader(); } else toast(mf.why === "coins" ? "Dafür fehlen dir noch " + (mf.need - S.state.coins).toLocaleString("de-DE") + " 🪙." : "Das geht gerade nicht."); var syb = view.scrollTop; render(); view.scrollTop = syb; }
     else if (a === "mascotinfo") { var mm = S.mascotInfo(); toast(mm.emo + " " + mm.name + ": " + mm.stateName + (mm.canFeed ? " – füttern kostet " + mm.price + " 🪙" : ""), 3200); }
