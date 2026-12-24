@@ -2188,7 +2188,7 @@
   }
   function egCeremony(run, res) {
     var coins = res && res.coins || 0;
-    if (run.kind === "raid") egOverlay("raid", '<div class="egc-boss">' + esc(run.icon) + '</div><div class="egc-ey">BOSS BESIEGT</div><h2>' + esc(run.name) + ' liegt am Boden!</h2><p>' + run.target + ' Treffer, die Herzen halten – das war Profi-Niveau.</p>' + (coins ? '<div class="egc-loot">+' + coins + ' 🪙</div>' : '<p class="small">Heute schon geholt – dieser Sieg ist reiner Ruhm.</p>'));
+    if (run.kind === "raid" || run.kind === "week") egOverlay("raid", '<div class="egc-boss">' + esc(run.icon) + '</div><div class="egc-ey">' + (run.kind === "week" ? "WOCHENBOSS BESIEGT" : "BOSS BESIEGT") + '</div><h2>' + esc(run.name) + ' liegt am Boden!</h2><p>' + run.target + ' Treffer, die Herzen halten – das war Profi-Niveau.</p>' + (coins ? '<div class="egc-loot">+' + coins + ' 🪙</div>' : '<p class="small">Heute schon geholt – dieser Sieg ist reiner Ruhm.</p>'));
     else egOverlay("flaw", '<div class="egc-troph">🏆</div><div class="egc-ey">FLAWLESS</div><h2>100 Wörter. 0 Fehler.</h2><p>Nicht einmal gewackelt. Das schaffen nur ganz wenige.</p>' + (coins ? '<div class="egc-loot">+' + coins + ' 🪙</div>' : ''), 60);
   }
   function starCeremony(r) {

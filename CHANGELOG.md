@@ -1,3 +1,7 @@
+## 2.213.6 – Wochenboss-Siegerehrung korrigiert
+
+- Nach dem Wochenboss erschien die Flawless-Ehrung („100 Wörter, 0 Fehler“). Jetzt: Boss-Ehrung „Wochenboss besiegt“ mit 150 Treffern und 7.500 🪙.
+
 ## 2.213.5 – Karte „Dein Maskottchen“ entfernt
 
 - Die eigene Karte „Dein Maskottchen“ im Hort entfällt; Wählen, Wechseln und Füttern laufen nur noch im Hort-Kopf.
