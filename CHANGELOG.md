@@ -1,3 +1,7 @@
+## 2.213.5 – Karte „Dein Maskottchen“ entfernt
+
+- Die eigene Karte „Dein Maskottchen“ im Hort entfällt; Wählen, Wechseln und Füttern laufen nur noch im Hort-Kopf.
+
 ## 2.213.4 – Maskottchen im Hort-Kopf wählen
 
 - Maskottchen wählen und wechseln direkt im Hort-Kopf (Namensschild „Name ▾“ bzw. „Maskottchen wählen“ öffnet die Auswahl).

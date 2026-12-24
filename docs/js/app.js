@@ -2119,7 +2119,6 @@
         }).join(""); }).join("") + '</div>' +
         '<p class="pg-foot">' + (pi.done ? "👑 Alle 31 sind ausgewachsen – du bist Hortkönig!" : "Alle 31 eingezogen und ausgewachsen: einmalig +" + PN(pi.doneCoins) + " 🪙 und der Drachenhüter-Ruhm 🐉") + '</p></section>';
     }
-    if (pi.on && mi.on) h += mascotCard(mi);
     if (pi.on && pi.alt) {
       var xi = S.expInfo(), fmt = function (s) { var m = Math.ceil(s / 60); return m + " Min."; };
       h += '<section class="card pg-card xp-card"><div class="pg-hd"><div class="eg-ey">Neu</div><h3>🧭 Expeditionen</h3><p>Schicke 1–3 Tiere los. Die Zeit läuft, wenn du lernst. Gehören <b>alle</b> zum Element des Gebiets, gibt es <b>+50 % 🪙</b>. Heute noch ' + xi.startsLeft + ' Start' + (xi.startsLeft === 1 ? "" : "s") + '.</p></div><div class="xp-list">' + xi.areas.map(function (a) {
