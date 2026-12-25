@@ -1257,15 +1257,15 @@
   }
   /* 6. Expeditionen (v2.212): ein Gebiet je Element; 1–3 ausgewachsene oder geschlüpfte Tiere losschicken. Dauer in echten Lernminuten (30/45/60) → 50/100/150 🪙,
      +50 % wenn ALLE Tiere zum Element des Gebiets gehören; bei 60 Min. gibt es eine feste Zusatzbeute je Element. Höchstens 2 Starts am Tag, Tiere unterwegs bringen kein Gehege-Gold. */
-  var EXP_MIN = [30, 45, 60], EXP_COINS = { 30: 30, 45: 60, 60: 90 }, EXP_DAY = 2;
-  var EXP_EXTRA = { feuer: "🪙 Münz-Booster ×2 (15 Min.)", wasser: "⚡ 1 XP-Booster", erde: "🍖 1× Gratis-Futter", luft: "🌬️ 1 Tag Gehege-Gold dazu", schatten: "🛡️ 1 Streakretter", eis: "⭐ 200 XP" };
+  var EXP_MIN = [30, 45, 60], EXP_COINS = { 30: 30, 45: 60, 60: 90 }, EXP_XP = { 30: 250, 45: 500, 60: 900 }, EXP_DAY = 2;   // EXP_XP: nur Eis (Wissens-Gebiet), je Tier
+  var EXP_EXTRA = { feuer: "🪙 Münz-Booster ×2 (15 Min.)", wasser: "⚡ 1 XP-Booster", erde: "🍖 1× Gratis-Futter", luft: "🌬️ 1 Tag Gehege-Gold dazu", schatten: "🛡️ 1 Streakretter", eis: "⭐ Viel XP: 250 / 500 / 900 je Tier" };
   function expState() { var p = eg(); if (!p.exp) p.exp = { run: {}, day: "", n: 0, done: 0 }; if (p.exp.day !== today()) { p.exp.day = today(); p.exp.n = 0; } return p.exp; }
   function expInfo() {
     var x = expState(), pi = penInfo(), areas = ELEMENTS.map(function (el) {
       var rows = pi.rows.filter(function (r) { return r.el === el.k; }), r = x.run[el.k], open = rows.some(function (q) { return q.max; });
-      return { k: el.k, n: el.n, ic: el.ic, area: el.area, c: el.c, open: open, extra: EXP_EXTRA[el.k], run: r ? { team: r.team.slice(), min: r.min, left: Math.max(0, Math.round(r.left)), ready: r.left <= 0, pct: Math.round(100 * (1 - Math.max(0, r.left) / (r.min * 60))), coins: r.coins, all: r.all } : null };
+      return { k: el.k, n: el.n, ic: el.ic, area: el.area, c: el.c, open: open, extra: EXP_EXTRA[el.k], run: r ? { team: r.team.slice(), min: r.min, left: Math.max(0, Math.round(r.left)), ready: r.left <= 0, pct: Math.round(100 * (1 - Math.max(0, r.left) / (r.min * 60))), coins: r.coins, xp: r.xp || 0, all: r.all } : null };
     });
-    return { on: egOn("pen"), areas: areas, startsLeft: Math.max(0, EXP_DAY - x.n), mins: EXP_MIN, coinsBy: EXP_COINS, rows: pi.rows };
+    return { on: egOn("pen"), areas: areas, startsLeft: Math.max(0, EXP_DAY - x.n), mins: EXP_MIN, coinsBy: EXP_COINS, xpBy: EXP_XP, rows: pi.rows };
   }
   function expStart(el, team, min) {
     if (!egOn("pen")) return { ok: false, why: "off" };
@@ -1279,24 +1279,25 @@
     var away = awayNames(), ok = team.every(function (n) { var r = info.rows.filter(function (q) { return q.name === n; })[0]; return r && r.hatched && !away[n]; });
     if (!ok) return { ok: false, why: "team" };
     var all = team.every(function (n) { var m = monOf(n); return m && m[3] === el; }), coins = Math.round(EXP_COINS[min] * team.length * (all ? 1.5 : 1));
-    x.run[el] = { team: team, min: min, left: min * 60, all: all, coins: coins }; x.n++;
+    var xp = el === "eis" ? Math.round(EXP_XP[min] * team.length * (all ? 1.5 : 1)) : 0;
+    x.run[el] = { team: team, min: min, left: min * 60, all: all, coins: coins, xp: xp }; x.n++;
     ev("eg", { k: "exp", a: "start", el: el, n: team.length, min: min, all: all ? 1 : 0 }); save(true);
-    return { ok: true, coins: coins, all: all };
+    return { ok: true, coins: coins, xp: xp, all: all };
   }
   function expTick(sec) { var x = state && state.eg && state.eg.exp; if (!x || !sec) return; Object.keys(x.run).forEach(function (k) { if (x.run[k].left > 0) x.run[k].left = Math.max(0, x.run[k].left - sec); }); }
   function expCollect(el) {
     var x = expState(), r = x.run[el]; if (!r || r.left > 0) return { ok: false, why: "wait" };
-    var out = { ok: true, coins: r.coins, extra: "", all: r.all, min: r.min }; addCoins(r.coins);
-    if (r.min === 60) {
+    var out = { ok: true, coins: r.coins, xp: 0, extra: "", all: r.all, min: r.min }; addCoins(r.coins);
+    if (r.xp) out.xp = addXp(r.xp);
+    if (r.min === 60 && el !== "eis") {
       out.extra = EXP_EXTRA[el];
       if (el === "feuer") { cbState().stock.push({ left: 900, x: 2 }); }
       else if (el === "wasser") { pathState().boost.stock++; }
       else if (el === "erde") { var p = eg().pen; p.free = (p.free || 0) + 1; }
       else if (el === "luft") { var pd = penInfo().perDay; if (pd) { out.coins += pd; addCoins(pd); } }
       else if (el === "schatten") { var sk = state.streak || (state.streak = {}); sk.freezes = Math.min(STREAK_FREEZE_MAX, (sk.freezes || 0) + 1); }
-      else if (el === "eis") { addXp(200); }
     }
-    delete x.run[el]; ev("eg", { k: "exp", a: "collect", el: el, coins: out.coins, min: r.min, all: r.all ? 1 : 0 }); save(true);
+    delete x.run[el]; ev("eg", { k: "exp", a: "collect", el: el, coins: out.coins, xp: r.xp || 0, min: r.min, all: r.all ? 1 : 0 }); save(true);
     return out;
   }
   /* 7. Maskottchen (v2.213): ein ausgewachsenes Tier wählen; Stufe 3 glücklich, 2 hungrig, 1 traurig, 0 winzig. Jeder Tag ohne Futter = eine Stufe weniger, Füttern (500 🪙, einmal am Tag) = eine Stufe mehr. Wechseln ist gratis. Nur Zierde. */

@@ -1,3 +1,8 @@
+## 2.214.1 – Expeditionen: Eis bringt viel XP
+
+- Eis-Expeditionen zahlen jetzt XP je Tier: 250 / 500 / 900 XP für 30 / 45 / 60 Min. (×Teamgröße, ×1,5 wenn alle Tiere Eis sind). 3 Eis-Tiere, 60 Min.: 4.050 XP statt bisher 200.
+- Münzen wie bisher; das Zusatz-Geschenk bei 60 Min. entfällt für Eis (die XP ersetzen es). Laufende Expeditionen behalten ihre alte Beute.
+
 ## 2.214.0 – Expeditionen: Beute je Tier
 
 - Die Beute wächst mit der Teamgröße: 30/60/90 🪙 je Tier für 30/45/60 Min., +50 % wenn alle Tiere zum Element passen (3 passende Tiere bei 60 Min.: 405 🪙).
