@@ -1,3 +1,9 @@
+## 2.215.0 – Expeditionen: Spezialbeute für alle Elemente
+
+- Jedes Element hat eine Spezialbeute, die mit Dauer (30/45/60 Min.) und Teamgröße wächst (alle Tiere passend: ×1,5): Feuer Münz-Booster ×2 (5/10/15 Min. je Tier), Schatten Münz-Booster ×3 (3/6/9 Min. je Tier, Münzen +20/40/60 %, bei 60 Min. Streakretter, bei voller Reserve 150 🪙), Wasser XP-Booster (höchstens 4), Erde Gratis-Futter (höchstens 3), Luft bis 2 Tage Gehege-Gold, Eis XP.
+- Anzeige der Spezialbeute auf der Karte (Zeitknöpfe, Auswahl, laufende Expedition).
+- Laufende Expeditionen behalten ihre alte Beute.
+
 ## 2.214.1 – Expeditionen: Eis bringt viel XP
 
 - Eis-Expeditionen zahlen jetzt XP je Tier: 250 / 500 / 900 XP für 30 / 45 / 60 Min. (×Teamgröße, ×1,5 wenn alle Tiere Eis sind). 3 Eis-Tiere, 60 Min.: 4.050 XP statt bisher 200.

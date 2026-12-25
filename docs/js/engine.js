@@ -1257,13 +1257,25 @@
   }
   /* 6. Expeditionen (v2.212): ein Gebiet je Element; 1–3 ausgewachsene oder geschlüpfte Tiere losschicken. Dauer in echten Lernminuten (30/45/60) → 50/100/150 🪙,
      +50 % wenn ALLE Tiere zum Element des Gebiets gehören; bei 60 Min. gibt es eine feste Zusatzbeute je Element. Höchstens 2 Starts am Tag, Tiere unterwegs bringen kein Gehege-Gold. */
+  /* Spezialbeute je Element (v2.215): wächst mit Dauer und Teamgröße; alle passend = ×1,5 */
+  var EXP_FEUER = { 30: 5, 45: 10, 60: 15 }, EXP_SCHATTEN = { 30: 3, 45: 6, 60: 9 }, EXP_SCHPCT = { 30: 0.2, 45: 0.4, 60: 0.6 }, EXP_FRAC = { 30: 1 / 3, 45: 2 / 3, 60: 1 }, EXP_CAP = { wasser: 4, erde: 3 }, EXP_DAYS_MAX = 2, EXP_RETTER_COINS = 150;
+  function expCalc(el, min, n, all) {
+    n = Math.max(1, n | 0); var m = all ? 1.5 : 1, f = EXP_FRAC[min] || 0, o = { coins: Math.round(EXP_COINS[min] * n * m), xp: 0, cbMin: 0, cbX: 0, items: 0, days: 0, retter: false, text: "" };
+    if (el === "feuer") { o.cbMin = Math.round(EXP_FEUER[min] * n * m); o.cbX = 2; o.text = "🪙 Münz-Booster ×2 · " + o.cbMin + " Min."; }
+    else if (el === "schatten") { o.cbMin = Math.round(EXP_SCHATTEN[min] * n * m); o.cbX = 3; o.coins = Math.round(o.coins * (1 + EXP_SCHPCT[min])); o.retter = min === 60; o.text = "🪙 Münz-Booster ×3 · " + o.cbMin + " Min. · Münzen +" + Math.round(EXP_SCHPCT[min] * 100) + " %" + (o.retter ? " · 🛡️ Streakretter" : ""); }
+    else if (el === "wasser") { o.items = Math.min(EXP_CAP.wasser, Math.max(min >= 45 ? 1 : 0, Math.floor(n * f * m + 1e-9))); o.text = o.items ? "⚡ " + o.items + " XP-Booster" : "⚡ noch kein Booster (mehr Tiere oder länger)"; }
+    else if (el === "erde") { o.items = Math.min(EXP_CAP.erde, Math.max(min >= 45 ? 1 : 0, Math.floor(n * f * m + 1e-9))); o.text = o.items ? "🍖 " + o.items + "× Gratis-Futter" : "🍖 noch kein Futter (mehr Tiere oder länger)"; }
+    else if (el === "luft") { o.days = Math.min(EXP_DAYS_MAX, Math.round(n * f * m * 2) / 2); o.text = "🌬️ " + String(o.days).replace(".", ",") + (o.days === 1 ? " Tag" : " Tage") + " Gehege-Gold"; }
+    else if (el === "eis") { o.xp = Math.round(EXP_XP[min] * n * m); o.text = "⭐ " + o.xp.toLocaleString("de-DE") + " XP"; }
+    return o;
+  }
   var EXP_MIN = [30, 45, 60], EXP_COINS = { 30: 30, 45: 60, 60: 90 }, EXP_XP = { 30: 250, 45: 500, 60: 900 }, EXP_DAY = 2;   // EXP_XP: nur Eis (Wissens-Gebiet), je Tier
-  var EXP_EXTRA = { feuer: "🪙 Münz-Booster ×2 (15 Min.)", wasser: "⚡ 1 XP-Booster", erde: "🍖 1× Gratis-Futter", luft: "🌬️ 1 Tag Gehege-Gold dazu", schatten: "🛡️ 1 Streakretter", eis: "⭐ Viel XP: 250 / 500 / 900 je Tier" };
+  var EXP_EXTRA = { feuer: "🪙 Münz-Booster ×2 (5 / 10 / 15 Min. je Tier)", wasser: "⚡ XP-Booster (⅓ / ⅔ / 1 je Tier, höchstens 4)", erde: "🍖 Gratis-Futter (⅓ / ⅔ / 1 je Tier, höchstens 3)", luft: "🌬️ Gehege-Gold (⅓ / ⅔ / 1 Tag je Tier, höchstens 2)", schatten: "🪙 Münz-Booster ×3 (3 / 6 / 9 Min. je Tier), Münzen +20 / 40 / 60 %, bei 60 Min. 🛡️ Retter", eis: "⭐ Viel XP: 250 / 500 / 900 je Tier" };
   function expState() { var p = eg(); if (!p.exp) p.exp = { run: {}, day: "", n: 0, done: 0 }; if (p.exp.day !== today()) { p.exp.day = today(); p.exp.n = 0; } return p.exp; }
   function expInfo() {
     var x = expState(), pi = penInfo(), areas = ELEMENTS.map(function (el) {
       var rows = pi.rows.filter(function (r) { return r.el === el.k; }), r = x.run[el.k], open = rows.some(function (q) { return q.max; });
-      return { k: el.k, n: el.n, ic: el.ic, area: el.area, c: el.c, open: open, extra: EXP_EXTRA[el.k], run: r ? { team: r.team.slice(), min: r.min, left: Math.max(0, Math.round(r.left)), ready: r.left <= 0, pct: Math.round(100 * (1 - Math.max(0, r.left) / (r.min * 60))), coins: r.coins, xp: r.xp || 0, all: r.all } : null };
+      return { k: el.k, n: el.n, ic: el.ic, area: el.area, c: el.c, open: open, extra: EXP_EXTRA[el.k], run: r ? { team: r.team.slice(), min: r.min, left: Math.max(0, Math.round(r.left)), ready: r.left <= 0, pct: Math.round(100 * (1 - Math.max(0, r.left) / (r.min * 60))), coins: r.coins, xp: r.xp || 0, text: r.text || "", all: r.all } : null };
     });
     return { on: egOn("pen"), areas: areas, startsLeft: Math.max(0, EXP_DAY - x.n), mins: EXP_MIN, coinsBy: EXP_COINS, xpBy: EXP_XP, rows: pi.rows };
   }
@@ -1278,24 +1290,27 @@
     if (team.length < 1 || team.length > 3) return { ok: false, why: "team" };
     var away = awayNames(), ok = team.every(function (n) { var r = info.rows.filter(function (q) { return q.name === n; })[0]; return r && r.hatched && !away[n]; });
     if (!ok) return { ok: false, why: "team" };
-    var all = team.every(function (n) { var m = monOf(n); return m && m[3] === el; }), coins = Math.round(EXP_COINS[min] * team.length * (all ? 1.5 : 1));
-    var xp = el === "eis" ? Math.round(EXP_XP[min] * team.length * (all ? 1.5 : 1)) : 0;
-    x.run[el] = { team: team, min: min, left: min * 60, all: all, coins: coins, xp: xp }; x.n++;
+    var all = team.every(function (n) { var m = monOf(n); return m && m[3] === el; }), cc = expCalc(el, min, team.length, all), coins = cc.coins, xp = cc.xp;
+    x.run[el] = { team: team, min: min, left: min * 60, all: all, coins: coins, xp: xp, cbMin: cc.cbMin, cbX: cc.cbX, items: cc.items, days: cc.days, retter: cc.retter, text: cc.text }; x.n++;
     ev("eg", { k: "exp", a: "start", el: el, n: team.length, min: min, all: all ? 1 : 0 }); save(true);
-    return { ok: true, coins: coins, xp: xp, all: all };
+    return { ok: true, coins: coins, xp: xp, all: all, text: cc.text };
   }
   function expTick(sec) { var x = state && state.eg && state.eg.exp; if (!x || !sec) return; Object.keys(x.run).forEach(function (k) { if (x.run[k].left > 0) x.run[k].left = Math.max(0, x.run[k].left - sec); }); }
   function expCollect(el) {
     var x = expState(), r = x.run[el]; if (!r || r.left > 0) return { ok: false, why: "wait" };
     var out = { ok: true, coins: r.coins, xp: 0, extra: "", all: r.all, min: r.min }; addCoins(r.coins);
     if (r.xp) out.xp = addXp(r.xp);
-    if (r.min === 60 && el !== "eis") {
+    if (r.text && el !== "eis") out.extra = r.text;
+    if (r.cbMin) cbState().stock.push({ left: r.cbMin * 60, x: r.cbX });
+    if (el === "wasser" && r.items) pathState().boost.stock += r.items;
+    if (el === "erde" && r.items) { var p = eg().pen; p.free = (p.free || 0) + r.items; }
+    if (el === "luft" && r.days) { var pd = penInfo().perDay, g = Math.round(pd * r.days); if (g) { out.coins += g; addCoins(g); } }
+    if (r.retter) { var sk = state.streak || (state.streak = {}); if ((sk.freezes || 0) >= STREAK_FREEZE_MAX) { out.coins += EXP_RETTER_COINS; addCoins(EXP_RETTER_COINS); } else sk.freezes = (sk.freezes || 0) + 1; }
+    if (!r.text && r.min === 60 && el !== "eis" && !r.cbMin && !r.items && !r.days) {   // alte laufende Expedition (vor 2.215): bisheriges Zusatzgeschenk
       out.extra = EXP_EXTRA[el];
-      if (el === "feuer") { cbState().stock.push({ left: 900, x: 2 }); }
-      else if (el === "wasser") { pathState().boost.stock++; }
-      else if (el === "erde") { var p = eg().pen; p.free = (p.free || 0) + 1; }
-      else if (el === "luft") { var pd = penInfo().perDay; if (pd) { out.coins += pd; addCoins(pd); } }
-      else if (el === "schatten") { var sk = state.streak || (state.streak = {}); sk.freezes = Math.min(STREAK_FREEZE_MAX, (sk.freezes || 0) + 1); }
+      if (el === "feuer") cbState().stock.push({ left: 900, x: 2 }); else if (el === "wasser") pathState().boost.stock++; else if (el === "erde") { var p0 = eg().pen; p0.free = (p0.free || 0) + 1; }
+      else if (el === "luft") { var pd0 = penInfo().perDay; if (pd0) { out.coins += pd0; addCoins(pd0); } }
+      else if (el === "schatten") { var sk0 = state.streak || (state.streak = {}); sk0.freezes = Math.min(STREAK_FREEZE_MAX, (sk0.freezes || 0) + 1); }
     }
     delete x.run[el]; ev("eg", { k: "exp", a: "collect", el: el, coins: out.coins, xp: r.xp || 0, min: r.min, all: r.all ? 1 : 0 }); save(true);
     return out;
@@ -2468,6 +2483,6 @@
     profiles: profiles, addProfile: addProfile, switchProfile: switchProfile, renameProfile: renameProfile, deleteProfile: deleteProfile,
     exportProgress: exportProgress, importProgress: importProgress, exportCsv: exportCsv,
     hbHarvest: hbHarvest, hbShroom: hbShroom, hbMushLeft: hbMushLeft, hbPile: hbPile, hbHog: hbHog, hbLantern: hbLantern, hbInfo: hbInfo, arcHit: arcHit, arcBeam: arcBeam, arcInfo: arcInfo,
-    grantItem: function (id) { return passGrant({ items: [id] }); }, resetProgress: resetProgress, stampNew: stampNew, passStamp: passStamp, shopVisible: shopVisible, shopWeeks: shopWeeks, shopCatalog: shopCatalog, shopTeasers: shopTeasers, shopNow: shopNow, shopRel: shopRel, WELCOME: WELCOME, welcomeGrant: welcomeGrant, welcomeNeeded: welcomeNeeded, steered: steered, pathUnitList: pathUnitList, buy: buy, equip: equip, wish: wish, setWish: setWish, coinsToday: coinsToday, parentCoins: parentCoins, stickers: stickers, pathState: pathState, pathLock: pathLock, adventInfo: adventInfo, advPlan: advPlan, advCan: advCan, advWin: advWin, pathStations: pathStations, goalMin: goalMin, freeDay: freeDay, planMin: planMin, weekPlan: weekPlan, pathProgress: pathProgress, bossNeedFor: bossNeedFor, bossRecord: bossRecord, bossLog: bossLog, pathSections: pathSections, pathSync: pathSync, pathComplete: pathComplete, claimChest: claimChest, boostStart: boostStart, boostInfo: boostInfo, boostActive: boostActive, stickerSlots: stickerSlots, buySlot: buySlot, SLOT_COST: STICKER_SLOT_COST, owns: owns, isActive: isActive, boost: boost, cbInfo: cbInfo, egOn: egOn, egMode: egMode, egAny: egAny, ascInfo: ascInfo, ascCheck: ascCheck, ascCoins: ascCoins, hoardInfo: hoardInfo, hoardBuy: hoardBuy, raidInfo: raidInfo, raidDone: raidDone, flawlessInfo: flawlessInfo, flawlessDone: flawlessDone, penInfo: penInfo, BOSS_MODS: BOSS_MODS, weekInfo: weekInfo, weekDone: weekDone, mascotInfo: mascotInfo, mascotPick: mascotPick, mascotFeed: mascotFeed, expInfo: expInfo, expStart: expStart, expCollect: expCollect, expTick: expTick, ELEMENTS: ELEMENTS, MONSTERS: MONSTERS, denBeaten: denBeaten, penFeed: penFeed, penCollect: penCollect, confusable: confusable, coinFactor: coinFactor, realUnreal: realUnreal, coinBoostOn: coinBoostOn, avgCoins: avgCoins, dealItem: dealItem, priceOf: priceOf, passInfo: passInfo, favs: favs, toggleFav: toggleFav, collection: collection, findCollItem: findCollItem, CUP_TIERS: CUP_TIERS, claimPassWeek: claimPassWeek, claimPassTier: claimPassTier, claimPassCrew: claimPassCrew, claimPassFinale: claimPassFinale, passMeta: passMeta, rarityOf: rarityOf, shopList: shopList, activeSetDeal: activeSetDeal, buySet: buySet, takeNews: takeNews, SETS: SETS, itemById: itemById, minXp: minXp, defaultOf: defaultOf
+    grantItem: function (id) { return passGrant({ items: [id] }); }, resetProgress: resetProgress, stampNew: stampNew, passStamp: passStamp, shopVisible: shopVisible, shopWeeks: shopWeeks, shopCatalog: shopCatalog, shopTeasers: shopTeasers, shopNow: shopNow, shopRel: shopRel, WELCOME: WELCOME, welcomeGrant: welcomeGrant, welcomeNeeded: welcomeNeeded, steered: steered, pathUnitList: pathUnitList, buy: buy, equip: equip, wish: wish, setWish: setWish, coinsToday: coinsToday, parentCoins: parentCoins, stickers: stickers, pathState: pathState, pathLock: pathLock, adventInfo: adventInfo, advPlan: advPlan, advCan: advCan, advWin: advWin, pathStations: pathStations, goalMin: goalMin, freeDay: freeDay, planMin: planMin, weekPlan: weekPlan, pathProgress: pathProgress, bossNeedFor: bossNeedFor, bossRecord: bossRecord, bossLog: bossLog, pathSections: pathSections, pathSync: pathSync, pathComplete: pathComplete, claimChest: claimChest, boostStart: boostStart, boostInfo: boostInfo, boostActive: boostActive, stickerSlots: stickerSlots, buySlot: buySlot, SLOT_COST: STICKER_SLOT_COST, owns: owns, isActive: isActive, boost: boost, cbInfo: cbInfo, egOn: egOn, egMode: egMode, egAny: egAny, ascInfo: ascInfo, ascCheck: ascCheck, ascCoins: ascCoins, hoardInfo: hoardInfo, hoardBuy: hoardBuy, raidInfo: raidInfo, raidDone: raidDone, flawlessInfo: flawlessInfo, flawlessDone: flawlessDone, penInfo: penInfo, BOSS_MODS: BOSS_MODS, weekInfo: weekInfo, weekDone: weekDone, mascotInfo: mascotInfo, mascotPick: mascotPick, mascotFeed: mascotFeed, expInfo: expInfo, expCalc: expCalc, expStart: expStart, expCollect: expCollect, expTick: expTick, ELEMENTS: ELEMENTS, MONSTERS: MONSTERS, denBeaten: denBeaten, penFeed: penFeed, penCollect: penCollect, confusable: confusable, coinFactor: coinFactor, realUnreal: realUnreal, coinBoostOn: coinBoostOn, avgCoins: avgCoins, dealItem: dealItem, priceOf: priceOf, passInfo: passInfo, favs: favs, toggleFav: toggleFav, collection: collection, findCollItem: findCollItem, CUP_TIERS: CUP_TIERS, claimPassWeek: claimPassWeek, claimPassTier: claimPassTier, claimPassCrew: claimPassCrew, claimPassFinale: claimPassFinale, passMeta: passMeta, rarityOf: rarityOf, shopList: shopList, activeSetDeal: activeSetDeal, buySet: buySet, takeNews: takeNews, SETS: SETS, itemById: itemById, minXp: minXp, defaultOf: defaultOf
   };
 })(window);
