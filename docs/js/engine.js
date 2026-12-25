@@ -1226,7 +1226,7 @@
   function penInfo() {
     var p = eg().pen, away = awayNames(), ur = urReady(), rows = MONSTERS.map(function (m) {
       var n = m[1], b = p.b[n] || { wins: 0, fed: 0 }, st = penStage(b), sc = b.wins + (b.fed || 0), lo = st === 0 ? 0 : st === 1 ? 1 : st === 2 ? 4 : 9, hi = st === 0 ? 1 : st === 1 ? 4 : st === 2 ? 9 : 9;
-      return { id: m[0], name: n, emo: m[2], el: m[3], wins: b.wins, fed: b.fed || 0, stage: st, stageName: PEN_STAGE[st], gold: away[n] ? 0 : PEN_GOLD[st], away: away[n] || "", pct: st === 3 ? 100 : Math.round(Math.max(0, sc - lo) * 100 / (hi - lo)), max: st === 3, hatched: st > 0, locked: m[0] === "urungetuem" && !ur && st === 0, elLocked: !!m[3] && ELEMENTS.map(function (x) { return x.k; }).indexOf(m[3]) > elOpenIdx() && !b.wins };
+      return { id: m[0], name: n, emo: m[2], el: m[3], wins: b.wins, fed: b.fed || 0, stage: st, stageName: PEN_STAGE[st], gold: away[n] ? Math.floor(PEN_GOLD[st] / 2) : PEN_GOLD[st], away: away[n] || "", pct: st === 3 ? 100 : Math.round(Math.max(0, sc - lo) * 100 / (hi - lo)), max: st === 3, hatched: st > 0, locked: m[0] === "urungetuem" && !ur && st === 0, elLocked: !!m[3] && ELEMENTS.map(function (x) { return x.k; }).indexOf(m[3]) > elOpenIdx() && !b.wins };
     });
     var perDay = rows.reduce(function (a, r) { return a + r.gold; }, 0), days = Math.max(0, Math.min(PEN_CAP, dayDiff(p.last || today(), today())));
     var inn = rows.filter(function (r) { return r.hatched; }).length, alt = rows.filter(function (r) { return r.max; }).length;
@@ -1257,7 +1257,7 @@
   }
   /* 6. Expeditionen (v2.212): ein Gebiet je Element; 1–3 ausgewachsene oder geschlüpfte Tiere losschicken. Dauer in echten Lernminuten (30/45/60) → 50/100/150 🪙,
      +50 % wenn ALLE Tiere zum Element des Gebiets gehören; bei 60 Min. gibt es eine feste Zusatzbeute je Element. Höchstens 2 Starts am Tag, Tiere unterwegs bringen kein Gehege-Gold. */
-  var EXP_MIN = [30, 45, 60], EXP_COINS = { 30: 50, 45: 100, 60: 150 }, EXP_DAY = 2;
+  var EXP_MIN = [30, 45, 60], EXP_COINS = { 30: 30, 45: 60, 60: 90 }, EXP_DAY = 2;
   var EXP_EXTRA = { feuer: "🪙 Münz-Booster ×2 (15 Min.)", wasser: "⚡ 1 XP-Booster", erde: "🍖 1× Gratis-Futter", luft: "🌬️ 1 Tag Gehege-Gold dazu", schatten: "🛡️ 1 Streakretter", eis: "⭐ 200 XP" };
   function expState() { var p = eg(); if (!p.exp) p.exp = { run: {}, day: "", n: 0, done: 0 }; if (p.exp.day !== today()) { p.exp.day = today(); p.exp.n = 0; } return p.exp; }
   function expInfo() {
@@ -1278,7 +1278,7 @@
     if (team.length < 1 || team.length > 3) return { ok: false, why: "team" };
     var away = awayNames(), ok = team.every(function (n) { var r = info.rows.filter(function (q) { return q.name === n; })[0]; return r && r.hatched && !away[n]; });
     if (!ok) return { ok: false, why: "team" };
-    var all = team.every(function (n) { var m = monOf(n); return m && m[3] === el; }), coins = Math.round(EXP_COINS[min] * (all ? 1.5 : 1));
+    var all = team.every(function (n) { var m = monOf(n); return m && m[3] === el; }), coins = Math.round(EXP_COINS[min] * team.length * (all ? 1.5 : 1));
     x.run[el] = { team: team, min: min, left: min * 60, all: all, coins: coins }; x.n++;
     ev("eg", { k: "exp", a: "start", el: el, n: team.length, min: min, all: all ? 1 : 0 }); save(true);
     return { ok: true, coins: coins, all: all };

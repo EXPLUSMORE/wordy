@@ -1,3 +1,9 @@
+## 2.214.0 – Expeditionen: Beute je Tier
+
+- Die Beute wächst mit der Teamgröße: 30/60/90 🪙 je Tier für 30/45/60 Min., +50 % wenn alle Tiere zum Element passen (3 passende Tiere bei 60 Min.: 405 🪙).
+- Tiere auf Expedition verdienen im Gehege das halbe Gold weiter (vorher nichts).
+- Texte der Expeditionskarte angepasst. Laufende Expeditionen behalten ihre alte Beute.
+
 ## 2.213.7 – Gehege: Elemente einklappbar
 
 - Die Tierliste im Drachengehege ist nach Element einklappbar (Tipp auf die Elementzeile, Pfeil zeigt den Zustand). Standard: nur das aktuelle Element ist offen, der Rest zu; die Wahl bleibt beim Füttern erhalten.
