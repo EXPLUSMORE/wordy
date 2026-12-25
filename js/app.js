@@ -2042,10 +2042,10 @@
   function egFigure() { return heroHtml(S.state.profile.avatar, 0); }
   function egEmbers(n) { var h = ""; for (var i = 0; i < n; i++) h += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;animation-delay:' + (Math.random() * 6).toFixed(2) + 's;animation-duration:' + (4 + Math.random() * 5).toFixed(2) + 's;font-size:' + (8 + Math.random() * 10 | 0) + 'px">' + (i % 4 ? "🔥" : "✨") + '</i>'; return h; }
   function egStars(n) { var h = ""; for (var i = 0; i < Math.min(n, 12); i++) h += '<span style="animation-delay:' + (i * 0.12) + 's">★</span>'; return h + (n > 12 ? '<small>+' + (n - 12) + '</small>' : ""); }
-  var penGrew = "", expSel = null;
+  var penGrew = "", expSel = null, penOpen = {};
   function penGroups(pi) { var g = S.ELEMENTS.map(function (el) { var rs = pi.rows.filter(function (r) { return r.el === el.k; }), lk = rs.every(function (r) { return r.elLocked; });
-      return { t: el.ic + " " + el.n + (lk ? " 🔒" : ""), c: lk ? "#555" : el.c, lock: lk, n: lk ? "wird freigeschaltet, wenn das vorige Element besiegt ist" : rs.filter(function (r) { return r.max; }).length + " / " + rs.length + " ausgewachsen · Gebiet " + el.area, rows: lk ? [] : rs }; });
-    var ur = pi.rows.filter(function (r) { return !r.el; }); if (ur.length) g.push({ t: "🐉 Ur-Ungetüm", c: "#f2a132", n: "das 31. Tier", rows: ur }); return g; }
+      return { k: el.k, t: el.ic + " " + el.n + (lk ? " 🔒" : ""), c: lk ? "#555" : el.c, lock: lk, n: lk ? "wird freigeschaltet, wenn das vorige Element besiegt ist" : rs.filter(function (r) { return r.max; }).length + " / " + rs.length + " ausgewachsen · Gebiet " + el.area, rows: lk ? [] : rs }; });
+    var ur = pi.rows.filter(function (r) { return !r.el; }); if (ur.length) g.push({ k: "ur", t: "🐉 Ur-Ungetüm", c: "#f2a132", n: "das 31. Tier", rows: ur }); return g; }
   function mascotFeedBtn(mi) {
     var pick = (mi.choices && mi.choices.length) || mi.has;
     if (!mi.has) return pick ? '<button class="hh-feed go" data-act="mascotchoose">🐲 Maskottchen wählen</button>' : '<div class="hh-feed none">🔒 Maskottchen ab dem ersten ausgewachsenen Tier</div>';
@@ -2112,11 +2112,11 @@
         }).join("") + (pi.inn ? "" : '<div class="pg-pen s0"><div class="pg-d">🥚</div><div class="pg-n">Noch leer</div><div class="pg-s">Besiege einen Boss</div></div>') + '</div>' +
         '<div class="pg-stats"><div><b>🪙 ' + PN(pi.wait) + '</b><span>wartet im Gehege</span></div><div><b>' + pi.inn + '</b><span>Drachen</span></div><div><b>+' + PN(pi.perDay) + '/Tag</b><span>Gehege-Gold</span></div></div>' +
         '<button class="btn wide lg eg-go" data-act="pencollect"' + (pi.wait ? "" : " disabled") + '>' + (pi.wait ? "🪙 Gehege-Gold einsammeln (+" + PN(pi.wait) + ")" : (pi.perDay ? "Heute ist alles eingesammelt" : "Besiege Bosse, damit Eier schlüpfen")) + '</button>' +
-        '<div class="pg-list">' + penGroups(pi).map(function (g) { return '<div class="pg-grp" style="--ec:' + g.c + '"><b>' + g.t + '</b><small>' + g.n + '</small></div>' + g.rows.map(function (r) {
+        '<div class="pg-list">' + (function () { var gs = penGroups(pi), cur = null; gs.forEach(function (g) { if (cur === null && !g.lock && g.rows.some(function (r) { return !r.max; })) cur = g.k; }); gs.forEach(function (g) { g.open = penOpen[g.k] != null ? penOpen[g.k] : g.k === cur; }); return gs; })().map(function (g) { return '<button class="pg-grp' + (g.open ? " open" : "") + '" data-act="pengrp" data-k="' + g.k + '" style="--ec:' + g.c + '"><b>' + (g.rows.length ? '<span class="pg-ar">▸</span> ' : "") + g.t + '</b><small>' + g.n + '</small></button>' + (!g.open ? "" : g.rows.map(function (r) {
           if (!r.hatched) return r.locked ? '<div class="pg-it egg"><div class="pg-e" style="filter:grayscale(1)">❔</div><div class="pg-t"><b>???</b><div>Erscheint, wenn alle 30 anderen ausgewachsen sind.</div></div><span class="pg-fd g">🔒</span></div>' : '<div class="pg-it egg"><div class="pg-e" style="filter:grayscale(1)">🥚</div><div class="pg-t"><b>' + esc(r.name) + '</b><div>Wird im Tages-Boss besiegt, dann schlüpft er.</div></div><span class="pg-fd g">🔒</span></div>';
           return '<div class="pg-it"><div class="pg-e">' + (EG_ICON[r.name] || "🐲") + '</div><div class="pg-t"><b>' + esc(r.name) + ' · ' + r.stageName + '</b><div>' + r.wins + (r.wins === 1 ? " Sieg" : " Siege") + (r.fed ? " · " + r.fed + "× gefüttert" : "") + ' · ' + (r.away ? "🧭 auf Expedition" : "gibt +" + r.gold + " 🪙/Tag") + '</div><div class="pg-bar"><i style="width:' + Math.max(6, r.pct) + '%"></i></div></div>' +
             (r.max ? '<span class="pg-fd g">Max</span>' : '<button class="pg-fd" data-act="penfeed" data-id="' + esc(r.name) + '">Füttern ' + PN(pi.feed) + ' 🪙</button>') + '</div>';
-        }).join(""); }).join("") + '</div>' +
+        }).join("")); }).join("") + '</div>' +
         '<p class="pg-foot">' + (pi.done ? "👑 Alle 31 sind ausgewachsen – du bist Hortkönig!" : "Alle 31 eingezogen und ausgewachsen: einmalig +" + PN(pi.doneCoins) + " 🪙 und der Drachenhüter-Ruhm 🐉") + '</p></section>';
     }
     if (pi.on && pi.alt) {
@@ -4641,6 +4641,7 @@
       var pc = S.penCollect();
       if (pc.ok) { toast("🪙 +" + pc.coins.toLocaleString("de-DE") + " Gehege-Gold eingesammelt!", 2400); renderHeader(); render(); } else toast("Gerade liegt nichts im Gehege.");
     }
+    else if (a === "pengrp") { var gk = act.getAttribute("data-k"), was = act.classList.contains("open"); penOpen[gk] = !was; var sg = view.scrollTop; render(); view.scrollTop = sg; }
     else if (a === "mascotchoose") mascotSheet();
     else if (a === "mascotpick") { S.mascotPick(act.getAttribute("data-id")); var sya = view.scrollTop; render(); view.scrollTop = sya; }
     else if (a === "mascotfeed") { var mf = S.mascotFeed(); if (mf.ok) { toast("🍖 Mmmh! " + mf.stateName, 2600); renderHeader(); } else toast(mf.why === "coins" ? "Dafür fehlen dir noch " + (mf.need - S.state.coins).toLocaleString("de-DE") + " 🪙." : "Das geht gerade nicht."); var syb = view.scrollTop; render(); view.scrollTop = syb; }

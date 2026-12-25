@@ -1,3 +1,7 @@
+## 2.213.7 – Gehege: Elemente einklappbar
+
+- Die Tierliste im Drachengehege ist nach Element einklappbar (Tipp auf die Elementzeile, Pfeil zeigt den Zustand). Standard: nur das aktuelle Element ist offen, der Rest zu; die Wahl bleibt beim Füttern erhalten.
+
 ## 2.213.6 – Wochenboss-Siegerehrung korrigiert
 
 - Nach dem Wochenboss erschien die Flawless-Ehrung („100 Wörter, 0 Fehler“). Jetzt: Boss-Ehrung „Wochenboss besiegt“ mit 150 Treffern und 7.500 🪙.

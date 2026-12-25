@@ -2056,7 +2056,7 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
 .pg-sc{position:relative;margin-top:10px;padding:34px 6px 34px;max-height:520px;overflow-y:auto;background:radial-gradient(ellipse at 50% 105%,#ff7a1a 0,#b9300f 28%,#3a0f0a 60%,#180806 100%);display:grid;grid-template-columns:repeat(3,1fr);row-gap:6px}
 .pg-sc:before{content:"";position:absolute;left:0;right:0;top:0;height:60px;background:radial-gradient(circle at 18% 40%,#ffd27a66 0 2px,transparent 3px),radial-gradient(circle at 80% 30%,#ffd27a66 0 2px,transparent 3px),radial-gradient(circle at 55% 60%,#fff6 0 1.5px,transparent 3px)}
 .pg-sc:after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:linear-gradient(90deg,#ff5a14,#ffb02e,#ff5a14);filter:blur(1px);opacity:.9}
-.pg-grp{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 4px;padding:6px 10px;border-radius:10px;background:var(--ec,#444);color:#fff}.pg-grp small{opacity:.9;font-size:11px}
+.pg-grp{width:100%;border:0;text-align:left;cursor:pointer;font:inherit;display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 4px;padding:6px 10px;border-radius:10px;background:var(--ec,#444);color:#fff}.pg-grp small{opacity:.9;font-size:11px}
 .xp-list{padding:0 14px 10px;display:grid;gap:10px}.xp-area{border-radius:14px;padding:10px;background:#ffffff10;border-left:6px solid var(--ec)}.xp-h{display:flex;justify-content:space-between;align-items:baseline}.xp-sub{font-size:12px;opacity:.85;margin:6px 0}
 .xp-pick{display:flex;flex-wrap:wrap;gap:6px;max-height:190px;overflow-y:auto;margin:6px 0}.xp-chip{display:flex;flex-direction:column;align-items:center;min-width:62px;padding:4px 6px;border-radius:10px;border:2px solid transparent;background:#ffffff14;color:inherit;font-size:24px}.xp-chip small{font-size:9px}.xp-chip.fit{background:#ffffff26}.xp-chip.on{border-color:#ffcf6b;background:#ffcf6b33}
 .xp-mins{display:flex;gap:6px}.xp-m{flex:1;padding:6px;border-radius:10px;border:2px solid transparent;background:#ffffff14;color:inherit;font-weight:800}.xp-m small{display:block;font-weight:600}.xp-m.on{border-color:#ffcf6b}.xp-go{margin-top:6px}
@@ -2067,6 +2067,7 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
 @keyframes mcHeart{0%{transform:translateY(0) scale(.5);opacity:0}25%{opacity:1}100%{transform:translateY(-50px) scale(1.2);opacity:0}}@keyframes mcTear{0%{transform:translateY(0);opacity:1}100%{transform:translateY(26px);opacity:0}}@keyframes mcZz{0%{transform:translate(0,10px) scale(.6);opacity:0}30%{opacity:1}100%{transform:translate(10px,-30px) scale(1.2);opacity:0}}@keyframes mcBub{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .mc-body{padding:0 14px 12px}.mc-st{margin-bottom:8px}.hh-name{position:absolute;left:10px;bottom:52px;width:138px;z-index:4;border:2px solid #ffffff55;background:rgba(0,0,0,.5);color:#fff3e0;border-radius:99px;padding:5px 8px;font-size:13px;font-weight:800;display:flex;justify-content:center;gap:6px;align-items:center}.hh-ok{font-size:11px;font-weight:700;color:#8fe39a}.hh-name:has(.hh-ok){bottom:14px}.hh-feed{position:absolute;left:10px;bottom:12px;width:138px;text-align:center;font-size:13px;font-weight:800;border-radius:99px;padding:7px 6px;z-index:4;border:2px solid #ffcf6b;color:#fff3e0;background:rgba(0,0,0,.45)}.hh-feed.go{background:linear-gradient(#ffb13d,#e5791a);color:#3a1204;box-shadow:0 3px 0 #7a3a0a;animation:feedPulse 1.6s ease-in-out infinite}.hh-feed.dis{filter:grayscale(.5);animation:none}.hh-feed.ok,.hh-feed.none{font-weight:700;font-size:12px;border-color:#ffffff44}
 @keyframes feedPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.pg-ar{display:inline-block;transition:transform .2s}.pg-grp.open .pg-ar{transform:rotate(90deg)}
 /* BOSS-BESONDERHEITEN */
 .eg-mods{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.eg-mod{border:2px solid #ffcf6b88;background:#ffffff14;color:inherit;border-radius:99px;padding:5px 12px;font-weight:800;font-size:13px}
 .bi-ov{position:fixed;inset:0;z-index:99999;background:#000c;display:grid;place-items:center;padding:14px;overflow-y:auto}.bi-in{background:#2a0f07;border:2px solid #f2a132;border-radius:18px;padding:16px;max-width:420px;width:100%;color:#fff}
@@ -2122,7 +2123,7 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
 </style>
 
 
-<script>window.WORDY_VERSION="2.213.5";window.WORDY_BUILD="99b5cc513c";</script>
+<script>window.WORDY_VERSION="2.213.6";window.WORDY_BUILD="99f1ed5c14";</script>
 </head>
 <body>
 <div id="app">
@@ -16456,10 +16457,10 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
   function egFigure() { return heroHtml(S.state.profile.avatar, 0); }
   function egEmbers(n) { var h = ""; for (var i = 0; i < n; i++) h += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;animation-delay:' + (Math.random() * 6).toFixed(2) + 's;animation-duration:' + (4 + Math.random() * 5).toFixed(2) + 's;font-size:' + (8 + Math.random() * 10 | 0) + 'px">' + (i % 4 ? "🔥" : "✨") + '</i>'; return h; }
   function egStars(n) { var h = ""; for (var i = 0; i < Math.min(n, 12); i++) h += '<span style="animation-delay:' + (i * 0.12) + 's">★</span>'; return h + (n > 12 ? '<small>+' + (n - 12) + '</small>' : ""); }
-  var penGrew = "", expSel = null;
+  var penGrew = "", expSel = null, penOpen = {};
   function penGroups(pi) { var g = S.ELEMENTS.map(function (el) { var rs = pi.rows.filter(function (r) { return r.el === el.k; }), lk = rs.every(function (r) { return r.elLocked; });
-      return { t: el.ic + " " + el.n + (lk ? " 🔒" : ""), c: lk ? "#555" : el.c, lock: lk, n: lk ? "wird freigeschaltet, wenn das vorige Element besiegt ist" : rs.filter(function (r) { return r.max; }).length + " / " + rs.length + " ausgewachsen · Gebiet " + el.area, rows: lk ? [] : rs }; });
-    var ur = pi.rows.filter(function (r) { return !r.el; }); if (ur.length) g.push({ t: "🐉 Ur-Ungetüm", c: "#f2a132", n: "das 31. Tier", rows: ur }); return g; }
+      return { k: el.k, t: el.ic + " " + el.n + (lk ? " 🔒" : ""), c: lk ? "#555" : el.c, lock: lk, n: lk ? "wird freigeschaltet, wenn das vorige Element besiegt ist" : rs.filter(function (r) { return r.max; }).length + " / " + rs.length + " ausgewachsen · Gebiet " + el.area, rows: lk ? [] : rs }; });
+    var ur = pi.rows.filter(function (r) { return !r.el; }); if (ur.length) g.push({ k: "ur", t: "🐉 Ur-Ungetüm", c: "#f2a132", n: "das 31. Tier", rows: ur }); return g; }
   function mascotFeedBtn(mi) {
     var pick = (mi.choices && mi.choices.length) || mi.has;
     if (!mi.has) return pick ? '<button class="hh-feed go" data-act="mascotchoose">🐲 Maskottchen wählen</button>' : '<div class="hh-feed none">🔒 Maskottchen ab dem ersten ausgewachsenen Tier</div>';
@@ -16526,11 +16527,11 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
         }).join("") + (pi.inn ? "" : '<div class="pg-pen s0"><div class="pg-d">🥚</div><div class="pg-n">Noch leer</div><div class="pg-s">Besiege einen Boss</div></div>') + '</div>' +
         '<div class="pg-stats"><div><b>🪙 ' + PN(pi.wait) + '</b><span>wartet im Gehege</span></div><div><b>' + pi.inn + '</b><span>Drachen</span></div><div><b>+' + PN(pi.perDay) + '/Tag</b><span>Gehege-Gold</span></div></div>' +
         '<button class="btn wide lg eg-go" data-act="pencollect"' + (pi.wait ? "" : " disabled") + '>' + (pi.wait ? "🪙 Gehege-Gold einsammeln (+" + PN(pi.wait) + ")" : (pi.perDay ? "Heute ist alles eingesammelt" : "Besiege Bosse, damit Eier schlüpfen")) + '</button>' +
-        '<div class="pg-list">' + penGroups(pi).map(function (g) { return '<div class="pg-grp" style="--ec:' + g.c + '"><b>' + g.t + '</b><small>' + g.n + '</small></div>' + g.rows.map(function (r) {
+        '<div class="pg-list">' + (function () { var gs = penGroups(pi), cur = null; gs.forEach(function (g) { if (cur === null && !g.lock && g.rows.some(function (r) { return !r.max; })) cur = g.k; }); gs.forEach(function (g) { g.open = penOpen[g.k] != null ? penOpen[g.k] : g.k === cur; }); return gs; })().map(function (g) { return '<button class="pg-grp' + (g.open ? " open" : "") + '" data-act="pengrp" data-k="' + g.k + '" style="--ec:' + g.c + '"><b>' + (g.rows.length ? '<span class="pg-ar">▸</span> ' : "") + g.t + '</b><small>' + g.n + '</small></button>' + (!g.open ? "" : g.rows.map(function (r) {
           if (!r.hatched) return r.locked ? '<div class="pg-it egg"><div class="pg-e" style="filter:grayscale(1)">❔</div><div class="pg-t"><b>???</b><div>Erscheint, wenn alle 30 anderen ausgewachsen sind.</div></div><span class="pg-fd g">🔒</span></div>' : '<div class="pg-it egg"><div class="pg-e" style="filter:grayscale(1)">🥚</div><div class="pg-t"><b>' + esc(r.name) + '</b><div>Wird im Tages-Boss besiegt, dann schlüpft er.</div></div><span class="pg-fd g">🔒</span></div>';
           return '<div class="pg-it"><div class="pg-e">' + (EG_ICON[r.name] || "🐲") + '</div><div class="pg-t"><b>' + esc(r.name) + ' · ' + r.stageName + '</b><div>' + r.wins + (r.wins === 1 ? " Sieg" : " Siege") + (r.fed ? " · " + r.fed + "× gefüttert" : "") + ' · ' + (r.away ? "🧭 auf Expedition" : "gibt +" + r.gold + " 🪙/Tag") + '</div><div class="pg-bar"><i style="width:' + Math.max(6, r.pct) + '%"></i></div></div>' +
             (r.max ? '<span class="pg-fd g">Max</span>' : '<button class="pg-fd" data-act="penfeed" data-id="' + esc(r.name) + '">Füttern ' + PN(pi.feed) + ' 🪙</button>') + '</div>';
-        }).join(""); }).join("") + '</div>' +
+        }).join("")); }).join("") + '</div>' +
         '<p class="pg-foot">' + (pi.done ? "👑 Alle 31 sind ausgewachsen – du bist Hortkönig!" : "Alle 31 eingezogen und ausgewachsen: einmalig +" + PN(pi.doneCoins) + " 🪙 und der Drachenhüter-Ruhm 🐉") + '</p></section>';
     }
     if (pi.on && pi.alt) {
@@ -19055,6 +19056,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
       var pc = S.penCollect();
       if (pc.ok) { toast("🪙 +" + pc.coins.toLocaleString("de-DE") + " Gehege-Gold eingesammelt!", 2400); renderHeader(); render(); } else toast("Gerade liegt nichts im Gehege.");
     }
+    else if (a === "pengrp") { var gk = act.getAttribute("data-k"), was = act.classList.contains("open"); penOpen[gk] = !was; var sg = view.scrollTop; render(); view.scrollTop = sg; }
     else if (a === "mascotchoose") mascotSheet();
     else if (a === "mascotpick") { S.mascotPick(act.getAttribute("data-id")); var sya = view.scrollTop; render(); view.scrollTop = sya; }
     else if (a === "mascotfeed") { var mf = S.mascotFeed(); if (mf.ok) { toast("🍖 Mmmh! " + mf.stateName, 2600); renderHeader(); } else toast(mf.why === "coins" ? "Dafür fehlen dir noch " + (mf.need - S.state.coins).toLocaleString("de-DE") + " 🪙." : "Das geht gerade nicht."); var syb = view.scrollTop; render(); view.scrollTop = syb; }
