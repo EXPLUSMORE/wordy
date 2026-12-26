@@ -81,6 +81,11 @@ Diese Einheiten haben **keine** `src`/`lic`-Angaben. Ihre Herkunft ist nicht bel
 | b-54 | 📦 Versand & Transport | Basis | 16 | own 16 | own 16 | Entwurf zur Prüfung: eigene Formulierung; Häufigkeit nicht gegen NGSL/BSL geprüft |
 | b-56 | 🗃️ Verwaltung: Formulare & Post | Basis | 16 | own 16 | own 16 | Entwurf zur Prüfung: eigene Formulierung; Häufigkeit nicht gegen NGSL/BSL geprüft |
 | b-57 | ⚙️ Produktion: Maschinen & Arbeitsschritte | Basis | 16 | own 16 | own 16 | Entwurf zur Prüfung: eigene Formulierung; Häufigkeit nicht gegen NGSL/BSL geprüft |
+| b-225 | 🧩 Phrasal Verbs · 1 | Bausteine | 15 | wikt 15 | wikt 15 | Entwurf |
+| b-226 | 🧩 Phrasal Verbs · 2 | Bausteine | 14 | wikt 14 | wikt 14 | Entwurf |
+| b-227 | 🧩 Phrasal Verbs · 3 | Bausteine | 14 | wikt 14 | wikt 14 | Entwurf |
+| b-228 | 🧩 Phrasal Verbs · 4 | Bausteine | 14 | wikt 14 | wikt 14 | Entwurf |
+| b-229 | 🔗 Linking Words | Bausteine | 19 | wikt 19 | wikt 17 | Entwurf |
 | b-77 | 🚢 Außenhandel & Zoll | Branchen | 18 | own 2, wikt 16 | own 2, wikt 3 | Entwurf |
 | b-78 | 🏢 Immobilien & Vermietung | Branchen | 20 | own 4, wikt 16 | own 3, wikt 3 | Entwurf |
 | b-79 | ⚡ Energie & Versorger (1) | Branchen | 15 | own 1, wikt 14 | wikt 4 | Entwurf |
@@ -104,6 +109,13 @@ Diese Einheiten haben **keine** `src`/`lic`-Angaben. Ihre Herkunft ist nicht bel
 | b-74 | ⚖️ Arbeitsrecht & Betriebsrat (1) | Fachgebiete | 13 | own 2, wikt 11 | own 2, wikt 4 | Entwurf |
 | b-75 | ⚖️ Arbeitsrecht & Betriebsrat (2) | Fachgebiete | 13 | own 3, wikt 10 | own 2, wikt 1 | Entwurf |
 | b-76 | 📬 Mahnwesen & Forderungen | Fachgebiete | 13 | own 3, wikt 10 | wikt 3 | Entwurf |
+| b-218 | 🎸 Sport, Musik & Spiele · 1 | Freizeit | 17 | wikt 17 | wikt 6 | Entwurf |
+| b-219 | 🎸 Sport, Musik & Spiele · 2 | Freizeit | 16 | wikt 16 | wikt 1 | Entwurf |
+| b-220 | 🎸 Sport, Musik & Spiele · 3 | Freizeit | 16 | wikt 16 | wikt 5 | Entwurf |
+| b-221 | ⚖️ Recht, Schule & Medizin · 1 | Gesellschaft | 17 | wikt 17 | wikt 5 | Entwurf |
+| b-222 | ⚖️ Recht, Schule & Medizin · 2 | Gesellschaft | 16 | wikt 16 | wikt 3 | Entwurf |
+| b-223 | 👷 Berufe · 1 | Gesellschaft | 19 | wikt 19 | wikt 2 | Entwurf |
+| b-224 | 👷 Berufe · 2 | Gesellschaft | 19 | wikt 19 | wikt 3 | Entwurf |
 | b-61 | 🔤 Akronyme & Buzzwords | Jargon | 20 | own 2, wikt 18 | own 1, wikt 4 | Entwurf |
 | b-62 | ⚙️ Phrasal Verbs im Büro (1) | Jargon | 13 | own 6, wikt 7 | own 6, wikt 7 | Entwurf |
 | b-63 | ⚙️ Phrasal Verbs im Büro (2) | Jargon | 12 | own 3, wikt 9 | own 3, wikt 7 | Entwurf |
@@ -211,6 +223,8 @@ Diese Einheiten haben **keine** `src`/`lic`-Angaben. Ihre Herkunft ist nicht bel
 | b-94 | 🏗️ Bauen, Farben & Zahlen (Redewendungen) (2) | Sprüche | 13 | own 3, wikt 10 | own 2, wikt 3 | Entwurf |
 | b-95 | 🎲 Redewendungen: Sport, Spiel & See | Sprüche | 17 | own 4, wikt 13 | own 1, wikt 5 | Entwurf |
 | b-96 | 🍳 Essen & Kochen (Redewendungen) | Sprüche | 12 | own 2, wikt 10 | wikt 7 | Entwurf |
+| b-216 | 🔬 Wissenschaft & Natur · 1 | Wissenschaft | 12 | wikt 12 | wikt 5 | Entwurf |
+| b-217 | 🔬 Wissenschaft & Natur · 2 | Wissenschaft | 12 | wikt 12 | wikt 3 | Entwurf |
 
 ## Offene Punkte (rechtlich und fachlich, keine Rechtsberatung)
 

@@ -1,3 +1,10 @@
+## 2.219.0 – Neue Wortbereiche: Wissenschaft, Freizeit, Gesellschaft, Bausteine
+
+- Vier neue Business-Stufen (in Lernen › Einheiten › Stufe wählbar), 14 Einheiten (b-216 bis b-229), 220 Wörter: **Wissenschaft** (Mathe, Weltall, Natur, Körper), **Freizeit** (Sport, Musik, Spiele, Computer), **Gesellschaft** (Recht, Schule, Medizin, Berufe), **Bausteine** (57 Phrasal Verbs, 19 Linking Words).
+- Alles nur aus Wiktionary (Übersetzung, Wortart, Beispielsatz), Auswahl nach Alltagshäufigkeit (Untertitel-Korpus) und Fachgebiet, jedes Wort gegen die deutsche Wiktionary geprüft; Artikel gegen das Geschlecht dort abgeglichen. Unsichere, seltene und mehrdeutige Einträge wurden aussortiert, deshalb ist die Menge klein.
+- Nicht aufgenommen, weil nicht sauber prüfbar: britisch/amerikanische Wortpaare, Länderkunde, Wortbildung (Vor-/Nachsilben).
+- Lernpfad, Spiele und Suche nehmen die Einheiten automatisch auf. Dashboard-Listen kennen die neuen Stufen.
+
 ## 2.218.0 – Reiter „Grammatik“ für alle Spuren
 
 - Lernen hat einen eigenen Reiter **🧩 Grammatik** (zwischen Einheiten und Suche), sichtbar in jeder Spur, auch Business und Prüfung.

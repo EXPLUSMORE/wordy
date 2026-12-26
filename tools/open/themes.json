@@ -5,7 +5,11 @@
   "Basis": 1500,
   "Aufbau": 3000,
   "Profi": 99999,
-  "Prüfung": 99999
+  "Prüfung": 99999,
+  "Wissenschaft": 99999,
+  "Freizeit": 99999,
+  "Gesellschaft": 99999,
+  "Bausteine": 99999
  },
  "units": [
   {
@@ -1822,6 +1826,132 @@
    "cefr": "C1",
    "icon": "🎓",
    "title": "Prüfung C1 · 28",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-216",
+   "k": "Wissenschaft",
+   "cefr": "B1",
+   "icon": "🔬",
+   "title": "Wissenschaft & Natur · 1",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-217",
+   "k": "Wissenschaft",
+   "cefr": "B1",
+   "icon": "🔬",
+   "title": "Wissenschaft & Natur · 2",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-218",
+   "k": "Freizeit",
+   "cefr": "B1",
+   "icon": "🎸",
+   "title": "Sport, Musik & Spiele · 1",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-219",
+   "k": "Freizeit",
+   "cefr": "B1",
+   "icon": "🎸",
+   "title": "Sport, Musik & Spiele · 2",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-220",
+   "k": "Freizeit",
+   "cefr": "B1",
+   "icon": "🎸",
+   "title": "Sport, Musik & Spiele · 3",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-221",
+   "k": "Gesellschaft",
+   "cefr": "B1",
+   "icon": "⚖️",
+   "title": "Recht, Schule & Medizin · 1",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-222",
+   "k": "Gesellschaft",
+   "cefr": "B1",
+   "icon": "⚖️",
+   "title": "Recht, Schule & Medizin · 2",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-223",
+   "k": "Gesellschaft",
+   "cefr": "B1",
+   "icon": "👷",
+   "title": "Berufe · 1",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-224",
+   "k": "Gesellschaft",
+   "cefr": "B1",
+   "icon": "👷",
+   "title": "Berufe · 2",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-225",
+   "k": "Bausteine",
+   "cefr": "B1",
+   "icon": "🧩",
+   "title": "Phrasal Verbs · 1",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-226",
+   "k": "Bausteine",
+   "cefr": "B1",
+   "icon": "🧩",
+   "title": "Phrasal Verbs · 2",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-227",
+   "k": "Bausteine",
+   "cefr": "B1",
+   "icon": "🧩",
+   "title": "Phrasal Verbs · 3",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-228",
+   "k": "Bausteine",
+   "cefr": "B1",
+   "icon": "🧩",
+   "title": "Phrasal Verbs · 4",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-229",
+   "k": "Bausteine",
+   "cefr": "B1",
+   "icon": "🔗",
+   "title": "Linking Words",
    "topics": [],
    "categories": []
   }
