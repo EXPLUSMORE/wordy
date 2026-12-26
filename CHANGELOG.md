@@ -1,3 +1,9 @@
+## 2.217.0 – Lernpfad für die Prüfungs-Wörter
+
+- Wählt man in Lernen › Einheiten die Gruppe „Prüfung“, führt der Pfad von A1 bis C1 durch alle 83 Einheiten (343 Stationen): je Einheit Stationen und Boss-Runde, dazu vor jeder Einheit eine 🔁 Wiederholung (schwächste Wörter der Einheit davor und drei davor).
+- Neu: 🎓 Stufen-Test am Ende jeder Stufe (A1, A2, B1, B2, C1): 24 Wörter quer durch die ganze Stufe im Modus „Letztes Herz“, Ziel 10 richtig (Boss-Schwierigkeit aus dem Dashboard wirkt), mit Truhe. Der Test wird nie als „schon gekonnt“ übersprungen.
+- Die übrigen Business-Pfade bleiben unverändert (keine Wiederholungen, kein Stufen-Test).
+
 ## 2.216.1 – Prüfungs-Wortschatz gegen Lexikon geprüft
 
 - Alle 2.122 Prüfungs-Wörter gegen die deutsche Wiktionary (Rückrichtung Deutsch → Englisch) geprüft: 1.699 bestätigt, 347 abweichend, 76 ohne Eintrag. Falsche und irreführende Einträge entfernt (u. a. Beugungsformen wie „der Vorräte“, „der Typen“, falsche Sinne wie „to cope = schaffen“, „hardly = hart“, „factor = der Agent“); 138 Wörter entfallen.

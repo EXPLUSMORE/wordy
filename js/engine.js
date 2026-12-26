@@ -2086,6 +2086,7 @@
     var r = global.WordySync && global.WordySync.remote ? (global.WordySync.remote() || {}).bossDiff : "";
     return r === "leicht" ? 0.7 : r === "schwer" ? 1.3 : 1;
   }
+  function examLevel(u) { var m = u && u.k === "Prüfung" && /Prüfung (A1|A2|B1|B2|C1)\b/.exec(u.title || ""); return m ? m[1] : ""; }
   function pathStations() {
     var ul = pathUnitList(), bf = bossFactor(), key = state.settings.track + ":" + bf + ":" + ul.map(function (u) { return u.id; }).join(",");
     if (pathCache && pathCacheKey === key) return pathCache;
@@ -2113,12 +2114,18 @@
           (global.GRAMMAR || []).forEach(function (t) { if (!t.soon && t.unit === u.id) sec.splice(sec.length - 1, 0, { id: "G" + t.id, unit: u.id, section: secId, sectionTitle: sec[0].sectionTitle, words: [], gram: t.id, gtitle: t.title, last: false }); });
           sec.forEach(function (s, ix) { s.n = ix + 1; s.of = sec.length; });
         }
-        if (part === 0 && ui >= 1 && state.settings.track !== "business") {   // 🔁 Wiederholung (v2.193): Rückblick auf die Einheit davor und drei davor, vor den Stationen des Kapitels
+        if (part === 0 && ui >= 1 && (state.settings.track !== "business" || u.k === "Prüfung")) {   // 🔁 Wiederholung (v2.193): Rückblick auf die Einheit davor und drei davor, vor den Stationen des Kapitels
           var ru = [ul[ui - 1].id]; if (ui >= 3) ru.push(ul[ui - 3].id);
           sec.unshift({ id: "R" + u.id, unit: u.id, section: secId, sectionTitle: sec[0].sectionTitle, words: [], review: true, reviewUnits: ru, last: false });
           sec.forEach(function (s2, ix) { s2.n = ix + 1; s2.of = sec.length; });
         }
         out = out.concat(sec);
+      }
+      var lv = examLevel(u), nx = ul[ui + 1];
+      if (lv && !(nx && nx.k === u.k && examLevel(nx) === lv)) {   // 🎓 Stufen-Test (v2.217): letzter Baustein jeder Prüfungs-Stufe, 24 Wörter quer durch die ganze Stufe
+        var lw = []; ul.forEach(function (x) { if (x.k === u.k && examLevel(x) === lv) x.words.forEach(function (w, i) { lw.push(x.id + "#" + i); }); });
+        var step = lw.length / Math.min(24, lw.length), tw = []; for (var q = 0; q < Math.min(24, lw.length); q++) tw.push(lw[Math.floor(q * step)]);
+        out.push({ id: "X" + lv, unit: u.id, section: "X" + lv, sectionTitle: "Stufen-Test " + lv, words: [], reviewWords: tw, exam: true, last: true, n: 1, of: 1, bossMode: "survival", bossNeed: Math.max(5, Math.round(10 * bf)) });
       }
     });
     out.forEach(function (s, i) { s.index = i; });
@@ -2165,7 +2172,7 @@
     function gramAuto(i) { if ((st[i].gram || st[i].review) && !p.stars[st[i].id] && laterDone(i)) { p.stars[st[i].id] = 1; p.auto = (p.auto || 0) + 1; moved = true; } return !!p.stars[st[i].id]; }   // neue Grammatik-Station in schon geschafftem Abschnitt: nicht zurückwerfen
     while (pos < st.length && (p.stars[st[pos].id] || gramAuto(pos))) pos++;   // Reihenfolge streng: die erste Station ohne Sterne ist dran
     while (pos < st.length) {
-      if (st[pos].gram) break;   // Grammatik wird nie übersprungen
+      if (st[pos].gram || st[pos].exam) break;   // Grammatik und Stufen-Test werden nie übersprungen
       if (p.run && p.run.id === st[pos].id && Date.now() - p.run.t < 7200000) break;   // Station läuft gerade: nicht mitten in der Runde als „schon gekonnt“ überspringen (sonst keine Truhe)
       var s = st[pos], all = stWords(s).concat(s.verbIds || []).every(function (id) { return levelOf(id) >= 3; });
       if (!all) break;
