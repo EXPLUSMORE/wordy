@@ -1304,7 +1304,7 @@
       '</section>';
 
     if (global.VTOB) html += global.VTOB.card();
-    var bi = S.boostInfo(); html += (bi.stock > 0 && !bi.on && !S.realUnreal() ? '<button class="boostbn" data-act="boostsheet"><span>⚡</span><div><b>' + bi.stock + ' XP-' + plural(bi.stock, "Booster", "Booster") + ' bereit</b><small>Tippen zum Starten: 15 Minuten doppelte XP</small></div></button>' : "") + adventTile() + herbstCard() + arcadeCard() + resumeCard() + planCard() + dayCard(pct);
+    var bi = S.boostInfo(); html += (bi.stock > 0 && !bi.on && !S.realUnreal() ? '<button class="boostbn" data-act="boostsheet"><span>⚡</span><div><b>' + bi.stock + ' XP-' + plural(bi.stock, "Booster", "Booster") + ' bereit</b><small>Tippen zum Starten: 15 Minuten doppelte XP</small></div></button>' : "") + adventTile() + (global.VTW ? global.VTW.tile() : "") + herbstCard() + arcadeCard() + resumeCard() + planCard() + dayCard(pct);
 
     var wish = S.wish(), wpc = wish ? Math.min(100, Math.round(st.coins * 100 / Math.max(1, wish.cost))) : 0;
     html += '<section class="card"><div class="row" style="align-items:center;gap:8px"><div class="eyebrow" style="flex:1 1 auto">Tagesmissionen</div>' +
@@ -1664,11 +1664,13 @@
     var mathOn = einmalOn() && !!global.VTK, contract = S.mathMode() === "on", MS = { mpfad: 1, mueben: 1, mwis: 1, mstats: 1 };
     if (lernSeg === "mal" || lernSeg === "mathe") lernSeg = mathOn ? (contract ? "mpfad" : "mueben") : "units";   // Einmaleins wohnt seit 2.190 in „Mathe“
     if (MS[lernSeg] && (!mathOn || (lernSeg === "mpfad" && !contract))) lernSeg = mathOn ? "mueben" : "units";
-    var seg = detailUnit ? "units" : lernSeg, fach = MS[seg] ? "mathe" : "englisch";
+    var wissOn = !!global.VTW, WS = { wentd: 1, wfaecher: 1, wquiz: 1, wsamml: 1 };
+    if (WS[lernSeg] && !wissOn) lernSeg = "units";
+    var seg = detailUnit ? "units" : lernSeg, fach = MS[seg] ? "mathe" : WS[seg] ? "wissen" : "englisch";
     if (seg === "pfad" && !pfadOn) seg = "units";
-    var sub = fach === "mathe" ? (contract ? [["mpfad", "🗺️ Pfad"]] : []).concat([["mueben", "✖️ Üben"], ["mwis", "💡 Wissen"], ["mstats", "📈 Fortschritt"]])
+    var sub = fach === "wissen" ? [["wentd", "💡 Entdecken"], ["wfaecher", "🗂️ Fächer"], ["wquiz", "🎯 Quiz"], ["wsamml", "🏅 Sammlung"]] : fach === "mathe" ? (contract ? [["mpfad", "🗺️ Pfad"]] : []).concat([["mueben", "✖️ Üben"], ["mwis", "💡 Wissen"], ["mstats", "📈 Fortschritt"]])
       : (pfadOn ? [["pfad", "🗺️ Pfad"]] : []).concat([["units", "📚 Einheiten"]], global.VTGR ? [["gram", "🧩 Grammatik"]] : [], [["suche", "🔎 Suche"], ["stats", "📈 Fortschritt"]]);
-    var top = (mathOn ? segBar("lernfach", fach === "mathe" ? "fm" : "fe", [["fe", "🇬🇧 Englisch"], ["fm", "🧮 Mathe"]]) : "") + (mathOn ? segBar("lernen", seg, sub).replace(/<button class="howto"[^>]*>[^<]*<\/button>/, "") : segBar("lernen", seg, sub));
+    var top = (mathOn || wissOn ? segBar("lernfach", fach === "mathe" ? "fm" : fach === "wissen" ? "fw" : "fe", [["fe", "🇬🇧 Englisch"]].concat(mathOn ? [["fm", "🧮 Mathe"]] : [], wissOn ? [["fw", "🔬 Wissen"]] : [])) : "") + (mathOn || wissOn ? segBar("lernen", seg, sub).replace(/<button class="howto"[^>]*>[^<]*<\/button>/, "") : segBar("lernen", seg, sub));
     if (detailUnit === "__verbs") return viewVerbList();
     if (detailUnit) return viewUnitDetail(detailUnit);
     if (seg === "stats") viewStats();
@@ -1677,6 +1679,7 @@
     else if (seg === "mpfad") view.innerHTML = '<div class="stack">' + mpfadHtml() + '</div>';
     else if (seg === "mueben") view.innerHTML = '<div class="stack">' + global.VTM.panel() + global.VTK.panel() + '</div>';
     else if (seg === "mwis") view.innerHTML = '<div class="stack"><div id="mathWis">' + global.VTK.wissen() + '</div></div>';
+    else if (WS[seg]) view.innerHTML = '<div class="stack">' + global.VTW.panel(seg) + '</div>';
     else if (seg === "mstats") view.innerHTML = '<div class="stack">' + mstatsHtml() + '</div>';
     else if (seg === "gram") view.innerHTML = '<div class="stack">' + gramHtml() + verbCard() + '</div>';
     else {
@@ -4513,13 +4516,15 @@
     else if (a === "kopfcls") { global.VTK.setWissCls(act.getAttribute("data-v")); var syW = view.scrollTop; render(); view.scrollTop = syW; }
     else if (a === "gomathe") { var wis = act.getAttribute("data-v") === "wis"; tab = "lernen"; lernSeg = wis ? "mwis" : "mathe"; detailUnit = null; render(); view.scrollTop = 0; if (wis) { var we = $("#mathWis"); if (we && we.scrollIntoView) we.scrollIntoView({ block: "start" }); } }
     else if (a === "mathgo") { var mi = S.mathInfo(); if (mi && global.VTK) global.VTK.start(mi.next, { daily: true, sfx: feedback, refresh: renderHeader, onClose: function () { render(); } }); }
+    else if (a === "wissfach") { global.VTW.setFach(act.getAttribute("data-v")); var syF = view.scrollTop; render(); view.scrollTop = syF; }
+    else if (a === "wissgo") { var wv = act.getAttribute("data-v"), after = function () { renderHeader(); render(); }; if (wv === "quiz") global.VTW.quiz(after); else global.VTW.open(wv, after); }
     else if (a === "kopfgo") { global.VTK.start(act.getAttribute("data-v"), { only: act.getAttribute("data-only") || undefined, sfx: feedback, refresh: renderHeader, onClose: function () { if (tab === "lernen" || tab === "spielen") render(); } }); }
     else if (a === "malgo") { global.VTM.start(act.getAttribute("data-v"), { sfx: feedback, refresh: renderHeader, onClose: function () { if (tab === "lernen" || tab === "spielen") render(); } }); }
     else if (a === "verblist") { detailUnit = "__verbs"; tab = "ueben"; uebenSeg = "units"; render(); view.scrollTop = 0; }
     else if (a === "seg") {
       var sg = act.getAttribute("data-g"), sv = act.getAttribute("data-v");
       if (sg === "ueben") uebenSeg = sv; else if (sg === "stats") statsSeg = sv; else if (sg === "shop") shopSeg = sv;
-      else if (sg === "lernfach") { lernSeg = sv === "fm" ? "mathe" : "start"; detailUnit = null; }
+      else if (sg === "lernfach") { lernSeg = sv === "fm" ? "mathe" : sv === "fw" ? "wentd" : "start"; detailUnit = null; }
       else if (sg === "lernen") { lernSeg = sv; uebenSeg = sv === "units" ? "units" : "modi"; detailUnit = null; } else if (sg === "spielen") spielSeg = sv; else if (sg === "beute") beuteSeg = sv; else if (sg === "prof") profSeg = sv;
       render(); view.scrollTop = 0;
     }

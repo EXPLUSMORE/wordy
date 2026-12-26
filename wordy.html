@@ -2120,10 +2120,22 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
 .obset.done .obst{background:var(--good-soft);color:var(--good-ink);font-weight:800}.obtx{flex:1 1 auto;min-width:0}.obtt{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .obpill{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:99px;background:var(--card-2);color:var(--ink-2)}.obpill.must{background:var(--accent);color:var(--accent-ink,#111)}
 .obwh{margin-top:3px;color:var(--ink-2)}.obac{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
+
+/* WISSEN (v2.225) */
+.wi-hero{border:1px solid var(--gold,#f6c744)}.wi-bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden}.wi-bar i{display:block;height:100%;background:var(--good,#4FC48C)}
+.wi-row,.wi-tile{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card-2,var(--card));border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:6px 0;color:var(--ink);font:inherit;cursor:pointer}
+.wi-tile{background:var(--card);margin:0}.wi-ic{font-size:26px}.wi-tx{flex:1;display:flex;flex-direction:column;gap:2px}.wi-tx small{color:var(--ink-3);font-size:12px}.wi-go{color:var(--gold-ink,var(--ink-2))}
+.wi-fach{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}.wi-ft{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:11px;text-align:center;cursor:pointer}
+.wi-ft b{font-size:22px}.wi-ft small{color:var(--ink-3)}.wi-ft[aria-pressed=true]{border-color:var(--gold,#f6c744);background:var(--gold-soft,var(--card-2))}
+.wi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.wi-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:26px;border-radius:14px;background:var(--card-2,var(--card));border:2px solid transparent;opacity:.45;font-family:inherit;color:var(--ink)}
+.wi-cell.on{opacity:1;cursor:pointer}.wi-cell.star{border-color:var(--gold,#f6c744)}
+.wi-in{user-select:text;-webkit-user-select:text}.wi-ov,.wi-ov *{user-select:text;-webkit-user-select:text}.wi-kurz{background:var(--gold-soft,var(--card-2));border-radius:12px;padding:10px 12px;margin:8px 0;color:var(--ink)}.wi-merke{font-weight:700}
+.wi-o{display:block;width:100%;text-align:left;margin:6px 0;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.wi-o.right{background:var(--good-soft);border-color:var(--good);color:var(--good-ink)}.wi-o.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad-ink)}.wi-msg{font-weight:700;margin:10px 0 2px}.wi-msg.ok{color:var(--good)}.wi-msg.no{color:var(--bad)}
 </style>
 
 
-<script>window.WORDY_VERSION="2.224.0";window.WORDY_BUILD="cee52aff0c";</script>
+<script>window.WORDY_VERSION="2.225.0";window.WORDY_BUILD="525ed1214d";</script>
 </head>
 <body>
 <div id="app">
@@ -10698,6 +10710,38 @@ window.GRAMMAR = (window.GRAMMAR || []).concat([
  ]
 };(window.GRAMMAR||[]).forEach(function(t){if(X[t.id])t.items=t.items.concat(X[t.id]);});})();
 </script>
+<script>/* Wissens-Häppchen (v2.225): Allgemeinwissen in einfachen Worten. IDs nie ändern, nur anhängen.
+   f = Fach (ph Physik, ch Chemie, bi Biologie, er Erde & Weltall, ge Gesellschaft & Alltag)
+   t = Frage als Titel, k = Kurz gesagt, w = Warum?, p = Probier's aus, m = Merke, q = Quizfrage {q, o:[3 Antworten], a: Index der richtigen} */
+window.WISSEN = [
+{id:"w01",f:"ph",ic:"🍎",t:"Warum fällt alles nach unten?",k:"Die Erde zieht alles zu sich hin. Das nennt man Schwerkraft.",w:"Jeder Körper zieht andere an – je schwerer er ist, desto stärker. Die Erde ist riesig, deshalb merken wir ihren Zug. Ohne Luft fallen eine Feder und ein Stein gleich schnell. Auf dem Mond haben Astronauten das mit Hammer und Feder gezeigt.",p:"Lass ein Blatt Papier und ein zusammengeknülltes Blatt gleichzeitig fallen. Das glatte gleitet, weil die Luft bremst – nicht, weil es leichter fällt.",m:"Schwerkraft zieht alles nach unten, die Luft bremst nur.",q:{q:"Auf dem Mond (keine Luft) lässt du Hammer und Feder los. Was passiert?",o:["Der Hammer kommt viel früher unten an","Beide kommen gleichzeitig unten an","Die Feder schwebt davon"],a:1}},
+{id:"w02",f:"ph",ic:"⚡",t:"Warum kommt der Donner nach dem Blitz?",k:"Licht ist viel schneller als Schall.",w:"Blitz und Knall entstehen gleichzeitig. Licht schafft etwa 300.000 Kilometer in einer Sekunde, Schall nur etwa 340 Meter. Das Licht ist also fast sofort bei dir, der Knall braucht länger.",p:"Zähle nach dem Blitz die Sekunden bis zum Donner. Je 3 Sekunden ist das Gewitter ungefähr 1 Kilometer weg.",m:"Erst sehen, dann hören.",q:{q:"Du zählst 6 Sekunden zwischen Blitz und Donner. Wie weit ist das Gewitter etwa weg?",o:["1 km","2 km","6 km"],a:1}},
+{id:"w03",f:"ph",ic:"🌅",t:"Warum ist der Himmel blau?",k:"Die Luft streut blaues Licht am stärksten.",w:"Sonnenlicht enthält alle Farben. Auf dem Weg durch die Luft prallt es an winzigen Teilchen ab. Blaues Licht wird dabei am stärksten in alle Richtungen gestreut – darum sehen wir überall am Himmel Blau. Am Abend ist der Weg des Lichts durch die Luft viel länger. Das Blau ist dann weggestreut, und Rot und Orange bleiben übrig.",p:"Schau zum Sonnenuntergang: Je tiefer die Sonne steht, desto röter wird sie.",m:"Blau wird gestreut, Rot kommt durch.",q:{q:"Warum ist die Sonne abends rot?",o:["Sie wird kälter","Das Licht muss weit durch die Luft, Blau ist dann weggestreut","Die Wolken färben sie rot"],a:1}},
+{id:"w04",f:"ph",ic:"🔌",t:"Was ist Strom? Das Wasser-Bild",k:"Strom ist wie Wasser in einem Rohr.",w:"Stell dir einen Wasserkreislauf vor. Die Batterie ist die Pumpe. Die Spannung ist der Druck, der das Wasser schiebt. Die Stromstärke ist, wie viel Wasser pro Sekunde fließt. Ein dünner Draht ist ein enges Rohr: Er bremst den Strom (Widerstand). Ohne geschlossenen Kreis fließt nichts.",p:"Baue eine Lampe mit Batterie nach: Wenn der Kreis irgendwo offen ist, bleibt sie aus.",m:"Spannung ist der Druck, Stromstärke ist die Menge.",q:{q:"Was entspricht im Wasser-Bild der Spannung?",o:["Der Druck der Pumpe","Das Wasser im Rohr","Der Wasserhahn"],a:0}},
+{id:"w05",f:"ph",ic:"🚢",t:"Warum schwimmt ein Schiff aus Stahl?",k:"Es verdrängt viel Wasser, und das Wasser trägt es.",w:"Ein Körper schwimmt, wenn er weniger wiegt als das Wasser, das er verdrängt. Ein Schiff ist innen hohl und voller Luft. Insgesamt ist es leichter als die gleiche Menge Wasser. Ein massiver Stahlklotz ist viel schwerer, er sinkt.",p:"Forme eine Knetkugel: Sie sinkt. Forme dieselbe Knete zu einem Schälchen: Es schwimmt.",m:"Hohl heißt: leichter als das Wasser, das verdrängt wird.",q:{q:"Warum schwimmt die Knete als Schälchen?",o:["Sie wird leichter","Sie verdrängt mehr Wasser","Sie wird wärmer"],a:1}},
+{id:"w06",f:"ph",ic:"🔋",t:"Energie geht nie verloren",k:"Energie wird nur umgewandelt, nie weniger.",w:"Auf der Rutsche wird Höhenenergie zu Bewegung. Beim Bremsen wird Bewegung zu Wärme – deshalb werden Bremsen heiß. Eine Lampe macht aus Strom Licht und Wärme. Es geht nichts verloren, aber nicht alles ist nützlich: Ein Teil wird Wärme.",p:"Reibe die Hände schnell aneinander. Sie werden warm: Bewegung wird Wärme.",m:"Energie wandelt sich um, sie verschwindet nicht.",q:{q:"Was wird beim Bremsen aus der Bewegungsenergie?",o:["Sie verschwindet","Wärme","Strom"],a:1}},
+{id:"w07",f:"ch",ic:"⚛️",t:"Woraus besteht alles? Atome!",k:"Alles besteht aus winzigen Bausteinen: den Atomen.",w:"Dein Körper, Wasser, Luft, ein Stein – alles ist aus Atomen gebaut. Sie sind so klein, dass mehrere hunderttausend nebeneinander in die Breite eines Haares passen. Atome verbinden sich zu Molekülen. Ein Wassermolekül (H₂O) hat 2 Wasserstoff- und 1 Sauerstoff-Atom.",p:"Schau in das Periodensystem: Es ordnet alle Sorten von Atomen, die es gibt.",m:"Atom = Baustein, Molekül = Atome zusammen.",q:{q:"Wie viele Atome hat ein Wassermolekül (H₂O)?",o:["2","3","4"],a:1}},
+{id:"w08",f:"ch",ic:"🧊",t:"Fest, flüssig, gasförmig",k:"Alles gibt es in drei Formen – je nach Wärme.",w:"Wasser ist bei 0 °C Eis, darüber flüssig und ab 100 °C Dampf (bei normalem Luftdruck). Mehr Wärme heißt: Die Teilchen bewegen sich schneller. Besonderheit: Eis schwimmt oben, weil Wasser beim Gefrieren mehr Platz braucht und dadurch leichter wird.",p:"Lege einen Eiswürfel in ein Glas Wasser: Er schwimmt, und seine Spitze schaut heraus.",m:"Wärme macht die Teilchen schneller: fest → flüssig → gasförmig.",q:{q:"Warum schwimmt Eis oben?",o:["Es ist leichter als flüssiges Wasser","Es ist kälter","Es ist größer als das Glas"],a:0}},
+{id:"w09",f:"ch",ic:"🍋",t:"Säuren und Laugen",k:"Auf der pH-Skala ist 7 neutral, darunter sauer, darüber laugig.",w:"Die pH-Skala geht von 0 bis 14. Zitrone ist sauer (etwa 2), reines Wasser neutral (7), Seife laugig (etwa 9 bis 10). Säure und Lauge heben sich gegenseitig auf. Darum hilft Natron gegen Sodbrennen: Es neutralisiert die Magensäure.",p:"Koche Rotkohl und nimm den Saft: Mit Zitrone wird er rot, mit Natronlösung blaugrün. Der Saft zeigt den pH-Wert an.",m:"pH 7 neutral, kleiner sauer, größer laugig.",q:{q:"Ein Stoff hat pH 3. Was ist er?",o:["Sauer","Neutral","Laugig"],a:0}},
+{id:"w10",f:"ch",ic:"🔩",t:"Warum rostet Eisen?",k:"Eisen verbindet sich mit Sauerstoff und Wasser zu Rost.",w:"Für Rost braucht Eisen Wasser und Sauerstoff aus der Luft. Salz beschleunigt das, darum rosten Autos im Winter schneller. Lack, Zink oder Öl halten Wasser und Luft vom Eisen fern und schützen so.",p:"Lege einen Nagel in feuchte Watte und einen anderen in trockene. Nach ein paar Tagen rostet nur der feuchte.",m:"Eisen + Wasser + Sauerstoff = Rost.",q:{q:"Was schützt Eisen vor Rost?",o:["Eine Schicht aus Lack","Nasses Salzwasser","Viel Sonne"],a:0}},
+{id:"w11",f:"ch",ic:"🔥",t:"Was braucht Feuer?",k:"Feuer braucht drei Dinge: Brennstoff, Sauerstoff und Hitze.",w:"Fehlt eines davon, geht das Feuer aus. Wasser nimmt die Hitze weg, eine Löschdecke nimmt den Sauerstoff. Deshalb sollte man bei einem Brand Türen und Fenster schließen: Sonst kommt mehr Sauerstoff nach.",p:"Zusammen mit einem Erwachsenen: Stülpe ein Glas über eine Kerze. Sie geht aus, wenn der Sauerstoff im Glas aufgebraucht ist.",m:"Nimm eins der drei weg, und das Feuer ist aus.",q:{q:"Warum geht eine Kerze unter dem Glas aus?",o:["Der Sauerstoff wird knapp","Das Glas ist zu kalt","Die Kerze wird zu hell"],a:0}},
+{id:"w12",f:"bi",ic:"🌿",t:"Photosynthese: Wie Pflanzen essen",k:"Pflanzen machen aus Licht, Wasser und CO₂ Zucker und Sauerstoff.",w:"Im Blattgrün fangen Pflanzen Sonnenlicht ein. Damit machen sie aus Wasser und dem Gas Kohlendioxid (CO₂) Zucker – das ist ihre Nahrung. Dabei entsteht Sauerstoff, den wir atmen. Ohne Pflanzen gäbe es kaum Luft zum Atmen.",p:"Stelle eine Pflanze eine Woche in einen dunklen Schrank. Die Blätter werden blass, weil das Licht fehlt.",m:"Licht + Wasser + CO₂ → Zucker + Sauerstoff.",q:{q:"Was geben Pflanzen bei der Photosynthese an die Luft ab?",o:["Sauerstoff","Kohlendioxid","Zucker"],a:0}},
+{id:"w13",f:"bi",ic:"🔬",t:"Die Zelle: kleinster Baustein des Lebens",k:"Jedes Lebewesen besteht aus Zellen.",w:"Manche Lebewesen haben nur eine Zelle, ein Mensch über 30 Billionen. In der Zelle liegt der Zellkern mit dem Bauplan. Die Kraftwerke der Zelle heißen Mitochondrien. Pflanzenzellen haben zusätzlich eine feste Wand und Blattgrün.",p:"Schau mit einem Mikroskop auf eine Zwiebelhaut. Du siehst viele kleine Kästchen: die Zellen.",m:"Zelle = Baustein, Zellkern = Bauplan.",q:{q:"Wo liegt der Bauplan der Zelle?",o:["Im Zellkern","In den Kraftwerken","In der Zellwand"],a:0}},
+{id:"w14",f:"bi",ic:"❤️",t:"Das Herz: eine fleißige Pumpe",k:"Das Herz pumpt Blut durch den ganzen Körper.",w:"Dein Herz ist etwa so groß wie deine Faust. Es schlägt in Ruhe etwa 70-mal pro Minute, am Tag also rund 100.000-mal. Das Blut bringt Sauerstoff und Nährstoffe zu allen Zellen und holt Abfall ab. Beim Sport schlägt das Herz schneller, weil die Muskeln mehr Sauerstoff brauchen.",p:"Zähle deinen Puls am Handgelenk 15 Sekunden lang mal 4. Dann 20 Hampelmänner und noch einmal.",m:"Mehr Anstrengung heißt mehr Herzschläge.",q:{q:"Wie oft schlägt das Herz ungefähr am Tag?",o:["1.000-mal","100.000-mal","10 Millionen-mal"],a:1}},
+{id:"w15",f:"bi",ic:"🍽️",t:"Was passiert mit dem Essen?",k:"Das Essen wird zerkleinert, aufgespalten und im Darm ins Blut aufgenommen.",w:"Im Mund zerkleinern Zähne und Spucke das Essen. Im Magen macht Magensäure es zu Brei. Im Dünndarm, der mehrere Meter lang ist, gehen die Nährstoffe ins Blut. Der Dickdarm holt Wasser zurück, der Rest geht als Abfall hinaus.",p:"Kaue ein Stück Brot sehr lange. Es wird süß, weil die Spucke schon Stärke in Zucker aufspaltet.",m:"Mund → Magen → Dünndarm (Nährstoffe) → Dickdarm.",q:{q:"Wo gehen die Nährstoffe ins Blut?",o:["Im Magen","Im Dünndarm","Im Dickdarm"],a:1}},
+{id:"w16",f:"bi",ic:"🦴",t:"Knochen und Muskeln",k:"Knochen stützen, Muskeln bewegen – und Muskeln können nur ziehen.",w:"Erwachsene haben 206 Knochen, Babys etwa 300, einige wachsen später zusammen. Muskeln ziehen sich zusammen, drücken können sie nicht. Darum arbeiten sie in Paaren: Der Beuger biegt den Arm, der Strecker streckt ihn wieder.",p:"Lege eine Hand an den Oberarm und beuge den Arm. Spüre, wie sich der Muskel vorne verhärtet.",m:"Muskeln ziehen, Knochen stützen.",q:{q:"Was können Muskeln?",o:["Nur ziehen","Nur drücken","Ziehen und drücken"],a:0}},
+{id:"w17",f:"bi",ic:"🧬",t:"DNA und Vererbung",k:"Die DNA ist der Bauplan eines Lebewesens.",w:"In fast jeder Zelle steckt die DNA, eine lange Kette mit Anweisungen. Du bekommst die Hälfte von deiner Mutter und die Hälfte von deinem Vater. Darum ähnelst du beiden, bist aber niemals gleich. Alle Menschen haben fast die gleiche DNA, nur ein ganz kleiner Teil unterscheidet uns.",p:"Suche Ähnlichkeiten in deiner Familie: Haarfarbe, Nase, Lachen. Das ist Vererbung.",m:"Je zur Hälfte von Mama und Papa.",q:{q:"Von wem bekommst du deine DNA?",o:["Nur von der Mutter","Von Mutter und Vater je zur Hälfte","Nur vom Vater"],a:1}},
+{id:"w18",f:"er",ic:"🌍",t:"Tag, Nacht und Jahreszeiten",k:"Die Erde dreht sich und steht schräg.",w:"Die Erde dreht sich einmal in 24 Stunden um sich selbst: Wo die Sonne hinscheint, ist Tag. Die Erdachse steht schräg. Ist der Nordpol zur Sonne geneigt, ist bei uns Sommer, im anderen Teil des Jahres Winter. Nicht die Entfernung zur Sonne macht die Jahreszeiten, sondern die Schräge.",p:"Halte im Dunkeln eine Taschenlampe schräg und gerade auf einen Ball. Der schräge Strahl verteilt sich und wärmt weniger.",m:"Drehung = Tag und Nacht, Schräge = Jahreszeiten.",q:{q:"Was verursacht die Jahreszeiten?",o:["Die Entfernung zur Sonne","Die schräge Erdachse","Der Mond"],a:1}},
+{id:"w19",f:"er",ic:"☁️",t:"Der Wasserkreislauf",k:"Wasser geht im Kreis: Meer, Wolke, Regen, Fluss.",w:"Die Sonne wärmt das Wasser, und es steigt als unsichtbarer Dampf auf (verdunsten). Oben ist es kalt, der Dampf wird zu winzigen Tröpfchen: Wolken. Wenn die Tröpfchen größer werden, fällt Regen oder Schnee. Flüsse bringen das Wasser zurück ins Meer.",p:"Stelle ein Glas mit kaltem Getränk hin. Außen bilden sich Tröpfchen: Der Dampf aus der Luft kühlt ab.",m:"Verdunsten, Wolken bilden, Regen, Fluss, Meer.",q:{q:"Was passiert, wenn Wasserdampf oben in der Luft abkühlt?",o:["Er wird zu Tröpfchen und bildet Wolken","Er verschwindet","Er wird zu Eis auf der Erde"],a:0}},
+{id:"w20",f:"er",ic:"🌡️",t:"Der Treibhauseffekt",k:"Gase wie CO₂ halten Wärme wie eine Decke auf der Erde.",w:"Ohne den natürlichen Treibhauseffekt wäre es auf der Erde im Schnitt etwa −18 °C kalt statt +15 °C. Er ist also nützlich. Aber wir verbrennen Kohle, Öl und Gas und setzen zusätzlich viel CO₂ frei. Die Decke wird dicker, die Erde wärmer.",p:"Sitze im Auto in der Sonne: Es wird innen heiß, weil die Wärme nicht gut hinaus kann – wie ein Treibhaus.",m:"Mehr CO₂ heißt wärmere Erde.",q:{q:"Welches Gas verstärkt den Treibhauseffekt besonders?",o:["Sauerstoff","Kohlendioxid (CO₂)","Stickstoff"],a:1}},
+{id:"w21",f:"er",ic:"🌋",t:"Warum gibt es Erdbeben und Vulkane?",k:"Die Erdkruste besteht aus Platten, die langsam wandern.",w:"Die Platten bewegen sich wenige Zentimeter pro Jahr, ungefähr so schnell, wie Fingernägel wachsen. Wo sie sich aneinander reiben, bauen sich Spannungen auf – bis es ruckt: ein Erdbeben. Wo sie aufeinander zu schieben, entstehen Gebirge wie der Himalaya. An manchen Rändern steigt heißes Gestein auf: Vulkane.",p:"Lege die Hände aufeinander und schiebe sie langsam gegeneinander. Dort, wo es hakt und plötzlich rutscht, ist ein Erdbeben.",m:"Platten reiben, drücken und ruckeln – daher Beben, Berge, Vulkane.",q:{q:"Wie schnell wandern die Erdplatten etwa?",o:["Einige Zentimeter im Jahr","Einige Meter am Tag","Einige Kilometer in der Stunde"],a:0}},
+{id:"w22",f:"ge",ic:"🏛️",t:"Demokratie: Wer entscheidet was?",k:"Die Macht ist auf drei Bereiche verteilt.",w:"Das Parlament (Bundestag) macht die Gesetze. Die Regierung führt sie aus. Die Gerichte prüfen, ob Gesetze eingehalten werden, und sprechen Recht. Weil keiner alles allein bestimmt, kann niemand die Macht missbrauchen. Das Volk wählt das Parlament.",p:"Frag zu Hause: Wer macht die Regeln, wer sorgt dafür, dass sie gelten, wer entscheidet bei Streit? So ähnlich ist es im Staat.",m:"Gesetze machen, ausführen, Recht sprechen – getrennt.",q:{q:"Wer spricht in einem Streit Recht?",o:["Die Gerichte","Der Bundestag","Die Polizei"],a:0}},
+{id:"w23",f:"ge",ic:"💶",t:"Geld, Zinsen und Inflation",k:"Sparen bringt Zinsen, aber Preise steigen mit der Zeit.",w:"Wer Geld auf die Bank legt, leiht es ihr und bekommt dafür Zinsen. 100 € mit 2 % Zinsen sind nach einem Jahr 102 €. Inflation heißt: Die Preise steigen, dein Geld kann weniger kaufen. Sind die Preise stärker gestiegen als die Zinsen, wird Sparen weniger wert.",p:"Frag Oma oder Opa, was ein Eis früher gekostet hat. Das zeigt die Inflation.",m:"Zinsen belohnen Sparen, Inflation macht Geld weniger wert.",q:{q:"Du legst 100 € für ein Jahr mit 5 % Zinsen an. Wie viel hast du dann?",o:["100 €","105 €","150 €"],a:1}},
+{id:"w24",f:"ge",ic:"🕵️",t:"Fake News erkennen",k:"Nicht alles, was im Netz steht, stimmt.",w:"Falsche Nachrichten wollen oft Klicks oder Wut. Stelle dir drei Fragen: Wer sagt das, und wie kennt er sich aus? Gibt es eine zweite, seriöse Quelle? Will mich das nur wütend oder ängstlich machen? Bei Bildern hilft die Bildersuche, ob das Foto schon älter ist.",p:"Suche eine Schlagzeile, die dich überrascht hat, in zwei verschiedenen seriösen Medien.",m:"Quelle prüfen, zweite Quelle suchen, nicht von Wut leiten lassen.",q:{q:"Welche Frage hilft dir, Fake News zu erkennen?",o:["Wie viele Leute haben es geteilt?","Gibt es eine zweite seriöse Quelle?","Ist die Überschrift laut?"],a:1}},
+{id:"w25",f:"ge",ic:"💻",t:"Wie denken Computer? Nullen und Einsen",k:"Ein Computer kennt nur an (1) und aus (0).",w:"Alles – Texte, Bilder, Musik – wird aus Nullen und Einsen gebaut. Eine Null oder Eins heißt Bit. Acht Bits sind ein Byte, genug für einen Buchstaben. Mit Millionen kleiner Schalter, die an oder aus sind, rechnet der Computer unglaublich schnell.",p:"Zähle mit zwei Fingern-Zuständen (oben/unten): 0 = 0, 1 = 1, 10 = 2, 11 = 3, 100 = 4. So zählen Computer.",m:"Bit = 0 oder 1, Byte = 8 Bits.",q:{q:"Wie viele Bits sind ein Byte?",o:["2","8","100"],a:1}}
+];
+window.WISSEN_FACH = [["ph","⚛️","Physik"],["ch","🧪","Chemie"],["bi","🌱","Biologie"],["er","🌍","Erde & Weltall"],["ge","🏛️","Gesellschaft & Alltag"]];
+</script>
 <script>/* Weitere richtige Antworten beim Tippen (Englisch). Schlüssel = englisches Wort genau wie im Wortschatz (kleingeschrieben), Wert = zusätzlich gültige Schreibweisen/Wörter.
    Wirkt in allen Einheiten mit diesem Wort; IDs und Wort-Einträge bleiben unverändert. Die Auflösung „to“ am Anfang, Artikel und Satzzeichen ignoriert der Vergleich ohnehin.
    Nur Alternativen, die zur deutschen Bedeutung des Eintrags passen. Erweitern = Zeile ergänzen. */
@@ -16879,8 +16923,8 @@ window.SENTENCES = (window.SENTENCES || []).concat([
     var sk = state.streak;   // 2.203.4: einmaliger Nachholer – wer eine lange Serie hat, aber (wegen des alten Fehlers) kaum Retter, bekommt das Maximum
     if (sk && !sk.fzFix) { sk.fzFix = 1; if ((sk.count || 0) >= 15 && (sk.freezes || 0) < STREAK_FREEZE_MAX) { sk.freezes = STREAK_FREEZE_MAX; sk.fzAt = Math.floor(sk.count / 5) * 5; ev("streakfreeze", { got: 3, left: sk.freezes }); save(true); } }
     if (!state.daily || state.daily.date !== t) {
-      if (state.daily && (state.daily.items > 0 || state.daily.mathSec > 0)) state.history[state.daily.date] = {
-        items: state.daily.items, correct: state.daily.correct, sec: state.daily.sec, mathSec: state.daily.mathSec || 0, xp: state.daily.xp, newSeen: state.daily.newSeen || 0, deep: state.daily.deep || 0
+      if (state.daily && (state.daily.items > 0 || state.daily.mathSec > 0 || state.daily.wissSec > 0)) state.history[state.daily.date] = {
+        items: state.daily.items, correct: state.daily.correct, sec: state.daily.sec, mathSec: state.daily.mathSec || 0, wissSec: state.daily.wissSec || 0, xp: state.daily.xp, newSeen: state.daily.newSeen || 0, deep: state.daily.deep || 0
       };
       state.daily = { date: t, items: 0, correct: 0, sec: 0, xp: 0, newSeen: 0, missions: makeMissions(), done: false };
       state.streak.usedToday = false;
@@ -17719,6 +17763,34 @@ window.SENTENCES = (window.SENTENCES || []).concat([
       save(true);
     }
     return { xp: xp, coins: coins, capped: capped };
+  }
+  /* Wissens-Häppchen (v2.225, js/wissen.js, data/wissen.js): Lesezeit zählt zur Lernzeit (daily.sec, Tagesziel, Serie), höchstens WISS_SEC_DAY je Tag, damit Englisch nicht ersetzt wird; getrennt erfasst in daily.wissSec und im Ereignis "wiss" (Dashboard).
+     state.wiss = {read:{id:{ts, q:0|1|undefined}}}. r = {id, sec, quiz: true|false|undefined (Quizfrage beantwortet: richtig?)} */
+  var WISS_SEC_DAY = 600, WISS_XP_DAY = 60, WISS_COINS_DAY = 25;
+  function wissState() { if (!state.wiss) state.wiss = { read: {} }; return state.wiss; }
+  function wissInfo() {
+    var w = wissState(), ids = Object.keys(w.read), right = ids.filter(function (k) { return w.read[k].q === 1; }).length;
+    rollDay(); var d = state.daily;
+    return { read: w.read, n: ids.length, right: right, secToday: d.wissSec || 0, secMax: WISS_SEC_DAY, xpToday: d.wissXp || 0, readToday: d.wissN || 0 };
+  }
+  function wissReward(r) {
+    rollDay(); var d = state.daily, w = wissState(), rec = w.read[r.id], first = !rec, xp = 0, coins = 0, rewards = { coins: 0, goalReached: false };
+    if (first && (r.sec || 0) < 10) return { skip: true, xp: 0, coins: 0, counted: 0 };   // zu schnell durchgeklickt: zählt nicht
+    if (first) { rec = w.read[r.id] = { ts: Date.now() }; d.wissN = (d.wissN || 0) + 1; xp += 10; coins += 5; }
+    var sec = Math.max(0, Math.min(600, Math.round(r.sec || 0))), counted = Math.max(0, Math.min(sec, WISS_SEC_DAY - (d.wissSec || 0)));
+    if (counted > 0) { d.sec += counted; state.totals.sec += counted; d.wissSec = (d.wissSec || 0) + counted; }
+    var qs = -1;
+    if (r.quiz === true || r.quiz === false) { qs = r.quiz ? 1 : 0; if (r.quiz && rec.q !== 1) { xp += 5; coins += 3; rec.q = 1; } else if (!r.quiz && rec.q === undefined) rec.q = 0; }
+    var xl = Math.max(0, WISS_XP_DAY - (d.wissXp || 0)), cl = Math.max(0, WISS_COINS_DAY - (d.wissCoins || 0));
+    xp = Math.min(xp, xl); coins = Math.min(coins, cl); d.wissXp = (d.wissXp || 0) + xp; d.wissCoins = (d.wissCoins || 0) + coins;
+    if (xp) xp = addXp(xp);
+    coins = coins ? boost(coins) : 0; if (coins) { addCoins(coins); addCl("wiss", coins); }
+    if (d.sec >= goalMin() * 60 && !d.done) {
+      d.done = true; rewards.goalReached = true; rewards.stamp = passStamp(); var zc = boost(GOAL_COINS); addCoins(zc); addCl("ziel", zc); rewards.coins += zc;
+      bumpMission("goal", 1); streakTick(rewards);
+    }
+    save(true);
+    return { xp: xp, coins: coins + rewards.coins, counted: counted, first: first, q: qs, goalReached: rewards.goalReached, capped: counted < sec };
   }
   function avgCoins() {
     var h = (state && state.coinHist) || {}, ks = Object.keys(h).sort().slice(-14), sum = 0;
@@ -18770,7 +18842,7 @@ window.SENTENCES = (window.SENTENCES || []).concat([
     srec: srec, groupsOf: groupsOf, setTrack: setTrack,
     newBlocked: newBlocked, crewReward: crewReward, crewJoined: crewJoined, duelDone: duelDone, chalInfo: chalInfo, challengeDone: function () { return !!(state.daily && state.daily.date === today() && state.daily.chal); }, rankOf: rankOf, shopSoon: shopSoon, shopIsNew: shopIsNew, rankPicks: rankPicks, rankPickable: rankPickable, rankPickClaim: rankPickClaim, RANK_SLOTS: RANK_SLOTS, addXp: addXp, addCoins: addCoins, finishSession: finishSession,
     stats: stats, today: today, shuffle: shuffle, regenHearts: regenHearts, heartsIn: heartsIn,
-    rollDay: rollDay, mathCfg: mathCfg, reviewWords: reviewWords, mathPathInfo: mathPathInfo, mathInfo: mathInfo, mathGoalMin: mathGoalMin, mathSecOf: mathSecOf, mathMode: mathMode, malReward: malReward, malInfo: malInfo, verbs: function () { return verbs; }, verbPools: verbPools, planVerbs: planVerbs, verbStats: verbStats, parseCsv: parseCsv, removeCustom: removeCustom,
+    rollDay: rollDay, mathCfg: mathCfg, reviewWords: reviewWords, mathPathInfo: mathPathInfo, mathInfo: mathInfo, mathGoalMin: mathGoalMin, mathSecOf: mathSecOf, wissReward: wissReward, wissInfo: wissInfo, mathMode: mathMode, malReward: malReward, malInfo: malInfo, verbs: function () { return verbs; }, verbPools: verbPools, planVerbs: planVerbs, verbStats: verbStats, parseCsv: parseCsv, removeCustom: removeCustom,
     restoreState: restoreState, isFresh: isFresh, backupInfo: backupInfo, restoreBackup: restoreBackup, keepStorage: keepStorage, isPersisted: function () { return persisted; },
     profiles: profiles, addProfile: addProfile, switchProfile: switchProfile, renameProfile: renameProfile, deleteProfile: deleteProfile,
     exportProgress: exportProgress, importProgress: importProgress, exportCsv: exportCsv,
@@ -23183,6 +23255,119 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
   global.VTK = { tip: tipOf, tipCard: tipCard, panel: panel, dayPool: dayPool, opStats: opStats, wissen: wissen, start: start, setLevel: setLevel, setWissCls: setWissCls, close: close, info: info, _gen: GEN, _explain: explain, _tn: TN, _wis: WIS, _types: LV };
 })(window);
 </script>
+<script>/* Wissens-Häppchen (v2.225): Lernen › Wissen. Texte in data/wissen.js (WISSEN), Belohnung/Lernzeit in engine.js (wissReward/wissInfo), Meldung ans Dashboard über WordySync.wissEnd (Ereignis "wiss").
+   VTW.panel(seg): wentd | wfaecher | wquiz | wsamml; VTW.open(id) öffnet ein Häppchen, VTW.quiz() startet eine Quizfrage zu bereits gelesenen Häppchen; VTW.tile() = Kachel für die Startseite. */
+(function (global) {
+  "use strict";
+  var VT = global.VT, L = global.WISSEN || [], FACH = global.WISSEN_FACH || [], fachSel = "ph";
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function byId(id) { for (var i = 0; i < L.length; i++) if (L[i].id === id) return L[i]; return null; }
+  function info() { return VT.wissInfo(); }
+  function fachName(f) { for (var i = 0; i < FACH.length; i++) if (FACH[i][0] === f) return FACH[i][1] + " " + FACH[i][2]; return f; }
+  function today() { return VT.today(); }
+  function dayNum() { return Math.floor(Date.parse(today() + "T00:00:00Z") / 86400000); }
+  function pick() {   // Häppchen des Tages: das erste ungelesene in einer täglich wechselnden Reihenfolge, sonst ein gelesenes
+    var rd = info().read, un = L.filter(function (x) { return !rd[x.id]; }), pool = un.length ? un : L;
+    return pool[dayNum() % pool.length];
+  }
+  function qOpen() { var rd = info().read; return L.filter(function (x) { return rd[x.id] && rd[x.id].q !== 1; }); }
+  function bar(p) { return '<div class="wi-bar"><i style="width:' + p + '%"></i></div>'; }
+  function row(x, rd) {
+    var r = rd[x.id], ic = r ? (r.q === 1 ? "✅" : "📖") : "🔓";
+    return '<button class="wi-row" data-act="wissgo" data-v="' + x.id + '"><span class="wi-ic">' + x.ic + '</span><span class="wi-tx"><b>' + esc(x.t) + '</b><small>' + (r ? (r.q === 1 ? "Gelesen · Quiz gewusst" : "Gelesen · Quiz offen") : "Neu · ca. 1 Minute") + '</small></span><span>' + ic + '</span></button>';
+  }
+  function entdecken(i) {
+    var d = pick(), rd = i.read, open = qOpen(), pct = Math.round(i.n * 100 / L.length), nextMed = i.n < 10 ? 10 : i.n < 25 ? 25 : 0;
+    var h = '<section class="card wi-hero"><div class="eyebrow">💡 Wissens-Häppchen des Tages · ' + esc(fachName(d.f)) + '</div><h2 style="margin:6px 0">' + d.ic + ' ' + esc(d.t) + '</h2><p class="small" style="margin:0 0 10px">' + esc(d.k) + '</p><button class="btn" data-act="wissgo" data-v="' + d.id + '">' + (rd[d.id] ? "Nochmal lesen" : "Lesen") + ' · 1 Minute</button></section>';
+    h += '<section class="card"><div class="eyebrow">Deine Sammlung</div><p style="margin:4px 0 8px"><b>' + i.n + ' von ' + L.length + '</b> Häppchen gelesen · <b>' + i.right + '</b> Quizfragen gewusst</p>' + bar(pct) + (nextMed ? '<p class="small muted" style="margin:8px 0 0">Nächstes Ziel: ' + nextMed + ' Häppchen (noch ' + (nextMed - i.n) + ').</p>' : '<p class="small muted" style="margin:8px 0 0">Alle Häppchen gelesen – stark! 🎉</p>') + '</section>';
+    if (open.length) h += '<section class="card"><div class="eyebrow">Weiter, wo du warst</div><p style="margin:4px 0 8px">' + open[0].ic + ' ' + esc(open[0].t) + ' · Quiz offen</p><button class="btn soft" data-act="wissgo" data-v="quiz">Quiz starten (' + open.length + ')</button></section>';
+    h += '<section class="card"><div class="eyebrow">Zählt zur Lernzeit</div><p class="small" style="margin:4px 0 0">Die Lesezeit zählt wie Englisch zum Tagesziel – bis zu <b>' + Math.round(i.secMax / 60) + ' Minuten</b> am Tag. Heute schon: <b>' + Math.floor(i.secToday / 60) + ':' + ('0' + (i.secToday % 60)).slice(-2) + ' Min.</b><br>Ein neues Häppchen mit Quizfrage gibt <b>+10 XP · +5 🪙</b>, eine richtig beantwortete Frage nochmal <b>+5 XP · +3 🪙</b>.</p></section>';
+    return h;
+  }
+  function faecher(i) {
+    var rd = i.read, h = '<div class="wi-fach">' + FACH.map(function (f) {
+      var all = L.filter(function (x) { return x.f === f[0]; }), n = all.filter(function (x) { return rd[x.id]; }).length;
+      return '<button class="wi-ft" data-act="wissfach" data-v="' + f[0] + '" aria-pressed="' + (fachSel === f[0]) + '"><b>' + f[1] + '</b>' + esc(f[2]) + '<small>' + n + ' / ' + all.length + '</small></button>';
+    }).join("") + '</div>';
+    h += '<section class="card"><div class="eyebrow">' + esc(fachName(fachSel)) + '</div>' + L.filter(function (x) { return x.f === fachSel; }).map(function (x) { return row(x, rd); }).join("") + '</section>';
+    return h;
+  }
+  function quizTab(i) {
+    var open = qOpen(), rd = i.read, readN = Object.keys(rd).length;
+    if (!readN) return '<section class="card"><div class="eyebrow">Quiz</div><p style="margin:6px 0 0">Lies zuerst ein Häppchen – dann gibt es Quizfragen dazu.</p></section>';
+    return '<section class="card"><div class="eyebrow">🎯 Quiz</div><p style="margin:6px 0 8px">' + (open.length ? '<b>' + open.length + '</b> Frage' + (open.length === 1 ? '' : 'n') + ' noch offen.' : 'Alle Fragen schon gewusst – du kannst trotzdem üben.') + '</p><button class="btn" data-act="wissgo" data-v="quiz">Quizfrage starten</button></section>';
+  }
+  function sammlung(i) {
+    var rd = i.read;
+    return '<section class="card"><div class="eyebrow">🏅 Sammlung · ' + i.n + ' / ' + L.length + '</div><div class="wi-grid">' + L.map(function (x) {
+      var r = rd[x.id]; return r ? '<button class="wi-cell on' + (r.q === 1 ? ' star' : '') + '" data-act="wissgo" data-v="' + x.id + '" title="' + esc(x.t) + '">' + x.ic + '</button>' : '<span class="wi-cell">❔</span>';
+    }).join("") + '</div><p class="small muted" style="margin:10px 0 0">Goldener Rand = Quizfrage gewusst.</p></section>';
+  }
+  function panel(seg) {
+    var i = info();
+    if (seg === "wfaecher") return faecher(i);
+    if (seg === "wquiz") return quizTab(i);
+    if (seg === "wsamml") return sammlung(i);
+    return entdecken(i);
+  }
+  function tile() {
+    var i = info(), d = pick(); if (i.readToday > 0 && i.n >= L.length) return "";
+    return '<button class="wi-tile" data-act="wissgo" data-v="' + d.id + '"><span class="wi-ic">' + d.ic + '</span><span class="wi-tx"><small>🔬 Wissens-Häppchen</small><b>' + esc(d.t) + '</b><small>1 Minute lesen · 1 Quizfrage · zählt zur Lernzeit</small></span><span class="wi-go">▶</span></button>';
+  }
+  /* ---------- Karte / Quizfrage (Vollbild) ---------- */
+  var ov = null, cur = null, onClose = null, t0 = 0, acc = 0, last = 0, order = [], mode = "read", answered = false;
+  function clock() { var n = Date.now(); if (last && !document.hidden) acc += Math.min(5000, n - last); last = n; }   // zählt nur, solange die App sichtbar ist
+  function secs() { clock(); return Math.round(acc / 1000); }
+  function shuf(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function close() { if (!ov) return; clearInterval(tick); ov.remove(); ov = null; document.documentElement.classList.remove("mal-lock"); var f = onClose; onClose = null; if (f) try { f(); } catch (e) {} }
+  var tick = 0;
+  function qHtml(x) {
+    return '<div class="eyebrow" style="margin-top:14px">Quizfrage</div><p style="margin:4px 0 8px"><b>' + esc(x.q.q) + '</b></p><div id="wiOpts">' + order.map(function (ix) {
+      return '<button class="wi-o" data-w="ans" data-i="' + ix + '">' + esc(x.q.o[ix]) + '</button>';
+    }).join("") + '</div><div id="wiRes"></div>';
+  }
+  function render() {
+    var x = cur; if (!x || !ov) return;
+    var body = mode === "read"
+      ? '<h2 style="margin:0 0 8px">' + x.ic + ' ' + esc(x.t) + '</h2><div class="wi-kurz"><b>Kurz gesagt:</b> ' + esc(x.k) + '</div><p><b>Warum?</b> ' + esc(x.w) + '</p><p><b>🔎 Probier\'s aus:</b> ' + esc(x.p) + '</p><p class="wi-merke">💡 Merke: ' + esc(x.m) + '</p>'
+      : '<h2 style="margin:0 0 4px">' + x.ic + ' ' + esc(x.t) + '</h2><p class="small muted" style="margin:0">' + esc(fachName(x.f)) + ' · Quizfrage</p>';
+    ov.innerHTML = '<div class="mal-in wi-in"><div class="row" style="align-items:center;margin-bottom:10px"><button class="btn soft" data-w="close" style="padding:6px 12px">← Zurück</button><span class="small muted" style="margin-left:auto">' + esc(fachName(x.f)) + '</span></div><section class="card">' + body + qHtml(x) + '</section></div>';
+  }
+  function start(x, m) {
+    close(); cur = x; mode = m; answered = false; acc = 0; last = Date.now(); order = shuf([0, 1, 2]);
+    ov = document.createElement("div"); ov.className = "mal-ov wi-ov"; document.body.appendChild(ov); document.documentElement.classList.add("mal-lock");
+    ov.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-w]"); if (!b) return; var a = b.getAttribute("data-w");
+      if (a === "close") close(); else if (a === "ans") answer(+b.getAttribute("data-i")); else if (a === "next") { close(); VTW.quiz(); }
+    });
+    tick = setInterval(clock, 1000); render(); ov.scrollTop = 0;
+  }
+  function answer(i) {
+    if (answered || !cur) return; answered = true;
+    var x = cur, ok = i === x.q.a, sec = secs(), r = VT.wissReward({ id: x.id, sec: sec, quiz: ok }), btns = ov.querySelectorAll(".wi-o");
+    btns.forEach(function (b) { var ix = +b.getAttribute("data-i"); b.disabled = true; if (ix === x.q.a) b.classList.add("right"); else if (ix === i) b.classList.add("wrong"); });
+    if (r && !r.skip) try { if (global.WordySync && global.WordySync.wissEnd) global.WordySync.wissEnd({ id: x.id, f: x.f, t: x.t.slice(0, 70), sec: sec, cs: r.counted, q: ok ? 1 : 0, first: r.first ? 1 : 0, xp: r.xp, coins: r.coins }); } catch (e) {}
+    var parts = [];
+    if (r && r.skip) parts.push("Lies das Häppchen in Ruhe – nach ein paar Sekunden zählt es.");
+    else { if (r.xp) parts.push("+" + r.xp + " XP"); if (r.coins) parts.push("+" + r.coins + " 🪙"); if (r.counted >= 5) parts.push("⏱️ " + (r.counted < 90 ? r.counted + " Sek." : Math.round(r.counted / 60) + " Min.") + " Lernzeit"); }
+    var res = ov.querySelector("#wiRes");
+    res.innerHTML = '<p class="wi-msg ' + (ok ? "ok" : "no") + '">' + (ok ? "Richtig! 🎉" : "Fast – richtig ist: " + esc(x.q.o[x.q.a])) + '</p>' + (parts.length ? '<p class="small" style="margin:4px 0 8px">' + parts.join(" · ") + '</p>' : '') + (r && r.goalReached ? '<p class="wi-msg ok">🎯 Tagesziel geschafft!</p>' : '') +
+      '<div class="row" style="gap:8px"><button class="btn soft" data-w="close" style="flex:1">Fertig</button>' + (qOpen().length ? '<button class="btn" data-w="next" style="flex:1">Nächste Frage</button>' : '') + '</div>';
+    if (global.VT && VT.save) try { VT.save(true); } catch (e) {}
+    if (onClose2) try { onClose2(); } catch (e) {}
+  }
+  var onClose2 = null;
+  var VTW = global.VTW = {
+    panel: panel, tile: tile, list: function () { return L; },
+    open: function (id, cb) { var x = byId(id); if (!x) return; onClose = cb || null; onClose2 = cb || null; start(x, "read"); },
+    quiz: function (cb) {
+      var open = qOpen(), rd = info().read, pool = open.length ? open : L.filter(function (x) { return rd[x.id]; });
+      if (!pool.length) return; onClose = cb || onClose2; onClose2 = cb || onClose2; start(pool[Math.floor(Math.random() * pool.length)], "quiz");
+    },
+    setFach: function (f) { fachSel = f; }
+  };
+})(window);
+</script>
 <script>/* Wordbook – Oberfläche, Übungstypen, Session-Ablauf */
 (function (global) {
   "use strict";
@@ -24489,7 +24674,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
       '</section>';
 
     if (global.VTOB) html += global.VTOB.card();
-    var bi = S.boostInfo(); html += (bi.stock > 0 && !bi.on && !S.realUnreal() ? '<button class="boostbn" data-act="boostsheet"><span>⚡</span><div><b>' + bi.stock + ' XP-' + plural(bi.stock, "Booster", "Booster") + ' bereit</b><small>Tippen zum Starten: 15 Minuten doppelte XP</small></div></button>' : "") + adventTile() + herbstCard() + arcadeCard() + resumeCard() + planCard() + dayCard(pct);
+    var bi = S.boostInfo(); html += (bi.stock > 0 && !bi.on && !S.realUnreal() ? '<button class="boostbn" data-act="boostsheet"><span>⚡</span><div><b>' + bi.stock + ' XP-' + plural(bi.stock, "Booster", "Booster") + ' bereit</b><small>Tippen zum Starten: 15 Minuten doppelte XP</small></div></button>' : "") + adventTile() + (global.VTW ? global.VTW.tile() : "") + herbstCard() + arcadeCard() + resumeCard() + planCard() + dayCard(pct);
 
     var wish = S.wish(), wpc = wish ? Math.min(100, Math.round(st.coins * 100 / Math.max(1, wish.cost))) : 0;
     html += '<section class="card"><div class="row" style="align-items:center;gap:8px"><div class="eyebrow" style="flex:1 1 auto">Tagesmissionen</div>' +
@@ -24849,11 +25034,13 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     var mathOn = einmalOn() && !!global.VTK, contract = S.mathMode() === "on", MS = { mpfad: 1, mueben: 1, mwis: 1, mstats: 1 };
     if (lernSeg === "mal" || lernSeg === "mathe") lernSeg = mathOn ? (contract ? "mpfad" : "mueben") : "units";   // Einmaleins wohnt seit 2.190 in „Mathe“
     if (MS[lernSeg] && (!mathOn || (lernSeg === "mpfad" && !contract))) lernSeg = mathOn ? "mueben" : "units";
-    var seg = detailUnit ? "units" : lernSeg, fach = MS[seg] ? "mathe" : "englisch";
+    var wissOn = !!global.VTW, WS = { wentd: 1, wfaecher: 1, wquiz: 1, wsamml: 1 };
+    if (WS[lernSeg] && !wissOn) lernSeg = "units";
+    var seg = detailUnit ? "units" : lernSeg, fach = MS[seg] ? "mathe" : WS[seg] ? "wissen" : "englisch";
     if (seg === "pfad" && !pfadOn) seg = "units";
-    var sub = fach === "mathe" ? (contract ? [["mpfad", "🗺️ Pfad"]] : []).concat([["mueben", "✖️ Üben"], ["mwis", "💡 Wissen"], ["mstats", "📈 Fortschritt"]])
+    var sub = fach === "wissen" ? [["wentd", "💡 Entdecken"], ["wfaecher", "🗂️ Fächer"], ["wquiz", "🎯 Quiz"], ["wsamml", "🏅 Sammlung"]] : fach === "mathe" ? (contract ? [["mpfad", "🗺️ Pfad"]] : []).concat([["mueben", "✖️ Üben"], ["mwis", "💡 Wissen"], ["mstats", "📈 Fortschritt"]])
       : (pfadOn ? [["pfad", "🗺️ Pfad"]] : []).concat([["units", "📚 Einheiten"]], global.VTGR ? [["gram", "🧩 Grammatik"]] : [], [["suche", "🔎 Suche"], ["stats", "📈 Fortschritt"]]);
-    var top = (mathOn ? segBar("lernfach", fach === "mathe" ? "fm" : "fe", [["fe", "🇬🇧 Englisch"], ["fm", "🧮 Mathe"]]) : "") + (mathOn ? segBar("lernen", seg, sub).replace(/<button class="howto"[^>]*>[^<]*<\/button>/, "") : segBar("lernen", seg, sub));
+    var top = (mathOn || wissOn ? segBar("lernfach", fach === "mathe" ? "fm" : fach === "wissen" ? "fw" : "fe", [["fe", "🇬🇧 Englisch"]].concat(mathOn ? [["fm", "🧮 Mathe"]] : [], wissOn ? [["fw", "🔬 Wissen"]] : [])) : "") + (mathOn || wissOn ? segBar("lernen", seg, sub).replace(/<button class="howto"[^>]*>[^<]*<\/button>/, "") : segBar("lernen", seg, sub));
     if (detailUnit === "__verbs") return viewVerbList();
     if (detailUnit) return viewUnitDetail(detailUnit);
     if (seg === "stats") viewStats();
@@ -24862,6 +25049,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     else if (seg === "mpfad") view.innerHTML = '<div class="stack">' + mpfadHtml() + '</div>';
     else if (seg === "mueben") view.innerHTML = '<div class="stack">' + global.VTM.panel() + global.VTK.panel() + '</div>';
     else if (seg === "mwis") view.innerHTML = '<div class="stack"><div id="mathWis">' + global.VTK.wissen() + '</div></div>';
+    else if (WS[seg]) view.innerHTML = '<div class="stack">' + global.VTW.panel(seg) + '</div>';
     else if (seg === "mstats") view.innerHTML = '<div class="stack">' + mstatsHtml() + '</div>';
     else if (seg === "gram") view.innerHTML = '<div class="stack">' + gramHtml() + verbCard() + '</div>';
     else {
@@ -27698,13 +27886,15 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     else if (a === "kopfcls") { global.VTK.setWissCls(act.getAttribute("data-v")); var syW = view.scrollTop; render(); view.scrollTop = syW; }
     else if (a === "gomathe") { var wis = act.getAttribute("data-v") === "wis"; tab = "lernen"; lernSeg = wis ? "mwis" : "mathe"; detailUnit = null; render(); view.scrollTop = 0; if (wis) { var we = $("#mathWis"); if (we && we.scrollIntoView) we.scrollIntoView({ block: "start" }); } }
     else if (a === "mathgo") { var mi = S.mathInfo(); if (mi && global.VTK) global.VTK.start(mi.next, { daily: true, sfx: feedback, refresh: renderHeader, onClose: function () { render(); } }); }
+    else if (a === "wissfach") { global.VTW.setFach(act.getAttribute("data-v")); var syF = view.scrollTop; render(); view.scrollTop = syF; }
+    else if (a === "wissgo") { var wv = act.getAttribute("data-v"), after = function () { renderHeader(); render(); }; if (wv === "quiz") global.VTW.quiz(after); else global.VTW.open(wv, after); }
     else if (a === "kopfgo") { global.VTK.start(act.getAttribute("data-v"), { only: act.getAttribute("data-only") || undefined, sfx: feedback, refresh: renderHeader, onClose: function () { if (tab === "lernen" || tab === "spielen") render(); } }); }
     else if (a === "malgo") { global.VTM.start(act.getAttribute("data-v"), { sfx: feedback, refresh: renderHeader, onClose: function () { if (tab === "lernen" || tab === "spielen") render(); } }); }
     else if (a === "verblist") { detailUnit = "__verbs"; tab = "ueben"; uebenSeg = "units"; render(); view.scrollTop = 0; }
     else if (a === "seg") {
       var sg = act.getAttribute("data-g"), sv = act.getAttribute("data-v");
       if (sg === "ueben") uebenSeg = sv; else if (sg === "stats") statsSeg = sv; else if (sg === "shop") shopSeg = sv;
-      else if (sg === "lernfach") { lernSeg = sv === "fm" ? "mathe" : "start"; detailUnit = null; }
+      else if (sg === "lernfach") { lernSeg = sv === "fm" ? "mathe" : sv === "fw" ? "wentd" : "start"; detailUnit = null; }
       else if (sg === "lernen") { lernSeg = sv; uebenSeg = sv === "units" ? "units" : "modi"; detailUnit = null; } else if (sg === "spielen") spielSeg = sv; else if (sg === "beute") beuteSeg = sv; else if (sg === "prof") profSeg = sv;
       render(); view.scrollTop = 0;
     }
@@ -30240,7 +30430,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     VT.units().forEach(function (u) { units[u.id] = { id: u.id, title: u.title, k: u.track === "eigen" ? "Eigene Listen" : u.k, total: u.words.length }; });   // alle Einheiten (Schule, Beruf, eigene Listen), damit Ziele und Lernpläne jede wählen können
     var rk = VT.rankOf(st.xp), d = st.daily || {};
     var meta = {
-      name: st.profile.name || "", title: st.profile.title || "", avatar: st.profile.avatar || "", acc: VT.accOf ? VT.accOf(st.profile.avatar) : {}, stk: (VT.stickers ? VT.stickers() : []).slice(0, 10), stkAcc: VT.stickerAcc ? VT.stickerAcc() : {}, mal: VT.malInfo ? VT.malInfo() : null, booster: VT.boostInfo ? VT.boostInfo() : null, streak: VT.streakInfo ? VT.streakInfo() : null, look: VT.lookInfo ? VT.lookInfo() : null, frame: st.profile.frame || "none", coins: st.coins, xp: st.xp, rank: rk.rank ? rk.rank.n : "", streak: st.streak.count, best: st.streak.best,
+      name: st.profile.name || "", title: st.profile.title || "", avatar: st.profile.avatar || "", acc: VT.accOf ? VT.accOf(st.profile.avatar) : {}, stk: (VT.stickers ? VT.stickers() : []).slice(0, 10), stkAcc: VT.stickerAcc ? VT.stickerAcc() : {}, mal: VT.malInfo ? VT.malInfo() : null, wiss: VT.wissInfo ? (function () { var i = VT.wissInfo(); return { n: i.n, right: i.right, secToday: i.secToday, secMax: i.secMax }; })() : null, booster: VT.boostInfo ? VT.boostInfo() : null, streak: VT.streakInfo ? VT.streakInfo() : null, look: VT.lookInfo ? VT.lookInfo() : null, frame: st.profile.frame || "none", coins: st.coins, xp: st.xp, rank: rk.rank ? rk.rank.n : "", streak: st.streak.count, best: st.streak.best,
       track: st.settings.track || "schule", goalMin: VT.goalMin ? VT.goalMin() : st.settings.goalMin, todaySec: d.sec || 0, todayItems: d.items || 0, owned: (st.profile.owned || []).length,
       pass: VT.passMeta ? VT.passMeta() : null, shop: VT.shopList ? VT.shopList() : [], shopCat: VT.shopCatalog ? VT.shopCatalog() : [], gifts: Object.keys(st.goalsDone || {}).filter(function (k) { return k.indexOf("gift") === 0; }).map(function (k) { return k.slice(4); }), wish: (VT.wish && VT.wish()) ? VT.wish().label || VT.wish().id : "", klassen: st.settings.klassen, version: g.WORDY_VERSION || "", totals: st.totals, path: VT.pathProgress ? Object.assign(VT.pathProgress(), { sections: VT.pathSections(), bosses: VT.bossLog ? VT.bossLog() : [] }) : null
     };
@@ -30515,6 +30705,12 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
   W.malEnd = function (d) {
     if (!W.connected() || (cfg() || {}).hidden) return;
     W.log("mal", d);
+    flush(false).then(function () { return W.snapshot(); });
+  };
+  /* Wissens-Häppchen gelesen (js/wissen.js): eigenes Ereignis "wiss"; die gezählte Lesezeit (cs) ist Teil der Lernzeit */
+  W.wissEnd = function (d) {
+    if (!W.connected() || (cfg() || {}).hidden) return;
+    W.log("wiss", d);
     flush(false).then(function () { return W.snapshot(); });
   };
   /* Aussehen (Figur, Sticker, Zubehör) geändert: Übersicht für die Eltern zeitnah nachliefern (nicht erst nach der nächsten Runde) */

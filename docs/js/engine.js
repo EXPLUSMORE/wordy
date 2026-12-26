@@ -594,8 +594,8 @@
     var sk = state.streak;   // 2.203.4: einmaliger Nachholer – wer eine lange Serie hat, aber (wegen des alten Fehlers) kaum Retter, bekommt das Maximum
     if (sk && !sk.fzFix) { sk.fzFix = 1; if ((sk.count || 0) >= 15 && (sk.freezes || 0) < STREAK_FREEZE_MAX) { sk.freezes = STREAK_FREEZE_MAX; sk.fzAt = Math.floor(sk.count / 5) * 5; ev("streakfreeze", { got: 3, left: sk.freezes }); save(true); } }
     if (!state.daily || state.daily.date !== t) {
-      if (state.daily && (state.daily.items > 0 || state.daily.mathSec > 0)) state.history[state.daily.date] = {
-        items: state.daily.items, correct: state.daily.correct, sec: state.daily.sec, mathSec: state.daily.mathSec || 0, xp: state.daily.xp, newSeen: state.daily.newSeen || 0, deep: state.daily.deep || 0
+      if (state.daily && (state.daily.items > 0 || state.daily.mathSec > 0 || state.daily.wissSec > 0)) state.history[state.daily.date] = {
+        items: state.daily.items, correct: state.daily.correct, sec: state.daily.sec, mathSec: state.daily.mathSec || 0, wissSec: state.daily.wissSec || 0, xp: state.daily.xp, newSeen: state.daily.newSeen || 0, deep: state.daily.deep || 0
       };
       state.daily = { date: t, items: 0, correct: 0, sec: 0, xp: 0, newSeen: 0, missions: makeMissions(), done: false };
       state.streak.usedToday = false;
@@ -1434,6 +1434,34 @@
       save(true);
     }
     return { xp: xp, coins: coins, capped: capped };
+  }
+  /* Wissens-Häppchen (v2.225, js/wissen.js, data/wissen.js): Lesezeit zählt zur Lernzeit (daily.sec, Tagesziel, Serie), höchstens WISS_SEC_DAY je Tag, damit Englisch nicht ersetzt wird; getrennt erfasst in daily.wissSec und im Ereignis "wiss" (Dashboard).
+     state.wiss = {read:{id:{ts, q:0|1|undefined}}}. r = {id, sec, quiz: true|false|undefined (Quizfrage beantwortet: richtig?)} */
+  var WISS_SEC_DAY = 600, WISS_XP_DAY = 60, WISS_COINS_DAY = 25;
+  function wissState() { if (!state.wiss) state.wiss = { read: {} }; return state.wiss; }
+  function wissInfo() {
+    var w = wissState(), ids = Object.keys(w.read), right = ids.filter(function (k) { return w.read[k].q === 1; }).length;
+    rollDay(); var d = state.daily;
+    return { read: w.read, n: ids.length, right: right, secToday: d.wissSec || 0, secMax: WISS_SEC_DAY, xpToday: d.wissXp || 0, readToday: d.wissN || 0 };
+  }
+  function wissReward(r) {
+    rollDay(); var d = state.daily, w = wissState(), rec = w.read[r.id], first = !rec, xp = 0, coins = 0, rewards = { coins: 0, goalReached: false };
+    if (first && (r.sec || 0) < 10) return { skip: true, xp: 0, coins: 0, counted: 0 };   // zu schnell durchgeklickt: zählt nicht
+    if (first) { rec = w.read[r.id] = { ts: Date.now() }; d.wissN = (d.wissN || 0) + 1; xp += 10; coins += 5; }
+    var sec = Math.max(0, Math.min(600, Math.round(r.sec || 0))), counted = Math.max(0, Math.min(sec, WISS_SEC_DAY - (d.wissSec || 0)));
+    if (counted > 0) { d.sec += counted; state.totals.sec += counted; d.wissSec = (d.wissSec || 0) + counted; }
+    var qs = -1;
+    if (r.quiz === true || r.quiz === false) { qs = r.quiz ? 1 : 0; if (r.quiz && rec.q !== 1) { xp += 5; coins += 3; rec.q = 1; } else if (!r.quiz && rec.q === undefined) rec.q = 0; }
+    var xl = Math.max(0, WISS_XP_DAY - (d.wissXp || 0)), cl = Math.max(0, WISS_COINS_DAY - (d.wissCoins || 0));
+    xp = Math.min(xp, xl); coins = Math.min(coins, cl); d.wissXp = (d.wissXp || 0) + xp; d.wissCoins = (d.wissCoins || 0) + coins;
+    if (xp) xp = addXp(xp);
+    coins = coins ? boost(coins) : 0; if (coins) { addCoins(coins); addCl("wiss", coins); }
+    if (d.sec >= goalMin() * 60 && !d.done) {
+      d.done = true; rewards.goalReached = true; rewards.stamp = passStamp(); var zc = boost(GOAL_COINS); addCoins(zc); addCl("ziel", zc); rewards.coins += zc;
+      bumpMission("goal", 1); streakTick(rewards);
+    }
+    save(true);
+    return { xp: xp, coins: coins + rewards.coins, counted: counted, first: first, q: qs, goalReached: rewards.goalReached, capped: counted < sec };
   }
   function avgCoins() {
     var h = (state && state.coinHist) || {}, ks = Object.keys(h).sort().slice(-14), sum = 0;
@@ -2485,7 +2513,7 @@
     srec: srec, groupsOf: groupsOf, setTrack: setTrack,
     newBlocked: newBlocked, crewReward: crewReward, crewJoined: crewJoined, duelDone: duelDone, chalInfo: chalInfo, challengeDone: function () { return !!(state.daily && state.daily.date === today() && state.daily.chal); }, rankOf: rankOf, shopSoon: shopSoon, shopIsNew: shopIsNew, rankPicks: rankPicks, rankPickable: rankPickable, rankPickClaim: rankPickClaim, RANK_SLOTS: RANK_SLOTS, addXp: addXp, addCoins: addCoins, finishSession: finishSession,
     stats: stats, today: today, shuffle: shuffle, regenHearts: regenHearts, heartsIn: heartsIn,
-    rollDay: rollDay, mathCfg: mathCfg, reviewWords: reviewWords, mathPathInfo: mathPathInfo, mathInfo: mathInfo, mathGoalMin: mathGoalMin, mathSecOf: mathSecOf, mathMode: mathMode, malReward: malReward, malInfo: malInfo, verbs: function () { return verbs; }, verbPools: verbPools, planVerbs: planVerbs, verbStats: verbStats, parseCsv: parseCsv, removeCustom: removeCustom,
+    rollDay: rollDay, mathCfg: mathCfg, reviewWords: reviewWords, mathPathInfo: mathPathInfo, mathInfo: mathInfo, mathGoalMin: mathGoalMin, mathSecOf: mathSecOf, wissReward: wissReward, wissInfo: wissInfo, mathMode: mathMode, malReward: malReward, malInfo: malInfo, verbs: function () { return verbs; }, verbPools: verbPools, planVerbs: planVerbs, verbStats: verbStats, parseCsv: parseCsv, removeCustom: removeCustom,
     restoreState: restoreState, isFresh: isFresh, backupInfo: backupInfo, restoreBackup: restoreBackup, keepStorage: keepStorage, isPersisted: function () { return persisted; },
     profiles: profiles, addProfile: addProfile, switchProfile: switchProfile, renameProfile: renameProfile, deleteProfile: deleteProfile,
     exportProgress: exportProgress, importProgress: importProgress, exportCsv: exportCsv,

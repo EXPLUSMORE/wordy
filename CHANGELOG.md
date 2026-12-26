@@ -1,3 +1,10 @@
+## 2.225.0 – Wissen: 25 Häppchen aus Physik, Chemie, Biologie, Erde und Alltag
+
+- **Lernen › 🔬 Wissen** (neben Englisch und Mathe): Entdecken (Häppchen des Tages, Fortschritt), Fächer (Physik, Chemie, Biologie, Erde & Weltall, Gesellschaft & Alltag), Quiz, Sammlung. Kachel „Wissens-Häppchen“ auf der Startseite.
+- **25 Häppchen** in einfachen Worten: Kurz gesagt, Warum, Probier's aus, Merke, dazu eine Quizfrage.
+- **Zählt zur Lernzeit:** gelesene Zeit (nur bei sichtbarer App) geht in die Tageszeit, höchstens 10 Min. am Tag, zu schnelles Durchklicken (unter 10 Sek.) zählt nicht. Belohnung: neues Häppchen +10 XP/+5 🪙, richtige Quizfrage +5 XP/+3 🪙 (Tageslimit 60 XP/25 🪙).
+- **Dashboard prüfbar:** neue Karte „Wissen“ (heute, 7 Tage, gesamt, gezählte Lernzeit gegenüber gelesener Zeit, Häppchen je Fach, letzte Antworten mit Quizergebnis) und Verlauf „Wissen pro Tag“. Die Lesezeit steckt in der Lernzeit der Tageswerte.
+
 ## 2.224.0 – Mathe: Tricks, Trick des Tages, 10 neue Übungsarten
 
 - **Trick des Tages** im Mathe-Pfad (je Tag ein Trick passend zur Klasse, mit Beispielen und Knopf zum Ausprobieren).

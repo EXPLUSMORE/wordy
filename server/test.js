@@ -728,7 +728,19 @@ const J = (p, o) => fetch(base + p, o).then(async r => ({ s: r.status, j: await 
       const st = await put("devB", 0, 50); assert.equal(st.s, 409, "Gerät B kennt den neuen Stand nicht"); assert.equal(st.j.code, "stale"); assert.equal(st.j.head.xp, 100);
       assert.equal((await put("devB", hd.ts, 150)).s, 200, "mit bekanntem Stand darf B speichern");
       assert.equal((await put("devB", 0, 160)).s, 200, "dasselbe Gerät darf immer weiter speichern");
-      assert.equal((await put("devA", p1.j.ts, 170)).s, 409, "A ist jetzt veraltet"); }
+      assert.equal((await put("devA", p1.j.ts, 170)).s, 409, "A ist jetzt veraltet");
+    /* Wissens-Häppchen (v2.225): Lesezeit (cs) zählt zur Lernzeit, wissSec/wissRuns machen sie getrennt prüfbar */
+      { const wm = mm, TW = T, nw = Date.now();   // gleicher Spieler wie oben (Kopplung ist auf 10 je 10 Minuten begrenzt)
+      assert.equal((await J("/api/events", { method: "POST", headers: TW, body: JSON.stringify({ events: [
+        { i: "wi-1", t: nw, k: "wiss", d: { id: "w02", f: "ph", t: "Warum kommt der Donner nach dem Blitz?", sec: 75, cs: 75, q: 1, first: 1, xp: 15, coins: 8 } },
+        { i: "wi-2", t: nw + 1, k: "wiss", d: { id: "w12", f: "bi", t: "Photosynthese", sec: 900, cs: 525, q: 0, first: 1, xp: 10, coins: 5 } },
+        { i: "wi-3", t: nw + 2, k: "wiss", d: { id: "w12", f: "bi", t: "Photosynthese", sec: 20, cs: 0, q: 1, first: 0, xp: 5, coins: 3 } }] }) })).s, 200);
+      assert.equal((await J("/api/snapshot", { method: "POST", headers: TW, body: JSON.stringify({ meta: { xp: 1, coins: 1, wiss: { n: 2, right: 2, secToday: 600, secMax: 600 } } }) })).s, 200);
+      const wr = (await J("/api/admin/players/" + wm.j.id + "/report?days=14", { headers: H })).j;
+      assert.deepEqual([wr.wiss.total.runs, wr.wiss.total.cs, wr.wiss.total.sec, wr.wiss.total.right, wr.wiss.total.wrong], [3, 600, 995, 2, 1], "Wissen: Antworten, gezählte und gelesene Zeit, Quiz");
+      assert.deepEqual([wr.wiss.fach.ph, wr.wiss.fach.bi], [1, 1], "Wissen: Häppchen je Fach (ohne Doppelte)"); assert.equal(wr.wiss.last[0].id, "w12", "letzte Antwort zuerst");
+      assert.equal(wr.totals.sec, 600, "gezählte Lesezeit ist Teil der Lernzeit"); assert.equal(wr.totals.xp, 30, "XP zählen mit");
+      const wd = wr.days[wr.days.length - 1]; assert.deepEqual([wd.wissSec, wd.wissRuns, wd.sec], [600, 3, 600], "Tageswerte: Wissens-Zeit und Gesamt-Lernzeit"); assert.equal(wr.meta.wiss.n, 2, "Stand aus dem Gerät"); } }
     console.log("Alle Prüfungen bestanden.");
   } catch (e) { console.error("FEHLER:", e.message, e.stack.split("\n").slice(1,4).join("|")); process.exitCode = 1; }
   srv.kill(); fake.close(); fs.rmSync(dir, { recursive: true, force: true });

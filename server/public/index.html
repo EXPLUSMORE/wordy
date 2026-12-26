@@ -642,12 +642,13 @@ details.sg .sgb{padding:0 0 12px}details.sg .sgb>.card{box-shadow:none;border:0;
     h += '<div class="card"><div class="row"><div class="grow"><b style="font-size:18px">' + esc(p.name) + "</b>" +
       '<div class="small muted">Zuletzt aktiv: ' + fmtAgo(p.lastEvent) + (p.lastEvent ? " (" + fmtAt(p.lastEvent) + ")" : "") + (r.metaTs ? " · Übersicht von " + fmtAt(r.metaTs) : "") + (m.rank ? " · " + esc(m.rank) : "") + (m.coins != null ? " · <b>🪙 " + m.coins + "</b> · <b>" + (m.xp || 0).toLocaleString("de-DE") + " XP</b>" : "") + (m.streak ? " · 🔥 " + m.streak + " Tage Serie" : "") +
       (p.devices.length ? " · " + p.devices.length + " Gerät" + (p.devices.length > 1 ? "e" : "") : " · noch kein Gerät verbunden") + "</div></div>" + '</div></div></div>';
-    D1 += lookCard(m) + malCard(r, m) + streakCard(m) + boosterCard(r, m) + heuteCard(r, m) + wocheCard(r, m);
+    D1 += lookCard(m) + malCard(r, m) + wissCard(r, m) + streakCard(m) + boosterCard(r, m) + heuteCard(r, m) + wocheCard(r, m);
     D2 += '<div class="card"><div class="row"><h2 class="grow" style="margin:0">Übungszeit pro Tag</h2><button class="tab" data-d="14" aria-pressed="' + (days === 14) + '">14 Tage</button><button class="tab" data-d="30" aria-pressed="' + (days === 30) + '">30 Tage</button><button class="tab" data-d="90" aria-pressed="' + (days === 90) + '">90 Tage</button></div>' +
       bars(r.days) + '<div class="legend"><span><i style="background:var(--good)"></i>10 Min. oder mehr</span><span><i style="background:var(--acc2)"></i>weniger</span><span class="muted">Insgesamt ' + fmtMin(t.sec) + ", " + t.items + " Aufgaben, " + t.activeDays + " aktive Tage · ✨ " + t.xp + " XP · 🪙 " + t.coins + " Münzen</span></div></div>";
 
     if (r.days.some(function (d) { return d.malRuns; })) D2 += '<div class="card"><h2 style="margin:0 0 6px">Einmaleins pro Tag</h2>' + bars(r.days.map(function (d) { return { date: d.date, sec: d.malSec || 0, items: d.malRuns || 0, xp: d.malXp, coins: d.malCoins }; }), " Runden") +
       '<div class="legend"><span class="muted">Getrennt von der Übungszeit oben · Minuten pro Tag, Tipp auf einen Balken zeigt die Runden</span></div></div>';
+    if (r.days.some(function (d) { return d.wissRuns; })) D2 += '<div class="card"><h2 style="margin:0 0 6px">Wissen pro Tag</h2><div class="small muted" style="margin:0 0 6px">Die Lesezeit ist in der Lernzeit oben schon enthalten.</div>' + bars(r.days.map(function (d) { return { date: d.date, sec: d.wissSec || 0, items: d.wissRuns || 0, xp: d.wissXp, coins: d.wissCoins }; }), " Häppchen") + '</div>';
     D2 += tageCard(r, m);
     D3 += earnCard(r, days) + unitsCard(r, m);
 
@@ -999,6 +1000,21 @@ details.sg .sgb{padding:0 0 12px}details.sg .sgb>.card{box-shadow:none;border:0;
   /* Einmaleins-Training (eigener Bereich in der App, zählt nicht als Lernzeit): Runden, Rekorde und Aufgaben, bei denen es noch hakt */
   var MAL_K = { blitz: "⚡ Blitz", stimmts: "🤔 Stimmt's?", match: "🔗 Match" }, MAL_LV = { klein: "kleines 1×1", gross10: "großes 1×1 (bis 10)", gross25: "großes 1×1 (bis 25)" };
   function malMs(ms) { var s = Math.round(ms / 100) / 10, mi = Math.floor(s / 60); return mi + ":" + (s - mi * 60 < 10 ? "0" : "") + (s - mi * 60).toFixed(1).replace(".", ","); }
+  /* Wissens-Häppchen (Lernen › Wissen): Lesezeit zählt zur Lernzeit; hier prüfbar: gezählte Zeit, gelesene Häppchen, Quizergebnisse */
+  var WISS_F = { ph: "⚛️ Physik", ch: "🧪 Chemie", bi: "🌱 Biologie", er: "🌍 Erde & Weltall", ge: "🏛️ Gesellschaft & Alltag" }, WISS_MAX = { ph: 6, ch: 5, bi: 6, er: 4, ge: 4 };
+  function fsec(x) { return x < 90 ? x + " Sek." : fmtMin(x); }
+  function wissCard(r, m) {
+    var a = r && r.wiss; if (!(a && a.total && a.total.runs)) return "";
+    var line = function (t) { return t.runs ? t.runs + " Antwort" + (t.runs === 1 ? "" : "en") + " · " + fsec(t.cs) + " Lernzeit (gelesen: " + fsec(t.sec) + ") · ✨ " + t.xp + " XP · 🪙 " + t.coins + " · Quiz " + t.right + " richtig, " + t.wrong + " falsch" : '<span class="muted">noch nichts</span>'; };
+    var fach = Object.keys(WISS_F).map(function (k) { return '<span class="chip" style="cursor:default">' + esc(WISS_F[k]) + " <b>" + ((a.fach && a.fach[k]) || 0) + "/" + WISS_MAX[k] + "</b></span>"; }).join(" ");
+    var last = Array.isArray(a.last) ? a.last.map(function (x) {
+      return '<div style="display:grid;grid-template-columns:1fr auto;gap:8px;padding:5px 0;border-top:1px solid var(--line)"><span class="small">' + fmtAt(x.ts) + " · " + esc(x.t || x.id) + (x.first ? ' <span class="muted">(neu gelesen)</span>' : "") + '</span><span class="small">' + (x.q === 1 ? "✅" : x.q === 0 ? "❌" : "–") + " · ⏱️ " + fsec(x.cs) + (x.cs < x.sec ? ' <span class="muted">(von ' + fsec(x.sec) + ")</span>" : "") + "</span></div>";
+    }).join("") : "";
+    var w = m && m.wiss;
+    return '<div class="card"><h2>🔬 Wissen</h2><div class="small muted" style="margin:0 0 6px">Lesezeit zählt zur Lernzeit (höchstens ' + (w && w.secMax ? Math.round(w.secMax / 60) : 10) + ' Min. am Tag). Gezählte Zeit steht in den Tageswerten.</div><div class="small" style="line-height:1.7">' +
+      "<div>Heute: " + line(a.today) + "</div><div>Letzte 7 Tage: " + line(a.week) + (a.week.runs ? " · an " + a.week.days + " Tag" + (a.week.days === 1 ? "" : "en") : "") + "</div><div>Gesamt: " + line(a.total) + (w ? " · gelesen: <b>" + w.n + "/25</b>, Quiz gewusst: <b>" + w.right + "</b>" : "") + "</div></div>" +
+      '<div class="row wrap" style="gap:6px;margin:10px 0 0">' + fach + "</div>" + (last ? '<div class="small muted" style="margin:12px 0 2px">Letzte Antworten (⏱️ = gezählte Lernzeit)</div>' + last : "") + "</div>";
+  }
   function malCard(r, m) {
     var a = r && r.mal, mm = m && m.mal; if (!(a && a.total && a.total.runs) && !(mm && mm.on)) return "";
     var line = function (t) { return (t.runs ? t.runs + " Runde" + (t.runs === 1 ? "" : "n") + " · " + fmtMin(t.sec) + " · ✨ " + t.xp + " XP · 🪙 " + t.coins : '<span class="muted">noch nichts</span>'); };
