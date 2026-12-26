@@ -2123,7 +2123,7 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
 </style>
 
 
-<script>window.WORDY_VERSION="2.221.0";window.WORDY_BUILD="6647216de5";</script>
+<script>window.WORDY_VERSION="2.222.0";window.WORDY_BUILD="7d3e41a436";</script>
 </head>
 <body>
 <div id="app">
@@ -7778,6 +7778,1197 @@ window.GRAMMAR = (window.GRAMMAR || []).concat([
      "of"
     ],
     "why": "interested in."
+   }
+  ]
+ },
+ {
+  "id": "perfpast",
+  "icon": "⚖️",
+  "title": "Present Perfect oder Simple Past",
+  "book": "Grammatik · Aufbau",
+  "short": "wann welche Zeit?",
+  "explain": {
+   "lead": "Beide Zeiten reden über Vergangenes. Der Unterschied: Das <b>Simple Past</b> erzählt etwas <b>Abgeschlossenes</b> mit genauer Zeit, das <b>Present Perfect</b> schaut <b>von heute</b> darauf.",
+   "points": [
+    "<b>Simple Past</b>: genaue Zeit oder klar vorbei – <b>yesterday, last week, in 2019, two years ago, when</b>. I <b>lost</b> my phone yesterday.",
+    "<b>Present Perfect</b>: Zeit nicht genannt oder bis jetzt – <b>ever, never, just, already, yet, so far, for, since</b>. I <b>have lost</b> my phone. (Ich habe es noch nicht.)",
+    "Mit <b>When …?</b> fragst du nach der Zeit, also Simple Past: <b>When did</b> you see him? Ohne Zeit: <b>Have you seen</b> him?",
+    "Dauer bis jetzt: Present Perfect mit <b>for / since</b>: I <b>have lived</b> here for ten years. Dauer in der Vergangenheit: I <b>lived</b> in Paris for two years (jetzt nicht mehr)."
+   ],
+   "examples": [
+    {
+     "en": "I [[lost]] my phone yesterday.",
+     "de": "Ich habe gestern mein Handy verloren."
+    },
+    {
+     "en": "She [[has lived]] here since 2015.",
+     "de": "Sie wohnt hier seit 2015."
+    },
+    {
+     "en": "[[Have]] you ever ridden a horse?",
+     "de": "Bist du schon mal geritten?"
+    }
+   ],
+   "merk": "Genaue Zeit in der Vergangenheit → Simple Past. Bis jetzt / Erfahrung → Present Perfect."
+  },
+  "items": [
+   {
+    "t": "choice",
+    "q": "I ____ my phone yesterday.",
+    "opts": [
+     "lost",
+     "have lost",
+     "has lost",
+     "was losing"
+    ],
+    "why": "yesterday: Simple Past."
+   },
+   {
+    "t": "choice",
+    "q": "She ____ here since 2015.",
+    "opts": [
+     "has lived",
+     "lived",
+     "lives",
+     "did live"
+    ],
+    "why": "since 2015 bis jetzt: Present Perfect."
+   },
+   {
+    "t": "choice",
+    "q": "When ____ you last see him?",
+    "opts": [
+     "did",
+     "have",
+     "do",
+     "were"
+    ],
+    "why": "When → Simple Past: did."
+   },
+   {
+    "t": "choice",
+    "q": "We ____ to Rome in 2019.",
+    "opts": [
+     "went",
+     "have been",
+     "go",
+     "were going"
+    ],
+    "why": "in 2019: Simple Past."
+   },
+   {
+    "t": "choice",
+    "q": "____ you ever ridden a horse?",
+    "opts": [
+     "Have",
+     "Did",
+     "Do",
+     "Were"
+    ],
+    "why": "Erfahrung bis jetzt: Have you ever …?"
+   },
+   {
+    "t": "choice",
+    "q": "I've lived here for ten years, but I ____ in Paris before that.",
+    "opts": [
+     "lived",
+     "have lived",
+     "live",
+     "was lived"
+    ],
+    "why": "Vorher, abgeschlossen: Simple Past.",
+    "lv": "k"
+   },
+   {
+    "t": "type",
+    "q": "I ____ (see) that film three times so far.",
+    "a": [
+     "have seen",
+     "'ve seen"
+    ],
+    "full": "I have seen that film three times so far.",
+    "why": "so far: Present Perfect."
+   },
+   {
+    "t": "type",
+    "q": "We ____ (move) here in 2020.",
+    "a": [
+     "moved"
+    ],
+    "full": "We moved here in 2020.",
+    "why": "in 2020: Simple Past."
+   },
+   {
+    "t": "type",
+    "q": "She ____ (not / finish) her homework yet.",
+    "a": [
+     "hasn't finished",
+     "has not finished"
+    ],
+    "full": "She hasn't finished her homework yet.",
+    "why": "yet: Present Perfect."
+   },
+   {
+    "t": "type",
+    "q": "What time ____ you get up this morning?",
+    "a": [
+     "did"
+    ],
+    "full": "What time did you get up this morning?",
+    "why": "Zeitfrage: did."
+   },
+   {
+    "t": "order",
+    "w": [
+     "I",
+     "have",
+     "known",
+     "him",
+     "since",
+     "2010."
+    ],
+    "why": "since: Present Perfect."
+   },
+   {
+    "t": "order",
+    "w": [
+     "She",
+     "visited",
+     "London",
+     "in",
+     "May."
+    ],
+    "why": "in May: Simple Past."
+   },
+   {
+    "t": "order",
+    "w": [
+     "Have",
+     "you",
+     "finished",
+     "your",
+     "homework",
+     "yet?"
+    ],
+    "why": "yet: Present Perfect."
+   },
+   {
+    "t": "error",
+    "s": "We has lived here for years.",
+    "bad": 1,
+    "fix": [
+     "have",
+     "had",
+     "are",
+     "were"
+    ],
+    "why": "we → have."
+   },
+   {
+    "t": "error",
+    "s": "He have never seen snow.",
+    "bad": 1,
+    "fix": [
+     "has",
+     "had",
+     "is",
+     "are"
+    ],
+    "why": "he → has."
+   }
+  ]
+ },
+ {
+  "id": "quant2",
+  "icon": "📦",
+  "title": "much, many, a lot of, few, little",
+  "book": "Grammatik · Aufbau",
+  "short": "wie viel, wie viele?",
+  "explain": {
+   "lead": "Ob du <b>much</b> oder <b>many</b> sagst, hängt davon ab, ob man etwas <b>zählen</b> kann.",
+   "points": [
+    "<b>many</b> + zählbar (Mehrzahl): How <b>many</b> apples? <b>much</b> + unzählbar: How <b>much</b> milk?",
+    "In Aussagesätzen nimmt man meist <b>a lot of</b>: We have <b>a lot of</b> homework. much / many passen vor allem in Fragen und Verneinung.",
+    "<b>a few</b> + zählbar = ein paar (genug): a few friends. <b>a little</b> + unzählbar = ein bisschen: a little sugar.",
+    "<b>few / little</b> ohne a = kaum (zu wenig): He has <b>few</b> friends. We have <b>little</b> time.",
+    "<b>too many / too much</b> = zu viele / zu viel."
+   ],
+   "examples": [
+    {
+     "en": "How [[many]] books have you got?",
+     "de": "Wie viele Bücher hast du?"
+    },
+    {
+     "en": "There isn't [[much]] time left.",
+     "de": "Es ist nicht mehr viel Zeit."
+    },
+    {
+     "en": "We have [[a lot of]] homework.",
+     "de": "Wir haben viele Hausaufgaben."
+    }
+   ],
+   "merk": "zählbar: many, a few. unzählbar: much, a little. Aussage: a lot of. Ohne a: kaum."
+  },
+  "items": [
+   {
+    "t": "choice",
+    "q": "How ____ apples do you want?",
+    "opts": [
+     "many",
+     "much",
+     "a lot",
+     "little"
+    ],
+    "why": "apples zählbar: many."
+   },
+   {
+    "t": "choice",
+    "q": "There isn't ____ milk.",
+    "opts": [
+     "much",
+     "many",
+     "few",
+     "a few"
+    ],
+    "why": "milk unzählbar: much."
+   },
+   {
+    "t": "choice",
+    "q": "We have ____ time. Hurry up!",
+    "opts": [
+     "little",
+     "few",
+     "a few",
+     "many"
+    ],
+    "why": "time unzählbar, zu wenig: little."
+   },
+   {
+    "t": "choice",
+    "q": "She has ____ friends. She is never alone.",
+    "opts": [
+     "a lot of",
+     "much",
+     "little",
+     "a little"
+    ],
+    "why": "Aussage, viele: a lot of."
+   },
+   {
+    "t": "choice",
+    "q": "I have ____ money left, just two euros.",
+    "opts": [
+     "little",
+     "few",
+     "many",
+     "a few"
+    ],
+    "why": "money unzählbar, kaum: little."
+   },
+   {
+    "t": "choice",
+    "q": "Would you like ____ more soup?",
+    "opts": [
+     "a little",
+     "a few",
+     "many",
+     "few"
+    ],
+    "why": "Soup unzählbar, ein bisschen: a little.",
+    "lv": "k"
+   },
+   {
+    "t": "type",
+    "q": "There are too ____ cars in the city. (many / much)",
+    "a": [
+     "many"
+    ],
+    "full": "There are too many cars in the city.",
+    "why": "cars zählbar: many."
+   },
+   {
+    "t": "type",
+    "q": "How ____ water do you drink? (much / many)",
+    "a": [
+     "much"
+    ],
+    "full": "How much water do you drink?",
+    "why": "water unzählbar: much."
+   },
+   {
+    "t": "type",
+    "q": "I have only ____ coins. (a few / a little)",
+    "a": [
+     "a few"
+    ],
+    "full": "I have only a few coins.",
+    "why": "coins zählbar: a few."
+   },
+   {
+    "t": "type",
+    "q": "Can I have ____ sugar, please? (a few / a little)",
+    "a": [
+     "a little"
+    ],
+    "full": "Can I have a little sugar, please?",
+    "why": "sugar unzählbar: a little."
+   },
+   {
+    "t": "order",
+    "w": [
+     "How",
+     "many",
+     "books",
+     "have",
+     "you",
+     "got?"
+    ],
+    "why": "How many + zählbar."
+   },
+   {
+    "t": "order",
+    "w": [
+     "There",
+     "isn't",
+     "much",
+     "time",
+     "left."
+    ],
+    "why": "isn't much + unzählbar."
+   },
+   {
+    "t": "order",
+    "w": [
+     "We",
+     "have",
+     "a",
+     "lot",
+     "of",
+     "homework."
+    ],
+    "why": "a lot of in der Aussage."
+   },
+   {
+    "t": "error",
+    "s": "How much people are there?",
+    "bad": 1,
+    "fix": [
+     "many",
+     "few",
+     "little",
+     "lot"
+    ],
+    "why": "people zählbar: how many."
+   },
+   {
+    "t": "error",
+    "s": "I have a few money.",
+    "bad": 3,
+    "fix": [
+     "little",
+     "many",
+     "much",
+     "lot"
+    ],
+    "why": "money unzählbar: a little."
+   }
+  ]
+ },
+ {
+  "id": "wish",
+  "icon": "🌠",
+  "title": "wish und If only",
+  "book": "Grammatik · Aufbau",
+  "short": "Wünsche, die nicht wahr sind",
+  "explain": {
+   "lead": "Mit <b>wish</b> und <b>If only</b> sagst du, was du dir <b>wünschst</b>, obwohl es gerade <b>nicht so ist</b>.",
+   "points": [
+    "Wunsch für <b>jetzt</b>: <b>wish + Simple Past</b>. I wish I <b>had</b> a dog. (Ich habe keinen.)",
+    "Bei <b>be</b> sagt man meist <b>were</b>: I wish it <b>were</b> summer.",
+    "<b>could</b> für Fähigkeiten: I wish I <b>could</b> fly.",
+    "Ärger über andere: <b>wish + would</b>: I wish he <b>would</b> stop shouting.",
+    "<b>If only</b> klingt stärker, gleiche Zeit: If only I <b>had</b> more time!"
+   ],
+   "examples": [
+    {
+     "en": "I wish I [[had]] a dog.",
+     "de": "Ich wünschte, ich hätte einen Hund."
+    },
+    {
+     "en": "I wish it [[were]] summer.",
+     "de": "Wenn es doch Sommer wäre."
+    },
+    {
+     "en": "If only I [[could]] fly!",
+     "de": "Könnte ich doch fliegen!"
+    }
+   ],
+   "merk": "wish / If only + Simple Past (be: were). Ärger: wish + would."
+  },
+  "items": [
+   {
+    "t": "choice",
+    "q": "I wish I ____ a dog.",
+    "opts": [
+     "had",
+     "have",
+     "would have",
+     "will have"
+    ],
+    "why": "wish + Simple Past: had."
+   },
+   {
+    "t": "choice",
+    "q": "I wish it ____ sunny today.",
+    "opts": [
+     "were",
+     "is",
+     "will be",
+     "would be"
+    ],
+    "why": "wish + were."
+   },
+   {
+    "t": "choice",
+    "q": "I wish I ____ speak French.",
+    "opts": [
+     "could",
+     "can",
+     "will",
+     "must"
+    ],
+    "why": "wish + could."
+   },
+   {
+    "t": "choice",
+    "q": "If only I ____ more time!",
+    "opts": [
+     "had",
+     "have",
+     "would have",
+     "will have"
+    ],
+    "why": "If only + Simple Past: had."
+   },
+   {
+    "t": "choice",
+    "q": "I wish he ____ stop shouting.",
+    "opts": [
+     "would",
+     "will",
+     "did",
+     "does"
+    ],
+    "why": "Ärger: wish + would."
+   },
+   {
+    "t": "choice",
+    "q": "I wish I ____ the answer. Then I would tell you.",
+    "opts": [
+     "knew",
+     "know",
+     "would know",
+     "will know"
+    ],
+    "why": "wish + Simple Past: knew.",
+    "lv": "k"
+   },
+   {
+    "t": "type",
+    "q": "I wish I ____ (have) a bigger room.",
+    "a": [
+     "had"
+    ],
+    "full": "I wish I had a bigger room.",
+    "why": "wish + had."
+   },
+   {
+    "t": "type",
+    "q": "I wish it ____ (be) summer.",
+    "a": [
+     "were",
+     "was"
+    ],
+    "full": "I wish it were summer.",
+    "why": "wish + were."
+   },
+   {
+    "t": "type",
+    "q": "If only she ____ (call) me!",
+    "a": [
+     "would call"
+    ],
+    "full": "If only she would call me!",
+    "why": "Ärger / Hoffnung: would."
+   },
+   {
+    "t": "type",
+    "q": "I wish I ____ (can) fly.",
+    "a": [
+     "could"
+    ],
+    "full": "I wish I could fly.",
+    "why": "can → could."
+   },
+   {
+    "t": "order",
+    "w": [
+     "I",
+     "wish",
+     "I",
+     "had",
+     "a",
+     "bike."
+    ],
+    "why": "wish + had."
+   },
+   {
+    "t": "order",
+    "w": [
+     "If",
+     "only",
+     "I",
+     "were",
+     "taller!"
+    ],
+    "why": "If only + were."
+   },
+   {
+    "t": "order",
+    "w": [
+     "I",
+     "wish",
+     "I",
+     "could",
+     "play",
+     "the",
+     "guitar."
+    ],
+    "why": "wish + could."
+   },
+   {
+    "t": "error",
+    "s": "I wish I have more money.",
+    "bad": 3,
+    "fix": [
+     "had",
+     "would have",
+     "having",
+     "has"
+    ],
+    "why": "wish + Simple Past: had."
+   },
+   {
+    "t": "error",
+    "s": "I wish it will stop raining.",
+    "bad": 3,
+    "fix": [
+     "would",
+     "can",
+     "does",
+     "is"
+    ],
+    "why": "wish + would."
+   }
+  ]
+ },
+ {
+  "id": "if3",
+  "icon": "🕰️",
+  "title": "If-Sätze Typ 3 und gemischt",
+  "book": "Grammatik · Aufbau",
+  "short": "was wäre gewesen, wenn …",
+  "explain": {
+   "lead": "<b>Typ 3</b> redet über Vergangenes, das <b>nicht passiert ist</b> – es lässt sich nicht mehr ändern.",
+   "points": [
+    "Bildung: <b>If</b> + <b>Past Perfect</b>, <b>would have</b> + 3. Form. If I <b>had studied</b>, I <b>would have passed</b>.",
+    "Im If-Teil steht <b>kein would</b>: If we <b>had left</b> earlier, we would have caught the train.",
+    "Verneint: <b>hadn't</b> + 3. Form. If it <b>hadn't rained</b>, we would have played.",
+    "<b>Gemischt</b>: Ursache in der Vergangenheit, Folge <b>jetzt</b>: If I <b>had slept</b> more, I <b>wouldn't be</b> so tired now.",
+    "Frage: What <b>would have happened</b> if you hadn't called?"
+   ],
+   "examples": [
+    {
+     "en": "If I [[had studied]], I [[would have passed]].",
+     "de": "Hätte ich gelernt, hätte ich bestanden."
+    },
+    {
+     "en": "If it [[hadn't rained]], we [[would have played]].",
+     "de": "Hätte es nicht geregnet, hätten wir gespielt."
+    },
+    {
+     "en": "If I [[had slept]] more, I [[wouldn't be]] so tired now.",
+     "de": "Hätte ich mehr geschlafen, wäre ich jetzt nicht so müde."
+    }
+   ],
+   "merk": "Typ 3: If + had + 3. Form, would have + 3. Form. Gemischt: if had …, would + Grundform (jetzt)."
+  },
+  "items": [
+   {
+    "t": "choice",
+    "q": "If I ____ harder, I would have passed.",
+    "opts": [
+     "had studied",
+     "studied",
+     "would study",
+     "have studied"
+    ],
+    "why": "Typ 3: If + Past Perfect."
+   },
+   {
+    "t": "choice",
+    "q": "She would have come if she ____ about the party.",
+    "opts": [
+     "had known",
+     "knew",
+     "has known",
+     "would know"
+    ],
+    "why": "If + had known."
+   },
+   {
+    "t": "choice",
+    "q": "If we had left earlier, we ____ the train.",
+    "opts": [
+     "would have caught",
+     "would catch",
+     "caught",
+     "had caught"
+    ],
+    "why": "would have + 3. Form."
+   },
+   {
+    "t": "choice",
+    "q": "If it hadn't rained, we ____ a picnic.",
+    "opts": [
+     "would have had",
+     "would have",
+     "had had",
+     "would had"
+    ],
+    "why": "would have had."
+   },
+   {
+    "t": "choice",
+    "q": "What ____ if you hadn't called?",
+    "opts": [
+     "would have happened",
+     "would happen",
+     "had happened",
+     "happened"
+    ],
+    "why": "Typ 3: would have happened."
+   },
+   {
+    "t": "choice",
+    "q": "If I had slept more last night, I ____ so tired now.",
+    "opts": [
+     "wouldn't be",
+     "wouldn't have been",
+     "won't be",
+     "hadn't been"
+    ],
+    "why": "Folge gilt jetzt: wouldn't be.",
+    "lv": "k"
+   },
+   {
+    "t": "type",
+    "q": "If he ____ (study), he would have passed.",
+    "a": [
+     "had studied"
+    ],
+    "full": "If he had studied, he would have passed.",
+    "why": "If + had + 3. Form."
+   },
+   {
+    "t": "type",
+    "q": "I ____ (help) you if you had asked.",
+    "a": [
+     "would have helped"
+    ],
+    "full": "I would have helped you if you had asked.",
+    "why": "would have + 3. Form."
+   },
+   {
+    "t": "type",
+    "q": "If they ____ (not / miss) the bus, they would have been on time.",
+    "a": [
+     "hadn't missed",
+     "had not missed"
+    ],
+    "full": "If they hadn't missed the bus, they would have been on time.",
+    "why": "hadn't + 3. Form."
+   },
+   {
+    "t": "type",
+    "q": "We ____ (win) if we had played better.",
+    "a": [
+     "would have won"
+    ],
+    "full": "We would have won if we had played better.",
+    "why": "would have won."
+   },
+   {
+    "t": "order",
+    "w": [
+     "If",
+     "I",
+     "had",
+     "known,",
+     "I",
+     "would",
+     "have",
+     "helped."
+    ],
+    "why": "If + had known, would have helped."
+   },
+   {
+    "t": "order",
+    "w": [
+     "She",
+     "would",
+     "have",
+     "come",
+     "if",
+     "you",
+     "had",
+     "invited",
+     "her."
+    ],
+    "why": "would have come … if + had invited."
+   },
+   {
+    "t": "order",
+    "w": [
+     "If",
+     "it",
+     "hadn't",
+     "rained,",
+     "we",
+     "would",
+     "have",
+     "played."
+    ],
+    "why": "hadn't rained, would have played."
+   },
+   {
+    "t": "error",
+    "s": "If I had knew, I would have come.",
+    "bad": 3,
+    "fix": [
+     "known",
+     "know",
+     "knowing",
+     "knows"
+    ],
+    "why": "had + 3. Form: known."
+   },
+   {
+    "t": "error",
+    "s": "If she had asked, I will have helped.",
+    "bad": 5,
+    "fix": [
+     "would",
+     "can",
+     "do",
+     "am"
+    ],
+    "why": "Typ 3: would have."
+   }
+  ]
+ },
+ {
+  "id": "inversion",
+  "icon": "🔃",
+  "title": "Inversion",
+  "book": "Grammatik · Aufbau",
+  "short": "Hilfsverb vor das Subjekt",
+  "explain": {
+   "lead": "Nach bestimmten Wörtern am Satzanfang dreht sich die Reihenfolge um: das <b>Hilfsverb</b> steht <b>vor</b> dem Subjekt – wie in einer Frage. Das klingt betont und gehoben.",
+   "points": [
+    "Nach <b>Never, Rarely, Seldom, Hardly, Not only, Only then</b>: Never <b>have I</b> seen such a mess. Rarely <b>do we</b> go out.",
+    "Ohne Hilfsverb im Satz braucht es <b>do / does / did</b>: Only then <b>did she</b> realise the truth.",
+    "<b>Not only … but also</b>: Not only <b>was he</b> late, but he also forgot the tickets.",
+    "<b>Hardly … when</b>: Hardly <b>had we</b> arrived when it started to rain.",
+    "Verkürzter If-Satz statt <b>if</b>: <b>Had I known</b>, I would have helped. (= If I had known)  <b>Should</b> you need help, call me."
+   ],
+   "examples": [
+    {
+     "en": "Never [[have I]] seen such a mess.",
+     "de": "So ein Chaos habe ich noch nie gesehen."
+    },
+    {
+     "en": "Only then [[did she]] realise the truth.",
+     "de": "Erst dann begriff sie die Wahrheit."
+    },
+    {
+     "en": "[[Had I]] known, I would have come.",
+     "de": "Hätte ich es gewusst, wäre ich gekommen."
+    }
+   ],
+   "merk": "Never / Rarely / Not only / Hardly / Only then + Hilfsverb + Subjekt. Had I known = If I had known."
+  },
+  "items": [
+   {
+    "t": "choice",
+    "q": "Never before ____ such a beautiful sunset.",
+    "opts": [
+     "have I seen",
+     "I have seen",
+     "I saw",
+     "did I seen"
+    ],
+    "why": "Never + have + Subjekt."
+   },
+   {
+    "t": "choice",
+    "q": "Rarely ____ out on weekdays.",
+    "opts": [
+     "do we go",
+     "we go",
+     "go we",
+     "we do go"
+    ],
+    "why": "Rarely + do + Subjekt."
+   },
+   {
+    "t": "choice",
+    "q": "Not only ____ late, but he also forgot the tickets.",
+    "opts": [
+     "was he",
+     "he was",
+     "he is",
+     "did he be"
+    ],
+    "why": "Not only + was + Subjekt."
+   },
+   {
+    "t": "choice",
+    "q": "Only then ____ the truth.",
+    "opts": [
+     "did she realise",
+     "she realised",
+     "she did realise",
+     "realised she"
+    ],
+    "why": "Only then + did + Subjekt."
+   },
+   {
+    "t": "choice",
+    "q": "____ I known, I would have helped.",
+    "opts": [
+     "Had",
+     "If had",
+     "Have",
+     "Did"
+    ],
+    "why": "Had I known = If I had known."
+   },
+   {
+    "t": "choice",
+    "q": "Hardly ____ arrived when it started to rain.",
+    "opts": [
+     "had we",
+     "we had",
+     "have we",
+     "did we"
+    ],
+    "why": "Hardly + had + Subjekt.",
+    "lv": "k"
+   },
+   {
+    "t": "type",
+    "q": "Never have I ____ (see) such a big dog.",
+    "a": [
+     "seen"
+    ],
+    "full": "Never have I seen such a big dog.",
+    "why": "have + 3. Form."
+   },
+   {
+    "t": "type",
+    "q": "Not only did he win, but he also ____ (break) the record.",
+    "a": [
+     "broke"
+    ],
+    "full": "Not only did he win, but he also broke the record.",
+    "why": "Simple Past: broke."
+   },
+   {
+    "t": "type",
+    "q": "Rarely ____ (do) we eat out.",
+    "a": [
+     "do"
+    ],
+    "full": "Rarely do we eat out.",
+    "why": "Rarely + do."
+   },
+   {
+    "t": "type",
+    "q": "____ you need help, call me. (Should / Would)",
+    "a": [
+     "Should"
+    ],
+    "full": "Should you need help, call me.",
+    "why": "Should = falls."
+   },
+   {
+    "t": "order",
+    "w": [
+     "Never",
+     "have",
+     "I",
+     "felt",
+     "so",
+     "happy."
+    ],
+    "why": "Never + have + I."
+   },
+   {
+    "t": "order",
+    "w": [
+     "Only",
+     "then",
+     "did",
+     "I",
+     "understand."
+    ],
+    "why": "Only then + did + I."
+   },
+   {
+    "t": "order",
+    "w": [
+     "Had",
+     "I",
+     "known,",
+     "I",
+     "would",
+     "have",
+     "come."
+    ],
+    "why": "Had + Subjekt."
+   },
+   {
+    "t": "error",
+    "s": "Rarely does she goes out on weekdays.",
+    "bad": 3,
+    "fix": [
+     "go",
+     "went",
+     "going",
+     "gone"
+    ],
+    "why": "Nach does: Grundform."
+   },
+   {
+    "t": "error",
+    "s": "Never have I saw such a mess.",
+    "bad": 3,
+    "fix": [
+     "seen",
+     "see",
+     "seeing",
+     "sees"
+    ],
+    "why": "have + 3. Form: seen."
+   }
+  ]
+ },
+ {
+  "id": "partizip",
+  "icon": "🧩",
+  "title": "Partizip: -ing und -ed",
+  "book": "Grammatik · Aufbau",
+  "short": "boring / bored, Walking home, …",
+  "explain": {
+   "lead": "Die <b>-ing-</b> und <b>-ed-Form</b> eines Verbs kann ein <b>Adjektiv</b> sein oder einen <b>Nebensatz</b> verkürzen.",
+   "points": [
+    "<b>-ing</b> beschreibt, was etwas <b>auslöst</b>: The film was <b>boring</b>. <b>-ed</b> beschreibt das <b>Gefühl</b> der Person: I was <b>bored</b>.",
+    "Verkürzter Nebensatz mit <b>-ing</b> (aktiv, gleichzeitig): <b>Walking</b> home, I met a friend. (= While I was walking home …)",
+    "Nach einem Nomen: The girl <b>sitting</b> next to me is Anna. (= who is sitting)",
+    "<b>-ed / 3. Form</b> (passiv): <b>Built</b> in 1900, the house is very old. The cup <b>broken</b> yesterday is in the bin.",
+    "Etwas ist schon fertig: <b>Having finished</b> his homework, he went out."
+   ],
+   "examples": [
+    {
+     "en": "The film was [[boring]]. I was [[bored]].",
+     "de": "Der Film war langweilig. Ich war gelangweilt."
+    },
+    {
+     "en": "[[Walking]] home, I met a friend.",
+     "de": "Als ich nach Hause ging, traf ich einen Freund."
+    },
+    {
+     "en": "[[Built]] in 1900, the house is very old.",
+     "de": "1900 gebaut, ist das Haus sehr alt."
+    }
+   ],
+   "merk": "-ing = macht etwas (boring), -ed = fühlt etwas (bored). Verkürzter Satz: Walking home, … / Built in 1900, …"
+  },
+  "items": [
+   {
+    "t": "choice",
+    "q": "The film was ____. I fell asleep.",
+    "opts": [
+     "boring",
+     "bored",
+     "bore",
+     "borning"
+    ],
+    "why": "Der Film löst das aus: boring."
+   },
+   {
+    "t": "choice",
+    "q": "I was really ____ in the story.",
+    "opts": [
+     "interested",
+     "interesting",
+     "interest",
+     "interests"
+    ],
+    "why": "Mein Gefühl: interested."
+   },
+   {
+    "t": "choice",
+    "q": "____ home, I met an old friend.",
+    "opts": [
+     "Walking",
+     "Walked",
+     "Walk",
+     "To walk"
+    ],
+    "why": "gleichzeitig, aktiv: Walking."
+   },
+   {
+    "t": "choice",
+    "q": "The man ____ at the door is my uncle.",
+    "opts": [
+     "standing",
+     "stands",
+     "is stood",
+     "stood"
+    ],
+    "why": "Nach dem Nomen: standing."
+   },
+   {
+    "t": "choice",
+    "q": "____ in 1900, the house is very old.",
+    "opts": [
+     "Built",
+     "Building",
+     "Build",
+     "Having building"
+    ],
+    "why": "passiv: Built."
+   },
+   {
+    "t": "choice",
+    "q": "____ his homework, he went out to play.",
+    "opts": [
+     "Having finished",
+     "Finished",
+     "Finish",
+     "Finishing"
+    ],
+    "why": "schon fertig: Having finished.",
+    "lv": "k"
+   },
+   {
+    "t": "type",
+    "q": "She was ____ (excite) about the trip.",
+    "a": [
+     "excited"
+    ],
+    "full": "She was excited about the trip.",
+    "why": "Gefühl: excited."
+   },
+   {
+    "t": "type",
+    "q": "It was an ____ (excite) game.",
+    "a": [
+     "exciting"
+    ],
+    "full": "It was an exciting game.",
+    "why": "Das Spiel löst es aus: exciting."
+   },
+   {
+    "t": "type",
+    "q": "____ (Look) out of the window, she saw a fox.",
+    "a": [
+     "Looking"
+    ],
+    "full": "Looking out of the window, she saw a fox.",
+    "why": "gleichzeitig: Looking."
+   },
+   {
+    "t": "type",
+    "q": "The cup ____ (break) yesterday is in the bin.",
+    "a": [
+     "broken"
+    ],
+    "full": "The cup broken yesterday is in the bin.",
+    "why": "passiv: broken."
+   },
+   {
+    "t": "order",
+    "w": [
+     "Walking",
+     "home,",
+     "I",
+     "met",
+     "a",
+     "friend."
+    ],
+    "why": "Walking home, + Hauptsatz."
+   },
+   {
+    "t": "order",
+    "w": [
+     "The",
+     "film",
+     "was",
+     "really",
+     "boring."
+    ],
+    "why": "boring = langweilig."
+   },
+   {
+    "t": "order",
+    "w": [
+     "The",
+     "girl",
+     "sitting",
+     "next",
+     "to",
+     "me",
+     "is",
+     "Anna."
+    ],
+    "why": "sitting nach dem Nomen."
+   },
+   {
+    "t": "error",
+    "s": "I am boring in maths today.",
+    "bad": 2,
+    "fix": [
+     "bored",
+     "bore",
+     "borning",
+     "boredom"
+    ],
+    "why": "Mein Gefühl: bored."
+   },
+   {
+    "t": "error",
+    "s": "The news was shocked.",
+    "bad": 3,
+    "fix": [
+     "shocking",
+     "shock",
+     "shocks",
+     "shocker"
+    ],
+    "why": "Die Nachricht löst es aus: shocking."
    }
   ]
  }

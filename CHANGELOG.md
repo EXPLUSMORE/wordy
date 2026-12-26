@@ -1,3 +1,8 @@
+## 2.222.0 – Grammatik: 6 weitere Themen
+
+- Neu: Present Perfect oder Simple Past, much / many / a lot of / few / little, wish und If only, If-Sätze Typ 3 und gemischt, Inversion (Never have I …, Had I known …), Partizip -ing / -ed (boring / bored, Walking home, …).
+- Jetzt 32 Themen mit 615 Aufgaben.
+
 ## 2.221.0 – Grammatik: Ausbau (26 Themen, Mischprüfung, Leicht/Knifflig)
 
 - **8 weitere Themen:** Past Progressive, Past Perfect, Fürwörter (I, me, my, mine), Fragewörter und Fragen, Adjektiv oder Adverb, must / mustn't / needn't / may / might, Satzverbinder (because, so, but, although, however) und **Typische Fehler im Deutschen** (am statt have, get statt become, advice ohne -s, feste Präpositionen u. a.).
