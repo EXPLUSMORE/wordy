@@ -1,3 +1,9 @@
+## 2.220.0 – Grammatik: 9 neue Themen
+
+- Neu in Lernen › Grammatik (Reihe „Aufbau“): **Present Perfect**, **Passiv**, **If-Sätze Typ 2**, **Relativsätze**, **Question Tags**, **Artikel a / an / the**, **Präpositionen Zeit und Ort**, **Indirekte Rede**, **Gerundium oder Infinitiv**.
+- Je Thema Erklärung mit Beispielen und Merksatz, 15 Aufgaben (Auswahl, Tippen, Satz bauen, Fehler finden), jede Antwort mit Begründung; je Lektion 8 zufällige Aufgaben.
+- Die bisherigen 9 Themen bleiben unverändert (IDs und Lernstand gleich). Quelle der neuen Themen: `tools/gram2_src.py` → `data/grammatik2.js`.
+
 ## 2.219.0 – Neue Wortbereiche: Wissenschaft, Freizeit, Gesellschaft, Bausteine
 
 - Vier neue Business-Stufen (in Lernen › Einheiten › Stufe wählbar), 14 Einheiten (b-216 bis b-229), 220 Wörter: **Wissenschaft** (Mathe, Weltall, Natur, Körper), **Freizeit** (Sport, Musik, Spiele, Computer), **Gesellschaft** (Recht, Schule, Medizin, Berufe), **Bausteine** (57 Phrasal Verbs, 19 Linking Words).
