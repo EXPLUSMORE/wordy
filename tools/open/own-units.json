@@ -13514,7 +13514,7 @@
  },
  "b-133": {
   "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
   "sentences": [],
   "words": [
    [
@@ -13705,7 +13705,14 @@
     "I need some more information about this issue.",
     "wikt",
     "information"
-   ],
+   ]
+  ]
+ },
+ "b-134": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "government",
     "die Regierung",
@@ -13714,14 +13721,7 @@
     "British government has historically centred exclusively on London.",
     "wikt",
     "government"
-   ]
-  ]
- },
- "b-134": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "word",
     "das Wort",
@@ -13876,24 +13876,6 @@
     "train"
    ],
    [
-    "parent",
-    "die Elternpflanze",
-    "noun",
-    1,
-    "",
-    "wikt",
-    "parent"
-   ],
-   [
-    "concern",
-    "die Betroffenheit",
-    "noun",
-    1,
-    "Judy's eyes filled with concern as she listened to the news report.",
-    "wikt",
-    "concern"
-   ],
-   [
     "story",
     "die Erzählung",
     "noun",
@@ -13910,14 +13892,7 @@
     "Care should be taken when holding babies.",
     "wikt",
     "care"
-   ]
-  ]
- },
- "b-135": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "sort",
     "die Art",
@@ -13926,7 +13901,14 @@
     "good sort, bad sort",
     "wikt",
     "sort"
-   ],
+   ]
+  ]
+ },
+ "b-135": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "cause",
     "die Ursache",
@@ -14106,14 +14088,7 @@
     "I spend around 6 hours a day at the computer.",
     "wikt",
     "computer"
-   ]
-  ]
- },
- "b-136": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "activity",
     "die Aktivität",
@@ -14122,7 +14097,14 @@
     "The activity for the morning was a walk to the store.",
     "wikt",
     "activity"
-   ],
+   ]
+  ]
+ },
+ "b-136": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "film",
     "der Film",
@@ -14307,7 +14289,7 @@
  },
  "b-137": {
   "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
   "sentences": [],
   "words": [
    [
@@ -14345,15 +14327,6 @@
     "This painting shows little organization at first glance, but little by little the structure becomes clear.",
     "wikt",
     "organization"
-   ],
-   [
-    "couple",
-    "einige",
-    "noun",
-    1,
-    "A couple of police officers appeared at the door.",
-    "wikt",
-    "couple"
    ],
    [
     "project",
@@ -14516,14 +14489,7 @@
     "There are several existing limits to executive power.",
     "wikt",
     "limit"
-   ]
-  ]
- },
- "b-138": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "foot",
     "der Fuß",
@@ -14541,7 +14507,14 @@
     "make an effort",
     "wikt",
     "effort"
-   ],
+   ]
+  ]
+ },
+ "b-138": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "attention",
     "die Aufmerksamkeit",
@@ -14550,15 +14523,6 @@
     "Please direct your attention to the following words.",
     "wikt",
     "attention"
-   ],
-   [
-    "pick",
-    "die Hacke",
-    "noun",
-    1,
-    "so many picks to an inch",
-    "wikt",
-    "pick"
    ],
    [
     "animal",
@@ -14622,15 +14586,6 @@
     "A new wife for the gander is introduced into the pen.",
     "wikt",
     "wife"
-   ],
-   [
-    "sport",
-    "der Sportsmann",
-    "noun",
-    1,
-    "Jen may have won, but she was sure a poor sport; she laughed at the loser.",
-    "wikt",
-    "sport"
    ],
    [
     "response",
@@ -14730,14 +14685,7 @@
     "There is a debate as to whether graffiti is art or vandalism.",
     "wikt",
     "art"
-   ]
-  ]
- },
- "b-139": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "page",
     "die Seite",
@@ -14782,7 +14730,14 @@
     "The inside of the building has been extensively restored.",
     "wikt",
     "inside"
-   ],
+   ]
+  ]
+ },
+ "b-139": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "manager",
     "der Direktor",
@@ -14928,31 +14883,6 @@
     "economy"
    ],
    [
-    "guy",
-    "der Typen",
-    "noun",
-    1,
-    "The dog's left foreleg was broken, poor little guy.",
-    "wikt",
-    "guy"
-   ],
-   [
-    "yesterday",
-    "gestriger Tag",
-    "noun",
-    1,
-    "Today is the child of yesterday and the parent of tomorrow.",
-    "wikt",
-    "yesterday"
-   ]
-  ]
- },
- "b-140": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
-   [
     "behavior",
     "das Verhalten",
     "noun",
@@ -14960,15 +14890,6 @@
     "When a patient has a behavior, document it in their records.",
     "wikt",
     "behavior"
-   ],
-   [
-    "addition",
-    "die Zufügung",
-    "noun",
-    1,
-    "The addition of five more items to the agenda will make the meeting unbearably long.",
-    "wikt",
-    "addition"
    ],
    [
     "station",
@@ -15032,7 +14953,14 @@
     "[...] the confusion between directors who know nothing and managers who know everything [...].",
     "wikt",
     "director"
-   ],
+   ]
+  ]
+ },
+ "b-140": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "lack",
     "der Mangel",
@@ -15124,15 +15052,6 @@
     "season"
    ],
    [
-    "stuff",
-    "die Sachen",
-    "noun",
-    1,
-    "I had to do some stuff.",
-    "wikt",
-    "stuff"
-   ],
-   [
     "method",
     "die Art und Weise",
     "noun",
@@ -15158,14 +15077,7 @@
     "My favorite actor is starring in the new movie.",
     "wikt",
     "movie"
-   ]
-  ]
- },
- "b-141": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "discussion",
     "die Diskussion",
@@ -15264,7 +15176,14 @@
     "He does not have enough capital to start a business.",
     "wikt",
     "capital"
-   ],
+   ]
+  ]
+ },
+ "b-141": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "fear",
     "die Angst",
@@ -15372,14 +15291,7 @@
     "When I make a promise, I always stick to it.",
     "wikt",
     "promise"
-   ]
-  ]
- },
- "b-142": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "potential",
     "das Potential",
@@ -15406,15 +15318,6 @@
     "He was in trouble when the rain started.",
     "wikt",
     "trouble"
-   ],
-   [
-    "relation",
-    "der Verwandter",
-    "noun",
-    1,
-    "Yes, he's a relation of mine, but only a distant one.",
-    "wikt",
-    "relation"
    ],
    [
     "middle",
@@ -15496,7 +15399,14 @@
     "The competition for this job is strong.",
     "wikt",
     "competition"
-   ],
+   ]
+  ]
+ },
+ "b-142": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "theory",
     "die Theorie",
@@ -15552,15 +15462,6 @@
     "dog"
    ],
    [
-    "officer",
-    "der Funktionär",
-    "noun",
-    1,
-    "",
-    "wikt",
-    "officer"
-   ],
-   [
     "oil",
     "das Erdöl",
     "noun",
@@ -15586,14 +15487,7 @@
     "Of course in my opinion Social Studies is more of a science than an art.",
     "wikt",
     "science"
-   ]
-  ]
- },
- "b-143": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "disease",
     "die Krankheit",
@@ -15656,15 +15550,6 @@
     "I already have a son, so I would like to have a daughter.",
     "wikt",
     "daughter"
-   ],
-   [
-    "conclusion",
-    "die logische Schlussfolgerung",
-    "noun",
-    1,
-    "",
-    "wikt",
-    "conclusion"
    ],
    [
     "clock",
@@ -15737,7 +15622,14 @@
     "The trombonist looked to the bandleader for direction.",
     "wikt",
     "direction"
-   ],
+   ]
+  ]
+ },
+ "b-143": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "facility",
     "die Einrichtung",
@@ -15755,15 +15647,6 @@
     "Variety is the spice of life.",
     "wikt",
     "variety"
-   ],
-   [
-    "clothes",
-    "das Kleider",
-    "noun",
-    1,
-    "",
-    "wikt",
-    "clothes"
    ],
    [
     "dance",
@@ -15800,14 +15683,7 @@
     "butterfly garden; wild bird garden",
     "wikt",
     "garden"
-   ]
-  ]
- },
- "b-144": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "conversation",
     "das Gespräch",
@@ -15870,15 +15746,6 @@
     "He worked as an agent for the government.",
     "wikt",
     "agent"
-   ],
-   [
-    "judge",
-    "der Kenner",
-    "noun",
-    1,
-    "At a boxing match, the decision of the judges is final.",
-    "wikt",
-    "judge"
    ],
    [
     "generation",
@@ -15978,16 +15845,14 @@
     "A randomized, controlled trial (RCT).",
     "wikt",
     "trial"
-   ],
-   [
-    "stress",
-    "die Spannung",
-    "noun",
-    1,
-    "Go easy on him, he's been under a lot of stress lately.",
-    "wikt",
-    "stress"
-   ],
+   ]
+  ]
+ },
+ "b-144": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "radio",
     "das Radio",
@@ -16014,14 +15879,7 @@
     "",
     "wikt",
     "text"
-   ]
-  ]
- },
- "b-145": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "context",
     "der Kontext",
@@ -16113,15 +15971,6 @@
     "collection"
    ],
    [
-    "band",
-    "das Frequenzspektrum",
-    "noun",
-    1,
-    "sandstone with bands of shale",
-    "wikt",
-    "band"
-   ],
-   [
     "tour",
     "die Tour",
     "noun",
@@ -16194,15 +16043,6 @@
     "user"
    ],
    [
-    "peace",
-    "die Ruhe",
-    "noun",
-    1,
-    "Our lounge strives to maintain an environment of peace for the comfort of our customers.",
-    "wikt",
-    "peace"
-   ],
-   [
     "status",
     "der Stand",
     "noun",
@@ -16219,7 +16059,14 @@
     "the commission of a crime",
     "wikt",
     "crime"
-   ],
+   ]
+  ]
+ },
+ "b-145": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "decade",
     "das Jahrzehnt",
@@ -16228,14 +16075,7 @@
     "The 1960s was a turbulent decade.",
     "wikt",
     "decade"
-   ]
-  ]
- },
- "b-146": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "favor",
     "der Gefallen",
@@ -16280,15 +16120,6 @@
     "I cabbed a package downtown in my father's taxi.",
     "wikt",
     "taxi"
-   ],
-   [
-    "sector",
-    "der Datenblock",
-    "noun",
-    1,
-    "public sector; private sector",
-    "wikt",
-    "sector"
    ],
    [
     "chief",
@@ -16445,9 +16276,9 @@
    ]
   ]
  },
- "b-147": {
+ "b-146": {
   "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
   "sentences": [],
   "words": [
    [
@@ -16476,15 +16307,6 @@
     "Minnesota is in the north of the USA.",
     "wikt",
     "north"
-   ],
-   [
-    "senior",
-    "älter",
-    "adj",
-    2,
-    "senior member; senior counsel",
-    "wikt",
-    "senior"
    ],
    [
     "refuse",
@@ -16577,15 +16399,6 @@
     "left"
    ],
    [
-    "to solve",
-    "aufklären",
-    "verb",
-    2,
-    "to solve a murder   to solve a crime",
-    "wikt",
-    "solve"
-   ],
-   [
     "technique",
     "die Technik",
     "noun",
@@ -16649,15 +16462,6 @@
     "rain"
    ],
    [
-    "busy",
-    "besetzt",
-    "adj",
-    2,
-    "The director cannot see you now: he's busy.",
-    "wikt",
-    "busy"
-   ],
-   [
     "brain",
     "das Gehirn",
     "noun",
@@ -16674,14 +16478,7 @@
     "The mass of spectators didn't see the infraction on the field.",
     "wikt",
     "mass"
-   ]
-  ]
- },
- "b-148": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "funny",
     "komisch",
@@ -16708,7 +16505,14 @@
     "congestive heart failure",
     "wikt",
     "failure"
-   ],
+   ]
+  ]
+ },
+ "b-147": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "bottom",
     "der Boden",
@@ -16809,15 +16613,6 @@
     "commercial"
    ],
    [
-    "duty",
-    "die Schicht",
-    "noun",
-    2,
-    "Do your duty by me! -No, we don't have a duty to keep you abreast.",
-    "wikt",
-    "duty"
-   ],
-   [
     "to connect",
     "verbinden",
     "verb",
@@ -16843,15 +16638,6 @@
     "to arrange to meet; to arrange for supper",
     "wikt",
     "arrange"
-   ],
-   [
-    "scheme",
-    "das Programm",
-    "noun",
-    2,
-    "Her brain is continually fermenting new schemes.",
-    "wikt",
-    "scheme"
    ],
    [
     "unfortunately",
@@ -16906,14 +16692,7 @@
     "A man may be apparently friendly, yet malicious in heart.",
     "wikt",
     "apparently"
-   ]
-  ]
- },
- "b-149": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "pleasure",
     "das Vergnügen",
@@ -16949,7 +16728,14 @@
     "They're mostly good people, although they have made a few mistakes.",
     "wikt",
     "mostly"
-   ],
+   ]
+  ]
+ },
+ "b-148": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "pop",
     "das Sprudelwasser",
@@ -17138,22 +16924,6 @@
     "",
     "wikt",
     "obvious"
-   ]
-  ]
- },
- "b-150": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
-   [
-    "to jump",
-    "zucken",
-    "verb",
-    2,
-    "That balloon popping made me jump.",
-    "wikt",
-    "jump"
    ],
    [
     "weapon",
@@ -17181,7 +16951,14 @@
     "",
     "wikt",
     "winter"
-   ],
+   ]
+  ]
+ },
+ "b-149": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "district",
     "der Bezirk",
@@ -17345,24 +17122,6 @@
     "enable"
    ],
    [
-    "afraid",
-    "bedauern",
-    "adj",
-    2,
-    "I am afraid I cannot help you in this matter.",
-    "wikt",
-    "afraid"
-   ],
-   [
-    "to conclude",
-    "beenden",
-    "verb",
-    2,
-    "The story concluded with a moral.",
-    "wikt",
-    "conclude"
-   ],
-   [
     "religious",
     "religiös",
     "adj",
@@ -17370,14 +17129,7 @@
     "I was much less religious as a teenager than I am now.",
     "wikt",
     "religious"
-   ]
-  ]
- },
- "b-151": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "cancer",
     "der Krebs",
@@ -17422,7 +17174,14 @@
     "",
     "wikt",
     "location"
-   ],
+   ]
+  ]
+ },
+ "b-150": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "to proceed",
     "weitergehen",
@@ -17595,22 +17354,6 @@
     "theater"
    ],
    [
-    "coffee",
-    "die Kaffebohne",
-    "noun",
-    2,
-    "He and his friends used to order coffee whenever they went out.",
-    "wikt",
-    "coffee"
-   ]
-  ]
- },
- "b-152": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
-   [
     "totally",
     "vollständig",
     "adv",
@@ -17654,16 +17397,14 @@
     "The historical works of Lord Macaulay and Edward Gibbon are in and of themselves historic.",
     "wikt",
     "historical"
-   ],
-   [
-    "to oppose",
-    "ablehnen",
-    "verb",
-    2,
-    "to oppose the king in battle",
-    "wikt",
-    "oppose"
-   ],
+   ]
+  ]
+ },
+ "b-151": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "scientist",
     "der Wissenschaftler",
@@ -17834,14 +17575,7 @@
     "These people have strange manners.",
     "wikt",
     "manner"
-   ]
-  ]
- },
- "b-153": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "gun",
     "die Pistole",
@@ -17886,7 +17620,14 @@
     "She went into civil service because she wanted to help the people.",
     "wikt",
     "civil"
-   ],
+   ]
+  ]
+ },
+ "b-152": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "to locate",
     "orten",
@@ -17904,15 +17645,6 @@
     "You have a temperature. I think you should stay home today. You’re sick.",
     "wikt",
     "temperature"
-   ],
-   [
-    "domestic",
-    "national",
-    "adj",
-    2,
-    "domestic violence; domestic hot water",
-    "wikt",
-    "domestic"
    ],
    [
     "troop",
@@ -17976,15 +17708,6 @@
     "the corporate authorship of the working group",
     "wikt",
     "corporate"
-   ],
-   [
-    "fairly",
-    "gerecht",
-    "adv",
-    2,
-    "A jury is expected to ensure that the accused is fairly judged.",
-    "wikt",
-    "fairly"
    ],
    [
     "to participate",
@@ -18066,14 +17789,7 @@
     "It’s a lovely little studio with almost a river view.",
     "wikt",
     "studio"
-   ]
-  ]
- },
- "b-154": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "component",
     "die Komponente",
@@ -18127,7 +17843,14 @@
     "",
     "wikt",
     "perspective"
-   ],
+   ]
+  ]
+ },
+ "b-153": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "error",
     "der Fehler",
@@ -18190,15 +17913,6 @@
     "It is not necessarily true that children get their morals from their parents.",
     "wikt",
     "necessarily"
-   ],
-   [
-    "bright",
-    "glänzend",
-    "adj",
-    2,
-    "The sky was remarkably bright and blue on that beautiful summer day.",
-    "wikt",
-    "bright"
    ],
    [
     "slowly",
@@ -18289,14 +18003,7 @@
     "a forest of criticism",
     "wikt",
     "forest"
-   ]
-  ]
- },
- "b-155": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "channel",
     "der Kanal",
@@ -18352,15 +18059,6 @@
     "resident"
    ],
    [
-    "provision",
-    "der Vorräte",
-    "noun",
-    2,
-    "We increased our provision for bad debts on credit sales going into the recession.",
-    "wikt",
-    "provision"
-   ],
-   [
     "to concentrate",
     "konzentrieren",
     "verb",
@@ -18368,7 +18066,14 @@
     "Population tends to concentrate in cities.",
     "wikt",
     "concentrate"
-   ],
+   ]
+  ]
+ },
+ "b-154": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "plenty",
     "die Fülle",
@@ -18487,15 +18192,6 @@
     "largely"
    ],
    [
-    "to wed",
-    "trauen",
-    "verb",
-    2,
-    "The priest wed the couple.",
-    "wikt",
-    "wed"
-   ],
-   [
     "appearance",
     "das Erscheinen",
     "noun",
@@ -18512,22 +18208,6 @@
     "We approve the measure of the administration, for it is an excellent decision.",
     "wikt",
     "approve"
-   ]
-  ]
- },
- "b-156": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
-   [
-    "to elect",
-    "entscheiden",
-    "verb",
-    2,
-    "",
-    "wikt",
-    "elect"
    ],
    [
     "atmosphere",
@@ -18609,7 +18289,14 @@
     "an empty purse",
     "wikt",
     "empty"
-   ],
+   ]
+  ]
+ },
+ "b-155": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "unique",
     "einzigartig",
@@ -18735,14 +18422,7 @@
     "The two politicians are in opposition to the bill.",
     "wikt",
     "opposition"
-   ]
-  ]
- },
- "b-157": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "honor",
     "Ehre",
@@ -18769,15 +18449,6 @@
     "The explanation was long and drawn-out.",
     "wikt",
     "explanation"
-   ],
-   [
-    "to arise",
-    "sich erheben",
-    "verb",
-    2,
-    "He arose early in the morning.",
-    "wikt",
-    "arise"
    ],
    [
     "musical",
@@ -18841,7 +18512,14 @@
     "This is my native land.",
     "wikt",
     "native"
-   ],
+   ]
+  ]
+ },
+ "b-156": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "to analyze",
     "analysieren",
@@ -18877,24 +18555,6 @@
     "",
     "wikt",
     "researcher"
-   ],
-   [
-    "ordinary",
-    "das Heroldsbild",
-    "noun",
-    2,
-    "",
-    "wikt",
-    "ordinary"
-   ],
-   [
-    "selection",
-    "die Anwahl",
-    "noun",
-    2,
-    "The large number of good candidates made selection difficult.",
-    "wikt",
-    "selection"
    ],
    [
     "anywhere",
@@ -18958,14 +18618,7 @@
     "my dear fellow",
     "wikt",
     "fellow"
-   ]
-  ]
- },
- "b-158": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "chemical",
     "chemisch",
@@ -19082,7 +18735,14 @@
     "",
     "wikt",
     "intelligence"
-   ],
+   ]
+  ]
+ },
+ "b-157": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "ideal",
     "ideal",
@@ -19138,15 +18798,6 @@
     "joint"
    ],
    [
-    "to compete",
-    "streiten",
-    "verb",
-    2,
-    "",
-    "wikt",
-    "compete"
-   ],
-   [
     "poll",
     "die Umfrage",
     "noun",
@@ -19154,15 +18805,6 @@
     "The student council had a poll to see what people want served in the cafeteria.",
     "wikt",
     "poll"
-   ],
-   [
-    "weak",
-    "out",
-    "adj",
-    2,
-    "This place is weak.",
-    "wikt",
-    "weak"
    ],
    [
     "faith",
@@ -19181,14 +18823,7 @@
     "A 5% reduction in robberies",
     "wikt",
     "reduction"
-   ]
-  ]
- },
- "b-159": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "to bore",
     "bohren",
@@ -19323,7 +18958,14 @@
     "a helpful clue",
     "wikt",
     "helpful"
-   ],
+   ]
+  ]
+ },
+ "b-158": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "command",
     "der Befehl",
@@ -19404,14 +19046,7 @@
     "His long criminal record suggests that he is a dangerous man.",
     "wikt",
     "criminal"
-   ]
-  ]
- },
- "b-160": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "properly",
     "ordnungsgemäß",
@@ -19512,15 +19147,6 @@
     "mobile"
    ],
    [
-    "assistant",
-    "helfend",
-    "adj",
-    2,
-    "an assistant surgeon",
-    "wikt",
-    "assistant"
-   ],
-   [
     "to implement",
     "vollziehen",
     "verb",
@@ -19555,7 +19181,14 @@
     "",
     "wikt",
     "household"
-   ],
+   ]
+  ]
+ },
+ "b-159": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "reward",
     "die Belohnung",
@@ -19627,14 +19260,7 @@
     "",
     "wikt",
     "accuse"
-   ]
-  ]
- },
- "b-161": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "scientific",
     "wissenschaftlich",
@@ -19697,24 +19323,6 @@
     "My intention was to marry a wealthy widow.",
     "wikt",
     "intention"
-   ],
-   [
-    "gap",
-    "die Spalte",
-    "noun",
-    2,
-    "He made a gap in the fence by kicking at a weak spot.",
-    "wikt",
-    "gap"
-   ],
-   [
-    "widely",
-    "entfernt",
-    "adv",
-    2,
-    "I'm widely travelled.",
-    "wikt",
-    "widely"
    ],
    [
     "minimum",
@@ -19796,7 +19404,14 @@
     "variable winds or seasons; a variable quantity; a variable resistor",
     "wikt",
     "variable"
-   ],
+   ]
+  ]
+ },
+ "b-160": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "enormous",
     "enorm",
@@ -19850,22 +19465,6 @@
     "under enemy duress",
     "wikt",
     "enemy"
-   ]
-  ]
- },
- "b-162": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
-   [
-    "to appoint",
-    "bestimmen",
-    "verb",
-    2,
-    "",
-    "wikt",
-    "appoint"
    ],
    [
     "talent",
@@ -19920,15 +19519,6 @@
     "",
     "wikt",
     "merely"
-   ],
-   [
-    "vast",
-    "beträchtlich",
-    "adj",
-    2,
-    "The Sahara desert is vast.",
-    "wikt",
-    "vast"
    ],
    [
     "producer",
@@ -20037,7 +19627,14 @@
     "a lake of wine",
     "wikt",
     "lake"
-   ],
+   ]
+  ]
+ },
+ "b-161": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "to qualify",
     "qualifizieren",
@@ -20073,14 +19670,7 @@
     "It’s become a habit of mine to have a cup of coffee after dinner.",
     "wikt",
     "habit"
-   ]
-  ]
- },
- "b-163": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "aircraft",
     "das Luftfahrzeug",
@@ -20161,15 +19751,6 @@
     "If you won’t serve us, we’ll go elsewhere.",
     "wikt",
     "elsewhere"
-   ],
-   [
-    "to bother",
-    "Mühe machen",
-    "verb",
-    2,
-    "Why do I even bother to try?",
-    "wikt",
-    "bother"
    ],
    [
     "initiative",
@@ -20269,7 +19850,14 @@
     "The new manager has a reputation for being a stickler for details.",
     "wikt",
     "reputation"
-   ],
+   ]
+  ]
+ },
+ "b-162": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "negotiation",
     "die Verhandlung",
@@ -20296,14 +19884,7 @@
     "When the dog shed its coat, it left hair all over the furniture and the carpet.",
     "wikt",
     "coat"
-   ]
-  ]
- },
- "b-164": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "democracy",
     "die Demokratie",
@@ -20492,7 +20073,14 @@
     "We're proud of having won / to have won.",
     "wikt",
     "proud"
-   ],
+   ]
+  ]
+ },
+ "b-163": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "to distinguish",
     "unterscheiden",
@@ -20519,14 +20107,7 @@
     "He stopped at a nearby store for some groceries.",
     "wikt",
     "nearby"
-   ]
-  ]
- },
- "b-165": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "valuable",
     "wertvoll",
@@ -20544,24 +20125,6 @@
     "I like you personally, but as a colleague you have yet to do well.",
     "wikt",
     "personally"
-   ],
-   [
-    "breast",
-    "die -brust",
-    "noun",
-    2,
-    "Would you like breast or wing?",
-    "wikt",
-    "breast"
-   ],
-   [
-    "to cope",
-    "schaffen",
-    "verb",
-    2,
-    "",
-    "wikt",
-    "cope"
    ],
    [
     "accommodation",
@@ -20733,7 +20296,14 @@
     "Calculate the square root of 3 to 10 decimal places.",
     "wikt",
     "calculate"
-   ],
+   ]
+  ]
+ },
+ "b-164": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "mathematics",
     "die Mathematik",
@@ -20742,14 +20312,7 @@
     "My mathematics is always improving.",
     "wikt",
     "mathematics"
-   ]
-  ]
- },
- "b-166": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "upper",
     "oberer",
@@ -20785,15 +20348,6 @@
     "The raffle is just a matter of luck.",
     "wikt",
     "luck"
-   ],
-   [
-    "preserve",
-    "die Konserve",
-    "noun",
-    2,
-    "I like blueberry preserves even better than grape jam on buttered toast.",
-    "wikt",
-    "preserve"
    ],
    [
     "illness",
@@ -20968,9 +20522,9 @@
    ]
   ]
  },
- "b-167": {
+ "b-165": {
   "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
   "sentences": [],
   "words": [
    [
@@ -21191,9 +20745,9 @@
    ]
   ]
  },
- "b-168": {
+ "b-166": {
   "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
   "sentences": [],
   "words": [
    [
@@ -21213,15 +20767,6 @@
     "",
     "wikt",
     "dominate"
-   ],
-   [
-    "prize",
-    "Beute",
-    "noun",
-    2,
-    "A literary prize has been instituted for this SY.",
-    "wikt",
-    "prize"
    ],
    [
     "typically",
@@ -21287,15 +20832,6 @@
     "respectively"
    ],
    [
-    "variation",
-    "die Umbildung",
-    "noun",
-    2,
-    "When the process didn't work, we tried a variation.",
-    "wikt",
-    "variation"
-   ],
-   [
     "ultimately",
     "schließlich",
     "adv",
@@ -21321,15 +20857,6 @@
     "Wrap the loaf in two layers of aluminum foil before putting it in the oven.",
     "wikt",
     "layer"
-   ],
-   [
-    "upset",
-    "verstimmt",
-    "adj",
-    2,
-    "He was upset when she refused his friendship.",
-    "wikt",
-    "upset"
    ],
    [
     "tooth",
@@ -21420,14 +20947,7 @@
     "",
     "wikt",
     "publication"
-   ]
-  ]
- },
- "b-169": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "unknown",
     "unbekannt",
@@ -21454,7 +20974,14 @@
     "There is a no-smoking zone that extends 25 feet outside of each entrance.",
     "wikt",
     "zone"
-   ],
+   ]
+  ]
+ },
+ "b-167": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "to restrict",
     "beschränken",
@@ -21555,15 +21082,6 @@
     "assure"
    ],
    [
-    "mood",
-    "die schlechte Laune",
-    "noun",
-    2,
-    "He's in a mood with me today.",
-    "wikt",
-    "mood"
-   ],
-   [
     "episode",
     "die Episode",
     "noun",
@@ -21573,15 +21091,6 @@
     "episode"
    ],
    [
-    "to crack",
-    "einreißen",
-    "verb",
-    2,
-    "It's been so dry, the ground is starting to crack.",
-    "wikt",
-    "crack"
-   ],
-   [
     "numerous",
     "zahlreich",
     "adj",
@@ -21589,15 +21098,6 @@
     "The reasons to refrain are numerous.",
     "wikt",
     "numerous"
-   ],
-   [
-    "to submit",
-    "sich fügen",
-    "verb",
-    2,
-    "They will not submit to the destruction of their rights.",
-    "wikt",
-    "submit"
    ],
    [
     "virtually",
@@ -21652,14 +21152,7 @@
     "You can provide input via this form.",
     "wikt",
     "input"
-   ]
-  ]
- },
- "b-170": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "to isolate",
     "isolieren",
@@ -21677,15 +21170,6 @@
     "Two other prisoners were staying in the same cell as him.",
     "wikt",
     "prisoner"
-   ],
-   [
-    "to eliminate",
-    "umbringen",
-    "verb",
-    2,
-    "a ruthless mobster who eliminated his enemies",
-    "wikt",
-    "eliminate"
    ],
    [
     "wet",
@@ -21713,7 +21197,14 @@
     "",
     "wikt",
     "welfare"
-   ],
+   ]
+  ]
+ },
+ "b-168": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "to exclude",
     "ausschließen",
@@ -21742,15 +21233,6 @@
     "persuade"
    ],
    [
-    "to inspire",
-    "beatmen",
-    "verb",
-    2,
-    "Elders should inspire children with sentiments of virtue.",
-    "wikt",
-    "inspire"
-   ],
-   [
     "grand",
     "groß",
     "adj",
@@ -21758,15 +21240,6 @@
     "a grand monarch",
     "wikt",
     "grand"
-   ],
-   [
-    "hence",
-    "von hier",
-    "adv",
-    2,
-    "I'm going hence, because you have insulted me.",
-    "wikt",
-    "hence"
    ],
    [
     "phenomenon",
@@ -21884,14 +21357,7 @@
     "Let's go for a sail.",
     "wikt",
     "sail"
-   ]
-  ]
- },
- "b-171": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "disaster",
     "das Desaster",
@@ -21954,7 +21420,14 @@
     "The Great Depression was the worst financial event in US history.",
     "wikt",
     "depression"
-   ],
+   ]
+  ]
+ },
+ "b-169": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "guilty",
     "schuldig",
@@ -21983,15 +21456,6 @@
     "distinction"
    ],
    [
-    "to incorporate",
-    "enthalten",
-    "verb",
-    2,
-    "The design of his house incorporates a spiral staircase.",
-    "wikt",
-    "incorporate"
-   ],
-   [
     "to pour",
     "gießen",
     "verb",
@@ -22017,15 +21481,6 @@
     "Excuse me, sir, do you know the way to the art museum?",
     "wikt",
     "sir"
-   ],
-   [
-    "to evaluate",
-    "ergeben",
-    "verb",
-    2,
-    "Evaluate this integral.",
-    "wikt",
-    "evaluate"
    ],
    [
     "anger",
@@ -22116,14 +21571,7 @@
     "Her disappointment was apparent to everyone.",
     "wikt",
     "apparent"
-   ]
-  ]
- },
- "b-172": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "western",
     "westlich",
@@ -22195,7 +21643,14 @@
     "",
     "wikt",
     "essay"
-   ],
+   ]
+  ]
+ },
+ "b-170": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "scream",
     "der Schrei",
@@ -22305,15 +21760,6 @@
     "singer"
    ],
    [
-    "to trail",
-    "schleppen",
-    "verb",
-    2,
-    "You'll get your coat all muddy if you trail it around like that.",
-    "wikt",
-    "trail"
-   ],
-   [
     "to loose",
     "lösen",
     "verb",
@@ -22348,14 +21794,7 @@
     "The propane is stored in these tanks.",
     "wikt",
     "tank"
-   ]
-  ]
- },
- "b-173": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "evil",
     "böse",
@@ -22427,7 +21866,14 @@
     "We ate the meal in reverse order, starting with dessert and ending with the starter.",
     "wikt",
     "reverse"
-   ],
+   ]
+  ]
+ },
+ "b-171": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "mode",
     "die Art",
@@ -22519,15 +21965,6 @@
     "festival"
    ],
    [
-    "vegetable",
-    "der Dahinvegetierender",
-    "noun",
-    2,
-    "",
-    "wikt",
-    "vegetable"
-   ],
-   [
     "confident",
     "zuversichtlich",
     "adj",
@@ -22580,14 +22017,7 @@
     "Measure the depth of the water in this part of the bay.",
     "wikt",
     "depth"
-   ]
-  ]
- },
- "b-174": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "entrance",
     "der Eingang",
@@ -22596,15 +22026,6 @@
     "Place your bag by the entrance so that you can find it easily.",
     "wikt",
     "entrance"
-   ],
-   [
-    "log",
-    "der Rundbalken",
-    "noun",
-    2,
-    "They walked across the stream on a fallen log.",
-    "wikt",
-    "log"
    ],
    [
     "giant",
@@ -22668,7 +22089,14 @@
     "I'll be with you in a moment, sugar.",
     "wikt",
     "sugar"
-   ],
+   ]
+  ]
+ },
+ "b-172": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "inner",
     "inner",
@@ -22787,15 +22215,6 @@
     "loud"
    ],
    [
-    "subsequent",
-    "anschließend",
-    "adj",
-    2,
-    "",
-    "wikt",
-    "subsequent"
-   ],
-   [
     "jacket",
     "das Jackett",
     "noun",
@@ -22812,14 +22231,7 @@
     "The efficiency of this loudspeaker is 40%.",
     "wikt",
     "efficiency"
-   ]
-  ]
- },
- "b-175": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "regularly",
     "regulär",
@@ -22900,7 +22312,14 @@
     "The noisy ventilation disturbed me during the exam.",
     "wikt",
     "disturb"
-   ],
+   ]
+  ]
+ },
+ "b-173": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "poverty",
     "die Armut",
@@ -23044,14 +22463,7 @@
     "They criticized him for endangering people's lives.",
     "wikt",
     "criticize"
-   ]
-  ]
- },
- "b-176": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "philosophy",
     "die Philosophie",
@@ -23060,15 +22472,6 @@
     "Philosophy is often divided into five major branches: logic, metaphysics, epistemology, ethics and aesthetics.",
     "wikt",
     "philosophy"
-   ],
-   [
-    "lip",
-    "der Auslauf",
-    "noun",
-    2,
-    "Don’t give me any lip!",
-    "wikt",
-    "lip"
    ],
    [
     "attribute",
@@ -23107,15 +22510,6 @@
     "entitle"
    ],
    [
-    "involvement",
-    "die Betroffenheit",
-    "noun",
-    2,
-    "",
-    "wikt",
-    "involvement"
-   ],
-   [
     "conventional",
     "konventionell",
     "adj",
@@ -23141,7 +22535,14 @@
     "He has made 5780 edits on Wikipedia so far.",
     "wikt",
     "edit"
-   ],
+   ]
+  ]
+ },
+ "b-174": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "formation",
     "die Bildung",
@@ -23161,15 +22562,6 @@
     "pleasant"
    ],
    [
-    "advocate",
-    "der Rechtsanwalt",
-    "noun",
-    2,
-    "Since she started working with her advocate, she has become much more confident.",
-    "wikt",
-    "advocate"
-   ],
-   [
     "establishment",
     "die Gründung",
     "noun",
@@ -23177,15 +22569,6 @@
     "Since their establishment of the company in 1984, they have grown into a global business.",
     "wikt",
     "establishment"
-   ],
-   [
-    "summary",
-    "zusammenfassend",
-    "adj",
-    2,
-    "A summary review is in the appendix.",
-    "wikt",
-    "summary"
    ],
    [
     "rough",
@@ -23276,14 +22659,7 @@
     "I spun myself around a few times.",
     "wikt",
     "spin"
-   ]
-  ]
- },
- "b-177": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "infant",
     "der Säugling",
@@ -23301,15 +22677,6 @@
     "to run a drag",
     "wikt",
     "drag"
-   ],
-   [
-    "mount",
-    "die Auffälligkeit",
-    "noun",
-    2,
-    "the mount of Jupiter",
-    "wikt",
-    "mount"
    ],
    [
     "to anticipate",
@@ -23391,7 +22758,14 @@
     "Most teenagers will undergo lots of changes before reaching adulthood.",
     "wikt",
     "teenager"
-   ],
+   ]
+  ]
+ },
+ "b-175": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "to admire",
     "bewundern",
@@ -23474,15 +22848,6 @@
     "cigarette"
    ],
    [
-    "to constitute",
-    "gründen",
-    "verb",
-    2,
-    "",
-    "wikt",
-    "constitute"
-   ],
-   [
     "adequate",
     "angemessen",
     "adj",
@@ -23508,14 +22873,7 @@
     "Although we were cousins, we grew up like sisters.",
     "wikt",
     "cousin"
-   ]
-  ]
- },
- "b-178": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "visual",
     "visuell",
@@ -23533,15 +22891,6 @@
     "It got trapped in the fishing net because it's a big stupid jellyfish!",
     "wikt",
     "stupid"
-   ],
-   [
-    "ethnic",
-    "exotisch",
-    "adj",
-    2,
-    "I like to eat ethnic food",
-    "wikt",
-    "ethnic"
    ],
    [
     "twin",
@@ -23632,7 +22981,14 @@
     "",
     "wikt",
     "compound"
-   ],
+   ]
+  ]
+ },
+ "b-176": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "mess",
     "das Durcheinander",
@@ -23740,14 +23096,7 @@
     "",
     "wikt",
     "capability"
-   ]
-  ]
- },
- "b-179": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "absolute",
     "absolut",
@@ -23855,16 +23204,14 @@
     "The door can close by itself because there's a small motor built into it.",
     "wikt",
     "motor"
-   ],
-   [
-    "survival",
-    "das Relikt",
-    "noun",
-    2,
-    "His survival in the open ocean was a miracle; he had fully expected to die.",
-    "wikt",
-    "survival"
-   ],
+   ]
+  ]
+ },
+ "b-177": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "to possess",
     "besitzen",
@@ -23972,14 +23319,7 @@
     "The party was boring. It was full of randoms.",
     "wikt",
     "random"
-   ]
-  ]
- },
- "b-180": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "successfully",
     "erfolgreich",
@@ -24024,15 +23364,6 @@
     "Every person who steps through the door is a potential buyer, so acknowledge their presence.",
     "wikt",
     "buyer"
-   ],
-   [
-    "rail",
-    "das Kreuz",
-    "noun",
-    2,
-    "We travelled to the seaside by rail.",
-    "wikt",
-    "rail"
    ],
    [
     "champion",
@@ -24096,7 +23427,14 @@
     "the march of time",
     "wikt",
     "march"
-   ],
+   ]
+  ]
+ },
+ "b-178": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "evaluation",
     "die Beurteilung",
@@ -24105,15 +23443,6 @@
     "The result of the semestral evaluation will go towards your final score.",
     "wikt",
     "evaluation"
-   ],
-   [
-    "to accomplish",
-    "vollenden vollziehen",
-    "verb",
-    2,
-    "to accomplish a design, an object, a promise",
-    "wikt",
-    "accomplish"
    ],
    [
     "announcement",
@@ -24197,22 +23526,6 @@
     "chest"
    ],
    [
-    "format",
-    "die Struktur",
-    "noun",
-    2,
-    "The radio station changed the format of its evening program.",
-    "wikt",
-    "format"
-   ]
-  ]
- },
- "b-181": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
-   [
     "literary",
     "literarisch",
     "adj",
@@ -24220,15 +23533,6 @@
     "a literary history",
     "wikt",
     "literary"
-   ],
-   [
-    "to embrace",
-    "annehmen",
-    "verb",
-    2,
-    "Natural philosophy embraces many sciences.",
-    "wikt",
-    "embrace"
    ],
    [
     "praise",
@@ -24312,15 +23616,6 @@
     "literally"
    ],
    [
-    "equation",
-    "der Ausgleich",
-    "noun",
-    2,
-    "We need to bring the balance of power into equation",
-    "wikt",
-    "equation"
-   ],
-   [
     "gesture",
     "die Geste",
     "noun",
@@ -24355,16 +23650,14 @@
     "to assign a day for trial",
     "wikt",
     "assign"
-   ],
-   [
-    "inflation",
-    "das Aufblasen",
-    "noun",
-    2,
-    "The inflation of the balloon took five hours.",
-    "wikt",
-    "inflation"
-   ],
+   ]
+  ]
+ },
+ "b-179": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "historic",
     "historisch",
@@ -24436,14 +23729,7 @@
     "As I swallowed I felt something strange in my throat.",
     "wikt",
     "throat"
-   ]
-  ]
- },
- "b-182": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "forever",
     "für immer",
@@ -24461,15 +23747,6 @@
     "The quality of her essay has exceeded my expectations.",
     "wikt",
     "exceed"
-   ],
-   [
-    "expenditure",
-    "die Aufwendungen",
-    "noun",
-    2,
-    "The expenditure of time, money, and political capital on this project has been excessive.",
-    "wikt",
-    "expenditure"
    ],
    [
     "joy",
@@ -24596,7 +23873,14 @@
     "a decision made based on the participation of the shareholders",
     "wikt",
     "participation"
-   ],
+   ]
+  ]
+ },
+ "b-180": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "chamber",
     "der Raum",
@@ -24634,24 +23918,6 @@
     "clothing"
    ],
    [
-    "to evolve",
-    "andauern",
-    "verb",
-    2,
-    "How long ago did beaks evolve?",
-    "wikt",
-    "evolve"
-   ],
-   [
-    "sake",
-    "der Sinn",
-    "noun",
-    2,
-    "For the sake of argument",
-    "wikt",
-    "sake"
-   ],
-   [
     "boost",
     "der Boost",
     "noun",
@@ -24668,14 +23934,7 @@
     "Most primates have a tail and fangs.",
     "wikt",
     "tail"
-   ]
-  ]
- },
- "b-183": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "possession",
     "das Gut",
@@ -24837,7 +24096,14 @@
     "There's no indication that the fire was caused by criminals.",
     "wikt",
     "indication"
-   ],
+   ]
+  ]
+ },
+ "b-181": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "stability",
     "die Stabilität",
@@ -24900,14 +24166,7 @@
     "to regulate the disordered state of a nation or its finances",
     "wikt",
     "regulate"
-   ]
-  ]
- },
- "b-184": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "cheese",
     "der Käse",
@@ -25053,15 +24312,6 @@
     "grandmother"
    ],
    [
-    "jury",
-    "die Geschworene",
-    "noun",
-    2,
-    "",
-    "wikt",
-    "jury"
-   ],
-   [
     "cooperation",
     "die Zusammenarbeit",
     "noun",
@@ -25069,7 +24319,14 @@
     "",
     "wikt",
     "cooperation"
-   ],
+   ]
+  ]
+ },
+ "b-182": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "civilian",
     "der Zivilist",
@@ -25132,14 +24389,7 @@
     "A brilliant dawn greeted her eyes as she looked out of the window.",
     "wikt",
     "greet"
-   ]
-  ]
- },
- "b-185": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "hopefully",
     "hoffnungsvoll",
@@ -25213,15 +24463,6 @@
     "potato"
    ],
    [
-    "narrative",
-    "erzählend",
-    "adj",
-    2,
-    "the narrative thrust of a film",
-    "wikt",
-    "narrative"
-   ],
-   [
     "tissue",
     "das Papier",
     "noun",
@@ -25247,15 +24488,6 @@
     "I knew I had to invent an excuse, and quickly.",
     "wikt",
     "invent"
-   ],
-   [
-    "tourism",
-    "die Tourismusindustrie",
-    "noun",
-    2,
-    "Tourism brings a lot of tax revenue to the area.",
-    "wikt",
-    "tourism"
    ],
    [
     "pro",
@@ -25310,7 +24542,14 @@
     "She corrected him firmly but gently.",
     "wikt",
     "firmly"
-   ],
+   ]
+  ]
+ },
+ "b-183": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "interior",
     "inner",
@@ -25339,15 +24578,6 @@
     "nowhere"
    ],
    [
-    "to pray",
-    "bitten",
-    "verb",
-    2,
-    "Muslims pray in the direction of Mecca.",
-    "wikt",
-    "pray"
-   ],
-   [
     "championship",
     "die Meisterschaft",
     "noun",
@@ -25364,14 +24594,7 @@
     "There are three servants in the household, the butler and two maids.",
     "wikt",
     "servant"
-   ]
-  ]
- },
- "b-186": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "immigrant",
     "der Einwanderer",
@@ -25542,7 +24765,14 @@
     "his sense of adventure",
     "wikt",
     "adventure"
-   ],
+   ]
+  ]
+ },
+ "b-184": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "attraction",
     "die Anziehung",
@@ -25596,14 +24826,7 @@
     "Police did not seem altogether satisfied with my alibi.",
     "wikt",
     "altogether"
-   ]
-  ]
- },
- "b-187": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "fiction",
     "die Fiktion",
@@ -25765,7 +24988,14 @@
     "They were laughing at a silly joke.",
     "wikt",
     "silly"
-   ],
+   ]
+  ]
+ },
+ "b-185": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "transportation",
     "die Beförderung",
@@ -25821,22 +25051,6 @@
     "horrible"
    ],
    [
-    "lover",
-    "der Kenner",
-    "noun",
-    2,
-    "a lover of fine wines",
-    "wikt",
-    "lover"
-   ]
-  ]
- },
- "b-188": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
-   [
     "rat",
     "der Ratte",
     "noun",
@@ -25853,15 +25067,6 @@
     "The author painted a good portrait of urban life in New York in his latest book.",
     "wikt",
     "portrait"
-   ],
-   [
-    "innocent",
-    "rein",
-    "adj",
-    2,
-    "I'm sure there's an innocent explanation for all this.",
-    "wikt",
-    "innocent"
    ],
    [
     "to substitute",
@@ -26006,7 +25211,14 @@
     "Some uncertainties remain; an especially salient uncertainty is the timing of their return trip.",
     "wikt",
     "uncertainty"
-   ],
+   ]
+  ]
+ },
+ "b-186": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "to swear",
     "schwören",
@@ -26060,14 +25272,7 @@
     "When she saw it wasn't damaged, she sighed with relief.",
     "wikt",
     "sigh"
-   ]
-  ]
- },
- "b-189": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "pregnancy",
     "die Schwangerschaft",
@@ -26123,15 +25328,6 @@
     "empire"
    ],
    [
-    "subsequently",
-    "anschließend",
-    "adv",
-    2,
-    "",
-    "wikt",
-    "subsequently"
-   ],
-   [
     "attendance",
     "die Anwesenheit",
     "noun",
@@ -26148,24 +25344,6 @@
     "The successful candidate will take ownership of all internal design projects.",
     "wikt",
     "ownership"
-   ],
-   [
-    "to suspend",
-    "aufheben",
-    "verb",
-    2,
-    "to suspend a thread of execution in a computer program",
-    "wikt",
-    "suspend"
-   ],
-   [
-    "voluntary",
-    "ohne Bezahlung",
-    "adj",
-    2,
-    "Wikimedia is a voluntary service.",
-    "wikt",
-    "voluntary"
    ],
    [
     "pale",
@@ -26202,24 +25380,6 @@
     "cold tongue with mustard",
     "wikt",
     "tongue"
-   ],
-   [
-    "structural",
-    "konstruktiv",
-    "adj",
-    2,
-    "",
-    "wikt",
-    "structural"
-   ],
-   [
-    "alongside",
-    "längsseits",
-    "adv",
-    2,
-    "Ahoy! Bring your boat alongside.",
-    "wikt",
-    "alongside"
    ],
    [
     "to unite",
@@ -26274,21 +25434,12 @@
     "They gazed at the stars for hours.",
     "wikt",
     "gaze"
-   ],
-   [
-    "to fade",
-    "verwelken",
-    "verb",
-    2,
-    "The milkman's whistling faded into the distance.",
-    "wikt",
-    "fade"
    ]
   ]
  },
- "b-190": {
+ "b-187": {
   "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
   "sentences": [],
   "words": [
    [
@@ -26509,9 +25660,9 @@
    ]
   ]
  },
- "b-191": {
+ "b-188": {
   "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
   "sentences": [],
   "words": [
    [
@@ -26551,15 +25702,6 @@
     "aspect"
    ],
    [
-    "dynamic",
-    "veränderlich",
-    "adj",
-    2,
-    "The environment is dynamic, changing with the years and the seasons.",
-    "wikt",
-    "dynamic"
-   ],
-   [
     "impact",
     "die Auswirkung",
     "noun",
@@ -26576,15 +25718,6 @@
     "Major city papers still publish daily.",
     "wikt",
     "publish"
-   ],
-   [
-    "to denote",
-    "markieren",
-    "verb",
-    2,
-    "The yellow blazes denote the trail.",
-    "wikt",
-    "denote"
    ],
    [
     "semantic",
@@ -26738,14 +25871,7 @@
     "",
     "wikt",
     "fluid"
-   ]
-  ]
- },
- "b-192": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "bound",
     "verpflichtet",
@@ -26763,7 +25889,14 @@
     "",
     "wikt",
     "molecular"
-   ],
+   ]
+  ]
+ },
+ "b-189": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "transformation",
     "die Transformation",
@@ -26970,14 +26103,7 @@
     "",
     "wikt",
     "mortality"
-   ]
-  ]
- },
- "b-193": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "antibody",
     "der Antikörper",
@@ -26988,15 +26114,6 @@
     "antibody"
    ],
    [
-    "temporal",
-    "zeitweilig",
-    "adj",
-    2,
-    "temporal power, temporal courts",
-    "wikt",
-    "temporal"
-   ],
-   [
     "particle",
     "die Partikel",
     "noun",
@@ -27004,7 +26121,14 @@
     "the Sacred Particle",
     "wikt",
     "particle"
-   ],
+   ]
+  ]
+ },
+ "b-190": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "consumption",
     "der Verbrauch",
@@ -27087,24 +26211,6 @@
     "phonological"
    ],
    [
-    "nucleus",
-    "der Silbenkern",
-    "noun",
-    2,
-    "This collection will form the nucleus of a new library.",
-    "wikt",
-    "nucleus"
-   ],
-   [
-    "onset",
-    "der Anstieg",
-    "noun",
-    2,
-    "the onset of puberty",
-    "wikt",
-    "onset"
-   ],
-   [
     "dominant",
     "dominant",
     "adj",
@@ -27112,15 +26218,6 @@
     "The dominant party controlled the government.",
     "wikt",
     "dominant"
-   ],
-   [
-    "pathway",
-    "die Bahn",
-    "noun",
-    2,
-    "follow the pathway",
-    "wikt",
-    "pathway"
    ],
    [
     "coordinate",
@@ -27168,15 +26265,6 @@
     "syntactic"
    ],
    [
-    "orientation",
-    "das Orientierungsvermögen",
-    "noun",
-    2,
-    "The homing instinct in pigeons is an example of orientation.",
-    "wikt",
-    "orientation"
-   ],
-   [
     "proposition",
     "der Vorschlag",
     "noun",
@@ -27202,22 +26290,6 @@
     "My car is identical with the one my mom has just bought.",
     "wikt",
     "identical"
-   ]
-  ]
- },
- "b-194": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
-   [
-    "prevalence",
-    "die weite Verbreitung",
-    "noun",
-    2,
-    "",
-    "wikt",
-    "prevalence"
    ],
    [
     "differential",
@@ -27281,7 +26353,14 @@
     "",
     "wikt",
     "correspondence"
-   ],
+   ]
+  ]
+ },
+ "b-191": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "essentially",
     "im Wesentlichen",
@@ -27317,15 +26396,6 @@
     "Not everyone will be infected when an epidemic strikes.",
     "wikt",
     "infect"
-   ],
-   [
-    "magnetic",
-    "anziehend",
-    "adj",
-    2,
-    "He has a magnetic personality.",
-    "wikt",
-    "magnetic"
    ],
    [
     "configuration",
@@ -27427,22 +26497,6 @@
     "elite"
    ],
    [
-    "approximation",
-    "das Approximieren",
-    "noun",
-    2,
-    "",
-    "wikt",
-    "approximation"
-   ]
-  ]
- },
- "b-195": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
-   [
     "sin",
     "die Sünde",
     "noun",
@@ -27531,7 +26585,14 @@
     "",
     "wikt",
     "incidence"
-   ],
+   ]
+  ]
+ },
+ "b-192": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "induction",
     "die Einführung",
@@ -27666,14 +26727,7 @@
     "",
     "wikt",
     "organism"
-   ]
-  ]
- },
- "b-196": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "emergence",
     "die Emergenz",
@@ -27756,15 +26810,6 @@
     "neural"
    ],
    [
-    "chronic",
-    "langanhaltend",
-    "adj",
-    2,
-    "chronic unemployment; chronic poverty; chronic anger; chronic life",
-    "wikt",
-    "chronic"
-   ],
-   [
     "integral",
     "integral",
     "adj",
@@ -27772,7 +26817,14 @@
     "",
     "wikt",
     "integral"
-   ],
+   ]
+  ]
+ },
+ "b-193": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "enzyme",
     "das Enzym",
@@ -27898,14 +26950,7 @@
     "All breeds of dog are variants of the species “Canis lupus familiaris”.",
     "wikt",
     "variant"
-   ]
-  ]
- },
- "b-197": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "evolutionary",
     "evolutionär",
@@ -27995,7 +27040,14 @@
     "",
     "wikt",
     "syntax"
-   ],
+   ]
+  ]
+ },
+ "b-194": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "separation",
     "die Trennung",
@@ -28087,15 +27139,6 @@
     "complement"
    ],
    [
-    "verbal",
-    "wörtlich",
-    "adj",
-    2,
-    "a purely verbal distinction",
-    "wikt",
-    "verbal"
-   ],
-   [
     "equality",
     "die Gleichheit",
     "noun",
@@ -28130,14 +27173,7 @@
     "",
     "wikt",
     "methodology"
-   ]
-  ]
- },
- "b-198": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "entity",
     "das Wesen",
@@ -28227,7 +27263,14 @@
     "They launched a probe into the cause of the accident.",
     "wikt",
     "probe"
-   ],
+   ]
+  ]
+ },
+ "b-195": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "migration",
     "die Migration",
@@ -28362,14 +27405,7 @@
     "The building's developers have asked for some archaeology to be undertaken.",
     "wikt",
     "archaeology"
-   ]
-  ]
- },
- "b-199": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "atom",
     "das Atom",
@@ -28450,7 +27486,14 @@
     "",
     "wikt",
     "scenario"
-   ],
+   ]
+  ]
+ },
+ "b-196": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "conditional",
     "bedingt",
@@ -28560,15 +27603,6 @@
     "usage"
    ],
    [
-    "longitudinal",
-    "längenmäßig",
-    "adj",
-    2,
-    "The motion about the longitudinal axis of an airplane is called roll.",
-    "wikt",
-    "longitudinal"
-   ],
-   [
     "characterization",
     "die Charakterisierung",
     "noun",
@@ -28594,14 +27628,7 @@
     "the superior jaw; the superior part of an image",
     "wikt",
     "superior"
-   ]
-  ]
- },
- "b-200": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "approximate",
     "annähernd",
@@ -28682,7 +27709,14 @@
     "If you liked our old shampoo, you'll love the new kinder, gentler formulation.",
     "wikt",
     "formulation"
-   ],
+   ]
+  ]
+ },
+ "b-197": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "dialect",
     "der Dialekt",
@@ -28720,15 +27754,6 @@
     "algebra"
    ],
    [
-    "derivative",
-    "nachahmend",
-    "adj",
-    2,
-    "a derivative conveyance",
-    "wikt",
-    "derivative"
-   ],
-   [
     "appendix",
     "der Anhang",
     "noun",
@@ -28756,24 +27781,6 @@
     "specimen"
    ],
    [
-    "to assert",
-    "versichern",
-    "verb",
-    2,
-    "He would often assert that there was life on other planets.",
-    "wikt",
-    "assert"
-   ],
-   [
-    "widespread",
-    "weitläufig",
-    "adj",
-    2,
-    "",
-    "wikt",
-    "widespread"
-   ],
-   [
     "competence",
     "die Kompetenz",
     "noun",
@@ -28792,24 +27799,6 @@
     "residual"
    ],
    [
-    "fusion",
-    "das Schmelzen",
-    "noun",
-    2,
-    "",
-    "wikt",
-    "fusion"
-   ],
-   [
-    "to constrain",
-    "behindern",
-    "verb",
-    2,
-    "",
-    "wikt",
-    "constrain"
-   ],
-   [
     "virtue",
     "die Tugend",
     "noun",
@@ -28826,14 +27815,7 @@
     "What differentiates an alligator from a crocodile?",
     "wikt",
     "differentiate"
-   ]
-  ]
- },
- "b-201": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "partially",
     "teilweise",
@@ -28860,15 +27842,6 @@
     "",
     "wikt",
     "philosophical"
-   ],
-   [
-    "prominent",
-    "überstehend",
-    "adj",
-    2,
-    "The bird was perching on the prominent ledge at the top of the rocks",
-    "wikt",
-    "prominent"
    ],
    [
     "indigenous",
@@ -28959,7 +27932,14 @@
     "Bob liked most of my presentation, but offered three minor critiques.",
     "wikt",
     "critique"
-   ],
+   ]
+  ]
+ },
+ "b-198": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "differentiation",
     "die Unterscheidung",
@@ -29058,14 +28038,7 @@
     "readily available; readily achievable",
     "wikt",
     "readily"
-   ]
-  ]
- },
- "b-202": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "observer",
     "der Beobachter",
@@ -29175,15 +28148,6 @@
     "ecology"
    ],
    [
-    "terminal",
-    "der Endbahnhof",
-    "noun",
-    2,
-    "Terminal 1 is for domestic flights, whereas Terminal 2 is for international flights.",
-    "wikt",
-    "terminal"
-   ],
-   [
     "informal",
     "informell",
     "adj",
@@ -29191,7 +28155,14 @@
     "an informal get-together",
     "wikt",
     "informal"
-   ],
+   ]
+  ]
+ },
+ "b-199": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "to discharge",
     "entladen",
@@ -29290,14 +28261,7 @@
     "You can see the computer age everywhere but in the productivity statistics.",
     "wikt",
     "productivity"
-   ]
-  ]
- },
- "b-203": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "arrow",
     "der Pfeil",
@@ -29342,15 +28306,6 @@
     "The structure is too unstable to stand safely.",
     "wikt",
     "unstable"
-   ],
-   [
-    "to simplify",
-    "sich vereinfachen",
-    "verb",
-    2,
-    "",
-    "wikt",
-    "simplify"
    ],
    [
     "radius",
@@ -29423,7 +28378,14 @@
     "Her ashes were scattered at the top of a waterfall.",
     "wikt",
     "scatter"
-   ],
+   ]
+  ]
+ },
+ "b-200": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "problematic",
     "heikel",
@@ -29497,15 +28459,6 @@
     "confine"
    ],
    [
-    "peripheral",
-    "umliegend",
-    "adj",
-    2,
-    "",
-    "wikt",
-    "peripheral"
-   ],
-   [
     "mineral",
     "das Mineral",
     "noun",
@@ -29522,14 +28475,7 @@
     "He made a spontaneous offer of help.",
     "wikt",
     "spontaneous"
-   ]
-  ]
- },
- "b-204": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "reliability",
     "die Zuverlässigkeit",
@@ -29655,7 +28601,14 @@
     "A Mayday call was transmitted by the stricken vessel.",
     "wikt",
     "transmit"
-   ],
+   ]
+  ]
+ },
+ "b-201": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "to conceive",
     "konzipieren",
@@ -29738,15 +28691,6 @@
     "subjective"
    ],
    [
-    "to accumulate",
-    "aufstauen",
-    "verb",
-    2,
-    "He wishes to accumulate a sum of money.",
-    "wikt",
-    "accumulate"
-   ],
-   [
     "rejection",
     "die Ablehnung",
     "noun",
@@ -29754,14 +28698,7 @@
     "My offer was met with rejection",
     "wikt",
     "rejection"
-   ]
-  ]
- },
- "b-205": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "to maximize",
     "maximieren",
@@ -29887,7 +28824,14 @@
     "the adverse page",
     "wikt",
     "adverse"
-   ],
+   ]
+  ]
+ },
+ "b-202": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "plausible",
     "plausibel",
@@ -29986,14 +28930,7 @@
     "definite dimensions; a definite measure; a definite period or interval",
     "wikt",
     "definite"
-   ]
-  ]
- },
- "b-206": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "contour",
     "die Höhenlinie",
@@ -30110,7 +29047,14 @@
     "I just randomly remembered this dream from 2 years ago.",
     "wikt",
     "randomly"
-   ],
+   ]
+  ]
+ },
+ "b-203": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "philosopher",
     "der Philosoph",
@@ -30218,22 +29162,6 @@
     "the Aztec civilization",
     "wikt",
     "civilization"
-   ]
-  ]
- },
- "b-207": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
-   [
-    "positively",
-    "definitiv",
-    "adv",
-    2,
-    "I will positively be there at 8 a.m.",
-    "wikt",
-    "positively"
    ],
    [
     "bacterial",
@@ -30261,15 +29189,6 @@
     "legitimate reasoning; a legitimate standard or method",
     "wikt",
     "legitimate"
-   ],
-   [
-    "to accelerate",
-    "eilen",
-    "verb",
-    2,
-    "to accelerate our departure",
-    "wikt",
-    "accelerate"
    ],
    [
     "exponential",
@@ -30351,7 +29270,14 @@
     "",
     "wikt",
     "theorist"
-   ],
+   ]
+  ]
+ },
+ "b-204": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "to manipulate",
     "manipulieren",
@@ -30443,22 +29369,6 @@
     "artifact"
    ],
    [
-    "carrier",
-    "das Frachtunternehmen",
-    "noun",
-    2,
-    "armored personnel carrier",
-    "wikt",
-    "carrier"
-   ]
-  ]
- },
- "b-208": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
-   [
     "surgical",
     "chirurgisch",
     "adj",
@@ -30502,15 +29412,6 @@
     "I saw a ray of light through the clouds.",
     "wikt",
     "ray"
-   ],
-   [
-    "primer",
-    "das ABC-Buch",
-    "noun",
-    2,
-    "",
-    "wikt",
-    "primer"
    ],
    [
     "to grasp",
@@ -30592,7 +29493,14 @@
     "The metabolisms of aerobic bacteria require oxygen",
     "wikt",
     "metabolism"
-   ],
+   ]
+  ]
+ },
+ "b-205": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "revolutionary",
     "revolutionär",
@@ -30639,15 +29547,6 @@
     "subtle"
    ],
    [
-    "hydrogen",
-    "das Hydrogen",
-    "noun",
-    2,
-    "A large tank of hydrogen constituted most of the bulk of that rocket.",
-    "wikt",
-    "hydrogen"
-   ],
-   [
     "dissertation",
     "die Doktorarbeit",
     "noun",
@@ -30682,14 +29581,7 @@
     "The nurse injected a painkilling drug into the veins of my forearm.",
     "wikt",
     "inject"
-   ]
-  ]
- },
- "b-209": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "economist",
     "der Ökonom",
@@ -30824,7 +29716,14 @@
     "",
     "wikt",
     "elementary"
-   ],
+   ]
+  ]
+ },
+ "b-206": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "capitalist",
     "kapitalistisch",
@@ -30914,14 +29813,7 @@
     "",
     "wikt",
     "trivial"
-   ]
-  ]
- },
- "b-210": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "stance",
     "die Haltung",
@@ -30986,15 +29878,6 @@
     "phosphate"
    ],
    [
-    "gravity",
-    "die Bedenklichkeit",
-    "noun",
-    2,
-    "I hope you appreciate the gravity of the situation.",
-    "wikt",
-    "gravity"
-   ],
-   [
     "pole",
     "der Stab",
     "noun",
@@ -31056,7 +29939,14 @@
     "We're not talking about paper cuts or sprains here — we're talking about trauma.",
     "wikt",
     "trauma"
-   ],
+   ]
+  ]
+ },
+ "b-207": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "upward",
     "aufwärts",
@@ -31092,15 +29982,6 @@
     "The physics of car crashes would not let Tom Cruise walk away like that.",
     "wikt",
     "physics"
-   ],
-   [
-    "viable",
-    "überlebensfähig",
-    "adj",
-    2,
-    "a viable option",
-    "wikt",
-    "viable"
    ],
    [
     "limb",
@@ -31146,14 +30027,7 @@
     "",
     "wikt",
     "artistic"
-   ]
-  ]
- },
- "b-211": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "faculty",
     "das Vermögen",
@@ -31288,7 +30162,14 @@
     "",
     "wikt",
     "fatigue"
-   ],
+   ]
+  ]
+ },
+ "b-208": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "nonetheless",
     "nichtsdestoweniger",
@@ -31378,14 +30259,7 @@
     "",
     "wikt",
     "optimum"
-   ]
-  ]
- },
- "b-212": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "paradox",
     "das Paradoxon",
@@ -31511,16 +30385,14 @@
     "The rope is somewhat elastic, so expect it to give when you pull on it.",
     "wikt",
     "elastic"
-   ],
-   [
-    "machinery",
-    "das Einzelteile",
-    "noun",
-    2,
-    "All of the machinery of the law was brought to bear on the investigation.",
-    "wikt",
-    "machinery"
-   ],
+   ]
+  ]
+ },
+ "b-209": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "dictate",
     "das Diktat",
@@ -31610,14 +30482,7 @@
     "",
     "wikt",
     "parenthesis"
-   ]
-  ]
- },
- "b-213": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "noble",
     "der Adeliger",
@@ -31743,7 +30608,14 @@
     "It dilutes easily.",
     "wikt",
     "dilute"
-   ],
+   ]
+  ]
+ },
+ "b-210": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "tribe",
     "der Stamm",
@@ -31799,15 +30671,6 @@
     "prejudice"
    ],
    [
-    "anti",
-    "gegen",
-    "adj",
-    2,
-    "",
-    "wikt",
-    "anti"
-   ],
-   [
     "helix",
     "die Spirale",
     "noun",
@@ -31842,14 +30705,7 @@
     "Sugar is soluble in water.",
     "wikt",
     "soluble"
-   ]
-  ]
- },
- "b-214": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "innate",
     "angeboren",
@@ -31941,15 +30797,6 @@
     "vague"
    ],
    [
-    "to affirm",
-    "zustimmen",
-    "verb",
-    2,
-    "She affirmed that she would go when I asked her.",
-    "wikt",
-    "affirm"
-   ],
-   [
     "urine",
     "der Urin",
     "noun",
@@ -31984,7 +30831,14 @@
     "The government announced a new initiative to help the unemployed.",
     "wikt",
     "unemployed"
-   ],
+   ]
+  ]
+ },
+ "b-211": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "to punish",
     "bestrafen",
@@ -32031,15 +30885,6 @@
     "goodness"
    ],
    [
-    "to comply",
-    "einwilligen",
-    "verb",
-    2,
-    "comply with rules",
-    "wikt",
-    "comply"
-   ],
-   [
     "legend",
     "die Legende",
     "noun",
@@ -32074,22 +30919,6 @@
     "She tempted me to eat the apple.",
     "wikt",
     "tempt"
-   ]
-  ]
- },
- "b-215": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
-   [
-    "outlet",
-    "der Direktverkauf",
-    "noun",
-    2,
-    "Jamie found doing martial arts was a great outlet for her stress.",
-    "wikt",
-    "outlet"
    ],
    [
     "precipitation",
@@ -32173,15 +31002,6 @@
     "sub"
    ],
    [
-    "blank",
-    "ausdruckslos",
-    "adj",
-    2,
-    "a blank glassy look",
-    "wikt",
-    "blank"
-   ],
-   [
     "chloride",
     "das Chlorid",
     "noun",
@@ -32218,15 +31038,6 @@
     "industrialization"
    ],
    [
-    "conduction",
-    "die Konduktion",
-    "noun",
-    2,
-    "",
-    "wikt",
-    "conduction"
-   ],
-   [
     "to subtract",
     "subtrahieren",
     "verb",
@@ -32243,7 +31054,14 @@
     "This facet of the diamond was masterfully cut to enhance its value.",
     "wikt",
     "facet"
-   ],
+   ]
+  ]
+ },
+ "b-212": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "splice",
     "die Verbindung",
@@ -32252,15 +31070,6 @@
     "If the ball hits the splice, it is likely to dolly up for an easy catch.",
     "wikt",
     "splice"
-   ],
-   [
-    "incumbent",
-    "abstützend",
-    "adj",
-    2,
-    "the incumbent toe of a bird",
-    "wikt",
-    "incumbent"
    ],
    [
     "chunk",
@@ -32298,22 +31107,6 @@
     "wikt",
     "gram"
    ],
-   [
-    "liable",
-    "haftend",
-    "adj",
-    2,
-    "The surety is liable for the debt of his principal.",
-    "wikt",
-    "liable"
-   ]
-  ]
- },
- "b-216": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
    [
     "marble",
     "der Marmor",
@@ -32367,24 +31160,6 @@
     "ΔV - \"delta vee\"(change in velocity, used in rocketry and orbital mechanics)",
     "wikt",
     "delta"
-   ],
-   [
-    "tremendous",
-    "beträchtlich",
-    "adj",
-    2,
-    "There was a tremendous outpouring of support.",
-    "wikt",
-    "tremendous"
-   ],
-   [
-    "snake",
-    "Verräter",
-    "noun",
-    2,
-    "Gem’s a snake for Kamale, man.",
-    "wikt",
-    "snake"
    ],
    [
     "ghost",
@@ -32450,15 +31225,6 @@
     "stripe"
    ],
    [
-    "junior",
-    "jünger",
-    "adj",
-    2,
-    "He uses the leverage of seniority with the more junior employees.",
-    "wikt",
-    "junior"
-   ],
-   [
     "solvent",
     "das Lösemittel",
     "noun",
@@ -32466,15 +31232,6 @@
     "",
     "wikt",
     "solvent"
-   ],
-   [
-    "slab",
-    "die Fliese",
-    "noun",
-    2,
-    "Next week they'll pour the slab that the shed will sit on.",
-    "wikt",
-    "slab"
    ],
    [
     "spray",
@@ -32520,7 +31277,14 @@
     "I erased that word from the page because it was wrong.",
     "wikt",
     "erase"
-   ],
+   ]
+  ]
+ },
+ "b-213": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "powder",
     "der Puder",
@@ -32530,22 +31294,6 @@
     "wikt",
     "powder"
    ],
-   [
-    "to clip",
-    "festklemmen",
-    "verb",
-    2,
-    "Please clip the photos to the pages where they will go.",
-    "wikt",
-    "clip"
-   ]
-  ]
- },
- "b-217": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
    [
     "dissection",
     "die Präparation",
@@ -32752,7 +31500,14 @@
     "That was a bizarre adventure!",
     "wikt",
     "bizarre"
-   ],
+   ]
+  ]
+ },
+ "b-214": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "specialty",
     "die Spezialität",
@@ -32762,22 +31517,6 @@
     "wikt",
     "specialty"
    ],
-   [
-    "to socialize",
-    "vergesellschaften",
-    "verb",
-    2,
-    "fears about potential attempts to socialize medicine",
-    "wikt",
-    "socialize"
-   ]
-  ]
- },
- "b-218": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
    [
     "novice",
     "der Novize",
@@ -32984,7 +31723,14 @@
     "",
     "wikt",
     "pardon"
-   ],
+   ]
+  ]
+ },
+ "b-215": {
+  "status": "Wiktionary",
+  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen; Übersetzungen gegen die deutsche Wiktionary geprüft",
+  "sentences": [],
+  "words": [
    [
     "incredible",
     "erstaunlich",
@@ -32993,14 +31739,7 @@
     "",
     "wikt",
     "incredible"
-   ]
-  ]
- },
- "b-219": {
-  "status": "Wiktionary",
-  "note": "Stichwörter aus der NGSL (A1–B2) bzw. NAWL (C1), nach Häufigkeit geordnet (CC BY-SA 4.0, newgeneralservicelist.com); Wortart, deutsche Übersetzung und Beispielsatz stammen aus Wiktionary (CC BY-SA 4.0, über Wiktextract/kaikki.org). Stufe A1–C1 nach Häufigkeitsrang zugeordnet (Näherung, kein amtliches CEFR); A1/A2 nur Nomen",
-  "sentences": [],
-  "words": [
+   ],
    [
     "halfway",
     "halbwegs",
@@ -33054,15 +31793,6 @@
     "They were in a tricky situation.",
     "wikt",
     "tricky"
-   ],
-   [
-    "shuttle",
-    "der Schützen",
-    "noun",
-    2,
-    "The shuttle bus runs to the airport on a half-hourly basis from the central station.",
-    "wikt",
-    "shuttle"
    ],
    [
     "aerosol",

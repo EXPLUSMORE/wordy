@@ -1198,9 +1198,9 @@
   {
    "id": "b-146",
    "k": "Prüfung",
-   "cefr": "A2",
-   "icon": "🌿",
-   "title": "Prüfung A2 · 10",
+   "cefr": "B1",
+   "icon": "🌳",
+   "title": "Prüfung B1 · 01",
    "topics": [],
    "categories": []
   },
@@ -1209,7 +1209,7 @@
    "k": "Prüfung",
    "cefr": "B1",
    "icon": "🌳",
-   "title": "Prüfung B1 · 01",
+   "title": "Prüfung B1 · 02",
    "topics": [],
    "categories": []
   },
@@ -1218,7 +1218,7 @@
    "k": "Prüfung",
    "cefr": "B1",
    "icon": "🌳",
-   "title": "Prüfung B1 · 02",
+   "title": "Prüfung B1 · 03",
    "topics": [],
    "categories": []
   },
@@ -1227,7 +1227,7 @@
    "k": "Prüfung",
    "cefr": "B1",
    "icon": "🌳",
-   "title": "Prüfung B1 · 03",
+   "title": "Prüfung B1 · 04",
    "topics": [],
    "categories": []
   },
@@ -1236,7 +1236,7 @@
    "k": "Prüfung",
    "cefr": "B1",
    "icon": "🌳",
-   "title": "Prüfung B1 · 04",
+   "title": "Prüfung B1 · 05",
    "topics": [],
    "categories": []
   },
@@ -1245,7 +1245,7 @@
    "k": "Prüfung",
    "cefr": "B1",
    "icon": "🌳",
-   "title": "Prüfung B1 · 05",
+   "title": "Prüfung B1 · 06",
    "topics": [],
    "categories": []
   },
@@ -1254,7 +1254,7 @@
    "k": "Prüfung",
    "cefr": "B1",
    "icon": "🌳",
-   "title": "Prüfung B1 · 06",
+   "title": "Prüfung B1 · 07",
    "topics": [],
    "categories": []
   },
@@ -1263,7 +1263,7 @@
    "k": "Prüfung",
    "cefr": "B1",
    "icon": "🌳",
-   "title": "Prüfung B1 · 07",
+   "title": "Prüfung B1 · 08",
    "topics": [],
    "categories": []
   },
@@ -1272,7 +1272,7 @@
    "k": "Prüfung",
    "cefr": "B1",
    "icon": "🌳",
-   "title": "Prüfung B1 · 08",
+   "title": "Prüfung B1 · 09",
    "topics": [],
    "categories": []
   },
@@ -1281,7 +1281,7 @@
    "k": "Prüfung",
    "cefr": "B1",
    "icon": "🌳",
-   "title": "Prüfung B1 · 09",
+   "title": "Prüfung B1 · 10",
    "topics": [],
    "categories": []
   },
@@ -1290,7 +1290,7 @@
    "k": "Prüfung",
    "cefr": "B1",
    "icon": "🌳",
-   "title": "Prüfung B1 · 10",
+   "title": "Prüfung B1 · 11",
    "topics": [],
    "categories": []
   },
@@ -1299,7 +1299,7 @@
    "k": "Prüfung",
    "cefr": "B1",
    "icon": "🌳",
-   "title": "Prüfung B1 · 11",
+   "title": "Prüfung B1 · 12",
    "topics": [],
    "categories": []
   },
@@ -1308,7 +1308,7 @@
    "k": "Prüfung",
    "cefr": "B1",
    "icon": "🌳",
-   "title": "Prüfung B1 · 12",
+   "title": "Prüfung B1 · 13",
    "topics": [],
    "categories": []
   },
@@ -1317,7 +1317,7 @@
    "k": "Prüfung",
    "cefr": "B1",
    "icon": "🌳",
-   "title": "Prüfung B1 · 13",
+   "title": "Prüfung B1 · 14",
    "topics": [],
    "categories": []
   },
@@ -1326,7 +1326,7 @@
    "k": "Prüfung",
    "cefr": "B1",
    "icon": "🌳",
-   "title": "Prüfung B1 · 14",
+   "title": "Prüfung B1 · 15",
    "topics": [],
    "categories": []
   },
@@ -1335,7 +1335,7 @@
    "k": "Prüfung",
    "cefr": "B1",
    "icon": "🌳",
-   "title": "Prüfung B1 · 15",
+   "title": "Prüfung B1 · 16",
    "topics": [],
    "categories": []
   },
@@ -1344,7 +1344,7 @@
    "k": "Prüfung",
    "cefr": "B1",
    "icon": "🌳",
-   "title": "Prüfung B1 · 16",
+   "title": "Prüfung B1 · 17",
    "topics": [],
    "categories": []
   },
@@ -1353,7 +1353,7 @@
    "k": "Prüfung",
    "cefr": "B1",
    "icon": "🌳",
-   "title": "Prüfung B1 · 17",
+   "title": "Prüfung B1 · 18",
    "topics": [],
    "categories": []
   },
@@ -1362,7 +1362,7 @@
    "k": "Prüfung",
    "cefr": "B1",
    "icon": "🌳",
-   "title": "Prüfung B1 · 18",
+   "title": "Prüfung B1 · 19",
    "topics": [],
    "categories": []
   },
@@ -1371,30 +1371,12 @@
    "k": "Prüfung",
    "cefr": "B1",
    "icon": "🌳",
-   "title": "Prüfung B1 · 19",
-   "topics": [],
-   "categories": []
-  },
-  {
-   "id": "b-166",
-   "k": "Prüfung",
-   "cefr": "B1",
-   "icon": "🌳",
    "title": "Prüfung B1 · 20",
    "topics": [],
    "categories": []
   },
   {
-   "id": "b-167",
-   "k": "Prüfung",
-   "cefr": "B1",
-   "icon": "🌳",
-   "title": "Prüfung B1 · 21",
-   "topics": [],
-   "categories": []
-  },
-  {
-   "id": "b-168",
+   "id": "b-166",
    "k": "Prüfung",
    "cefr": "B2",
    "icon": "🏔️",
@@ -1403,7 +1385,7 @@
    "categories": []
   },
   {
-   "id": "b-169",
+   "id": "b-167",
    "k": "Prüfung",
    "cefr": "B2",
    "icon": "🏔️",
@@ -1412,7 +1394,7 @@
    "categories": []
   },
   {
-   "id": "b-170",
+   "id": "b-168",
    "k": "Prüfung",
    "cefr": "B2",
    "icon": "🏔️",
@@ -1421,7 +1403,7 @@
    "categories": []
   },
   {
-   "id": "b-171",
+   "id": "b-169",
    "k": "Prüfung",
    "cefr": "B2",
    "icon": "🏔️",
@@ -1430,7 +1412,7 @@
    "categories": []
   },
   {
-   "id": "b-172",
+   "id": "b-170",
    "k": "Prüfung",
    "cefr": "B2",
    "icon": "🏔️",
@@ -1439,7 +1421,7 @@
    "categories": []
   },
   {
-   "id": "b-173",
+   "id": "b-171",
    "k": "Prüfung",
    "cefr": "B2",
    "icon": "🏔️",
@@ -1448,7 +1430,7 @@
    "categories": []
   },
   {
-   "id": "b-174",
+   "id": "b-172",
    "k": "Prüfung",
    "cefr": "B2",
    "icon": "🏔️",
@@ -1457,7 +1439,7 @@
    "categories": []
   },
   {
-   "id": "b-175",
+   "id": "b-173",
    "k": "Prüfung",
    "cefr": "B2",
    "icon": "🏔️",
@@ -1466,7 +1448,7 @@
    "categories": []
   },
   {
-   "id": "b-176",
+   "id": "b-174",
    "k": "Prüfung",
    "cefr": "B2",
    "icon": "🏔️",
@@ -1475,7 +1457,7 @@
    "categories": []
   },
   {
-   "id": "b-177",
+   "id": "b-175",
    "k": "Prüfung",
    "cefr": "B2",
    "icon": "🏔️",
@@ -1484,7 +1466,7 @@
    "categories": []
   },
   {
-   "id": "b-178",
+   "id": "b-176",
    "k": "Prüfung",
    "cefr": "B2",
    "icon": "🏔️",
@@ -1493,7 +1475,7 @@
    "categories": []
   },
   {
-   "id": "b-179",
+   "id": "b-177",
    "k": "Prüfung",
    "cefr": "B2",
    "icon": "🏔️",
@@ -1502,7 +1484,7 @@
    "categories": []
   },
   {
-   "id": "b-180",
+   "id": "b-178",
    "k": "Prüfung",
    "cefr": "B2",
    "icon": "🏔️",
@@ -1511,7 +1493,7 @@
    "categories": []
   },
   {
-   "id": "b-181",
+   "id": "b-179",
    "k": "Prüfung",
    "cefr": "B2",
    "icon": "🏔️",
@@ -1520,7 +1502,7 @@
    "categories": []
   },
   {
-   "id": "b-182",
+   "id": "b-180",
    "k": "Prüfung",
    "cefr": "B2",
    "icon": "🏔️",
@@ -1529,7 +1511,7 @@
    "categories": []
   },
   {
-   "id": "b-183",
+   "id": "b-181",
    "k": "Prüfung",
    "cefr": "B2",
    "icon": "🏔️",
@@ -1538,7 +1520,7 @@
    "categories": []
   },
   {
-   "id": "b-184",
+   "id": "b-182",
    "k": "Prüfung",
    "cefr": "B2",
    "icon": "🏔️",
@@ -1547,7 +1529,7 @@
    "categories": []
   },
   {
-   "id": "b-185",
+   "id": "b-183",
    "k": "Prüfung",
    "cefr": "B2",
    "icon": "🏔️",
@@ -1556,7 +1538,7 @@
    "categories": []
   },
   {
-   "id": "b-186",
+   "id": "b-184",
    "k": "Prüfung",
    "cefr": "B2",
    "icon": "🏔️",
@@ -1565,7 +1547,7 @@
    "categories": []
   },
   {
-   "id": "b-187",
+   "id": "b-185",
    "k": "Prüfung",
    "cefr": "B2",
    "icon": "🏔️",
@@ -1574,7 +1556,7 @@
    "categories": []
   },
   {
-   "id": "b-188",
+   "id": "b-186",
    "k": "Prüfung",
    "cefr": "B2",
    "icon": "🏔️",
@@ -1583,7 +1565,7 @@
    "categories": []
   },
   {
-   "id": "b-189",
+   "id": "b-187",
    "k": "Prüfung",
    "cefr": "B2",
    "icon": "🏔️",
@@ -1592,16 +1574,7 @@
    "categories": []
   },
   {
-   "id": "b-190",
-   "k": "Prüfung",
-   "cefr": "B2",
-   "icon": "🏔️",
-   "title": "Prüfung B2 · 23",
-   "topics": [],
-   "categories": []
-  },
-  {
-   "id": "b-191",
+   "id": "b-188",
    "k": "Prüfung",
    "cefr": "C1",
    "icon": "🎓",
@@ -1610,7 +1583,7 @@
    "categories": []
   },
   {
-   "id": "b-192",
+   "id": "b-189",
    "k": "Prüfung",
    "cefr": "C1",
    "icon": "🎓",
@@ -1619,7 +1592,7 @@
    "categories": []
   },
   {
-   "id": "b-193",
+   "id": "b-190",
    "k": "Prüfung",
    "cefr": "C1",
    "icon": "🎓",
@@ -1628,7 +1601,7 @@
    "categories": []
   },
   {
-   "id": "b-194",
+   "id": "b-191",
    "k": "Prüfung",
    "cefr": "C1",
    "icon": "🎓",
@@ -1637,7 +1610,7 @@
    "categories": []
   },
   {
-   "id": "b-195",
+   "id": "b-192",
    "k": "Prüfung",
    "cefr": "C1",
    "icon": "🎓",
@@ -1646,7 +1619,7 @@
    "categories": []
   },
   {
-   "id": "b-196",
+   "id": "b-193",
    "k": "Prüfung",
    "cefr": "C1",
    "icon": "🎓",
@@ -1655,7 +1628,7 @@
    "categories": []
   },
   {
-   "id": "b-197",
+   "id": "b-194",
    "k": "Prüfung",
    "cefr": "C1",
    "icon": "🎓",
@@ -1664,7 +1637,7 @@
    "categories": []
   },
   {
-   "id": "b-198",
+   "id": "b-195",
    "k": "Prüfung",
    "cefr": "C1",
    "icon": "🎓",
@@ -1673,7 +1646,7 @@
    "categories": []
   },
   {
-   "id": "b-199",
+   "id": "b-196",
    "k": "Prüfung",
    "cefr": "C1",
    "icon": "🎓",
@@ -1682,7 +1655,7 @@
    "categories": []
   },
   {
-   "id": "b-200",
+   "id": "b-197",
    "k": "Prüfung",
    "cefr": "C1",
    "icon": "🎓",
@@ -1691,7 +1664,7 @@
    "categories": []
   },
   {
-   "id": "b-201",
+   "id": "b-198",
    "k": "Prüfung",
    "cefr": "C1",
    "icon": "🎓",
@@ -1700,7 +1673,7 @@
    "categories": []
   },
   {
-   "id": "b-202",
+   "id": "b-199",
    "k": "Prüfung",
    "cefr": "C1",
    "icon": "🎓",
@@ -1709,7 +1682,7 @@
    "categories": []
   },
   {
-   "id": "b-203",
+   "id": "b-200",
    "k": "Prüfung",
    "cefr": "C1",
    "icon": "🎓",
@@ -1718,7 +1691,7 @@
    "categories": []
   },
   {
-   "id": "b-204",
+   "id": "b-201",
    "k": "Prüfung",
    "cefr": "C1",
    "icon": "🎓",
@@ -1727,7 +1700,7 @@
    "categories": []
   },
   {
-   "id": "b-205",
+   "id": "b-202",
    "k": "Prüfung",
    "cefr": "C1",
    "icon": "🎓",
@@ -1736,7 +1709,7 @@
    "categories": []
   },
   {
-   "id": "b-206",
+   "id": "b-203",
    "k": "Prüfung",
    "cefr": "C1",
    "icon": "🎓",
@@ -1745,7 +1718,7 @@
    "categories": []
   },
   {
-   "id": "b-207",
+   "id": "b-204",
    "k": "Prüfung",
    "cefr": "C1",
    "icon": "🎓",
@@ -1754,7 +1727,7 @@
    "categories": []
   },
   {
-   "id": "b-208",
+   "id": "b-205",
    "k": "Prüfung",
    "cefr": "C1",
    "icon": "🎓",
@@ -1763,7 +1736,7 @@
    "categories": []
   },
   {
-   "id": "b-209",
+   "id": "b-206",
    "k": "Prüfung",
    "cefr": "C1",
    "icon": "🎓",
@@ -1772,7 +1745,7 @@
    "categories": []
   },
   {
-   "id": "b-210",
+   "id": "b-207",
    "k": "Prüfung",
    "cefr": "C1",
    "icon": "🎓",
@@ -1781,7 +1754,7 @@
    "categories": []
   },
   {
-   "id": "b-211",
+   "id": "b-208",
    "k": "Prüfung",
    "cefr": "C1",
    "icon": "🎓",
@@ -1790,7 +1763,7 @@
    "categories": []
   },
   {
-   "id": "b-212",
+   "id": "b-209",
    "k": "Prüfung",
    "cefr": "C1",
    "icon": "🎓",
@@ -1799,7 +1772,7 @@
    "categories": []
   },
   {
-   "id": "b-213",
+   "id": "b-210",
    "k": "Prüfung",
    "cefr": "C1",
    "icon": "🎓",
@@ -1808,7 +1781,7 @@
    "categories": []
   },
   {
-   "id": "b-214",
+   "id": "b-211",
    "k": "Prüfung",
    "cefr": "C1",
    "icon": "🎓",
@@ -1817,7 +1790,7 @@
    "categories": []
   },
   {
-   "id": "b-215",
+   "id": "b-212",
    "k": "Prüfung",
    "cefr": "C1",
    "icon": "🎓",
@@ -1826,7 +1799,7 @@
    "categories": []
   },
   {
-   "id": "b-216",
+   "id": "b-213",
    "k": "Prüfung",
    "cefr": "C1",
    "icon": "🎓",
@@ -1835,7 +1808,7 @@
    "categories": []
   },
   {
-   "id": "b-217",
+   "id": "b-214",
    "k": "Prüfung",
    "cefr": "C1",
    "icon": "🎓",
@@ -1844,20 +1817,11 @@
    "categories": []
   },
   {
-   "id": "b-218",
+   "id": "b-215",
    "k": "Prüfung",
    "cefr": "C1",
    "icon": "🎓",
    "title": "Prüfung C1 · 28",
-   "topics": [],
-   "categories": []
-  },
-  {
-   "id": "b-219",
-   "k": "Prüfung",
-   "cefr": "C1",
-   "icon": "🎓",
-   "title": "Prüfung C1 · 29",
    "topics": [],
    "categories": []
   }

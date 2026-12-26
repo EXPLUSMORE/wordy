@@ -1,3 +1,9 @@
+## 2.216.1 – Prüfungs-Wortschatz gegen Lexikon geprüft
+
+- Alle 2.122 Prüfungs-Wörter gegen die deutsche Wiktionary (Rückrichtung Deutsch → Englisch) geprüft: 1.699 bestätigt, 347 abweichend, 76 ohne Eintrag. Falsche und irreführende Einträge entfernt (u. a. Beugungsformen wie „der Vorräte“, „der Typen“, falsche Sinne wie „to cope = schaffen“, „hardly = hart“, „factor = der Agent“); 138 Wörter entfallen.
+- Jetzt 83 Einheiten mit 1.984 Wörtern (A1 83, A2 214, B1 481, B2 529, C1 677), neu zugeschnitten (b-133…b-215). Die Einheiten waren erst Minuten live, ohne Lernstand.
+- Behoben: `package.json` war in 2.216.0 versehentlich leer.
+
 ## 2.216.0 – Prüfungs-Wortschatz A1–C1 (neue Gruppe „Prüfung“)
 
 - Neue Gruppe „Prüfung“ unter der Business-Spur (Lernen › Einheiten, Gruppenwahl): 87 Einheiten, 2.122 Wörter, Stufen A1, A2, B1, B2 (NGSL, nach Häufigkeit) und C1 (NAWL, akademisch), je höchstens 25 Wörter.

@@ -2103,13 +2103,13 @@
     "area|noun",
     "name|noun",
     "month|noun",
-    "information|noun",
-    "government|noun"
+    "information|noun"
    ],
    "sentences": []
   },
   "b-134": {
    "words": [
+    "government|noun",
     "word|noun",
     "love|noun",
     "job|noun",
@@ -2127,16 +2127,14 @@
     "member|noun",
     "city|noun",
     "train|noun",
-    "parent|noun",
-    "concern|noun",
     "story|noun",
-    "care|noun"
+    "care|noun",
+    "sort|noun"
    ],
    "sentences": []
   },
   "b-135": {
    "words": [
-    "sort|noun",
     "cause|noun",
     "watch|noun",
     "past|noun",
@@ -2156,13 +2154,13 @@
     "rule|noun",
     "research|noun",
     "paper|noun",
-    "computer|noun"
+    "computer|noun",
+    "activity|noun"
    ],
    "sentences": []
   },
   "b-136": {
    "words": [
-    "activity|noun",
     "film|noun",
     "morning|noun",
     "war|noun",
@@ -2192,7 +2190,6 @@
     "death|noun",
     "picture|noun",
     "organization|noun",
-    "couple|noun",
     "project|noun",
     "opportunity|noun",
     "road|noun",
@@ -2210,16 +2207,15 @@
     "mention|noun",
     "choice|noun",
     "culture|noun",
-    "limit|noun"
+    "limit|noun",
+    "foot|noun",
+    "effort|noun"
    ],
    "sentences": []
   },
   "b-138": {
    "words": [
-    "foot|noun",
-    "effort|noun",
     "attention|noun",
-    "pick|noun",
     "animal|noun",
     "century|noun",
     "leader|noun",
@@ -2227,7 +2223,6 @@
     "former|noun",
     "contact|noun",
     "wife|noun",
-    "sport|noun",
     "response|noun",
     "finish|noun",
     "president|noun",
@@ -2238,17 +2233,17 @@
     "firm|noun",
     "attack|noun",
     "factor|noun",
-    "art|noun"
+    "art|noun",
+    "page|noun",
+    "summer|noun",
+    "opinion|noun",
+    "park|noun",
+    "inside|noun"
    ],
    "sentences": []
   },
   "b-139": {
    "words": [
-    "page|noun",
-    "summer|noun",
-    "opinion|noun",
-    "park|noun",
-    "inside|noun",
     "manager|noun",
     "notice|noun",
     "wonder|noun",
@@ -2265,22 +2260,19 @@
     "management|noun",
     "final|noun",
     "economy|noun",
-    "guy|noun",
-    "yesterday|noun"
-   ],
-   "sentences": []
-  },
-  "b-140": {
-   "words": [
     "behavior|noun",
-    "addition|noun",
     "station|noun",
     "population|noun",
     "environment|noun",
     "production|noun",
     "series|noun",
     "success|noun",
-    "director|noun",
+    "director|noun"
+   ],
+   "sentences": []
+  },
+  "b-140": {
+   "words": [
     "lack|noun",
     "race|noun",
     "window|noun",
@@ -2291,15 +2283,9 @@
     "item|noun",
     "cent|noun",
     "season|noun",
-    "stuff|noun",
     "method|noun",
     "analysis|noun",
-    "movie|noun"
-   ],
-   "sentences": []
-  },
-  "b-141": {
-   "words": [
+    "movie|noun",
     "discussion|noun",
     "challenge|noun",
     "nation|noun",
@@ -2310,7 +2296,12 @@
     "card|noun",
     "agreement|noun",
     "solution|noun",
-    "capital|noun",
+    "capital|noun"
+   ],
+   "sentences": []
+  },
+  "b-141": {
+   "words": [
     "fear|noun",
     "aim|noun",
     "television|noun",
@@ -2322,16 +2313,10 @@
     "village|noun",
     "brother|noun",
     "fish|noun",
-    "promise|noun"
-   ],
-   "sentences": []
-  },
-  "b-142": {
-   "words": [
+    "promise|noun",
     "potential|noun",
     "energy|noun",
     "trouble|noun",
-    "relation|noun",
     "middle|noun",
     "seat|noun",
     "goal|noun",
@@ -2340,22 +2325,21 @@
     "message|noun",
     "instance|noun",
     "style|noun",
-    "competition|noun",
+    "competition|noun"
+   ],
+   "sentences": []
+  },
+  "b-142": {
+   "words": [
     "theory|noun",
     "adult|noun",
     "search|noun",
     "career|noun",
     "speech|noun",
     "dog|noun",
-    "officer|noun",
     "oil|noun",
     "fun|noun",
-    "science|noun"
-   ],
-   "sentences": []
-  },
-  "b-143": {
-   "words": [
+    "science|noun",
     "disease|noun",
     "basis|noun",
     "hair|noun",
@@ -2363,7 +2347,6 @@
     "restaurant|noun",
     "income|noun",
     "daughter|noun",
-    "conclusion|noun",
     "clock|noun",
     "professional|noun",
     "memory|noun",
@@ -2371,19 +2354,18 @@
     "song|noun",
     "afternoon|noun",
     "possibility|noun",
-    "direction|noun",
-    "facility|noun",
-    "variety|noun",
-    "clothes|noun",
-    "dance|noun",
-    "university|noun",
-    "dollar|noun",
-    "garden|noun"
+    "direction|noun"
    ],
    "sentences": []
   },
-  "b-144": {
+  "b-143": {
    "words": [
+    "facility|noun",
+    "variety|noun",
+    "dance|noun",
+    "university|noun",
+    "dollar|noun",
+    "garden|noun",
     "conversation|noun",
     "pound|noun",
     "magazine|noun",
@@ -2391,7 +2373,6 @@
     "sea|noun",
     "smile|noun",
     "agent|noun",
-    "judge|noun",
     "generation|noun",
     "difficulty|noun",
     "purchase|noun",
@@ -2402,16 +2383,15 @@
     "committee|noun",
     "advice|noun",
     "glass|noun",
-    "trial|noun",
-    "stress|noun",
-    "radio|noun",
-    "administration|noun",
-    "text|noun"
+    "trial|noun"
    ],
    "sentences": []
   },
-  "b-145": {
+  "b-144": {
    "words": [
+    "radio|noun",
+    "administration|noun",
+    "text|noun",
     "context|noun",
     "conduct|noun",
     "equipment|noun",
@@ -2422,7 +2402,6 @@
     "trust|noun",
     "flow|noun",
     "collection|noun",
-    "band|noun",
     "tour|noun",
     "software|noun",
     "pair|noun",
@@ -2431,21 +2410,19 @@
     "nobody|noun",
     "politics|noun",
     "user|noun",
-    "peace|noun",
     "status|noun",
-    "crime|noun",
-    "decade|noun"
+    "crime|noun"
    ],
    "sentences": []
   },
-  "b-146": {
+  "b-145": {
    "words": [
+    "decade|noun",
     "favor|noun",
     "institution|noun",
     "importance|noun",
     "distance|noun",
     "taxi|noun",
-    "sector|noun",
     "chief|noun",
     "south|noun",
     "surface|noun",
@@ -2466,12 +2443,11 @@
    ],
    "sentences": []
   },
-  "b-147": {
+  "b-146": {
    "words": [
     "to cry|verb",
     "introduction|noun",
     "north|noun",
-    "senior|adj",
     "refuse|noun",
     "to emerge|verb",
     "map|noun",
@@ -2482,7 +2458,6 @@
     "to survive|verb",
     "flight|noun",
     "left|adj",
-    "to solve|verb",
     "technique|noun",
     "improvement|noun",
     "consequence|noun",
@@ -2490,17 +2465,16 @@
     "smoke|noun",
     "reaction|noun",
     "rain|noun",
-    "busy|adj",
     "brain|noun",
-    "mass|noun"
+    "mass|noun",
+    "funny|adj",
+    "to contribute|verb",
+    "failure|noun"
    ],
    "sentences": []
   },
-  "b-148": {
+  "b-147": {
    "words": [
-    "funny|adj",
-    "to contribute|verb",
-    "failure|noun",
     "bottom|noun",
     "to adopt|verb",
     "to combine|verb",
@@ -2512,26 +2486,24 @@
     "owner|noun",
     "plane|adj",
     "commercial|noun",
-    "duty|noun",
     "to connect|verb",
     "cultural|adj",
     "to arrange|verb",
-    "scheme|noun",
     "unfortunately|adv",
     "bird|noun",
     "contribution|noun",
     "to appreciate|verb",
     "chapter|noun",
-    "apparently|adv"
-   ],
-   "sentences": []
-  },
-  "b-149": {
-   "words": [
+    "apparently|adv",
     "pleasure|noun",
     "suggestion|noun",
     "to gather|verb",
-    "mostly|adv",
+    "mostly|adv"
+   ],
+   "sentences": []
+  },
+  "b-148": {
+   "words": [
     "pop|noun",
     "essential|adj",
     "to desire|verb",
@@ -2552,16 +2524,15 @@
     "package|noun",
     "somewhere|adv",
     "to expand|verb",
-    "obvious|adj"
+    "obvious|adj",
+    "weapon|noun",
+    "relatively|adv",
+    "winter|noun"
    ],
    "sentences": []
   },
-  "b-150": {
+  "b-149": {
    "words": [
-    "to jump|verb",
-    "weapon|noun",
-    "relatively|adv",
-    "winter|noun",
     "district|noun",
     "broad|adj",
     "to tire|verb",
@@ -2580,19 +2551,17 @@
     "threat|noun",
     "impossible|adj",
     "to enable|verb",
-    "afraid|adj",
-    "to conclude|verb",
-    "religious|adj"
-   ],
-   "sentences": []
-  },
-  "b-151": {
-   "words": [
+    "religious|adj",
     "cancer|noun",
     "to convince|verb",
     "to vary|verb",
     "healthy|adj",
-    "location|noun",
+    "location|noun"
+   ],
+   "sentences": []
+  },
+  "b-150": {
+   "words": [
     "to proceed|verb",
     "actor|noun",
     "glad|adj",
@@ -2612,18 +2581,16 @@
     "camera|noun",
     "manufacture|noun",
     "theater|noun",
-    "coffee|noun"
-   ],
-   "sentences": []
-  },
-  "b-152": {
-   "words": [
     "totally|adv",
     "museum|noun",
     "freedom|noun",
     "moreover|adv",
-    "historical|adj",
-    "to oppose|verb",
+    "historical|adj"
+   ],
+   "sentences": []
+  },
+  "b-151": {
+   "words": [
     "scientist|noun",
     "to bind|verb",
     "tonight|adv",
@@ -2642,20 +2609,19 @@
     "minister|noun",
     "mainly|adv",
     "mouth|noun",
-    "manner|noun"
-   ],
-   "sentences": []
-  },
-  "b-153": {
-   "words": [
+    "manner|noun",
     "gun|noun",
     "occasion|noun",
     "familiar|adj",
     "to ignore|verb",
-    "civil|adj",
+    "civil|adj"
+   ],
+   "sentences": []
+  },
+  "b-152": {
+   "words": [
     "to locate|verb",
     "temperature|noun",
-    "domestic|adj",
     "troop|noun",
     "technical|adj",
     "to remind|verb",
@@ -2663,7 +2629,6 @@
     "prison|noun",
     "to acquire|verb",
     "corporate|adj",
-    "fairly|adv",
     "to participate|verb",
     "tough|adj",
     "representative|adj",
@@ -2672,18 +2637,18 @@
     "shoe|noun",
     "regulation|noun",
     "to escape|verb",
-    "studio|noun"
-   ],
-   "sentences": []
-  },
-  "b-154": {
-   "words": [
+    "studio|noun",
     "component|noun",
     "lawyer|noun",
     "description|noun",
     "confidence|noun",
     "industrial|adj",
-    "perspective|noun",
+    "perspective|noun"
+   ],
+   "sentences": []
+  },
+  "b-153": {
+   "words": [
     "error|noun",
     "arrest|noun",
     "to assess|verb",
@@ -2691,7 +2656,6 @@
     "relevant|adj",
     "to explore|verb",
     "necessarily|adv",
-    "bright|adj",
     "slowly|adv",
     "tie|noun",
     "internal|adj",
@@ -2701,20 +2665,19 @@
     "division|noun",
     "to amaze|verb",
     "birth|noun",
-    "forest|noun"
-   ],
-   "sentences": []
-  },
-  "b-155": {
-   "words": [
+    "forest|noun",
     "channel|noun",
     "to investigate|verb",
     "rank|adj",
     "west|noun",
     "friendly|adj",
     "resident|noun",
-    "provision|noun",
-    "to concentrate|verb",
+    "to concentrate|verb"
+   ],
+   "sentences": []
+  },
+  "b-154": {
+   "words": [
     "plenty|noun",
     "entirely|adv",
     "strongly|adv",
@@ -2728,15 +2691,8 @@
     "previously|adv",
     "protection|noun",
     "largely|adv",
-    "to wed|verb",
     "appearance|noun",
-    "to approve|verb"
-   ],
-   "sentences": []
-  },
-  "b-156": {
-   "words": [
-    "to elect|verb",
+    "to approve|verb",
     "atmosphere|noun",
     "comparison|noun",
     "characteristic|adj",
@@ -2745,7 +2701,12 @@
     "identity|noun",
     "seriously|adv",
     "wild|adj",
-    "empty|adj",
+    "empty|adj"
+   ],
+   "sentences": []
+  },
+  "b-155": {
+   "words": [
     "unique|adj",
     "association|noun",
     "practical|adj",
@@ -2759,41 +2720,33 @@
     "to cast|verb",
     "notion|noun",
     "conservative|noun",
-    "opposition|noun"
-   ],
-   "sentences": []
-  },
-  "b-157": {
-   "words": [
+    "opposition|noun",
     "honor|noun",
     "outcome|noun",
     "explanation|noun",
-    "to arise|verb",
     "musical|adj",
     "to recover|verb",
     "dad|noun",
     "tiny|adj",
     "careful|adj",
     "suitable|adj",
-    "native|adj",
+    "native|adj"
+   ],
+   "sentences": []
+  },
+  "b-156": {
+   "words": [
     "to analyze|verb",
     "mail|noun",
     "terrible|adj",
     "researcher|noun",
-    "ordinary|noun",
-    "selection|noun",
     "anywhere|adv",
     "mental|adj",
     "participant|noun",
     "personality|noun",
     "specifically|adv",
     "fat|adj",
-    "fellow|noun"
-   ],
-   "sentences": []
-  },
-  "b-158": {
-   "words": [
+    "fellow|noun",
     "chemical|adj",
     "capture|noun",
     "chairman|noun",
@@ -2806,23 +2759,21 @@
     "hill|noun",
     "considerable|adj",
     "instruction|noun",
-    "intelligence|noun",
+    "intelligence|noun"
+   ],
+   "sentences": []
+  },
+  "b-157": {
+   "words": [
     "ideal|adj",
     "folk|noun",
     "surely|adv",
     "guard|noun",
     "to kiss|verb",
     "joint|adj",
-    "to compete|verb",
     "poll|noun",
-    "weak|adj",
     "faith|noun",
-    "reduction|noun"
-   ],
-   "sentences": []
-  },
-  "b-159": {
-   "words": [
+    "reduction|noun",
     "to bore|verb",
     "mission|noun",
     "somehow|adv",
@@ -2837,7 +2788,12 @@
     "to protest|verb",
     "sad|adj",
     "frequently|adv",
-    "helpful|adj",
+    "helpful|adj"
+   ],
+   "sentences": []
+  },
+  "b-158": {
+   "words": [
     "command|noun",
     "attractive|adj",
     "impression|noun",
@@ -2846,12 +2802,7 @@
     "sky|noun",
     "electronic|adj",
     "to impose|verb",
-    "criminal|adj"
-   ],
-   "sentences": []
-  },
-  "b-160": {
-   "words": [
+    "criminal|adj",
     "properly|adv",
     "ancient|adj",
     "coast|noun",
@@ -2863,11 +2814,15 @@
     "county|noun",
     "unlike|adj",
     "mobile|adj",
-    "assistant|adj",
     "to implement|verb",
     "everywhere|adv",
     "to advise|verb",
-    "household|noun",
+    "household|noun"
+   ],
+   "sentences": []
+  },
+  "b-159": {
+   "words": [
     "reward|noun",
     "east|noun",
     "hat|noun",
@@ -2875,12 +2830,7 @@
     "voter|noun",
     "meanwhile|adv",
     "furthermore|adv",
-    "to accuse|verb"
-   ],
-   "sentences": []
-  },
-  "b-161": {
-   "words": [
+    "to accuse|verb",
     "scientific|adj",
     "absence|noun",
     "to construct|verb",
@@ -2888,8 +2838,6 @@
     "professor|noun",
     "rare|adj",
     "intention|noun",
-    "gap|noun",
-    "widely|adv",
     "minimum|noun",
     "northern|adj",
     "estate|noun",
@@ -2898,26 +2846,24 @@
     "alive|adj",
     "victory|noun",
     "critic|noun",
-    "variable|adj",
+    "variable|adj"
+   ],
+   "sentences": []
+  },
+  "b-160": {
+   "words": [
     "enormous|adj",
     "emotion|noun",
     "to pursue|verb",
     "tall|adj",
     "urge|noun",
-    "enemy|noun"
-   ],
-   "sentences": []
-  },
-  "b-162": {
-   "words": [
-    "to appoint|verb",
+    "enemy|noun",
     "talent|noun",
     "prior|adj",
     "online|adj",
     "phrase|noun",
     "pilot|noun",
     "merely|adv",
-    "vast|adj",
     "producer|noun",
     "regional|adj",
     "immediate|adj",
@@ -2929,16 +2875,16 @@
     "to imply|verb",
     "breakfast|noun",
     "liberal|adj",
-    "lake|noun",
-    "to qualify|verb",
-    "truly|adv",
-    "yellow|noun",
-    "habit|noun"
+    "lake|noun"
    ],
    "sentences": []
   },
-  "b-163": {
+  "b-161": {
    "words": [
+    "to qualify|verb",
+    "truly|adv",
+    "yellow|noun",
+    "habit|noun",
     "aircraft|noun",
     "self|noun",
     "existence|noun",
@@ -2948,7 +2894,6 @@
     "maximum|noun",
     "effectively|adv",
     "elsewhere|adv",
-    "to bother|verb",
     "initiative|noun",
     "diet|noun",
     "gray|adj",
@@ -2959,15 +2904,15 @@
     "boss|noun",
     "extreme|adj",
     "passage|noun",
-    "reputation|noun",
-    "negotiation|noun",
-    "mechanism|noun",
-    "coat|noun"
+    "reputation|noun"
    ],
    "sentences": []
   },
-  "b-164": {
+  "b-162": {
    "words": [
+    "negotiation|noun",
+    "mechanism|noun",
+    "coat|noun",
     "democracy|noun",
     "lucky|adj",
     "observation|noun",
@@ -2988,19 +2933,17 @@
     "presidential|adj",
     "perfectly|adv",
     "to enhance|verb",
-    "proud|adj",
-    "to distinguish|verb",
-    "substantial|adj",
-    "nearby|adj"
+    "proud|adj"
    ],
    "sentences": []
   },
-  "b-165": {
+  "b-163": {
    "words": [
+    "to distinguish|verb",
+    "substantial|adj",
+    "nearby|adj",
     "valuable|adj",
     "personally|adv",
-    "breast|noun",
-    "to cope|verb",
     "accommodation|noun",
     "highlight|noun",
     "climate|noun",
@@ -3019,18 +2962,17 @@
     "southern|adj",
     "beauty|noun",
     "massive|adj",
-    "to calculate|verb",
-    "mathematics|noun"
+    "to calculate|verb"
    ],
    "sentences": []
   },
-  "b-166": {
+  "b-164": {
    "words": [
+    "mathematics|noun",
     "upper|adj",
     "creation|noun",
     "to occupy|verb",
     "luck|noun",
-    "preserve|noun",
     "illness|noun",
     "sudden|adj",
     "consistent|adj",
@@ -3053,7 +2995,7 @@
    ],
    "sentences": []
   },
-  "b-167": {
+  "b-165": {
    "words": [
     "rapidly|adv",
     "efficient|adj",
@@ -3082,11 +3024,10 @@
    ],
    "sentences": []
   },
-  "b-168": {
+  "b-166": {
    "words": [
     "achievement|noun",
     "to dominate|verb",
-    "prize|noun",
     "typically|adv",
     "to peer|verb",
     "laughter|noun",
@@ -3094,11 +3035,9 @@
     "recognition|noun",
     "assistance|noun",
     "respectively|adv",
-    "variation|noun",
     "ultimately|adv",
     "to smart|verb",
     "layer|noun",
-    "upset|adj",
     "tooth|noun",
     "representation|noun",
     "preparation|noun",
@@ -3108,15 +3047,15 @@
     "honest|adj",
     "to undertake|verb",
     "unlikely|adj",
-    "publication|noun"
+    "publication|noun",
+    "unknown|adj",
+    "framework|noun",
+    "zone|noun"
    ],
    "sentences": []
   },
-  "b-169": {
+  "b-167": {
    "words": [
-    "unknown|adj",
-    "framework|noun",
-    "zone|noun",
     "to restrict|verb",
     "inch|noun",
     "equivalent|adj",
@@ -3128,34 +3067,28 @@
     "ease|noun",
     "beer|noun",
     "to assure|verb",
-    "mood|noun",
     "episode|noun",
-    "to crack|verb",
     "numerous|adj",
-    "to submit|verb",
     "virtually|adv",
     "era|noun",
     "tension|noun",
     "sensitive|adj",
     "nervous|adj",
-    "input|noun"
+    "input|noun",
+    "to isolate|verb",
+    "prisoner|noun",
+    "wet|adj",
+    "secondary|adj",
+    "welfare|noun"
    ],
    "sentences": []
   },
-  "b-170": {
+  "b-168": {
    "words": [
-    "to isolate|verb",
-    "prisoner|noun",
-    "to eliminate|verb",
-    "wet|adj",
-    "secondary|adj",
-    "welfare|noun",
     "to exclude|verb",
     "string|noun",
     "to persuade|verb",
-    "to inspire|verb",
     "grand|adj",
-    "hence|adv",
     "phenomenon|noun",
     "pupil|noun",
     "to assist|verb",
@@ -3168,27 +3101,25 @@
     "to convert|verb",
     "steady|adj",
     "truck|noun",
-    "sail|noun"
-   ],
-   "sentences": []
-  },
-  "b-171": {
-   "words": [
+    "sail|noun",
     "disaster|noun",
     "to devote|verb",
     "terrorist|noun",
     "to justify|verb",
     "vital|adj",
     "to fascinate|verb",
-    "depression|noun",
+    "depression|noun"
+   ],
+   "sentences": []
+  },
+  "b-169": {
+   "words": [
     "guilty|adj",
     "to underlie|verb",
     "distinction|noun",
-    "to incorporate|verb",
     "to pour|verb",
     "obligation|noun",
     "sir|noun",
-    "to evaluate|verb",
     "anger|noun",
     "pub|noun",
     "perception|noun",
@@ -3198,12 +3129,7 @@
     "stream|noun",
     "rarely|adv",
     "height|noun",
-    "apparent|adj"
-   ],
-   "sentences": []
-  },
-  "b-172": {
-   "words": [
+    "apparent|adj",
     "western|adj",
     "constantly|adv",
     "muscle|noun",
@@ -3211,7 +3137,12 @@
     "badly|adv",
     "everyday|adj",
     "boundary|noun",
-    "essay|noun",
+    "essay|noun"
+   ],
+   "sentences": []
+  },
+  "b-170": {
+   "words": [
     "scream|noun",
     "disorder|noun",
     "furniture|noun",
@@ -3224,16 +3155,10 @@
     "innovation|noun",
     "album|noun",
     "singer|noun",
-    "to trail|verb",
     "to loose|verb",
     "wealth|noun",
     "gradually|adv",
-    "tank|noun"
-   ],
-   "sentences": []
-  },
-  "b-173": {
-   "words": [
+    "tank|noun",
     "evil|adj",
     "remarkable|adj",
     "tune|noun",
@@ -3241,7 +3166,12 @@
     "transition|noun",
     "to frighten|verb",
     "extraordinary|adj",
-    "reverse|adj",
+    "reverse|adj"
+   ],
+   "sentences": []
+  },
+  "b-171": {
+   "words": [
     "mode|noun",
     "mirror|noun",
     "to pose|verb",
@@ -3252,27 +3182,25 @@
     "agricultural|adj",
     "alcohol|noun",
     "festival|noun",
-    "vegetable|noun",
     "confident|adj",
     "planet|noun",
     "curve|noun",
     "knee|noun",
     "web|noun",
-    "depth|noun"
-   ],
-   "sentences": []
-  },
-  "b-174": {
-   "words": [
+    "depth|noun",
     "entrance|noun",
-    "log|noun",
     "giant|noun",
     "god|noun",
     "substance|noun",
     "extensive|adj",
     "to interpret|verb",
     "independence|noun",
-    "sugar|noun",
+    "sugar|noun"
+   ],
+   "sentences": []
+  },
+  "b-172": {
+   "words": [
     "inner|adj",
     "harm|noun",
     "to consult|verb",
@@ -3286,14 +3214,8 @@
     "similarly|adv",
     "to behave|verb",
     "loud|adj",
-    "subsequent|adj",
     "jacket|noun",
-    "efficiency|noun"
-   ],
-   "sentences": []
-  },
-  "b-175": {
-   "words": [
+    "efficiency|noun",
     "regularly|adv",
     "membership|noun",
     "bread|noun",
@@ -3302,7 +3224,12 @@
     "ally|noun",
     "mature|adj",
     "briefly|adv",
-    "to disturb|verb",
+    "to disturb|verb"
+   ],
+   "sentences": []
+  },
+  "b-173": {
+   "words": [
     "poverty|noun",
     "crazy|adj",
     "newly|adv",
@@ -3318,27 +3245,23 @@
     "discovery|noun",
     "bath|noun",
     "frequency|noun",
-    "to criticize|verb"
-   ],
-   "sentences": []
-  },
-  "b-176": {
-   "words": [
+    "to criticize|verb",
     "philosophy|noun",
-    "lip|noun",
     "attribute|noun",
     "to apologize|verb",
     "to grab|verb",
     "to entitle|verb",
-    "involvement|noun",
     "conventional|adj",
     "to translate|verb",
-    "edit|noun",
+    "edit|noun"
+   ],
+   "sentences": []
+  },
+  "b-174": {
+   "words": [
     "formation|noun",
     "pleasant|adj",
-    "advocate|noun",
     "establishment|noun",
-    "summary|adj",
     "rough|adj",
     "pen|noun",
     "recovery|noun",
@@ -3348,15 +3271,9 @@
     "to characterize|verb",
     "to specify|verb",
     "exact|adj",
-    "to spin|verb"
-   ],
-   "sentences": []
-  },
-  "b-177": {
-   "words": [
+    "to spin|verb",
     "infant|noun",
     "drag|noun",
-    "mount|noun",
     "to anticipate|verb",
     "dependent|adj",
     "to specialize|verb",
@@ -3365,7 +3282,12 @@
     "rival|noun",
     "offense|noun",
     "to detect|verb",
-    "teenager|noun",
+    "teenager|noun"
+   ],
+   "sentences": []
+  },
+  "b-175": {
+   "words": [
     "to admire|verb",
     "moderate|adj",
     "surgery|noun",
@@ -3375,18 +3297,11 @@
     "illegal|adj",
     "universal|adj",
     "cigarette|noun",
-    "to constitute|verb",
     "adequate|adj",
     "historian|noun",
-    "cousin|noun"
-   ],
-   "sentences": []
-  },
-  "b-178": {
-   "words": [
+    "cousin|noun",
     "visual|adj",
     "stupid|adj",
-    "ethnic|adj",
     "twin|noun",
     "clinical|adj",
     "eastern|adj",
@@ -3396,7 +3311,12 @@
     "charm|noun",
     "to react|verb",
     "venture|noun",
-    "compound|noun",
+    "compound|noun"
+   ],
+   "sentences": []
+  },
+  "b-176": {
+   "words": [
     "mess|noun",
     "preference|noun",
     "comprehensive|adj",
@@ -3408,12 +3328,7 @@
     "to regret|verb",
     "opponent|noun",
     "to resist|verb",
-    "capability|noun"
-   ],
-   "sentences": []
-  },
-  "b-179": {
-   "words": [
+    "capability|noun",
     "absolute|adj",
     "to correspond|verb",
     "to dare|verb",
@@ -3425,8 +3340,12 @@
     "counsel|noun",
     "tendency|noun",
     "frequent|adj",
-    "motor|noun",
-    "survival|noun",
+    "motor|noun"
+   ],
+   "sentences": []
+  },
+  "b-177": {
+   "words": [
     "to possess|verb",
     "valley|noun",
     "mad|adj",
@@ -3438,27 +3357,25 @@
     "architecture|noun",
     "acceptable|adj",
     "journal|noun",
-    "random|noun"
-   ],
-   "sentences": []
-  },
-  "b-180": {
-   "words": [
+    "random|noun",
     "successfully|adv",
     "to depress|verb",
     "illustration|noun",
     "privilege|noun",
     "buyer|noun",
-    "rail|noun",
     "champion|noun",
     "to fulfill|verb",
     "dust|noun",
     "roughly|adv",
     "skirt|noun",
     "province|noun",
-    "march|noun",
+    "march|noun"
+   ],
+   "sentences": []
+  },
+  "b-178": {
+   "words": [
     "evaluation|noun",
-    "to accomplish|verb",
     "announcement|noun",
     "salt|noun",
     "to glance|verb",
@@ -3468,14 +3385,7 @@
     "genetic|adj",
     "aggressive|adj",
     "chest|noun",
-    "format|noun"
-   ],
-   "sentences": []
-  },
-  "b-181": {
-   "words": [
     "literary|adj",
-    "to embrace|verb",
     "praise|noun",
     "pump|noun",
     "celebration|noun",
@@ -3485,12 +3395,15 @@
     "friendship|noun",
     "profession|noun",
     "literally|adv",
-    "equation|noun",
     "gesture|noun",
     "to entertain|verb",
     "fantastic|adj",
-    "to assign|verb",
-    "inflation|noun",
+    "to assign|verb"
+   ],
+   "sentences": []
+  },
+  "b-179": {
+   "words": [
     "historic|adj",
     "to injure|verb",
     "remote|adj",
@@ -3498,15 +3411,9 @@
     "twist|noun",
     "personnel|noun",
     "imagination|noun",
-    "throat|noun"
-   ],
-   "sentences": []
-  },
-  "b-182": {
-   "words": [
+    "throat|noun",
     "forever|adv",
     "to exceed|verb",
-    "expenditure|noun",
     "joy|noun",
     "pregnant|adj",
     "reliable|adj",
@@ -3520,20 +3427,18 @@
     "psychological|adj",
     "creature|noun",
     "partnership|noun",
-    "participation|noun",
+    "participation|noun"
+   ],
+   "sentences": []
+  },
+  "b-180": {
+   "words": [
     "chamber|noun",
     "poetry|noun",
     "to chat|verb",
     "clothing|noun",
-    "to evolve|verb",
-    "sake|noun",
     "boost|noun",
-    "tail|noun"
-   ],
-   "sentences": []
-  },
-  "b-183": {
-   "words": [
+    "tail|noun",
     "possession|noun",
     "abortion|noun",
     "curious|adj",
@@ -3551,19 +3456,19 @@
     "to damn|verb",
     "distinct|adj",
     "limitation|noun",
-    "indication|noun",
+    "indication|noun"
+   ],
+   "sentences": []
+  },
+  "b-181": {
+   "words": [
     "stability|noun",
     "wise|adj",
     "to neglect|verb",
     "jail|noun",
     "shelter|noun",
     "mere|adj",
-    "to regulate|verb"
-   ],
-   "sentences": []
-  },
-  "b-184": {
-   "words": [
+    "to regulate|verb",
     "cheese|noun",
     "trigger|noun",
     "destruction|noun",
@@ -3580,20 +3485,19 @@
     "to bless|verb",
     "airline|noun",
     "grandmother|noun",
-    "jury|noun",
-    "cooperation|noun",
+    "cooperation|noun"
+   ],
+   "sentences": []
+  },
+  "b-182": {
+   "words": [
     "civilian|noun",
     "composition|noun",
     "coin|noun",
     "regardless|adv",
     "bunch|noun",
     "racial|adj",
-    "to greet|verb"
-   ],
-   "sentences": []
-  },
-  "b-185": {
-   "words": [
+    "to greet|verb",
     "hopefully|adv",
     "sanction|noun",
     "paragraph|noun",
@@ -3602,28 +3506,25 @@
     "to stimulate|verb",
     "belt|noun",
     "potato|noun",
-    "narrative|adj",
     "tissue|noun",
     "barely|adv",
     "to invent|verb",
-    "tourism|noun",
     "pro|noun",
     "stair|noun",
     "to hesitate|verb",
     "motivation|noun",
     "romantic|adj",
-    "firmly|adv",
-    "interior|adj",
-    "stomach|noun",
-    "nowhere|adv",
-    "to pray|verb",
-    "championship|noun",
-    "servant|noun"
+    "firmly|adv"
    ],
    "sentences": []
   },
-  "b-186": {
+  "b-183": {
    "words": [
+    "interior|adj",
+    "stomach|noun",
+    "nowhere|adv",
+    "championship|noun",
+    "servant|noun",
     "immigrant|noun",
     "complexity|noun",
     "surprisingly|adv",
@@ -3642,18 +3543,18 @@
     "wherever|adv",
     "firstly|adv",
     "anxious|adj",
-    "adventure|noun",
+    "adventure|noun"
+   ],
+   "sentences": []
+  },
+  "b-184": {
+   "words": [
     "attraction|noun",
     "ocean|noun",
     "quietly|adv",
     "castle|noun",
     "veteran|noun",
-    "altogether|adv"
-   ],
-   "sentences": []
-  },
-  "b-187": {
-   "words": [
+    "altogether|adv",
     "fiction|noun",
     "carpet|noun",
     "confusion|noun",
@@ -3671,22 +3572,20 @@
     "happiness|noun",
     "genuine|adj",
     "verb|noun",
-    "silly|adj",
+    "silly|adj"
+   ],
+   "sentences": []
+  },
+  "b-185": {
+   "words": [
     "transportation|noun",
     "harbor|noun",
     "comedy|noun",
     "chase|noun",
     "universe|noun",
     "horrible|adj",
-    "lover|noun"
-   ],
-   "sentences": []
-  },
-  "b-188": {
-   "words": [
     "rat|noun",
     "portrait|noun",
-    "innocent|adj",
     "to substitute|verb",
     "supplement|noun",
     "adjustment|noun",
@@ -3702,46 +3601,40 @@
     "to leap|verb",
     "probability|noun",
     "leather|noun",
-    "uncertainty|noun",
+    "uncertainty|noun"
+   ],
+   "sentences": []
+  },
+  "b-186": {
+   "words": [
     "to swear|verb",
     "refugee|noun",
     "shore|noun",
     "to comprise|verb",
     "excitement|noun",
-    "to sigh|verb"
-   ],
-   "sentences": []
-  },
-  "b-189": {
-   "words": [
+    "to sigh|verb",
     "pregnancy|noun",
     "experimental|adj",
     "institutional|adj",
     "slice|noun",
     "to wander|verb",
     "empire|noun",
-    "subsequently|adv",
     "attendance|noun",
     "ownership|noun",
-    "to suspend|verb",
-    "voluntary|adj",
     "pale|adj",
     "stain|noun",
     "athlete|noun",
     "tongue|noun",
-    "structural|adj",
-    "alongside|adv",
     "to unite|verb",
     "gently|adv",
     "to compute|verb",
     "to wipe|verb",
     "weird|adj",
-    "to gaze|verb",
-    "to fade|verb"
+    "to gaze|verb"
    ],
    "sentences": []
   },
-  "b-190": {
+  "b-187": {
    "words": [
     "hypothesis|noun",
     "royal|adj",
@@ -3770,16 +3663,14 @@
    ],
    "sentences": []
   },
-  "b-191": {
+  "b-188": {
    "words": [
     "repertoire|noun",
     "to obtain|verb",
     "parameter|noun",
     "aspect|noun",
-    "dynamic|adj",
     "impact|noun",
     "to publish|verb",
-    "to denote|verb",
     "semantic|adj",
     "ion|noun",
     "linear|adj",
@@ -3796,14 +3687,14 @@
     "receptor|noun",
     "theorem|noun",
     "algorithm|noun",
-    "fluid|noun"
+    "fluid|noun",
+    "bound|adj",
+    "molecular|adj"
    ],
    "sentences": []
   },
-  "b-192": {
+  "b-189": {
    "words": [
-    "bound|adj",
-    "molecular|adj",
     "transformation|noun",
     "spatial|adj",
     "coefficient|noun",
@@ -3826,15 +3717,14 @@
     "node|noun",
     "partial|adj",
     "to correlate|verb",
-    "mortality|noun"
+    "mortality|noun",
+    "antibody|noun",
+    "particle|noun"
    ],
    "sentences": []
   },
-  "b-193": {
+  "b-190": {
    "words": [
-    "antibody|noun",
-    "temporal|adj",
-    "particle|noun",
     "consumption|noun",
     "bilingual|adj",
     "similarity|noun",
@@ -3844,37 +3734,31 @@
     "colonial|adj",
     "spectrum|noun",
     "phonological|adj",
-    "nucleus|noun",
-    "onset|noun",
     "dominant|adj",
-    "pathway|noun",
     "coordinate|noun",
     "calculation|noun",
     "to precede|verb",
     "subset|noun",
     "syntactic|adj",
-    "orientation|noun",
     "proposition|noun",
     "inequality|noun",
-    "identical|adj"
-   ],
-   "sentences": []
-  },
-  "b-194": {
-   "words": [
-    "prevalence|noun",
+    "identical|adj",
     "differential|adj",
     "to generalize|verb",
     "pulse|noun",
     "norm|noun",
     "trait|noun",
     "prediction|noun",
-    "correspondence|noun",
+    "correspondence|noun"
+   ],
+   "sentences": []
+  },
+  "b-191": {
+   "words": [
     "essentially|adv",
     "syllable|noun",
     "chromosome|noun",
     "to infect|verb",
-    "magnetic|adj",
     "configuration|noun",
     "numerical|adj",
     "namely|adv",
@@ -3886,12 +3770,6 @@
     "rational|adj",
     "locus|noun",
     "elite|adj",
-    "approximation|noun"
-   ],
-   "sentences": []
-  },
-  "b-195": {
-   "words": [
     "sin|noun",
     "classification|noun",
     "syndrome|noun",
@@ -3901,7 +3779,12 @@
     "vocabulary|noun",
     "utterance|noun",
     "to facilitate|verb",
-    "incidence|noun",
+    "incidence|noun"
+   ],
+   "sentences": []
+  },
+  "b-192": {
+   "words": [
     "induction|noun",
     "trajectory|noun",
     "manuscript|adj",
@@ -3916,12 +3799,7 @@
     "synthesis|noun",
     "diameter|noun",
     "dependence|noun",
-    "organism|noun"
-   ],
-   "sentences": []
-  },
-  "b-196": {
-   "words": [
+    "organism|noun",
     "emergence|noun",
     "to overlap|verb",
     "substitution|noun",
@@ -3931,8 +3809,12 @@
     "detection|noun",
     "to interact|verb",
     "neural|adj",
-    "chronic|adj",
-    "integral|adj",
+    "integral|adj"
+   ],
+   "sentences": []
+  },
+  "b-193": {
+   "words": [
     "enzyme|noun",
     "conception|noun",
     "ideology|noun",
@@ -3946,12 +3828,7 @@
     "oral|adj",
     "mid|adj",
     "indicator|noun",
-    "variant|noun"
-   ],
-   "sentences": []
-  },
-  "b-197": {
-   "words": [
+    "variant|noun",
     "evolutionary|adj",
     "collective|noun",
     "arbitrary|adj",
@@ -3961,7 +3838,12 @@
     "tropical|adj",
     "morphology|noun",
     "thereby|adv",
-    "syntax|noun",
+    "syntax|noun"
+   ],
+   "sentences": []
+  },
+  "b-194": {
+   "words": [
     "separation|noun",
     "convergence|noun",
     "sufficiently|adv",
@@ -3972,16 +3854,10 @@
     "acute|adj",
     "utility|noun",
     "complement|noun",
-    "verbal|adj",
     "equality|noun",
     "corpus|noun",
     "organ|noun",
-    "methodology|noun"
-   ],
-   "sentences": []
-  },
-  "b-198": {
-   "words": [
+    "methodology|noun",
     "entity|noun",
     "tumor|noun",
     "paradigm|noun",
@@ -3991,7 +3867,12 @@
     "diagnostic|adj",
     "continuity|noun",
     "notation|noun",
-    "probe|noun",
+    "probe|noun"
+   ],
+   "sentences": []
+  },
+  "b-195": {
+   "words": [
     "migration|noun",
     "mathematical|adj",
     "likelihood|noun",
@@ -4006,12 +3887,7 @@
     "rotation|noun",
     "validity|noun",
     "periodic|adj",
-    "archaeology|noun"
-   ],
-   "sentences": []
-  },
-  "b-199": {
-   "words": [
+    "archaeology|noun",
     "atom|noun",
     "modification|noun",
     "partition|noun",
@@ -4020,7 +3896,12 @@
     "to inhibit|verb",
     "consonant|noun",
     "biology|noun",
-    "scenario|noun",
+    "scenario|noun"
+   ],
+   "sentences": []
+  },
+  "b-196": {
+   "words": [
     "conditional|adj",
     "contrary|adj",
     "discrete|adj",
@@ -4033,15 +3914,9 @@
     "logical|adj",
     "calculus|noun",
     "usage|noun",
-    "longitudinal|adj",
     "characterization|noun",
     "ethical|adj",
-    "superior|adj"
-   ],
-   "sentences": []
-  },
-  "b-200": {
-   "words": [
+    "superior|adj",
     "approximate|adj",
     "composer|noun",
     "to converge|verb",
@@ -4050,32 +3925,26 @@
     "implicit|adj",
     "span|noun",
     "oxygen|noun",
-    "formulation|noun",
+    "formulation|noun"
+   ],
+   "sentences": []
+  },
+  "b-197": {
+   "words": [
     "dialect|noun",
     "colony|noun",
     "immune|adj",
     "algebra|noun",
-    "derivative|adj",
     "appendix|noun",
     "diffusion|noun",
     "specimen|noun",
-    "to assert|verb",
-    "widespread|adj",
     "competence|noun",
     "residual|adj",
-    "fusion|noun",
-    "to constrain|verb",
     "virtue|noun",
-    "to differentiate|verb"
-   ],
-   "sentences": []
-  },
-  "b-201": {
-   "words": [
+    "to differentiate|verb",
     "partially|adv",
     "preliminary|adj",
     "philosophical|adj",
-    "prominent|adj",
     "indigenous|adj",
     "independently|adv",
     "symbolic|adj",
@@ -4085,7 +3954,12 @@
     "assembly|noun",
     "unity|noun",
     "psychiatric|adj",
-    "critique|noun",
+    "critique|noun"
+   ],
+   "sentences": []
+  },
+  "b-198": {
+   "words": [
     "differentiation|noun",
     "to minimize|verb",
     "selective|adj",
@@ -4096,12 +3970,7 @@
     "ritual|adj",
     "fertility|noun",
     "adjacent|adj",
-    "readily|adv"
-   ],
-   "sentences": []
-  },
-  "b-202": {
-   "words": [
+    "readily|adv",
     "observer|noun",
     "inhibition|noun",
     "questionnaire|noun",
@@ -4114,8 +3983,12 @@
     "statistically|adv",
     "to simulate|verb",
     "ecology|noun",
-    "terminal|noun",
-    "informal|adj",
+    "informal|adj"
+   ],
+   "sentences": []
+  },
+  "b-199": {
+   "words": [
     "to discharge|verb",
     "adaptive|adj",
     "ecological|adj",
@@ -4126,18 +3999,12 @@
     "occupation|noun",
     "equivalence|noun",
     "pragmatic|adj",
-    "productivity|noun"
-   ],
-   "sentences": []
-  },
-  "b-203": {
-   "words": [
+    "productivity|noun",
     "arrow|noun",
     "to reproduce|verb",
     "commentary|noun",
     "residue|noun",
     "unstable|adj",
-    "to simplify|verb",
     "radius|noun",
     "artificial|adj",
     "suicide|noun",
@@ -4145,7 +4012,12 @@
     "mechanical|adj",
     "disability|noun",
     "contradiction|noun",
-    "to scatter|verb",
+    "to scatter|verb"
+   ],
+   "sentences": []
+  },
+  "b-200": {
+   "words": [
     "problematic|adj",
     "hormone|noun",
     "ethics|noun",
@@ -4154,14 +4026,8 @@
     "straightforward|adj",
     "separately|adv",
     "to confine|verb",
-    "peripheral|adj",
     "mineral|noun",
-    "spontaneous|adj"
-   ],
-   "sentences": []
-  },
-  "b-204": {
-   "words": [
+    "spontaneous|adj",
     "reliability|noun",
     "clone|noun",
     "to orient|verb",
@@ -4175,7 +4041,12 @@
     "decay|noun",
     "conscious|adj",
     "thickness|noun",
-    "to transmit|verb",
+    "to transmit|verb"
+   ],
+   "sentences": []
+  },
+  "b-201": {
+   "words": [
     "to conceive|verb",
     "offspring|noun",
     "to resemble|verb",
@@ -4185,13 +4056,7 @@
     "tract|noun",
     "liver|noun",
     "subjective|adj",
-    "to accumulate|verb",
-    "rejection|noun"
-   ],
-   "sentences": []
-  },
-  "b-205": {
-   "words": [
+    "rejection|noun",
     "to maximize|verb",
     "complication|noun",
     "valve|noun",
@@ -4205,7 +4070,12 @@
     "to elevate|verb",
     "nationalism|noun",
     "analogy|noun",
-    "adverse|adj",
+    "adverse|adj"
+   ],
+   "sentences": []
+  },
+  "b-202": {
+   "words": [
     "plausible|adj",
     "nitrogen|noun",
     "vein|noun",
@@ -4216,12 +4086,7 @@
     "peasant|noun",
     "justification|noun",
     "lifetime|noun",
-    "definite|adj"
-   ],
-   "sentences": []
-  },
-  "b-206": {
-   "words": [
+    "definite|adj",
     "contour|noun",
     "execution|noun",
     "rhythm|noun",
@@ -4234,7 +4099,12 @@
     "myth|noun",
     "strand|noun",
     "to unify|verb",
-    "randomly|adv",
+    "randomly|adv"
+   ],
+   "sentences": []
+  },
+  "b-203": {
+   "words": [
     "philosopher|noun",
     "to pronounce|verb",
     "objection|noun",
@@ -4246,17 +4116,10 @@
     "grid|noun",
     "displacement|noun",
     "coherent|adj",
-    "civilization|noun"
-   ],
-   "sentences": []
-  },
-  "b-207": {
-   "words": [
-    "positively|adv",
+    "civilization|noun",
     "bacterial|adj",
     "deficiency|noun",
     "legitimate|adj",
-    "to accelerate|verb",
     "exponential|adj",
     "accurately|adv",
     "influential|adj",
@@ -4265,7 +4128,12 @@
     "predominantly|adv",
     "oscillation|noun",
     "impulse|noun",
-    "theorist|noun",
+    "theorist|noun"
+   ],
+   "sentences": []
+  },
+  "b-204": {
+   "words": [
     "to manipulate|verb",
     "alliance|noun",
     "crystal|noun",
@@ -4276,18 +4144,11 @@
     "punishment|noun",
     "rhetoric|noun",
     "artifact|noun",
-    "carrier|noun"
-   ],
-   "sentences": []
-  },
-  "b-208": {
-   "words": [
     "surgical|adj",
     "coordination|noun",
     "quantum|noun",
     "sediment|noun",
     "ray|noun",
-    "primer|noun",
     "to grasp|verb",
     "bulk|noun",
     "terminology|noun",
@@ -4296,22 +4157,21 @@
     "to execute|verb",
     "intensive|adj",
     "to reconstruct|verb",
-    "metabolism|noun",
+    "metabolism|noun"
+   ],
+   "sentences": []
+  },
+  "b-205": {
+   "words": [
     "revolutionary|adj",
     "to merge|verb",
     "dilemma|noun",
     "motive|noun",
     "subtle|adj",
-    "hydrogen|noun",
     "dissertation|noun",
     "susceptible|adj",
     "architect|noun",
-    "to inject|verb"
-   ],
-   "sentences": []
-  },
-  "b-209": {
-   "words": [
+    "to inject|verb",
     "economist|noun",
     "momentum|noun",
     "polar|adj",
@@ -4326,7 +4186,12 @@
     "inferior|adj",
     "actively|adv",
     "composite|adj",
-    "elementary|adj",
+    "elementary|adj"
+   ],
+   "sentences": []
+  },
+  "b-206": {
+   "words": [
     "capitalist|adj",
     "flexibility|noun",
     "realistic|adj",
@@ -4336,12 +4201,7 @@
     "freely|adv",
     "to rotate|verb",
     "to intervene|verb",
-    "trivial|adj"
-   ],
-   "sentences": []
-  },
-  "b-210": {
-   "words": [
+    "trivial|adj",
     "stance|noun",
     "to stabilize|verb",
     "profound|adj",
@@ -4349,29 +4209,27 @@
     "ancestor|noun",
     "proton|noun",
     "phosphate|noun",
-    "gravity|noun",
     "pole|noun",
     "puzzle|noun",
     "elimination|noun",
     "obscure|adj",
     "to contradict|verb",
     "to interfere|verb",
-    "trauma|noun",
+    "trauma|noun"
+   ],
+   "sentences": []
+  },
+  "b-207": {
+   "words": [
     "upward|adv",
     "communist|adj",
     "continent|noun",
     "physics|noun",
-    "viable|adj",
     "limb|noun",
     "to presume|verb",
     "stereotype|noun",
     "slavery|noun",
-    "artistic|adj"
-   ],
-   "sentences": []
-  },
-  "b-211": {
-   "words": [
+    "artistic|adj",
     "faculty|noun",
     "anthropology|noun",
     "to portray|verb",
@@ -4386,7 +4244,12 @@
     "inversion|noun",
     "irrelevant|adj",
     "epidemiology|noun",
-    "fatigue|noun",
+    "fatigue|noun"
+   ],
+   "sentences": []
+  },
+  "b-208": {
+   "words": [
     "nonetheless|adv",
     "infectious|adj",
     "individually|adv",
@@ -4396,12 +4259,7 @@
     "rehabilitation|noun",
     "illusion|noun",
     "bat|noun",
-    "optimum|noun"
-   ],
-   "sentences": []
-  },
-  "b-212": {
-   "words": [
+    "optimum|noun",
     "paradox|noun",
     "kidney|noun",
     "predator|noun",
@@ -4415,8 +4273,12 @@
     "cure|noun",
     "contradictory|adj",
     "sensation|noun",
-    "elastic|adj",
-    "machinery|noun",
+    "elastic|adj"
+   ],
+   "sentences": []
+  },
+  "b-209": {
+   "words": [
     "dictate|noun",
     "vitamin|noun",
     "to incline|verb",
@@ -4426,12 +4288,7 @@
     "cyclic|adj",
     "clue|noun",
     "friction|noun",
-    "parenthesis|noun"
-   ],
-   "sentences": []
-  },
-  "b-213": {
-   "words": [
+    "parenthesis|noun",
     "noble|noun",
     "potassium|noun",
     "genetically|adv",
@@ -4445,23 +4302,22 @@
     "lifestyle|noun",
     "to invert|verb",
     "to transcribe|verb",
-    "to dilute|verb",
+    "to dilute|verb"
+   ],
+   "sentences": []
+  },
+  "b-210": {
+   "words": [
     "tribe|noun",
     "damp|adj",
     "to secrete|verb",
     "hip|noun",
     "plantation|noun",
     "prejudice|noun",
-    "anti|adj",
     "helix|noun",
     "domination|noun",
     "undergraduate|noun",
-    "soluble|adj"
-   ],
-   "sentences": []
-  },
-  "b-214": {
-   "words": [
+    "soluble|adj",
     "innate|adj",
     "dioxide|noun",
     "goat|noun",
@@ -4472,27 +4328,24 @@
     "reservoir|noun",
     "bodily|adj",
     "vague|adj",
-    "to affirm|verb",
     "urine|noun",
     "jazz|noun",
     "antiquity|noun",
-    "unemployed|adj",
+    "unemployed|adj"
+   ],
+   "sentences": []
+  },
+  "b-211": {
+   "words": [
     "to punish|verb",
     "forum|noun",
     "republic|noun",
     "processor|noun",
     "goodness|noun",
-    "to comply|verb",
     "legend|noun",
     "drain|noun",
     "abdominal|adj",
-    "to tempt|verb"
-   ],
-   "sentences": []
-  },
-  "b-215": {
-   "words": [
-    "outlet|noun",
+    "to tempt|verb",
     "precipitation|noun",
     "to invade|verb",
     "interviewer|noun",
@@ -4502,34 +4355,28 @@
     "emperor|noun",
     "altitude|noun",
     "sub|noun",
-    "blank|adj",
     "chloride|noun",
     "destination|noun",
     "painful|adj",
     "industrialization|noun",
-    "conduction|noun",
     "to subtract|verb",
-    "facet|noun",
+    "facet|noun"
+   ],
+   "sentences": []
+  },
+  "b-212": {
+   "words": [
     "splice|noun",
-    "incumbent|adj",
     "chunk|noun",
     "credibility|noun",
     "super|adj",
     "gram|noun",
-    "liable|adj"
-   ],
-   "sentences": []
-  },
-  "b-216": {
-   "words": [
     "marble|noun",
     "technically|adv",
     "messenger|noun",
     "biologist|noun",
     "connotation|noun",
     "delta|noun",
-    "tremendous|adj",
-    "snake|noun",
     "ghost|noun",
     "marrow|noun",
     "surgeon|noun",
@@ -4537,21 +4384,18 @@
     "to industrialize|verb",
     "denominator|noun",
     "stripe|noun",
-    "junior|adj",
     "solvent|noun",
-    "slab|noun",
     "spray|noun",
     "cinema|noun",
     "naked|adj",
     "indifference|noun",
-    "to erase|verb",
-    "powder|noun",
-    "to clip|verb"
+    "to erase|verb"
    ],
    "sentences": []
   },
-  "b-217": {
+  "b-213": {
    "words": [
+    "powder|noun",
     "dissection|noun",
     "censor|noun",
     "statistics|noun",
@@ -4574,14 +4418,13 @@
     "phenomenal|adj",
     "multinational|adj",
     "comma|noun",
-    "bizarre|adj",
-    "specialty|noun",
-    "to socialize|verb"
+    "bizarre|adj"
    ],
    "sentences": []
   },
-  "b-218": {
+  "b-214": {
    "words": [
+    "specialty|noun",
     "novice|adj",
     "rope|noun",
     "mole|noun",
@@ -4604,20 +4447,19 @@
     "bullet|noun",
     "punch|noun",
     "artwork|noun",
-    "pardon|noun",
-    "incredible|adj"
+    "pardon|noun"
    ],
    "sentences": []
   },
-  "b-219": {
+  "b-215": {
    "words": [
+    "incredible|adj",
     "halfway|adv",
     "slash|noun",
     "ridiculous|adj",
     "homework|noun",
     "volition|noun",
     "tricky|adj",
-    "shuttle|noun",
     "aerosol|noun",
     "athletic|adj",
     "chess|noun",
