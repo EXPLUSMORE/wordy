@@ -1,3 +1,9 @@
+## 2.226.0 – Abzeichen für Wissen und Mathe
+
+- **Neue Rubrik „🔬 Wissen“** bei den Abzeichen: Häppchen gelesen (1 bis 25), Quizfragen richtig, Minuten Wissen und je Fach ein Abzeichen fürs Durchlesen (Physiker, Chemiker, Biologe, Entdecker, Allrounder).
+- **Neue Rubrik „🧮 Mathe“** (sobald Mathe genutzt wird): richtige Rechnungen, Aufgabenarten, Mathe-Tage, Pfad-Tage, Mathe-Bosse.
+- Neu erreichte Abzeichen werden nach der Wissens-Frage und nach Einmaleins-/Kopfrechen-Runden gemeldet. Bereits Erreichtes wird einmalig still nachgetragen (`medalsVer` 3).
+
 ## 2.225.0 – Wissen: 25 Häppchen aus Physik, Chemie, Biologie, Erde und Alltag
 
 - **Lernen › 🔬 Wissen** (neben Englisch und Mathe): Entdecken (Häppchen des Tages, Fortschritt), Fächer (Physik, Chemie, Biologie, Erde & Weltall, Gesellschaft & Alltag), Quiz, Sammlung. Kachel „Wissens-Häppchen“ auf der Startseite.

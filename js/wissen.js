@@ -94,7 +94,7 @@
     if (r && r.skip) parts.push("Lies das Häppchen in Ruhe – nach ein paar Sekunden zählt es.");
     else { if (r.xp) parts.push("+" + r.xp + " XP"); if (r.coins) parts.push("+" + r.coins + " 🪙"); if (r.counted >= 5) parts.push("⏱️ " + (r.counted < 90 ? r.counted + " Sek." : Math.round(r.counted / 60) + " Min.") + " Lernzeit"); }
     var res = ov.querySelector("#wiRes");
-    res.innerHTML = '<p class="wi-msg ' + (ok ? "ok" : "no") + '">' + (ok ? "Richtig! 🎉" : "Fast – richtig ist: " + esc(x.q.o[x.q.a])) + '</p>' + (parts.length ? '<p class="small" style="margin:4px 0 8px">' + parts.join(" · ") + '</p>' : '') + (r && r.goalReached ? '<p class="wi-msg ok">🎯 Tagesziel geschafft!</p>' : '') +
+    res.innerHTML = '<p class="wi-msg ' + (ok ? "ok" : "no") + '">' + (ok ? "Richtig! 🎉" : "Fast – richtig ist: " + esc(x.q.o[x.q.a])) + '</p>' + (parts.length ? '<p class="small" style="margin:4px 0 8px">' + parts.join(" · ") + '</p>' : '') + (r && r.goalReached ? '<p class="wi-msg ok">🎯 Tagesziel geschafft!</p>' : '') + (r && r.medals && r.medals.length ? '<p class="wi-msg ok">🏅 Neues Abzeichen: ' + r.medals.map(function (m) { return esc(m.n); }).join(', ') + '</p>' : '') +
       '<div class="row" style="gap:8px"><button class="btn soft" data-w="close" style="flex:1">Fertig</button>' + (qOpen().length ? '<button class="btn" data-w="next" style="flex:1">Nächste Frage</button>' : '') + '</div>';
     if (global.VT && VT.save) try { VT.save(true); } catch (e) {}
     if (onClose2) try { onClose2(); } catch (e) {}

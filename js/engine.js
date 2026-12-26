@@ -1433,7 +1433,8 @@
       coins = boost(coins); if (coins) addCoins(coins);
       save(true);
     }
-    return { xp: xp, coins: coins, capped: capped };
+    var md = checkMedals(); if (md.length) save(true);
+    return { xp: xp, coins: coins, capped: capped, medals: md };
   }
   /* Wissens-Häppchen (v2.225, js/wissen.js, data/wissen.js): Lesezeit zählt zur Lernzeit (daily.sec, Tagesziel, Serie), höchstens WISS_SEC_DAY je Tag, damit Englisch nicht ersetzt wird; getrennt erfasst in daily.wissSec und im Ereignis "wiss" (Dashboard).
      state.wiss = {read:{id:{ts, q:0|1|undefined}}}. r = {id, sec, quiz: true|false|undefined (Quizfrage beantwortet: richtig?)} */
@@ -1449,7 +1450,7 @@
     if (first && (r.sec || 0) < 10) return { skip: true, xp: 0, coins: 0, counted: 0 };   // zu schnell durchgeklickt: zählt nicht
     if (first) { rec = w.read[r.id] = { ts: Date.now() }; d.wissN = (d.wissN || 0) + 1; xp += 10; coins += 5; }
     var sec = Math.max(0, Math.min(600, Math.round(r.sec || 0))), counted = Math.max(0, Math.min(sec, WISS_SEC_DAY - (d.wissSec || 0)));
-    if (counted > 0) { d.sec += counted; state.totals.sec += counted; d.wissSec = (d.wissSec || 0) + counted; }
+    if (counted > 0) { d.sec += counted; state.totals.sec += counted; d.wissSec = (d.wissSec || 0) + counted; state.totals.wissSec = (state.totals.wissSec || 0) + counted; }
     var qs = -1;
     if (r.quiz === true || r.quiz === false) { qs = r.quiz ? 1 : 0; if (r.quiz && rec.q !== 1) { xp += 5; coins += 3; rec.q = 1; } else if (!r.quiz && rec.q === undefined) rec.q = 0; }
     var xl = Math.max(0, WISS_XP_DAY - (d.wissXp || 0)), cl = Math.max(0, WISS_COINS_DAY - (d.wissCoins || 0));
@@ -1460,8 +1461,8 @@
       d.done = true; rewards.goalReached = true; rewards.stamp = passStamp(); var zc = boost(GOAL_COINS); addCoins(zc); addCl("ziel", zc); rewards.coins += zc;
       bumpMission("goal", 1); streakTick(rewards);
     }
-    save(true);
-    return { xp: xp, coins: coins + rewards.coins, counted: counted, first: first, q: qs, goalReached: rewards.goalReached, capped: counted < sec };
+    var md = checkMedals(); save(true);
+    return { medals: md, xp: xp, coins: coins + rewards.coins, counted: counted, first: first, q: qs, goalReached: rewards.goalReached, capped: counted < sec };
   }
   function avgCoins() {
     var h = (state && state.coinHist) || {}, ks = Object.keys(h).sort().slice(-14), sum = 0;
@@ -1693,18 +1694,40 @@
       if (yrN && ys.indexOf(yrN) < 0) ys.push(yrN);
       ys.sort().forEach(function (y) { M(g10, "sea-" + z[0] + "-" + y, z[1] + " " + y, "rare", sbd[z[0] + "-" + y], "Den " + z[1] + "-Look im Jahr " + y + " erleben", z[2]); });
     });
+    /* Wissen und Mathe (v2.226) */
+    var wi = wissState(), wiIds = Object.keys(wi.read), wiRight = wiIds.filter(function (k) { return wi.read[k].q === 1; }).length, wiMin = Math.floor(((t.wissSec) || 0) / 60);
+    var g11 = G("wissen", "Wissen", "🔬");
+    ladder(g11, "wsl", [1, 3, 5, 10, 15, 20, 25], wiIds.length, function (n) { return n === 1 ? "Neugierig" : n === 25 ? "Wissens-Profi" : n + " Häppchen"; }, function (n) { return n === 1 ? "Ein Wissens-Häppchen lesen" : n + " Wissens-Häppchen lesen"; });
+    ladder(g11, "wsq", [1, 5, 10, 15, 20, 25], wiRight, function (n) { return n === 1 ? "Schlaue Antwort" : n + " Quizfragen"; }, function (n) { return n + " Wissens-Quizfragen richtig beantworten"; });
+    ladder(g11, "wsm", [5, 15, 30, 60, 120, 300], wiMin, function (n) { return n + " Min. Wissen"; }, function (n) { return n + " Minuten Wissens-Häppchen lesen"; });
+    [["ph", "Physiker", "⚛️", "Physik"], ["ch", "Chemiker", "🧪", "Chemie"], ["bi", "Biologe", "🌱", "Biologie"], ["er", "Entdecker", "🌍", "Erde & Weltall"], ["ge", "Allrounder", "🏛️", "Gesellschaft & Alltag"]].forEach(function (f) {
+      var all = (global.WISSEN || []).filter(function (x) { return x.f === f[0]; }), n = all.filter(function (x) { return wi.read[x.id]; }).length;
+      if (all.length) M(g11, "wsf-" + f[0], f[1], "rare", n >= all.length, "Alle " + all.length + " Häppchen aus " + f[3] + " lesen", f[2], n, all.length);
+    });
+    var kf = (state.kopf && state.kopf.f) || {}, mf = (state.mal && state.mal.f) || {}, mOk = 0, mTypes = 0, mDays = 0;
+    Object.keys(kf).forEach(function (k) { mOk += kf[k].ok || 0; if ((kf[k].ok || 0) >= 5) mTypes++; }); Object.keys(mf).forEach(function (k) { mOk += mf[k].ok || 0; });
+    Object.keys(state.history || {}).forEach(function (k) { if (state.history[k].mathSec > 0) mDays++; }); if (state.daily && state.daily.mathSec > 0) mDays++;
+    var mp = state.mpath || { days: {}, boss: {} }, mPath = Object.keys(mp.days || {}).length, mBoss = Object.keys(mp.boss || {}).length;
+    if (mOk > 0 || mDays > 0 || state.settings.einmaleins === true || mathContract()) {
+      var g12 = G("mathe", "Mathe", "🧮");
+      ladder(g12, "mok", [50, 100, 250, 500, 1000, 2500, 5000, 10000], mOk, function (n) { return nfmt(n) + " Rechnungen"; }, function (n) { return nfmt(n) + " Mathe-Aufgaben richtig lösen (Einmaleins und Kopfrechnen)"; });
+      ladder(g12, "mty", [3, 6, 10, 15, 20, 25], mTypes, function (n) { return n + " Aufgabenarten"; }, function (n) { return n + " verschiedene Aufgabenarten je mindestens 5-mal richtig lösen"; });
+      ladder(g12, "mdy", [3, 7, 14, 30, 60, 100], mDays, function (n) { return n + " Mathe-Tage"; }, function (n) { return "An " + n + " verschiedenen Tagen Mathe üben"; });
+      ladder(g12, "mpf", [5, 10, 20, 40, 80], mPath, function (n) { return n + " Pfad-Tage"; }, function (n) { return n + " Tage im Mathe-Pfad schaffen"; });
+      ladder(g12, "mbo", [1, 3, 5, 10, 20], mBoss, function (n) { return n === 1 ? "Mathe-Boss" : n + " Mathe-Bosse"; }, function (n) { return n === 1 ? "Den Mathe-Boss am Samstag besiegen" : n + " Mathe-Bosse besiegen"; });
+    }
     return groups;
   }
   function medalList() { var l = []; medalGroups().forEach(function (g) { l = l.concat(g.items); }); return l; }
   /* Neu erreichte Abzeichen (ohne die Meilensteine, die checkBadges schon meldet): beim ersten Aufruf nur Bestand aufnehmen, sonst gäbe es für alles Alte ein Fenster */
   function checkMedals() {
-    var got = state.medalsGot || (state.medalsGot = {}), first = !state.medalsInit || (state.medalsVer || 0) < 2, out = [];
+    var got = state.medalsGot || (state.medalsGot = {}), first = !state.medalsInit || (state.medalsVer || 0) < 3, out = [];
     medalGroups().forEach(function (g) { if (g.id === "pass" || g.id === "start") return; g.items.forEach(function (m) {
       if (!m.owned || got[m.id]) return; got[m.id] = 1; if (!first) out.push({ id: m.id, n: m.label, d: m.how.replace(/ \(\d+\/\d+\)$/, "") });
     }); });
     var hw2 = state.hw || (state.hw = { seen: 0, mast: 0 }), st2 = stats(), al = [0, 0, 0, 0, 0]; Object.keys(state.w || {}).forEach(function (id) { if (byId[id]) al[levelOf(id)]++; });
     hw2.mast = Math.max(hw2.mast || 0, st2.dist[4], al[4]); hw2.seen = Math.max(hw2.seen || 0, st2.dist[1] + st2.dist[2] + st2.dist[3] + st2.dist[4], al[1] + al[2] + al[3] + al[4]);
-    state.medalsInit = 1; state.medalsVer = 2; return out;
+    state.medalsInit = 1; state.medalsVer = 3; return out;
   }
   function howText(x) {
     if (x.pass) return "Gibt es im " + x.pass + "-Pass";

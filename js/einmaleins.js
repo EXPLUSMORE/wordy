@@ -75,7 +75,7 @@
   function rwLine(rw) {   // Belohnung unter dem Ergebnis
     if (!rw) return "";
     if (!rw.xp && !rw.coins) return '<div class="mal-sub">Für heute sind die Einmaleins-Belohnungen aufgebraucht – morgen gibt es wieder XP und Münzen. 😊</div>';
-    return '<div class="mal-rw">✨ +' + rw.xp + ' XP' + (rw.coins ? ' · 🪙 +' + rw.coins + ' Münzen' : '') + (rw.capped ? ' <span class="mal-sub">(Tageslimit erreicht)</span>' : '') + '</div>';
+    return '<div class="mal-rw">✨ +' + rw.xp + ' XP' + (rw.coins ? ' · 🪙 +' + rw.coins + ' Münzen' : '') + (rw.capped ? ' <span class="mal-sub">(Tageslimit erreicht)</span>' : '') + '</div>' + (rw.medals && rw.medals.length ? '<div class="mal-rw">🏅 Neues Abzeichen: ' + rw.medals.map(function (m) { return m.n; }).join(', ') + '</div>' : '');
   }
   function pay(o, r) {
     var rw = null; try { rw = VT.malReward ? VT.malReward(r) : null; } catch (e) {}
