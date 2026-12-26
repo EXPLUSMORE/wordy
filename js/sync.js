@@ -29,8 +29,14 @@
     if (q.length >= 25) flush(); else if (!timer) timer = setTimeout(function () { timer = null; flush(); }, 20000);
   };
 
+  /* Zeitgrenze für Server-Anfragen: eine hängende Verbindung blockiert sonst die Warteschlange (busy) bis zum Browser-Timeout */
+  function tfetch(url, o, ms) {
+    if (!g.AbortController) return g.fetch(url, o);
+    var ac = new g.AbortController(), t = setTimeout(function () { ac.abort(); }, ms || 60000); o = o || {}; o.signal = ac.signal;
+    return g.fetch(url, o).then(function (r) { clearTimeout(t); return r; }, function (e) { clearTimeout(t); throw e; });
+  }
   function post(c, path, body, keep) {
-    return g.fetch(c.url + path, { method: "POST", keepalive: !!keep, headers: { "Content-Type": "application/json", Authorization: "Bearer " + c.token }, body: JSON.stringify(body) });
+    return tfetch(c.url + path, { method: "POST", keepalive: !!keep, headers: { "Content-Type": "application/json", Authorization: "Bearer " + c.token }, body: JSON.stringify(body) });
   }
   function setCfg(patch) { var c = cfg(); if (!c) return; for (var k in patch) c[k] = patch[k]; lsSet("wordy.sync." + pid(), c); }
 
@@ -176,7 +182,7 @@
     var c = cfg(); if (!c || !c.token || !g.fetch || c.hidden) return Promise.resolve(false);
     if (!force && Date.now() - lastPull < 3 * 60000) return Promise.resolve(false);
     lastPull = Date.now();
-    return g.fetch(c.url + "/api/sync", { headers: { Authorization: "Bearer " + c.token } })
+    return tfetch(c.url + "/api/sync", { headers: { Authorization: "Bearer " + c.token } }, 30000)
       .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
       .then(function (j) { lsSet("wordy.cfg." + pid(), { goals: j.goals || [], plans: j.plans || [], pathUnits: j.pathUnits || [], weekPlan: j.weekPlan || null, bossDiff: j.bossDiff || "normal", selfChoose: !!j.selfChoose, shop: j.shop || null, seasonPlan: j.seasonPlan || null, lookForce: j.lookForce || "", advent: j.advent || null, math: j.math || null, coinFactor: j.coinFactor || 1, realBooster: j.realBooster || "auto", endgame: j.endgame || null, gifts: j.gifts || [], season: j.season || null, dayplan: j.dayplan || null, dayplanWeek: j.dayplanWeek || null, dayplanAuto: j.dayplanAuto || null, t: Date.now() }); W.check(); if (g.WordyHooks && g.WordyHooks.onChange) g.WordyHooks.onChange(); return true; })
       .catch(function () { return false; });
@@ -195,7 +201,7 @@
   /* ---------- Vollständige Sicherung des Lernstands auf dem Server ---------- */
   var lastState = 0;
   function api(c, method, path, body) {
-    return g.fetch(c.url + path, { method: method, headers: { "Content-Type": "application/json", Authorization: "Bearer " + c.token }, body: body ? JSON.stringify(body) : undefined });
+    return tfetch(c.url + path, { method: method, headers: { "Content-Type": "application/json", Authorization: "Bearer " + c.token }, body: body ? JSON.stringify(body) : undefined });
   }
   W.pushState = function (force) {
     var c = cfg(); if (!c || !c.token || c.hold || c.stale || !g.fetch) return Promise.resolve(false);

@@ -1,56 +1,56 @@
 /* Wordy – Offline-Cache. Automatisch erzeugt, nicht von Hand ändern. */
-const CACHE = 'wordy-e7d505bd19';
+const CACHE = 'wordy-03845170dc';
 const FILES = [
   "./",
   "index.html",
   "manifest.webmanifest",
-  "data/klasse6.js?v=e7d505bd19",
-  "data/klasse7.js?v=e7d505bd19",
-  "data/klasse8.js?v=e7d505bd19",
-  "data/business.js?v=e7d505bd19",
-  "data/business-basis2.js?v=e7d505bd19",
-  "data/business-aufbau2.js?v=e7d505bd19",
-  "data/business-profi2.js?v=e7d505bd19",
-  "data/smalltalk.js?v=e7d505bd19",
-  "data/advent.js?v=e7d505bd19",
-  "data/herbst.js?v=e7d505bd19",
-  "data/idioms.js?v=e7d505bd19",
-  "data/saetze.js?v=e7d505bd19",
-  "data/saetze2.js?v=e7d505bd19",
-  "data/lernbuch.js?v=e7d505bd19",
-  "data/verben.js?v=e7d505bd19",
-  "data/grammatik.js?v=e7d505bd19",
-  "data/alternativen.js?v=e7d505bd19",
-  "data/open/business-aufbau.js?v=e7d505bd19",
-  "data/open/business-basis.js?v=e7d505bd19",
-  "data/open/business-branchen.js?v=e7d505bd19",
-  "data/open/business-fachgebiete.js?v=e7d505bd19",
-  "data/open/business-jargon.js?v=e7d505bd19",
-  "data/open/business-profi.js?v=e7d505bd19",
-  "data/open/business-pruefung.js?v=e7d505bd19",
-  "data/open/business-sprueche.js?v=e7d505bd19",
-  "data/open/saetze-open.js?v=e7d505bd19",
-  "js/engine.js?v=e7d505bd19",
-  "js/cosmetics.js?v=e7d505bd19",
-  "js/saison.js?v=e7d505bd19",
-  "js/saison2.js?v=e7d505bd19",
-  "js/saison3.js?v=e7d505bd19",
-  "js/fortnite.js?v=e7d505bd19",
-  "js/figur.js?v=e7d505bd19",
-  "js/stila.js?v=e7d505bd19",
-  "js/stilb.js?v=e7d505bd19",
-  "js/acc.js?v=e7d505bd19",
-  "js/acc2.js?v=e7d505bd19",
-  "js/loot.js?v=e7d505bd19",
-  "js/film.js?v=e7d505bd19",
-  "js/onboarding.js?v=e7d505bd19",
-  "js/einmaleins.js?v=e7d505bd19",
-  "js/kopf.js?v=e7d505bd19",
-  "js/app.js?v=e7d505bd19",
-  "js/arena.js?v=e7d505bd19",
-  "js/spiele.js?v=e7d505bd19",
-  "js/grammatik.js?v=e7d505bd19",
-  "js/sync.js?v=e7d505bd19",
+  "data/klasse6.js?v=03845170dc",
+  "data/klasse7.js?v=03845170dc",
+  "data/klasse8.js?v=03845170dc",
+  "data/business.js?v=03845170dc",
+  "data/business-basis2.js?v=03845170dc",
+  "data/business-aufbau2.js?v=03845170dc",
+  "data/business-profi2.js?v=03845170dc",
+  "data/smalltalk.js?v=03845170dc",
+  "data/advent.js?v=03845170dc",
+  "data/herbst.js?v=03845170dc",
+  "data/idioms.js?v=03845170dc",
+  "data/saetze.js?v=03845170dc",
+  "data/saetze2.js?v=03845170dc",
+  "data/lernbuch.js?v=03845170dc",
+  "data/verben.js?v=03845170dc",
+  "data/grammatik.js?v=03845170dc",
+  "data/alternativen.js?v=03845170dc",
+  "data/open/business-aufbau.js?v=03845170dc",
+  "data/open/business-basis.js?v=03845170dc",
+  "data/open/business-branchen.js?v=03845170dc",
+  "data/open/business-fachgebiete.js?v=03845170dc",
+  "data/open/business-jargon.js?v=03845170dc",
+  "data/open/business-profi.js?v=03845170dc",
+  "data/open/business-pruefung.js?v=03845170dc",
+  "data/open/business-sprueche.js?v=03845170dc",
+  "data/open/saetze-open.js?v=03845170dc",
+  "js/engine.js?v=03845170dc",
+  "js/cosmetics.js?v=03845170dc",
+  "js/saison.js?v=03845170dc",
+  "js/saison2.js?v=03845170dc",
+  "js/saison3.js?v=03845170dc",
+  "js/fortnite.js?v=03845170dc",
+  "js/figur.js?v=03845170dc",
+  "js/stila.js?v=03845170dc",
+  "js/stilb.js?v=03845170dc",
+  "js/acc.js?v=03845170dc",
+  "js/acc2.js?v=03845170dc",
+  "js/loot.js?v=03845170dc",
+  "js/film.js?v=03845170dc",
+  "js/onboarding.js?v=03845170dc",
+  "js/einmaleins.js?v=03845170dc",
+  "js/kopf.js?v=03845170dc",
+  "js/app.js?v=03845170dc",
+  "js/arena.js?v=03845170dc",
+  "js/spiele.js?v=03845170dc",
+  "js/grammatik.js?v=03845170dc",
+  "js/sync.js?v=03845170dc",
   "icons/icon-192.png",
   "icons/icon-512.png",
   "icons/icon-maskable-512.png",
@@ -59,7 +59,9 @@ const FILES = [
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  /* Jede Datei einzeln und mit Wiederholungen laden (schlechtes Netz: ein Ausfall soll nicht alles verwerfen); cache:'reload' = nie eine veraltete Kopie aus dem Browser-Cache */
+  const get = (c, u) => { let n = 0; const go = () => fetch(new Request(u, { cache: 'reload' })).then(r => { if (!r.ok) throw new Error(r.status); return c.put(u, r); }).catch(err => (++n < 4 ? new Promise(ok => setTimeout(ok, 800 * n)).then(go) : Promise.reject(err))); return go(); };
+  e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(u => get(c, u)))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
@@ -86,8 +88,8 @@ self.addEventListener('notificationclick', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
-  if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).catch(() => caches.match('index.html')));
+  if (req.mode === 'navigate') {   /* sofort aus dem Speicher (auch bei hängendem Netz); Updates kommen über den neuen Service Worker */
+    e.respondWith(caches.match('index.html', { ignoreSearch: true }).then(hit => hit || fetch(req)));
     return;
   }
   e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {

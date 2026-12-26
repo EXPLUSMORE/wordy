@@ -85,7 +85,9 @@ const CACHE = 'wordy-${stamp}';
 const FILES = ${JSON.stringify(PRECACHE, null, 2)};
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  /* Jede Datei einzeln und mit Wiederholungen laden (schlechtes Netz: ein Ausfall soll nicht alles verwerfen); cache:'reload' = nie eine veraltete Kopie aus dem Browser-Cache */
+  const get = (c, u) => { let n = 0; const go = () => fetch(new Request(u, { cache: 'reload' })).then(r => { if (!r.ok) throw new Error(r.status); return c.put(u, r); }).catch(err => (++n < 4 ? new Promise(ok => setTimeout(ok, 800 * n)).then(go) : Promise.reject(err))); return go(); };
+  e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(u => get(c, u)))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
@@ -112,8 +114,8 @@ self.addEventListener('notificationclick', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
-  if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).catch(() => caches.match('index.html')));
+  if (req.mode === 'navigate') {   /* sofort aus dem Speicher (auch bei hängendem Netz); Updates kommen über den neuen Service Worker */
+    e.respondWith(caches.match('index.html', { ignoreSearch: true }).then(hit => hit || fetch(req)));
     return;
   }
   e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
@@ -168,13 +170,14 @@ if ('serviceWorker' in navigator) {
     if (!hadController) return;
     if (idleNow()) { location.reload(); } else { updateBanner(); }
   });
-  addEventListener('load', function () {
+  var regSw = function () {   /* schon nach dem Laden der Skripte, nicht erst bei 'load' (langsame Schriften/Netz verzögern 'load' sonst um Minuten) */
     navigator.serviceWorker.register('sw.js').then(function (reg) {
       var check = function () { reg.update().catch(function () {}); };
       document.addEventListener('visibilitychange', function () { if (!document.hidden) check(); });
       setInterval(check, 60 * 60 * 1000);
     }).catch(function () {});
-  });
+  };
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', regSw); else regSw();
 }
 </script>
 </body>

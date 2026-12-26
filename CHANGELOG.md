@@ -1,3 +1,12 @@
+## 2.217.1 – Läuft auch bei schlechtem Netz
+
+- Start sofort aus dem Speicher: Die App öffnet sich auch bei hängender oder sehr langsamer Verbindung nach unter einer Sekunde (vorher wartete der Service Worker ohne Zeitlimit auf das Netz).
+- Die Google-Schriften blockieren das Anzeigen nicht mehr (laden im Hintergrund, bis dahin Ersatzschrift).
+- Der Offline-Speicher lädt jede Datei einzeln mit Wiederholungen und ohne veraltete Browser-Kopien; ein einzelner Ausfall verwirft nicht mehr alles.
+- Der Service Worker startet schon nach dem Laden der Skripte statt erst bei `load`.
+- Server-Anfragen (Sync) haben eine Zeitgrenze (60 s, Abruf 30 s); eine hängende Verbindung hält die Warteschlange nicht mehr fest.
+- Gilt weiter: Duelle, Freunde, Crew und Liga brauchen Netz; Lernen, Spiele, Pfad und Shop laufen ohne. Erster Start braucht einmal Internet (ca. 3 MB).
+
 ## 2.217.0 – Lernpfad für die Prüfungs-Wörter
 
 - Wählt man in Lernen › Einheiten die Gruppe „Prüfung“, führt der Pfad von A1 bis C1 durch alle 83 Einheiten (343 Stationen): je Einheit Stationen und Boss-Runde, dazu vor jeder Einheit eine 🔁 Wiederholung (schwächste Wörter der Einheit davor und drei davor).
