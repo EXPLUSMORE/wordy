@@ -2123,7 +2123,7 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
 </style>
 
 
-<script>window.WORDY_VERSION="2.223.0";window.WORDY_BUILD="1d538b4de1";</script>
+<script>window.WORDY_VERSION="2.224.0";window.WORDY_BUILD="cee52aff0c";</script>
 </head>
 <body>
 <div id="app">
@@ -22503,6 +22503,73 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     neg1: "Plus/Minus mit negativen Zahlen", neg2: "Mal/Geteilt mit negativen Zahlen", bruch: "Brüche", bvon: "Bruchteil von", proz: "Prozent im Kopf", dez2: "Dezimal mal/geteilt", quad: "Quadrat und Wurzel", pot: "Potenzen", proz2: "Prozent (Preis)", term: "Terme", binom: "Binomi-Tricks", pyth: "Pythagoras", lin: "Lineare Funktion", weg: "Rechenwege", pool: "Tagesmix" };
   var LV = { 5: ["add", "sub", "mul", "div", "z10"], 6: ["add2", "sub2", "mul2", "div2", "dez", "punkt", "klam"], 7: ["neg1", "neg2", "bruch", "bvon", "proz", "dez2"], 8: ["quad", "pot", "proz2", "term", "binom", "pyth", "lin"] };
   var LVN = { 5: "Klasse 5", 6: "Klasse 6", 7: "Klasse 7", 8: "Klasse 8", p: "Profi" };
+  /* ---------- Weitere Aufgabenarten (v2.224): Zahlen, Größen, Geometrie, Gleichungen ---------- */
+  function dsum(n) { return String(n).split("").reduce(function (s, c) { return s + +c; }, 0); }
+  function r2(x) { return Math.round(x * 100) / 100; }
+  GEN.runden = function () { var n = ri(1200, 9899), k = pk([[10, "Zehner"], [100, "Hunderter"], [1000, "Tausender"]]); if (k[0] === 10) n = ri(1001, 9999); return { q: "Runde " + n + " auf " + k[1], a: Math.round(n / k[0]) * k[0] }; };
+  GEN.einh = function () {
+    var r = ri(1, 8), x;
+    if (r === 1) { x = pk([2.5, 1.2, 3.4, 0.7, 4.5]); return { q: fmt(x) + " m in cm", a: Math.round(x * 100) }; }
+    if (r === 2) { x = ri(2, 9); return { q: x + " km in m", a: x * 1000 }; }
+    if (r === 3) { x = ri(2, 9) * 500 + pk([0, 500]); return { q: x + " g in kg", a: x / 1000 }; }
+    if (r === 4) { x = ri(1, 4); var y = ri(1, 9) * 100; return { q: x + " kg " + y + " g in g", a: x * 1000 + y }; }
+    if (r === 5) { x = ri(1, 5); var m = pk([10, 20, 30, 40, 50]); return { q: x + " h " + m + " min in min", a: x * 60 + m }; }
+    if (r === 6) { x = pk([1.5, 2.5, 0.5, 3.5, 0.25]); return { q: fmt(x) + " l in ml", a: Math.round(x * 1000) }; }
+    if (r === 7) { x = ri(2, 9) * 500; return { q: x + " ml in l", a: x / 1000 }; }
+    x = ri(1, 4); var s = pk([10, 15, 20, 30, 45]); return { q: x + " min " + s + " s in s", a: x * 60 + s };
+  };
+  GEN.teil = function () {
+    var n = ri(1000, 9999);
+    if (Math.random() < 0.5) return { q: "Quersumme von " + n, a: dsum(n) };
+    return { q: "Rest von " + n + " : 9", a: n % 9 };
+  };
+  GEN.flaech = function () {
+    var a = ri(3, 12), b = ri(2, 9), r = ri(1, 5);
+    if (r === 1) return { q: "Rechteck " + a + " cm × " + b + " cm: Fläche in cm²", a: a * b };
+    if (r === 2) return { q: "Rechteck " + a + " cm × " + b + " cm: Umfang in cm", a: 2 * (a + b) };
+    if (r === 3) return { q: "Quadrat " + a + " cm: Fläche in cm²", a: a * a };
+    if (r === 4) return { q: "Quadrat " + a + " cm: Umfang in cm", a: 4 * a };
+    return { q: "Rechteck, Fläche " + (a * b) + " cm², Länge " + a + " cm: Breite in cm", a: b };
+  };
+  GEN.ggt = function () {
+    var g = pk([2, 3, 4, 5, 6]), p = pk([2, 3, 4, 5]), q = pk([2, 3, 5, 7].filter(function (x) { return x !== p; })), a = g * p, b = g * q;
+    if (Math.random() < 0.5) return { q: "ggT von " + a + " und " + b, a: gcd(a, b) };
+    return { q: "kgV von " + a + " und " + b, a: a * b / gcd(a, b) };
+  };
+  GEN.mittel = function () {
+    if (Math.random() < 0.55) { var n = pk([3, 4, 5]), m = ri(4, 12), l = []; for (var i = 0; i < n - 1; i++) l.push(ri(m - 3, m + 4)); var last = m * n - l.reduce(function (s, v) { return s + v; }, 0); if (last < 1) { l = []; for (i = 0; i < n - 1; i++) l.push(m); last = m; } l.push(last); return { q: "Mittelwert von " + shuffle(l).join(", "), a: m }; }
+    var s = shuffle([ri(1, 5), ri(6, 9), ri(10, 14), ri(15, 19), ri(20, 25)]); return { q: "Median von " + s.join(", "), a: s.slice().sort(function (a, b) { return a - b; })[2] };
+  };
+  GEN.dreis = function () {
+    var r = ri(1, 3), n1, n2, u, t;
+    if (r < 3) { n1 = ri(2, 6); n2 = n1 + ri(1, 5); u = ri(2, 9) * (r === 1 ? 1 : 2); var thing = r === 1 ? "Hefte" : "Stifte"; return { q: n1 + " " + thing + " kosten " + (n1 * u) + " €. " + n2 + " " + thing + " kosten … €", a: n2 * u }; }
+    n1 = pk([2, 3, 4, 6]); t = ri(4, 12); var tot = n1 * t, ds = [2, 3, 4, 6, 8, 12].filter(function (d) { return tot % d === 0 && d !== n1; }); n2 = ds.length ? pk(ds) : n1 * 2;
+    return { q: n1 + " Arbeiter brauchen " + t + " Tage. " + n2 + " Arbeiter brauchen … Tage", a: n1 * t / n2 };
+  };
+  GEN.gleich = function () {
+    var x = ri(2, 12), m = ri(2, 9), b = ri(1, 15), r = ri(1, 5);
+    if (r === 1) return { q: m + "x + " + b + " = " + (m * x + b) + "   → x", a: x };
+    if (r === 2) return { q: m + "x " + MINUS + " " + b + " = " + (m * x - b) + "   → x", a: x };
+    if (r === 3) { var k = ri(2, 6); return { q: "x : " + k + " " + MINUS + " " + b + " = " + (x - b) + "   → x".replace("→ x", "→ x"), a: x * k }; }
+    if (r === 4) return { q: m + " · (x + " + b + ") = " + (m * (x + b)) + "   → x", a: x };
+    return { q: m + "x = " + (m * x) + "   → x", a: x };
+  };
+  GEN.winkel = function () {
+    var r = ri(1, 4), a, b;
+    if (r === 1) { a = ri(3, 8) * 10; b = ri(3, 8) * 10; return { q: "Dreieck mit " + a + "° und " + b + "°: dritter Winkel in °", a: 180 - a - b }; }
+    if (r === 2) { a = ri(2, 8) * 10; return { q: "Gleichschenkliges Dreieck, Spitze " + a + "°: ein Basiswinkel in °", a: (180 - a) / 2 }; }
+    if (r === 3) { a = ri(6, 10) * 10; b = ri(6, 11) * 10; var c = ri(5, 9) * 10; return { q: "Viereck mit " + a + "°, " + b + "° und " + c + "°: vierter Winkel in °", a: 360 - a - b - c }; }
+    a = ri(3, 17) * 10 + pk([0, 5]); return { q: "Nebenwinkel von " + a + "° in °", a: 180 - a };
+  };
+  GEN.kreis = function () {
+    var r = pk([1, 2, 5, 10, 20]), k = ri(1, 3);
+    if (k === 1) return { q: "Kreis r = " + r + " cm: Umfang in cm (π ≈ 3,14)", a: r2(2 * 3.14 * r) };
+    if (k === 2) return { q: "Kreis r = " + r + " cm: Fläche in cm² (π ≈ 3,14)", a: r2(3.14 * r * r) };
+    return { q: "Kreis d = " + (2 * r) + " cm: Umfang in cm (π ≈ 3,14)", a: r2(3.14 * 2 * r) };
+  };
+  TN.runden = "Runden"; TN.einh = "Einheiten umrechnen"; TN.teil = "Quersumme und Rest"; TN.flaech = "Umfang und Fläche"; TN.ggt = "ggT und kgV"; TN.mittel = "Mittelwert und Median";
+  TN.dreis = "Dreisatz"; TN.gleich = "Gleichungen"; TN.winkel = "Winkel"; TN.kreis = "Kreis";
+  LV[5] = LV[5].concat(["runden", "einh"]); LV[6] = LV[6].concat(["teil", "flaech", "ggt", "mittel"]); LV[7] = LV[7].concat(["dreis", "gleich", "winkel"]); LV[8] = LV[8].concat(["kreis"]);
   function level() { var c = VT.mathCfg && VT.mathCfg(); var l = c && c.level ? c.level : VT.state.settings.kopfLevel; return l === "p" ? "p" : (+l >= 5 && +l <= 8 ? +l : 6); }
   var POOL = null;
   function types(lv, only) { if (only === "pool" && POOL) return POOL; if (only) return [only]; if (lv === "p") return [].concat(LV[5], LV[6], LV[7], LV[8]); return LV[lv]; }
@@ -22652,6 +22719,17 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
       return ["Setze x = " + par(x) + " in die Gleichung ein und rechne Schritt für Schritt:", par(mm) + " × " + par(x) + " = " + fmt(p) + (b ? "  (Minus mal Minus ergibt Plus, Plus mal Minus ergibt Minus)" : ""), b ? fmt(p) + " " + (b > 0 ? "+" : MINUS) + " " + Math.abs(b) + " = " + fmt(t.a) : "y = " + fmt(t.a)];
     }
   };
+  /* Erklärungen zu den Aufgabenarten von v2.224 */
+  EXPL.runden = function (m, t) { var k = /Zehner/.test(t.q) ? 10 : /Hunderter/.test(t.q) ? 100 : 1000, n = +t.q.match(/\d+/)[0], rest = n % k; return ["Schau auf die Ziffer rechts von der Stelle, auf die du rundest: 0–4 abrunden, 5–9 aufrunden.", n + ": Rest " + rest + " von " + k + (rest * 2 >= k ? " → aufrunden" : " → abrunden"), "Ergebnis: " + fmt(t.a)]; };
+  EXPL.einh = function (m, t) { return ["Denk an die Umrechnungszahl: 1 m = 100 cm, 1 km = 1000 m, 1 kg = 1000 g, 1 l = 1000 ml, 1 h = 60 min, 1 min = 60 s.", "Von groß nach klein: mal. Von klein nach groß: geteilt.", "Ergebnis: " + fmt(t.a)]; };
+  EXPL.teil = function (m, t) { var n = +t.q.match(/\d+/)[0]; if (/Quersumme/.test(t.q)) return ["Addiere alle Ziffern einzeln:", String(n).split("").join(" + ") + " = " + dsum(n)]; return ["Trick: Der Rest bei : 9 ist derselbe wie der Rest der Quersumme.", "Quersumme " + String(n).split("").join(" + ") + " = " + dsum(n), dsum(n) + " : 9 → Rest " + (dsum(n) % 9) + " (Quersumme noch einmal bilden, falls sie größer als 9 ist)"]; };
+  EXPL.flaech = function (m, t) { var q = t.q, x = q.match(/\d+/g).map(Number); if (/Umfang/.test(q)) return ["Umfang = einmal rund herum.", /Quadrat/.test(q) ? "4 × " + x[0] + " = " + t.a : "2 × (" + x[0] + " + " + x[1] + ") = " + t.a]; if (/Breite/.test(q)) return ["Fläche = Länge × Breite, also Breite = Fläche : Länge.", x[0] + " : " + x[1] + " = " + t.a]; return ["Fläche = Länge × Breite.", /Quadrat/.test(q) ? x[0] + " × " + x[0] + " = " + t.a : x[0] + " × " + x[1] + " = " + t.a]; };
+  EXPL.ggt = function (m, t) { var x = t.q.match(/\d+/g).map(Number), g = gcd(x[0], x[1]); if (/ggT/.test(t.q)) return ["ggT = größte Zahl, durch die beide teilbar sind. Probiere die Teiler der kleineren Zahl von groß nach klein.", "Beide sind durch " + g + " teilbar."]; return ["kgV = kleinste Zahl, die in beiden Einmaleins-Reihen vorkommt. Schnell: a × b : ggT.", x[0] + " × " + x[1] + " : " + g + " = " + t.a]; };
+  EXPL.mittel = function (m, t) { if (/Median/.test(t.q)) { var l = t.q.replace("Median von ", "").split(", ").map(Number).sort(function (a, b) { return a - b; }); return ["Median = die Zahl in der Mitte, wenn man sie der Größe nach ordnet.", l.join(", ") + " → Mitte: " + t.a]; } var n = t.q.replace("Mittelwert von ", "").split(", ").map(Number); return ["Mittelwert = Summe : Anzahl.", n.join(" + ") + " = " + n.reduce(function (s, v) { return s + v; }, 0), "geteilt durch " + n.length + " = " + t.a]; };
+  EXPL.dreis = function (m, t) { var x = t.q.match(/\d+/g).map(Number); if (/Arbeiter/.test(t.q)) return ["Mehr Arbeiter → weniger Tage (umgekehrt). Erst die Gesamtarbeit für einen Arbeiter:", x[0] + " × " + x[1] + " = " + x[0] * x[1] + " Tage", x[0] * x[1] + " : " + x[2] + " = " + t.a]; return ["Erst auf ein Stück zurückrechnen:", x[1] + " : " + x[0] + " = " + x[1] / x[0] + " pro Stück", x[1] / x[0] + " × " + x[2] + " = " + t.a]; };
+  EXPL.gleich = function (m, t) { var q = t.q.replace(/\s+→ x.*/, ""); return ["Mache auf beiden Seiten dasselbe, bis x allein steht: erst Plus/Minus wegräumen, dann mal oder geteilt.", q, "Probe: setze x = " + t.a + " ein, dann stimmt die Gleichung."]; };
+  EXPL.winkel = function (m, t) { var x = t.q.match(/\d+/g).map(Number); if (/Nebenwinkel/.test(t.q)) return ["Nebenwinkel ergeben zusammen 180°.", "180° " + MINUS + " " + x[0] + "° = " + t.a + "°"]; if (/Gleichschenklig/.test(t.q)) return ["Im Dreieck sind es 180°. Die zwei Basiswinkel sind gleich groß.", "(180° " + MINUS + " " + x[0] + "°) : 2 = " + t.a + "°"]; if (/Viereck/.test(t.q)) return ["Im Viereck sind es 360°.", "360° " + MINUS + " " + x[0] + "° " + MINUS + " " + x[1] + "° " + MINUS + " " + x[2] + "° = " + t.a + "°"]; return ["Im Dreieck sind es 180°.", "180° " + MINUS + " " + x[0] + "° " + MINUS + " " + x[1] + "° = " + t.a + "°"]; };
+  EXPL.kreis = function (m, t) { var x = +t.q.match(/(?:r|d) = (\d+)/)[1], isD = /d =/.test(t.q), r = isD ? x / 2 : x; if (/Fläche/.test(t.q)) return ["Fläche = π × r × r (r zuerst quadrieren).", r + " × " + r + " = " + r * r, "3,14 × " + r * r + " = " + fmt(t.a)]; return ["Umfang = 2 × π × r." + (isD ? " Aus dem Durchmesser: r = d : 2 = " + r + "." : ""), "2 × 3,14 × " + r + " = " + fmt(t.a)]; };
   var EXPAT = { add: /^(\d+) \+ (\d+)$/, sub: /^(\d+) − (\d+)$/, mul: /^(\d+) × (\d+)$/, div: /^(\d+) : (\d+)$/, z10: /^(\d+) [×:] (\d+)$/, dez: /^([\d,]+) ([+−×]) ([\d,]+)$/, punkt: /^(\d+) ([+−×]) (\d+) ([+−×]) (\d+)$/ };
   EXPAT.add2 = EXPAT.add; EXPAT.sub2 = EXPAT.sub; EXPAT.mul2 = EXPAT.mul; EXPAT.div2 = EXPAT.div;
   EXPL.add2 = EXPL.add; EXPL.sub2 = EXPL.sub; EXPL.mul2 = EXPL.mul; EXPL.div2 = EXPL.div;
@@ -22962,6 +23040,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
       '<button class="mal-card" data-act="kopfgo" data-v="match"><span class="mal-ic">🔗</span><b>Kopf-Match</b><span class="small muted">8 Aufgaben und 8 Ergebnisse verbinden' + (tm ? "; Fehler kosten 2 Sekunden" : ", ohne Uhr") + (bm && tm ? " · Bestzeit " + fmtT(bm) : "") + '</span></button>' +
       '<button class="mal-card" data-act="kopfgo" data-v="weg"><span class="mal-ic">🧠</span><b>Rechenweg</b><span class="small muted">10 Aufgaben: Welcher Weg ist im Kopf am leichtesten? (99 = 100 − 1 und andere Tricks)</span></button></div>' +
       (weak.length ? '<div class="small muted" style="margin:14px 0 4px">Hier hakt es noch (tippen zum Üben):</div><div class="mal-chips">' + weak.filter(function (t) { return t !== "weg"; }).map(function (t) { return '<button class="mal-chip" data-act="kopfgo" data-v="blitz" data-only="' + t + '">' + TN[t] + '</button>'; }).join("") + '</div>' : "") +
+      '<details class="kfx" style="margin-top:12px"><summary class="small" style="cursor:pointer"><b>🎯 Ein Thema gezielt üben</b> (' + types(lv).length + ' Themen)</summary><div class="mal-chips" style="margin-top:8px">' + types(lv).map(function (t) { return '<button class="mal-chip" data-act="kopfgo" data-v="blitz" data-only="' + t + '">' + (TN[t] || t) + '</button>'; }).join("") + '</div></details>' +
       '<button class="btn soft" data-act="gomathe" data-v="wis" style="margin-top:12px;width:100%">📘 Erklärungen zu Klasse 6 bis 8 ansehen</button></section>';
   }
 
@@ -22970,16 +23049,16 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     { kl: 6, ic: "➕", ti: "Punkt vor Strich und Klammern", tr: "punkt",
       re: "Rechne zuerst die <b>Klammern</b>, dann <b>Mal und Geteilt</b>, zuletzt <b>Plus und Minus</b>. Gleichwertige Rechnungen gehen von links nach rechts.",
       bs: [["3 + 4 × 5", "3 + 20 = 23"], ["(3 + 4) × 5", "7 × 5 = 35"], ["20 − 12 : 4", "20 − 3 = 17"]], mk: "Klammer vor Punkt, Punkt vor Strich." },
-    { kl: 6, ic: "🍕", ti: "Brüche: kürzen, erweitern, gleichnamig machen", tr: null,
+    { kl: 6, ic: "🍕", ti: "Brüche: kürzen, erweitern, gleichnamig machen", tr: "bruch",
       re: "Z\u00e4hler und Nenner mit derselben Zahl <b>erweitern</b> (mal) oder <b>kürzen</b> (geteilt) ändert den Wert nicht. Beim Addieren und Subtrahieren müssen die Nenner <b>gleich</b> sein, dann rechnest du nur die Zähler.",
       bs: [["6/8 kürzen", "mit 2: 3/4"], ["1/2 + 1/4", "1/2 = 2/4, also 2/4 + 1/4 = 3/4"], ["2/3 + 1/6", "4/6 + 1/6 = 5/6"]], mk: "Nenner nie addieren – nur gleich machen." },
     { kl: 6, ic: "🔢", ti: "Dezimalzahlen: Komma wandern lassen", tr: "dez",
       re: "Mal 10, 100, 1000: das Komma wandert nach <b>rechts</b>. Geteilt durch 10, 100, 1000: das Komma wandert nach <b>links</b>. Beim Addieren schreibst du <b>Komma unter Komma</b>.",
       bs: [["3,4 × 100", "340"], ["56 : 1000", "0,056"], ["2,5 + 0,75", "3,25"]], mk: "Mal → Komma rechts, geteilt → Komma links." },
-    { kl: 6, ic: "🔍", ti: "Teilbarkeit auf einen Blick", tr: null,
+    { kl: 6, ic: "🔍", ti: "Teilbarkeit auf einen Blick", tr: "teil",
       re: "<b>2</b>: letzte Ziffer gerade. <b>5</b>: endet auf 0 oder 5. <b>10</b>: endet auf 0. <b>3</b>: Quersumme durch 3 teilbar. <b>9</b>: Quersumme durch 9 teilbar. <b>4</b>: die letzten zwei Ziffern durch 4 teilbar.",
       bs: [["Ist 372 durch 3 teilbar?", "3 + 7 + 2 = 12 → ja"], ["Ist 518 durch 4 teilbar?", "18 : 4 geht nicht → nein"]], mk: "Quersumme verrät 3 und 9." },
-    { kl: 6, ic: "📏", ti: "Umfang und Fläche", tr: null,
+    { kl: 6, ic: "📏", ti: "Umfang und Fläche", tr: "flaech",
       re: "Rechteck: <b>Fläche A = a × b</b>, <b>Umfang U = 2 × (a + b)</b>. Quadrat: A = a × a. Fläche hat immer <b>Quadrat-Einheiten</b> (cm²), Umfang eine Länge (cm).",
       bs: [["Rechteck 7 cm × 4 cm", "A = 28 cm², U = 22 cm"], ["Quadrat 6 cm", "A = 36 cm², U = 24 cm"]], mk: "Fläche = innen, Umfang = außen herum." },
     { kl: 6, ic: "🧮", ti: "Clever rechnen: 9er, 99er und 5er", tr: "weg",
@@ -22991,13 +23070,13 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     { kl: 7, ic: "💯", ti: "Prozentrechnung: Grundwert, Prozentwert, Prozentsatz", tr: "proz",
       re: "<b>Prozentwert = Grundwert × Prozentsatz</b> (als Bruch: 25 % = 25/100). Im Kopf: 10 % = durch 10, 50 % = Hälfte, 25 % = Viertel, 1 % = durch 100. Aus 10 % und 5 % wird 15 %.",
       bs: [["25 % von 80", "80 : 4 = 20"], ["15 % von 60", "10 % = 6, 5 % = 3 → 9"], ["Preis 80 €, 20 % Rabatt", "20 % = 16 → 64 €"]], mk: "Erst 10 % oder 1 % bilden, dann zusammensetzen." },
-    { kl: 7, ic: "⚖️", ti: "Dreisatz", tr: null,
+    { kl: 7, ic: "⚖️", ti: "Dreisatz", tr: "dreis",
       re: "Bei <b>proportionalen</b> Aufgaben (doppelt so viel, doppelter Preis): erst auf <b>eine Einheit</b> zurückrechnen, dann auf die gesuchte Menge hochrechnen. Bei <b>umgekehrt proportionalen</b> (mehr Arbeiter, weniger Zeit) multiplizierst du statt zu teilen.",
       bs: [["3 Hefte kosten 4,50 €. 5 Hefte?", "1 Heft = 1,50 € → 5 Hefte = 7,50 €"], ["4 Arbeiter brauchen 6 Tage. 3 Arbeiter?", "4 × 6 = 24 Tage für einen → 24 : 3 = 8 Tage"]], mk: "Auf 1 runterrechnen, dann hoch." },
-    { kl: 7, ic: "🧩", ti: "Gleichungen lösen", tr: null,
+    { kl: 7, ic: "🧩", ti: "Gleichungen lösen", tr: "gleich",
       re: "Was du auf der einen Seite machst, machst du auch auf der anderen (Äquivalenzumformung). Erst Plus/Minus wegräumen, dann × oder : durch die Zahl vor dem x.",
       bs: [["3x + 5 = 20", "−5 → 3x = 15, : 3 → x = 5"], ["x : 4 − 2 = 3", "+2 → x : 4 = 5, × 4 → x = 20"]], mk: "Beide Seiten, gleiche Rechnung." },
-    { kl: 7, ic: "📐", ti: "Winkel im Dreieck und Viereck", tr: null,
+    { kl: 7, ic: "📐", ti: "Winkel im Dreieck und Viereck", tr: "winkel",
       re: "Die Winkel im <b>Dreieck</b> ergeben immer <b>180°</b>, im <b>Viereck 360°</b>. Nebenwinkel ergeben 180°, Scheitelwinkel sind gleich groß.",
       bs: [["Dreieck mit 50° und 70°", "dritter Winkel = 180° − 120° = 60°"], ["Gleichschenklig, Spitze 40°", "(180° − 40°) : 2 = 70° je Basiswinkel"]], mk: "Dreieck 180, Viereck 360." },
     { kl: 8, ic: "📈", ti: "Lineare Funktionen: y = m·x + b", tr: "lin",
@@ -23012,32 +23091,96 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     { kl: 8, ic: "📐", ti: "Satz des Pythagoras", tr: "pyth",
       re: "Im <b>rechtwinkligen</b> Dreieck gilt <b>a² + b² = c²</b>. c ist die <b>Hypotenuse</b> (gegenüber dem rechten Winkel, die längste Seite), a und b sind die Katheten. Bekannte Zahlentripel: 3-4-5, 6-8-10, 5-12-13, 8-15-17.",
       bs: [["Katheten 6 und 8", "36 + 64 = 100 → c = 10"], ["Hypotenuse 13, Kathete 5", "169 − 25 = 144 → 12"]], mk: "Quadrate der Katheten ergeben das Quadrat der Hypotenuse." },
-    { kl: 8, ic: "⭕", ti: "Kreis: Umfang und Fläche", tr: null,
+    { kl: 8, ic: "⭕", ti: "Kreis: Umfang und Fläche", tr: "kreis",
       re: "<b>Umfang U = 2 · π · r</b> (= π · d), <b>Fläche A = π · r²</b>. π ≈ 3,14. Vorsicht: r ist der Radius (halber Durchmesser), beim Flächen-Rechnen wird nur der Radius quadriert.",
       bs: [["r = 5 cm", "U ≈ 31,4 cm, A ≈ 78,5 cm²"], ["d = 10 cm", "r = 5 cm, A ≈ 78,5 cm²"]], mk: "Radius zuerst, π kommt immer dazu." },
     { kl: 8, ic: "🎲", ti: "Wahrscheinlichkeit", tr: null,
       re: "Bei gleich wahrscheinlichen Ergebnissen: <b>P = günstige Fälle : alle Fälle</b>. Immer zwischen 0 und 1 (oder 0 % und 100 %). Bei zwei Stufen (Baumdiagramm): entlang des Pfades <b>multiplizieren</b>, verschiedene Pfade <b>addieren</b>.",
       bs: [["Würfel: gerade Zahl", "3 von 6 → 1/2 = 50 %"], ["Zweimal 6 hintereinander", "1/6 × 1/6 = 1/36"]], mk: "Pfad: mal. Mehrere Pfade: plus." }
   ];
+  WIS = WIS.concat([
+    { kl: 6, ic: "🎯", ti: "Runden und Überschlagen", tr: "runden",
+      re: "Gerundet wird auf die Stelle, die du brauchst. Schau auf die <b>Ziffer rechts davon</b>: <b>0 bis 4 abrunden</b>, <b>5 bis 9 aufrunden</b>. Ein <b>Überschlag</b> (mit gerundeten Zahlen rechnen) zeigt dir sofort, ob dein Ergebnis grob stimmen kann.",
+      bs: [["4 786 auf Hunderter", "Ziffer rechts ist 8 → aufrunden: 4 800"], ["Überschlag 398 + 205", "400 + 200 = 600 (genau: 603)"], ["Überschlag 19 × 31", "20 × 30 = 600 (genau: 589)"]], mk: "Erst überschlagen, dann genau rechnen – so fällt jeder Rechenfehler auf." },
+    { kl: 6, ic: "📏", ti: "Einheiten umrechnen", tr: "einh",
+      re: "<b>Länge</b>: 1 km = 1000 m, 1 m = 100 cm, 1 cm = 10 mm. <b>Gewicht</b>: 1 t = 1000 kg, 1 kg = 1000 g. <b>Raum</b>: 1 l = 1000 ml. <b>Zeit</b>: 1 h = 60 min, 1 min = 60 s. Von der <b>großen zur kleinen</b> Einheit wird <b>malgenommen</b>, von der kleinen zur großen <b>geteilt</b>.",
+      bs: [["2,5 m in cm", "2,5 × 100 = 250 cm"], ["4 500 g in kg", "4 500 : 1000 = 4,5 kg"], ["2 h 15 min in min", "120 + 15 = 135 min"]], mk: "Groß → klein: mal. Klein → groß: geteilt. Die Zahl der Einheit hilft: 1000, 100, 60." },
+    { kl: 6, ic: "🧩", ti: "ggT und kgV", tr: "ggt",
+      re: "<b>ggT</b> = größter gemeinsamer Teiler: die größte Zahl, durch die <b>beide</b> Zahlen teilbar sind (zum <b>Kürzen</b> von Brüchen). <b>kgV</b> = kleinstes gemeinsames Vielfaches: die kleinste Zahl, die in <b>beiden</b> Einmaleins-Reihen vorkommt (für den <b>gemeinsamen Nenner</b>). Schnellformel: <b>kgV = a × b : ggT</b>.",
+      bs: [["ggT von 12 und 18", "Teiler 1, 2, 3, 6 → 6"], ["kgV von 4 und 6", "4, 8, 12 … und 6, 12 … → 12"], ["Bruch 12/18 kürzen", "durch den ggT 6: 2/3"]], mk: "ggT zum Kürzen, kgV zum gleichnamig Machen." },
+    { kl: 6, ic: "📊", ti: "Mittelwert und Median", tr: "mittel",
+      re: "<b>Mittelwert</b> = alle Zahlen addieren und durch die <b>Anzahl</b> teilen. <b>Median</b> = die Zahl <b>in der Mitte</b>, wenn man alle der Größe nach ordnet (bei gerader Anzahl: der Mittelwert der zwei mittleren). Der Median ist unempfindlich gegen <b>Ausreißer</b>.",
+      bs: [["Mittelwert von 4, 8, 6", "(4 + 8 + 6) : 3 = 6"], ["Median von 7, 1, 9, 3, 5", "geordnet 1, 3, 5, 7, 9 → 5"]], mk: "Mittelwert: Summe durch Anzahl. Median: erst ordnen, dann die Mitte." },
+    { kl: 7, ic: "🔄", ti: "Bruch, Dezimalzahl, Prozent umwandeln", tr: "proz",
+      re: "Ein Bruch ist eine geteilte Rechnung: <b>1/4 = 1 : 4 = 0,25 = 25 %</b>. Prozent heißt „von Hundert“, also 25 % = 25/100 = 0,25. Diese merkst du dir am besten auswendig: <b>1/2 = 50 %</b>, <b>1/4 = 25 %</b>, <b>3/4 = 75 %</b>, <b>1/5 = 20 %</b>, <b>1/10 = 10 %</b>, <b>1/8 = 12,5 %</b>.",
+      bs: [["3/5 in Prozent", "1/5 = 20 %, also 3/5 = 60 %"], ["0,35 in Prozent", "Komma 2 Stellen nach rechts: 35 %"], ["8 % in Dezimalzahl", "0,08"]], mk: "Prozent = Hundertstel: Komma zwei Stellen wandern." },
+    { kl: 8, ic: "🧱", ti: "Terme vereinfachen", tr: "term",
+      re: "Gleiche Bausteine fasst du zusammen: <b>3x + 5x = 8x</b>, aber <b>3x + 5</b> bleibt. Beim <b>Ausmultiplizieren</b> multiplizierst du <b>jeden</b> Summanden in der Klammer. Beim <b>Ausklammern</b> ziehst du den gemeinsamen Faktor vor die Klammer. Immer erst Potenzen, dann Punkt vor Strich.",
+      bs: [["4(x + 3)", "4x + 12"], ["6x + 9", "3(2x + 3)"], ["2x + 3x − x", "4x"]], mk: "x mit x, Zahl mit Zahl – nicht mischen." },
+    { kl: 8, ic: "🔬", ti: "Wurzeln schätzen", tr: "quad",
+      re: "Lerne die Quadratzahlen bis 15 auswendig: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225. Liegt eine Zahl <b>dazwischen</b>, liegt die Wurzel auch zwischen den beiden Wurzeln. √50 liegt zwischen √49 = 7 und √64 = 8, ist also <b>etwas über 7</b>.",
+      bs: [["√81", "9"], ["√150 zwischen …", "144 = 12² und 169 = 13² → zwischen 12 und 13"]], mk: "Quadratzahlen kennen heißt Wurzeln kennen." },
+    { kl: 8, ic: "🏷️", ti: "Rabatt und Aufschlag", tr: "proz2",
+      re: "<b>Rabatt</b>: Preis × (1 − Prozentsatz). 20 % Rabatt = × 0,8. <b>Aufschlag</b>: Preis × (1 + Prozentsatz). 19 % Mehrwertsteuer = × 1,19. Im Kopf: erst 10 % bilden, dann abziehen oder dazuzählen.",
+      bs: [["80 € mit 25 % Rabatt", "80 − 20 = 60 €"], ["50 € plus 10 % Aufschlag", "50 + 5 = 55 €"], ["120 € mit 30 % Rabatt", "10 % = 12, 30 % = 36 → 84 €"]], mk: "−20 % heißt: 80 % bezahlen." }
+  ]);
+  /* Tipps und Tricks (v2.224): Reiter „Tricks“ in Lernen › Mathe › Wissen, dazu der Trick des Tages im Mathe-Pfad. kl = ab welcher Klasse sinnvoll */
+  var TRICKS = [
+    { kl: 5, ic: "🔟", ti: "Mal 9: erst mal 10, dann einmal weg", re: "Statt × 9 rechnest du <b>× 10 − einmal die Zahl</b>.", bs: [["34 × 9", "340 − 34 = 306"], ["47 × 9", "470 − 47 = 423"]], mk: "9er = 10er minus 1er.", tr: "weg" },
+    { kl: 5, ic: "🖐️", ti: "Mal 5: halbieren und mal 10", re: "<b>× 5</b> ist <b>× 10 : 2</b>. Das geht schneller, als schriftlich zu rechnen.", bs: [["46 × 5", "460 : 2 = 230"], ["78 × 5", "780 : 2 = 390"]], mk: "Mal 5 = mal 10, dann halbieren.", tr: "weg" },
+    { kl: 5, ic: "💯", ti: "Mal 25: durch 4, mal 100", re: "<b>25 × a</b> ist <b>a : 4 × 100</b>, denn 4 × 25 = 100.", bs: [["25 × 36", "36 : 4 = 9 → 900"], ["25 × 48", "48 : 4 = 12 → 1200"]], mk: "Vier Viertel sind 100.", tr: "weg" },
+    { kl: 5, ic: "🎯", ti: "Mal 99 und 101", re: "<b>× 99</b> = <b>× 100 − einmal die Zahl</b>. <b>× 101</b> = <b>× 100 + einmal die Zahl</b>.", bs: [["34 × 99", "3400 − 34 = 3366"], ["34 × 101", "3400 + 34 = 3434"]], mk: "Nahe an 100? Rechne mit 100 und gleiche aus.", tr: "weg" },
+    { kl: 5, ic: "➖", ti: "Minus durch Ergänzen", re: "Bei <b>1000 − 678</b>: Frage dich, was bis zur nächsten runden Zahl fehlt. Von 678 bis 700 sind es 22, bis 1000 noch 300 – also <b>322</b>.", bs: [["1000 − 678", "22 + 300 = 322"], ["500 − 347", "3 + 50 + 100 = 153"]], mk: "Statt abziehen: zur Zahl hinaufzählen.", tr: "sub2" },
+    { kl: 5, ic: "✋", ti: "Von links rechnen", re: "Beim Kopfrechnen fängst du <b>links bei den großen Stellen</b> an: erst Hunderter, dann Zehner, dann Einer. Schriftlich rechnest du von rechts, im Kopf ist links leichter.", bs: [["348 + 276", "300 + 200 = 500, 40 + 70 = 110, 8 + 6 = 14 → 624"]], mk: "Im Kopf: groß vor klein.", tr: "add2" },
+    { kl: 5, ic: "⚖️", ti: "Doppeln und halbieren", re: "Bei <b>a × b</b> kannst du die eine Zahl <b>halbieren</b> und die andere <b>verdoppeln</b> – das Ergebnis bleibt gleich. Praktisch, wenn eine Zahl gerade ist.", bs: [["16 × 35", "8 × 70 = 560"], ["14 × 25", "7 × 50 = 350"]], mk: "Halbe mal doppelte Zahl.", tr: "mul2" },
+    { kl: 5, ic: "🧱", ti: "Zerlegen mit dem Verteilungsgesetz", re: "Zerlege eine Zahl in <b>leichte Teile</b> und rechne einzeln: <b>7 × 48 = 7 × 50 − 7 × 2</b>.", bs: [["7 × 48", "350 − 14 = 336"], ["6 × 23", "6 × 20 + 6 × 3 = 138"]], mk: "Schwer? Dann in leichte Teile zerlegen.", tr: "mul2" },
+    { kl: 5, ic: "🔁", ti: "Probe durch Umkehren", re: "Prüfe jedes Ergebnis mit der <b>Umkehraufgabe</b>: Plus ↔ Minus, Mal ↔ Geteilt. Stimmt die Probe, stimmt die Aufgabe.", bs: [["347 + 285 = 632", "Probe: 632 − 285 = 347 ✓"], ["56 : 7 = 8", "Probe: 8 × 7 = 56 ✓"]], mk: "Jede Aufgabe hat eine Gegenrechnung.", tr: null },
+    { kl: 5, ic: "🎯", ti: "Erst überschlagen", re: "<b>Runde die Zahlen</b> und rechne grob. So siehst du sofort, ob dein Ergebnis in die richtige Größenordnung passt (z. B. nicht 10-mal zu klein).", bs: [["398 × 5", "400 × 5 = 2000 → etwa 1990"], ["4 812 + 3 190", "4800 + 3200 = 8000"]], mk: "Grob zuerst, genau danach.", tr: "runden" },
+    { kl: 6, ic: "1️⃣1️⃣", ti: "Mal 11 bei zweistelligen Zahlen", re: "Ziehe die zwei Ziffern auseinander und setze ihre <b>Summe in die Mitte</b>. Ist die Summe 10 oder mehr, wird der Zehner nach links übertragen.", bs: [["34 × 11", "3 (3 + 4) 4 = 374"], ["68 × 11", "6 (6 + 8 = 14) 8 → 748"]], mk: "Summe der Ziffern in die Mitte.", tr: "mul2" },
+    { kl: 6, ic: "5️⃣", ti: "Quadrat von Zahlen mit 5 am Ende", re: "Zahl mit <b>5 hinten</b> quadrieren: Die Zehnerziffer mal ihrem <b>Nachfolger</b> rechnen und <b>25</b> anhängen.", bs: [["35²", "3 × 4 = 12 → 1225"], ["75²", "7 × 8 = 56 → 5625"]], mk: "n × (n + 1), dann 25 dahinter.", tr: "quad" },
+    { kl: 6, ic: "🔍", ti: "Quersumme: schnelle Teilbarkeitsprobe", re: "Die <b>Quersumme</b> (alle Ziffern addiert) zeigt, ob 3 oder 9 passt: ist sie durch 3 teilbar, ist es die Zahl auch; entsprechend bei 9. Zudem: Der <b>Rest bei : 9</b> ist der Rest der Quersumme.", bs: [["4 728", "4 + 7 + 2 + 8 = 21 → durch 3, nicht durch 9"], ["Rest von 2 345 : 9", "2 + 3 + 4 + 5 = 14 → 1 + 4 = 5"]], mk: "Quersumme verrät 3, 9 und den Neunerrest.", tr: "teil" },
+    { kl: 6, ic: "🔢", ti: "Dezimalzahlen: Komma zuletzt", re: "Bei Mal und Geteilt <b>ignorierst du das Komma</b>, rechnest mit ganzen Zahlen und setzt es <b>am Ende</b> wieder: so viele Stellen hinter dem Komma wie vorher insgesamt.", bs: [["0,6 × 7", "6 × 7 = 42 → 4,2"], ["1,5 × 4", "15 × 4 = 60 → 6,0 = 6"]], mk: "Erst ohne Komma, dann Komma zählen.", tr: "dez" },
+    { kl: 6, ic: "🧮", ti: "Brüche im Kopf: Teile von Zahlen", re: "<b>3/4 von 20</b>: erst durch den Nenner (20 : 4 = 5), dann mal den Zähler (5 × 3 = 15).", bs: [["3/4 von 20", "5 × 3 = 15"], ["2/5 von 35", "7 × 2 = 14"]], mk: "Erst teilen (Nenner), dann malnehmen (Zähler).", tr: "bvon" },
+    { kl: 7, ic: "💯", ti: "Prozent: aus 10 % wird alles", re: "Bilde zuerst <b>10 %</b> (Komma eine Stelle nach links), dann <b>5 %</b> als Hälfte und <b>1 %</b> durch 100. Daraus baust du jeden Prozentsatz zusammen.", bs: [["15 % von 80", "10 % = 8, 5 % = 4 → 12"], ["35 % von 60", "30 % = 18, 5 % = 3 → 21"]], mk: "10 %, 5 %, 1 % – daraus setzt sich alles zusammen.", tr: "proz" },
+    { kl: 7, ic: "🔄", ti: "Prozent umdrehen", re: "<b>a % von b = b % von a</b>. Wenn die eine Rechnung schwer aussieht, vertausche die Zahlen!", bs: [["8 % von 50", "= 50 % von 8 = 4"], ["4 % von 25", "= 25 % von 4 = 1"]], mk: "Prozent-Aufgaben darf man drehen.", tr: "proz" },
+    { kl: 7, ic: "➕➖", ti: "Vorzeichen: Minus zählen", re: "Zähle die <b>Minuszeichen</b> bei Mal und Geteilt: <b>gerade Anzahl → Plus</b>, <b>ungerade → Minus</b>. Bei Plus und Minus hilft der Zahlenstrahl: Minus heißt nach links gehen.", bs: [["−3 × (−4)", "zwei Minus → +12"], ["−2 × 5 × (−3)", "zwei Minus → +30"]], mk: "Gerade Anzahl Minus gibt Plus.", tr: "neg2" },
+    { kl: 7, ic: "✅", ti: "Gleichung: Probe durch Einsetzen", re: "Wenn du x gefunden hast, <b>setze es in die Gleichung ein</b>. Stimmt beide Seiten, bist du fertig – das fängt fast jeden Fehler.", bs: [["3x + 5 = 20 → x = 5", "Probe: 3 · 5 + 5 = 20 ✓"]], mk: "Einsetzen verrät, ob du richtig liegst.", tr: "gleich" },
+    { kl: 7, ic: "⚖️", ti: "Dreisatz: erst auf eins", re: "Gehe <b>immer erst auf ein Stück</b> (oder einen Arbeiter) zurück. Dann rechnest du auf die gesuchte Menge hoch. Fragt die Aufgabe nach „je mehr … desto weniger“, wird erst mal gerechnet, dann geteilt.", bs: [["4 Hefte kosten 6 €. 7 Hefte?", "1 Heft = 1,50 € → 10,50 €"]], mk: "Auf 1 runter, dann hoch.", tr: "dreis" },
+    { kl: 8, ic: "📐", ti: "Pythagoras-Tripel merken", re: "Diese Dreier musst du nicht rechnen: <b>3-4-5</b>, <b>6-8-10</b>, <b>5-12-13</b>, <b>8-15-17</b>. Auch Vielfache davon passen (z. B. 9-12-15).", bs: [["Katheten 9 und 12", "3-4-5 × 3 → c = 15"]], mk: "Bekannte Tripel erkennen spart Rechnen.", tr: "pyth" },
+    { kl: 8, ic: "✖️", ti: "Binomisch rechnen: 51² und 19 × 21", re: "Nutze die binomischen Formeln im Kopf: <b>51² = 50² + 2 · 50 + 1</b>. Zahlen, die gleich weit von einer runden Zahl entfernt sind: <b>(a − b)(a + b) = a² − b²</b>.", bs: [["51²", "2500 + 100 + 1 = 2601"], ["19 × 21", "400 − 1 = 399"]], mk: "Runde Zahl suchen, Abstand mitnehmen.", tr: "binom" },
+    { kl: 8, ic: "📉", ti: "Gerade zeichnen: Start und Schritt", re: "Bei <b>y = m·x + b</b> startest du bei <b>b</b> auf der y-Achse und gehst dann <b>1 nach rechts und m nach oben</b> (m negativ: nach unten).", bs: [["y = 2x + 1", "Start 1, dann 3, 5, 7 …"], ["y = −x + 4", "Start 4, dann 3, 2, 1 …"]], mk: "b = Start, m = Schritt.", tr: "lin" }
+  ];
+  function tipOf(ds) {   // Trick des Tages: je Tag einer, nur Klassenstufe bis zur eigenen
+    ds = ds || VT.today(); var lv = level(), mx = lv === "p" ? 8 : lv, list = TRICKS.filter(function (t) { return t.kl <= mx; });
+    return list[Math.floor(Date.parse(ds + "T00:00:00Z") / 86400000) % list.length];
+  }
+  function trickHtml(w, i, dt) {
+    return '<details class="kwis"' + (dt ? ' open' : '') + '><summary><span class="kwi">' + w.ic + '</span><b>' + w.ti + '</b></summary><div class="kwb"><p>' + w.re + '</p>' +
+      '<div class="kwx">' + w.bs.map(function (b) { return '<div><span>' + b[0] + '</span><i>' + b[1] + '</i></div>'; }).join("") + '</div><p class="kwm">💡 ' + w.mk + '</p>' +
+      (w.tr ? '<button class="btn soft" data-act="kopfgo" data-v="' + (w.tr === "weg" ? "weg" : "blitz") + '"' + (w.tr !== "weg" ? ' data-only="' + w.tr + '"' : '') + '>Ausprobieren: ' + (TN[w.tr] || "Rechenwege") + '</button>' : '') + '</div></details>';
+  }
+  function tipCard(ds) {   // Karte für den Mathe-Pfad
+    var w = tipOf(ds); return '<section class="card"><div class="eyebrow">💡 Trick des Tages</div>' + trickHtml(w, 0, true) + '</section>';
+  }
   function wissen() {
-    var list = WIS.filter(function (w) { return w.kl === wCls; });
+    var isT = wCls === "t", list = isT ? TRICKS : WIS.filter(function (w) { return w.kl === wCls; });
     return '<section class="card"><div class="eyebrow">Mathe-Wissen</div><h2 style="margin:4px 0 6px">📘 Das Wichtigste zum Merken</h2>' +
       '<p class="small muted" style="margin:0 0 10px">Kurz erklärt, mit Beispielen. Bei vielen Themen gibt es gleich eine passende Übung.</p>' +
-      '<div class="row wrap" style="gap:6px;margin-bottom:12px">' + [6, 7, 8].map(function (k) { return '<button class="chip" data-act="kopfcls" data-v="' + k + '" aria-pressed="' + (wCls === k) + '">Klasse ' + k + '</button>'; }).join("") + '</div>' +
-      list.map(function (w, i) {
+      '<div class="row wrap" style="gap:6px;margin-bottom:12px">' + [6, 7, 8, "t"].map(function (k) { return '<button class="chip" data-act="kopfcls" data-v="' + k + '" aria-pressed="' + (wCls === k) + '">' + (k === "t" ? "🪄 Tricks" : "Klasse " + k) + '</button>'; }).join("") + '</div>' +
+      (isT ? list.map(function (w, i) { return trickHtml(w, i); }).join("") : list.map(function (w, i) {
         return '<details class="kwis" data-w="' + w.kl + '-' + i + '"><summary><span class="kwi">' + w.ic + '</span><b>' + w.ti + '</b></summary><div class="kwb"><p>' + w.re + '</p>' +
           '<div class="kwx">' + w.bs.map(function (b) { return '<div><span>' + b[0] + '</span><i>' + b[1] + '</i></div>'; }).join("") + '</div><p class="kwm">💡 ' + w.mk + '</p>' +
           (w.tr ? '<button class="btn soft" data-act="kopfgo" data-v="' + (w.tr === "weg" ? "weg" : "blitz") + '"' + (w.tr !== "weg" ? ' data-only="' + w.tr + '"' : '') + '>Üben: ' + (TN[w.tr] || "Rechenwege") + '</button>' : '') + '</div></details>';
-      }).join("") + '</section>';
+      }).join("")) + '</section>';
   }
-  function setWissCls(k) { wCls = +k >= 6 && +k <= 8 ? +k : 6; }
+  function setWissCls(k) { wCls = k === "t" ? "t" : (+k >= 6 && +k <= 8 ? +k : 6); }
   function info() {   // Eltern-Dashboard (später): Rekorde und Schwächen je Aufgabenart
     var k = VT.state.kopf; if (!k) return null;
     var weak = Object.keys(k.f || {}).map(function (t) { return { k: TN[t] || t, no: k.f[t].no || 0, ok: k.f[t].ok || 0 }; }).filter(function (x) { return x.no > 0; }).sort(function (a, b) { return (b.no - b.ok * 0.5) - (a.no - a.ok * 0.5); }).slice(0, 6);
     return { best: k.best || {}, weak: weak };
   }
 
-  global.VTK = { panel: panel, dayPool: dayPool, opStats: opStats, wissen: wissen, start: start, setLevel: setLevel, setWissCls: setWissCls, close: close, info: info, _gen: GEN, _explain: explain, _tn: TN, _wis: WIS, _types: LV };
+  global.VTK = { tip: tipOf, tipCard: tipCard, panel: panel, dayPool: dayPool, opStats: opStats, wissen: wissen, start: start, setLevel: setLevel, setWissCls: setWissCls, close: close, info: info, _gen: GEN, _explain: explain, _tn: TN, _wis: WIS, _types: LV };
 })(window);
 </script>
 <script>/* Wordbook – Oberfläche, Übungstypen, Session-Ablauf */
@@ -24683,7 +24826,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
         '<div style="flex:1 1 auto"><b>' + (d.today ? "Heute" : WDN[d.wd]) + ' · ' + esc(foc) + '</b><div class="small muted">' + sub + '</div></div>' +
         (d.today && mi ? '<button class="btn" data-act="mathgo">' + (mi.done && !(d.boss && !pi.bossDone) ? "Zusatz" : "Los ▶") + '</button>' : '') + '</div>';
     });
-    return h + '</section>';
+    return h + '</section>' + (K.tipCard ? K.tipCard(S.today()) : "");
   }
   function mstatsHtml() {
     var K = global.VTK, o = K.opStats(), names = [["add", "➕ Plus"], ["sub", "➖ Minus"], ["mul", "✖️ Mal"], ["div", "➗ Geteilt"]], today = S.today(), h = '<section class="card"><div class="eyebrow">Grundrechenarten · wie sicher?</div>';

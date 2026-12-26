@@ -1641,7 +1641,7 @@
         '<div style="flex:1 1 auto"><b>' + (d.today ? "Heute" : WDN[d.wd]) + ' · ' + esc(foc) + '</b><div class="small muted">' + sub + '</div></div>' +
         (d.today && mi ? '<button class="btn" data-act="mathgo">' + (mi.done && !(d.boss && !pi.bossDone) ? "Zusatz" : "Los ▶") + '</button>' : '') + '</div>';
     });
-    return h + '</section>';
+    return h + '</section>' + (K.tipCard ? K.tipCard(S.today()) : "");
   }
   function mstatsHtml() {
     var K = global.VTK, o = K.opStats(), names = [["add", "➕ Plus"], ["sub", "➖ Minus"], ["mul", "✖️ Mal"], ["div", "➗ Geteilt"]], today = S.today(), h = '<section class="card"><div class="eyebrow">Grundrechenarten · wie sicher?</div>';

@@ -1,3 +1,11 @@
+## 2.224.0 – Mathe: Tricks, Trick des Tages, 10 neue Übungsarten
+
+- **Trick des Tages** im Mathe-Pfad (je Tag ein Trick passend zur Klasse, mit Beispielen und Knopf zum Ausprobieren).
+- **Neuer Reiter „🪄 Tricks“** unter Lernen › Mathe › Wissen: 23 Kopfrechen-Tricks (mal 9, 5, 25, 99, 11, Quadrat auf 5, Ergänzen, Doppeln/Halbieren, Probe, Überschlag, Prozent umdrehen, Vorzeichen, Dreisatz, Pythagoras-Tripel, Binomisch u. a.).
+- **8 neue Wissens-Themen:** Runden und Überschlagen, Einheiten umrechnen, ggT und kgV, Mittelwert und Median, Bruch/Dezimal/Prozent, Terme vereinfachen, Wurzeln schätzen, Rabatt und Aufschlag.
+- **10 neue Übungsarten** (Blitz, Stimmt's?, Match, mit Fehler-Erklärung): Runden, Einheiten, Quersumme/Rest, Umfang und Fläche, ggT/kgV, Mittelwert/Median, Dreisatz, Gleichungen, Winkel, Kreis. Alle bisher übungslosen Wissens-Themen haben jetzt einen „Üben“-Knopf.
+- **„Ein Thema gezielt üben“** im Üben-Reiter: alle Themen der Stufe als Knöpfe.
+
 ## 2.223.0 – Grammatik im Lernpfad, Past Perfect Progressive
 
 - **Neue Pfad-Stationen** (vor der Boss-Runde der Einheit): Fürwörter (Unit 2), Fragewörter (Unit 3), much/many (Unit 3), Adjektiv/Adverb (Unit 3), must/mustn't/needn't (Unit 4), Satzverbinder und Past Progressive (Unit 5), Present Perfect sowie Present Perfect oder Simple Past (Unit 6). Wer in einer Einheit schon weiter ist, bekommt die neue Station automatisch abgehakt.
