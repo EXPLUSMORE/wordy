@@ -1,3 +1,9 @@
+## 2.223.0 – Grammatik im Lernpfad, Past Perfect Progressive
+
+- **Neue Pfad-Stationen** (vor der Boss-Runde der Einheit): Fürwörter (Unit 2), Fragewörter (Unit 3), much/many (Unit 3), Adjektiv/Adverb (Unit 3), must/mustn't/needn't (Unit 4), Satzverbinder und Past Progressive (Unit 5), Present Perfect sowie Present Perfect oder Simple Past (Unit 6). Wer in einer Einheit schon weiter ist, bekommt die neue Station automatisch abgehakt.
+- **Neues Thema:** Past Perfect Progressive (had been + -ing). Jetzt 33 Themen.
+- Anspruchsvollere Themen (If Typ 3, Inversion, wish, Partizip u. a.) bleiben im Grammatik-Reiter, ohne Pfad-Station.
+
 ## 2.222.0 – Grammatik: 6 weitere Themen
 
 - Neu: Present Perfect oder Simple Past, much / many / a lot of / few / little, wish und If only, If-Sätze Typ 3 und gemischt, Inversion (Never have I …, Had I known …), Partizip -ing / -ed (boring / bored, Walking home, …).

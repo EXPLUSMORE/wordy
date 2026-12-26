@@ -195,7 +195,8 @@ window.GRAMMAR = (window.GRAMMAR || []).concat([
     ],
     "why": "they → have, nicht has."
    }
-  ]
+  ],
+  "unit": "H2-6a"
  },
  {
   "id": "passive",
@@ -1981,7 +1982,8 @@ window.GRAMMAR = (window.GRAMMAR || []).concat([
     ],
     "why": "she → was."
    }
-  ]
+  ],
+  "unit": "H2-5b"
  },
  {
   "id": "pastperf",
@@ -2379,7 +2381,8 @@ window.GRAMMAR = (window.GRAMMAR || []).concat([
     ],
     "why": "Allein ohne Nomen: hers."
    }
-  ]
+  ],
+  "unit": "H2-2c"
  },
  {
   "id": "questions",
@@ -2574,7 +2577,8 @@ window.GRAMMAR = (window.GRAMMAR || []).concat([
     ],
     "why": "Brüder sind zählbar: how many."
    }
-  ]
+  ],
+  "unit": "H2-3a"
  },
  {
   "id": "advadj",
@@ -2767,7 +2771,8 @@ window.GRAMMAR = (window.GRAMMAR || []).concat([
     ],
     "why": "Zum Verb: well."
    }
-  ]
+  ],
+  "unit": "H2-3d"
  },
  {
   "id": "modal2",
@@ -2962,7 +2967,8 @@ window.GRAMMAR = (window.GRAMMAR || []).concat([
     ],
     "why": "unnötig, nicht verboten: needn't."
    }
-  ]
+  ],
+  "unit": "H2-4c"
  },
  {
   "id": "linking",
@@ -3163,7 +3169,8 @@ window.GRAMMAR = (window.GRAMMAR || []).concat([
     ],
     "why": "Vor einem Satz: Although (despite braucht ein Nomen)."
    }
-  ]
+  ],
+  "unit": "H2-5a"
  },
  {
   "id": "deerr",
@@ -3559,7 +3566,8 @@ window.GRAMMAR = (window.GRAMMAR || []).concat([
     ],
     "why": "he → has."
    }
-  ]
+  ],
+  "unit": "H2-6b"
  },
  {
   "id": "quant2",
@@ -3755,7 +3763,8 @@ window.GRAMMAR = (window.GRAMMAR || []).concat([
     ],
     "why": "money unzählbar: a little."
    }
-  ]
+  ],
+  "unit": "H2-3b"
  },
  {
   "id": "wish",
@@ -4552,6 +4561,206 @@ window.GRAMMAR = (window.GRAMMAR || []).concat([
      "shocker"
     ],
     "why": "Die Nachricht löst es aus: shocking."
+   }
+  ]
+ },
+ {
+  "id": "pastperfprog",
+  "icon": "⏳",
+  "title": "Past Perfect Progressive",
+  "book": "Grammatik · Aufbau",
+  "short": "had been + -ing: was schon eine Weile lief",
+  "explain": {
+   "lead": "Das <b>Past Perfect Progressive</b> betont die <b>Dauer</b> einer Handlung, die <b>vor</b> einem Zeitpunkt in der Vergangenheit schon eine Weile lief.",
+   "points": [
+    "Bildung: <b>had been</b> + Verb mit <b>-ing</b>: She <b>had been waiting</b> for an hour.",
+    "Verneinung: <b>hadn't been</b> + -ing. Frage: <b>Had</b> + Person + <b>been</b> + -ing?",
+    "Oft mit <b>for</b> (Zeitspanne) oder <b>since</b> (Startpunkt): He <b>had been working</b> since morning.",
+    "Der spätere Moment steht im Simple Past: When the bus arrived, we <b>had been waiting</b> for 30 minutes.",
+    "Unterschied zum Past Perfect: <b>had waited</b> = Ergebnis, <b>had been waiting</b> = die Dauer, der Vorgang."
+   ],
+   "examples": [
+    {
+     "en": "She [[had been waiting]] for an hour when the bus came.",
+     "de": "Sie hatte schon eine Stunde gewartet, als der Bus kam."
+    },
+    {
+     "en": "His eyes were red. He [[had been crying]].",
+     "de": "Seine Augen waren rot. Er hatte geweint."
+    },
+    {
+     "en": "[[Had]] you [[been sleeping]] when I called?",
+     "de": "Hattest du geschlafen, als ich anrief?"
+    }
+   ],
+   "merk": "had been + -ing: eine Handlung lief schon eine Weile, bevor etwas anderes in der Vergangenheit geschah."
+  },
+  "items": [
+   {
+    "t": "choice",
+    "q": "She ____ for an hour when the bus finally came.",
+    "opts": [
+     "had been waiting",
+     "has been waiting",
+     "was wait",
+     "had waiting"
+    ],
+    "why": "Dauer vor einem Zeitpunkt in der Vergangenheit: had been waiting."
+   },
+   {
+    "t": "choice",
+    "q": "His eyes were red. He ____.",
+    "opts": [
+     "had been crying",
+     "has been crying",
+     "was cry",
+     "had cried been"
+    ],
+    "why": "Vorgang davor: had been crying."
+   },
+   {
+    "t": "choice",
+    "q": "They ____ for two hours before they found the hotel.",
+    "opts": [
+     "had been walking",
+     "have been walking",
+     "were walk",
+     "had walk"
+    ],
+    "why": "had been walking."
+   },
+   {
+    "t": "choice",
+    "q": "____ you been sleeping when I called?",
+    "opts": [
+     "Had",
+     "Have",
+     "Did",
+     "Were"
+    ],
+    "why": "Frage: Had you been …?"
+   },
+   {
+    "t": "choice",
+    "q": "It ____ all night, so the streets were wet.",
+    "opts": [
+     "had been raining",
+     "has been raining",
+     "was been raining",
+     "had rain"
+    ],
+    "why": "had been raining."
+   },
+   {
+    "t": "choice",
+    "q": "I was tired because I ____ since six o'clock.",
+    "opts": [
+     "had been working",
+     "have been working",
+     "was working",
+     "had worked been"
+    ],
+    "why": "Dauer bis zu dem Moment: had been working.",
+    "lv": "k"
+   },
+   {
+    "t": "type",
+    "q": "He ____ (study) for hours when I arrived.",
+    "a": [
+     "had been studying"
+    ],
+    "full": "He had been studying for hours when I arrived.",
+    "why": "had been + -ing."
+   },
+   {
+    "t": "type",
+    "q": "We ____ (not / wait) long when the bus came.",
+    "a": [
+     "hadn't been waiting",
+     "had not been waiting"
+    ],
+    "full": "We hadn't been waiting long when the bus came.",
+    "why": "hadn't been + -ing."
+   },
+   {
+    "t": "type",
+    "q": "How long ____ you been living there before you moved?",
+    "a": [
+     "had"
+    ],
+    "full": "How long had you been living there before you moved?",
+    "why": "Frage: had."
+   },
+   {
+    "t": "type",
+    "q": "She had been ____ (cook) since noon.",
+    "a": [
+     "cooking"
+    ],
+    "full": "She had been cooking since noon.",
+    "why": "had been + -ing."
+   },
+   {
+    "t": "order",
+    "w": [
+     "I",
+     "had",
+     "been",
+     "waiting",
+     "for",
+     "an",
+     "hour."
+    ],
+    "why": "had been + -ing."
+   },
+   {
+    "t": "order",
+    "w": [
+     "They",
+     "had",
+     "been",
+     "playing",
+     "since",
+     "noon."
+    ],
+    "why": "had been playing since."
+   },
+   {
+    "t": "order",
+    "w": [
+     "Had",
+     "you",
+     "been",
+     "sleeping",
+     "before",
+     "I",
+     "called?"
+    ],
+    "why": "Had + Person + been + -ing."
+   },
+   {
+    "t": "error",
+    "s": "She had been wait for an hour.",
+    "bad": 3,
+    "fix": [
+     "waiting",
+     "waited",
+     "waits",
+     "waitings"
+    ],
+    "why": "had been + -ing: waiting."
+   },
+   {
+    "t": "error",
+    "s": "He has been working since morning when I arrived.",
+    "bad": 1,
+    "fix": [
+     "had",
+     "have",
+     "was",
+     "is"
+    ],
+    "why": "Beides vergangen: had been working."
    }
   ]
  }

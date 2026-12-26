@@ -560,6 +560,34 @@ G.append(T("partizip","🧩","Partizip: -ing und -ed","boring / bored, Walking h
   e("I am boring in maths today.",2,["bored","bore","borning","boredom"],"Mein Gefühl: bored."),
   e("The news was shocked.",3,["shocking","shock","shocks","shocker"],"Die Nachricht löst es aus: shocking.")]))
 
+G.append(T("pastperfprog","⏳","Past Perfect Progressive","had been + -ing: was schon eine Weile lief",
+ "Das <b>Past Perfect Progressive</b> betont die <b>Dauer</b> einer Handlung, die <b>vor</b> einem Zeitpunkt in der Vergangenheit schon eine Weile lief.",
+ ["Bildung: <b>had been</b> + Verb mit <b>-ing</b>: She <b>had been waiting</b> for an hour.",
+  "Verneinung: <b>hadn't been</b> + -ing. Frage: <b>Had</b> + Person + <b>been</b> + -ing?",
+  "Oft mit <b>for</b> (Zeitspanne) oder <b>since</b> (Startpunkt): He <b>had been working</b> since morning.",
+  "Der spätere Moment steht im Simple Past: When the bus arrived, we <b>had been waiting</b> for 30 minutes.",
+  "Unterschied zum Past Perfect: <b>had waited</b> = Ergebnis, <b>had been waiting</b> = die Dauer, der Vorgang."],
+ [("She [[had been waiting]] for an hour when the bus came.","Sie hatte schon eine Stunde gewartet, als der Bus kam."),("His eyes were red. He [[had been crying]].","Seine Augen waren rot. Er hatte geweint."),("[[Had]] you [[been sleeping]] when I called?","Hattest du geschlafen, als ich anrief?")],
+ "had been + -ing: eine Handlung lief schon eine Weile, bevor etwas anderes in der Vergangenheit geschah.",
+ [c("She ____ for an hour when the bus finally came.",["had been waiting","has been waiting","was wait","had waiting"],"Dauer vor einem Zeitpunkt in der Vergangenheit: had been waiting."),
+  c("His eyes were red. He ____.",["had been crying","has been crying","was cry","had cried been"],"Vorgang davor: had been crying."),
+  c("They ____ for two hours before they found the hotel.",["had been walking","have been walking","were walk","had walk"],"had been walking."),
+  c("____ you been sleeping when I called?",["Had","Have","Did","Were"],"Frage: Had you been …?"),
+  c("It ____ all night, so the streets were wet.",["had been raining","has been raining","was been raining","had rain"],"had been raining."),
+  ck("I was tired because I ____ since six o'clock.",["had been working","have been working","was working","had worked been"],"Dauer bis zu dem Moment: had been working."),
+  ty("He ____ (study) for hours when I arrived.",["had been studying"],"He had been studying for hours when I arrived.","had been + -ing."),
+  ty("We ____ (not / wait) long when the bus came.",["hadn't been waiting","had not been waiting"],"We hadn't been waiting long when the bus came.","hadn't been + -ing."),
+  ty("How long ____ you been living there before you moved?",["had"],"How long had you been living there before you moved?","Frage: had."),
+  ty("She had been ____ (cook) since noon.",["cooking"],"She had been cooking since noon.","had been + -ing."),
+  o(["I","had","been","waiting","for","an","hour."],"had been + -ing."),
+  o(["They","had","been","playing","since","noon."],"had been playing since."),
+  o(["Had","you","been","sleeping","before","I","called?"],"Had + Person + been + -ing."),
+  e("She had been wait for an hour.",3,["waiting","waited","waits","waitings"],"had been + -ing: waiting."),
+  e("He has been working since morning when I arrived.",1,["had","have","was","is"],"Beides vergangen: had been working.")]))
+UNITMAP={"pastprog":"H2-5b","pperf":"H2-6a","perfpast":"H2-6b","pronouns":"H2-2c","questions":"H2-3a","advadj":"H2-3d","modal2":"H2-4c","quant2":"H2-3b","linking":"H2-5a"}
+for _t in G:
+    if _t["id"] in UNITMAP: _t["unit"]=UNITMAP[_t["id"]]; _t["book"]="Headlight 2 · "+_t["book"].split(" · ")[-1] if False else _t["book"]
+
 EXT={}
 EXT["be1"]=[c("I ____ twelve years old.",["am","is","are","be"],"Bei ich: am."),
  c("My parents ____ at work.",["are","is","am","be"],"parents = Mehrzahl: are."),
