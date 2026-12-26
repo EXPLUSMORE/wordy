@@ -1,9 +1,0 @@
-{
-  "name": "wordy",
-  "version": "2.215.0",
-  "private": true,
-  "description": "Wordy – Englisch-Vokabeltrainer",
-  "dependencies": {
-    "playwright": "^1.63.0"
-  }
-}

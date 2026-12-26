@@ -1,3 +1,10 @@
+## 2.216.0 – Prüfungs-Wortschatz A1–C1 (neue Gruppe „Prüfung“)
+
+- Neue Gruppe „Prüfung“ unter der Business-Spur (Lernen › Einheiten, Gruppenwahl): 87 Einheiten, 2.122 Wörter, Stufen A1, A2, B1, B2 (NGSL, nach Häufigkeit) und C1 (NAWL, akademisch), je höchstens 25 Wörter.
+- A1/A2 enthalten nur Nomen (bei kurzen, häufigen Wörtern liefert die Wiktionary-Auswahl sonst zu oft falsche Übersetzungen); ab B1 alle Wortarten.
+- Stichwörter aus NGSL/NAWL (CC BY-SA 4.0, newgeneralservicelist.com), Wortart, Übersetzung und Beispielsatz aus Wiktionary; automatisch ausgewählt, daher einzelne unpassende Übersetzungen möglich. Stufen nach Häufigkeit zugeordnet, kein amtliches CEFR. Keine offizielle TOEFL-Liste.
+- Werkzeug: `wikt_build.pick` mit `maxgroups`/`exmax`; Prüfregel `STUFEN` + `wordsMax` 25.
+
 ## 2.215.0 – Expeditionen: Spezialbeute für alle Elemente
 
 - Jedes Element hat eine Spezialbeute, die mit Dauer (30/45/60 Min.) und Teamgröße wächst (alle Tiere passend: ×1,5): Feuer Münz-Booster ×2 (5/10/15 Min. je Tier), Schatten Münz-Booster ×3 (3/6/9 Min. je Tier, Münzen +20/40/60 %, bei 60 Min. Streakretter, bei voller Reserve 150 🪙), Wasser XP-Booster (höchstens 4), Erde Gratis-Futter (höchstens 3), Luft bis 2 Tage Gehege-Gold, Eis XP.

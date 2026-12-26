@@ -14,7 +14,7 @@ def art(t):
     if 'neuter' in tags: return 'das ' + w
     return w
 def toks(s): return set(re.findall(r"[a-zäöüß]{3,}", s.lower()))
-def pick(en, hintde, hintpos, v):
+def pick(en, hintde, hintpos, v, maxgroups=2, exmax=14):
     r = W.lookup(v)
     ents = [e for e in r['entries'] if e['translations']]
     if not ents: return None, 'keine deutsche Übersetzung in Wiktionary'
@@ -31,7 +31,7 @@ def pick(en, hintde, hintpos, v):
             if toks(t['word']) & hint: sc += 2
         return sc
     gl = list(groups.items())
-    best = max(gl, key=score) if gl else None
+    best = max(gl, key=lambda g: (score(g), len(g[1]) if maxgroups > 2 else 0)) if gl else None
     if best is None: return None, 'keine deutsche Übersetzung'
     sense, tr = best
     BAD = {'archaic', 'dated', 'obsolete', 'rare', 'dialectal', 'regional', 'vulgar', 'slang', 'derogatory', 'humorous', 'Austria', 'Switzerland', 'Swiss', 'Low-German', 'Northern-Germany'}
@@ -40,7 +40,7 @@ def pick(en, hintde, hintpos, v):
     matched = score(best) > 0
     # Nur übernehmen, wenn die Bedeutung eindeutig ist: Mit Vorgabe muss eine Übersetzung dazu passen; ohne Vorgabe darf es höchstens zwei Bedeutungsgruppen geben
     if hint and not matched: return None, 'deutsche Bedeutung in Wiktionary passt nicht zum gemeinten Sinn'
-    if not hint and len(gl) > 2: return None, 'mehrere Bedeutungen, ohne Vorgabe nicht eindeutig'
+    if not hint and len(gl) > maxgroups: return None, 'mehrere Bedeutungen, ohne Vorgabe nicht eindeutig'
     de = []
     for t in tr:
         a = art(t)
@@ -53,7 +53,7 @@ def pick(en, hintde, hintpos, v):
     for s in scored:
         for x in s['examples']:
             n = len(x['text'].split())
-            if 3 <= n <= 14 and '\n' not in x['text']: ex = x['text'].strip(); exok = (len(st & toks(' '.join(s['glosses']))) > 0); break
+            if 3 <= n <= exmax and '\n' not in x['text']: ex = x['text'].strip(); exok = (len(st & toks(' '.join(s['glosses']))) > 0); break
         if ex: break
     head = e['word']
     disp = ('to ' + head) if (e['pos'] == 'verb' and ' ' not in head.strip() or e['pos'] == 'verb') else head

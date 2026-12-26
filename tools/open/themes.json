@@ -4,7 +4,8 @@
   "_hinweis": "Annahme (zu bestätigen): höchster Häufigkeitsrang (NGSL/BSL) je Stufe, ersatzweise Listenposition",
   "Basis": 1500,
   "Aufbau": 3000,
-  "Profi": 99999
+  "Profi": 99999,
+  "Prüfung": 99999
  },
  "units": [
   {
@@ -1074,6 +1075,789 @@
    "cefr": "B1",
    "icon": "🧸",
    "title": "Häkeln: Zubehör & Projekte",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-133",
+   "k": "Prüfung",
+   "cefr": "A1",
+   "icon": "🌱",
+   "title": "Prüfung A1 · 01",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-134",
+   "k": "Prüfung",
+   "cefr": "A1",
+   "icon": "🌱",
+   "title": "Prüfung A1 · 02",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-135",
+   "k": "Prüfung",
+   "cefr": "A1",
+   "icon": "🌱",
+   "title": "Prüfung A1 · 03",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-136",
+   "k": "Prüfung",
+   "cefr": "A1",
+   "icon": "🌱",
+   "title": "Prüfung A1 · 04",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-137",
+   "k": "Prüfung",
+   "cefr": "A2",
+   "icon": "🌿",
+   "title": "Prüfung A2 · 01",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-138",
+   "k": "Prüfung",
+   "cefr": "A2",
+   "icon": "🌿",
+   "title": "Prüfung A2 · 02",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-139",
+   "k": "Prüfung",
+   "cefr": "A2",
+   "icon": "🌿",
+   "title": "Prüfung A2 · 03",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-140",
+   "k": "Prüfung",
+   "cefr": "A2",
+   "icon": "🌿",
+   "title": "Prüfung A2 · 04",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-141",
+   "k": "Prüfung",
+   "cefr": "A2",
+   "icon": "🌿",
+   "title": "Prüfung A2 · 05",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-142",
+   "k": "Prüfung",
+   "cefr": "A2",
+   "icon": "🌿",
+   "title": "Prüfung A2 · 06",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-143",
+   "k": "Prüfung",
+   "cefr": "A2",
+   "icon": "🌿",
+   "title": "Prüfung A2 · 07",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-144",
+   "k": "Prüfung",
+   "cefr": "A2",
+   "icon": "🌿",
+   "title": "Prüfung A2 · 08",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-145",
+   "k": "Prüfung",
+   "cefr": "A2",
+   "icon": "🌿",
+   "title": "Prüfung A2 · 09",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-146",
+   "k": "Prüfung",
+   "cefr": "A2",
+   "icon": "🌿",
+   "title": "Prüfung A2 · 10",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-147",
+   "k": "Prüfung",
+   "cefr": "B1",
+   "icon": "🌳",
+   "title": "Prüfung B1 · 01",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-148",
+   "k": "Prüfung",
+   "cefr": "B1",
+   "icon": "🌳",
+   "title": "Prüfung B1 · 02",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-149",
+   "k": "Prüfung",
+   "cefr": "B1",
+   "icon": "🌳",
+   "title": "Prüfung B1 · 03",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-150",
+   "k": "Prüfung",
+   "cefr": "B1",
+   "icon": "🌳",
+   "title": "Prüfung B1 · 04",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-151",
+   "k": "Prüfung",
+   "cefr": "B1",
+   "icon": "🌳",
+   "title": "Prüfung B1 · 05",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-152",
+   "k": "Prüfung",
+   "cefr": "B1",
+   "icon": "🌳",
+   "title": "Prüfung B1 · 06",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-153",
+   "k": "Prüfung",
+   "cefr": "B1",
+   "icon": "🌳",
+   "title": "Prüfung B1 · 07",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-154",
+   "k": "Prüfung",
+   "cefr": "B1",
+   "icon": "🌳",
+   "title": "Prüfung B1 · 08",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-155",
+   "k": "Prüfung",
+   "cefr": "B1",
+   "icon": "🌳",
+   "title": "Prüfung B1 · 09",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-156",
+   "k": "Prüfung",
+   "cefr": "B1",
+   "icon": "🌳",
+   "title": "Prüfung B1 · 10",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-157",
+   "k": "Prüfung",
+   "cefr": "B1",
+   "icon": "🌳",
+   "title": "Prüfung B1 · 11",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-158",
+   "k": "Prüfung",
+   "cefr": "B1",
+   "icon": "🌳",
+   "title": "Prüfung B1 · 12",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-159",
+   "k": "Prüfung",
+   "cefr": "B1",
+   "icon": "🌳",
+   "title": "Prüfung B1 · 13",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-160",
+   "k": "Prüfung",
+   "cefr": "B1",
+   "icon": "🌳",
+   "title": "Prüfung B1 · 14",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-161",
+   "k": "Prüfung",
+   "cefr": "B1",
+   "icon": "🌳",
+   "title": "Prüfung B1 · 15",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-162",
+   "k": "Prüfung",
+   "cefr": "B1",
+   "icon": "🌳",
+   "title": "Prüfung B1 · 16",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-163",
+   "k": "Prüfung",
+   "cefr": "B1",
+   "icon": "🌳",
+   "title": "Prüfung B1 · 17",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-164",
+   "k": "Prüfung",
+   "cefr": "B1",
+   "icon": "🌳",
+   "title": "Prüfung B1 · 18",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-165",
+   "k": "Prüfung",
+   "cefr": "B1",
+   "icon": "🌳",
+   "title": "Prüfung B1 · 19",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-166",
+   "k": "Prüfung",
+   "cefr": "B1",
+   "icon": "🌳",
+   "title": "Prüfung B1 · 20",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-167",
+   "k": "Prüfung",
+   "cefr": "B1",
+   "icon": "🌳",
+   "title": "Prüfung B1 · 21",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-168",
+   "k": "Prüfung",
+   "cefr": "B2",
+   "icon": "🏔️",
+   "title": "Prüfung B2 · 01",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-169",
+   "k": "Prüfung",
+   "cefr": "B2",
+   "icon": "🏔️",
+   "title": "Prüfung B2 · 02",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-170",
+   "k": "Prüfung",
+   "cefr": "B2",
+   "icon": "🏔️",
+   "title": "Prüfung B2 · 03",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-171",
+   "k": "Prüfung",
+   "cefr": "B2",
+   "icon": "🏔️",
+   "title": "Prüfung B2 · 04",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-172",
+   "k": "Prüfung",
+   "cefr": "B2",
+   "icon": "🏔️",
+   "title": "Prüfung B2 · 05",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-173",
+   "k": "Prüfung",
+   "cefr": "B2",
+   "icon": "🏔️",
+   "title": "Prüfung B2 · 06",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-174",
+   "k": "Prüfung",
+   "cefr": "B2",
+   "icon": "🏔️",
+   "title": "Prüfung B2 · 07",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-175",
+   "k": "Prüfung",
+   "cefr": "B2",
+   "icon": "🏔️",
+   "title": "Prüfung B2 · 08",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-176",
+   "k": "Prüfung",
+   "cefr": "B2",
+   "icon": "🏔️",
+   "title": "Prüfung B2 · 09",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-177",
+   "k": "Prüfung",
+   "cefr": "B2",
+   "icon": "🏔️",
+   "title": "Prüfung B2 · 10",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-178",
+   "k": "Prüfung",
+   "cefr": "B2",
+   "icon": "🏔️",
+   "title": "Prüfung B2 · 11",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-179",
+   "k": "Prüfung",
+   "cefr": "B2",
+   "icon": "🏔️",
+   "title": "Prüfung B2 · 12",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-180",
+   "k": "Prüfung",
+   "cefr": "B2",
+   "icon": "🏔️",
+   "title": "Prüfung B2 · 13",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-181",
+   "k": "Prüfung",
+   "cefr": "B2",
+   "icon": "🏔️",
+   "title": "Prüfung B2 · 14",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-182",
+   "k": "Prüfung",
+   "cefr": "B2",
+   "icon": "🏔️",
+   "title": "Prüfung B2 · 15",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-183",
+   "k": "Prüfung",
+   "cefr": "B2",
+   "icon": "🏔️",
+   "title": "Prüfung B2 · 16",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-184",
+   "k": "Prüfung",
+   "cefr": "B2",
+   "icon": "🏔️",
+   "title": "Prüfung B2 · 17",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-185",
+   "k": "Prüfung",
+   "cefr": "B2",
+   "icon": "🏔️",
+   "title": "Prüfung B2 · 18",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-186",
+   "k": "Prüfung",
+   "cefr": "B2",
+   "icon": "🏔️",
+   "title": "Prüfung B2 · 19",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-187",
+   "k": "Prüfung",
+   "cefr": "B2",
+   "icon": "🏔️",
+   "title": "Prüfung B2 · 20",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-188",
+   "k": "Prüfung",
+   "cefr": "B2",
+   "icon": "🏔️",
+   "title": "Prüfung B2 · 21",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-189",
+   "k": "Prüfung",
+   "cefr": "B2",
+   "icon": "🏔️",
+   "title": "Prüfung B2 · 22",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-190",
+   "k": "Prüfung",
+   "cefr": "B2",
+   "icon": "🏔️",
+   "title": "Prüfung B2 · 23",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-191",
+   "k": "Prüfung",
+   "cefr": "C1",
+   "icon": "🎓",
+   "title": "Prüfung C1 · 01",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-192",
+   "k": "Prüfung",
+   "cefr": "C1",
+   "icon": "🎓",
+   "title": "Prüfung C1 · 02",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-193",
+   "k": "Prüfung",
+   "cefr": "C1",
+   "icon": "🎓",
+   "title": "Prüfung C1 · 03",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-194",
+   "k": "Prüfung",
+   "cefr": "C1",
+   "icon": "🎓",
+   "title": "Prüfung C1 · 04",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-195",
+   "k": "Prüfung",
+   "cefr": "C1",
+   "icon": "🎓",
+   "title": "Prüfung C1 · 05",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-196",
+   "k": "Prüfung",
+   "cefr": "C1",
+   "icon": "🎓",
+   "title": "Prüfung C1 · 06",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-197",
+   "k": "Prüfung",
+   "cefr": "C1",
+   "icon": "🎓",
+   "title": "Prüfung C1 · 07",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-198",
+   "k": "Prüfung",
+   "cefr": "C1",
+   "icon": "🎓",
+   "title": "Prüfung C1 · 08",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-199",
+   "k": "Prüfung",
+   "cefr": "C1",
+   "icon": "🎓",
+   "title": "Prüfung C1 · 09",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-200",
+   "k": "Prüfung",
+   "cefr": "C1",
+   "icon": "🎓",
+   "title": "Prüfung C1 · 10",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-201",
+   "k": "Prüfung",
+   "cefr": "C1",
+   "icon": "🎓",
+   "title": "Prüfung C1 · 11",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-202",
+   "k": "Prüfung",
+   "cefr": "C1",
+   "icon": "🎓",
+   "title": "Prüfung C1 · 12",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-203",
+   "k": "Prüfung",
+   "cefr": "C1",
+   "icon": "🎓",
+   "title": "Prüfung C1 · 13",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-204",
+   "k": "Prüfung",
+   "cefr": "C1",
+   "icon": "🎓",
+   "title": "Prüfung C1 · 14",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-205",
+   "k": "Prüfung",
+   "cefr": "C1",
+   "icon": "🎓",
+   "title": "Prüfung C1 · 15",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-206",
+   "k": "Prüfung",
+   "cefr": "C1",
+   "icon": "🎓",
+   "title": "Prüfung C1 · 16",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-207",
+   "k": "Prüfung",
+   "cefr": "C1",
+   "icon": "🎓",
+   "title": "Prüfung C1 · 17",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-208",
+   "k": "Prüfung",
+   "cefr": "C1",
+   "icon": "🎓",
+   "title": "Prüfung C1 · 18",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-209",
+   "k": "Prüfung",
+   "cefr": "C1",
+   "icon": "🎓",
+   "title": "Prüfung C1 · 19",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-210",
+   "k": "Prüfung",
+   "cefr": "C1",
+   "icon": "🎓",
+   "title": "Prüfung C1 · 20",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-211",
+   "k": "Prüfung",
+   "cefr": "C1",
+   "icon": "🎓",
+   "title": "Prüfung C1 · 21",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-212",
+   "k": "Prüfung",
+   "cefr": "C1",
+   "icon": "🎓",
+   "title": "Prüfung C1 · 22",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-213",
+   "k": "Prüfung",
+   "cefr": "C1",
+   "icon": "🎓",
+   "title": "Prüfung C1 · 23",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-214",
+   "k": "Prüfung",
+   "cefr": "C1",
+   "icon": "🎓",
+   "title": "Prüfung C1 · 24",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-215",
+   "k": "Prüfung",
+   "cefr": "C1",
+   "icon": "🎓",
+   "title": "Prüfung C1 · 25",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-216",
+   "k": "Prüfung",
+   "cefr": "C1",
+   "icon": "🎓",
+   "title": "Prüfung C1 · 26",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-217",
+   "k": "Prüfung",
+   "cefr": "C1",
+   "icon": "🎓",
+   "title": "Prüfung C1 · 27",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-218",
+   "k": "Prüfung",
+   "cefr": "C1",
+   "icon": "🎓",
+   "title": "Prüfung C1 · 28",
+   "topics": [],
+   "categories": []
+  },
+  {
+   "id": "b-219",
+   "k": "Prüfung",
+   "cefr": "C1",
+   "icon": "🎓",
+   "title": "Prüfung C1 · 29",
    "topics": [],
    "categories": []
   }
