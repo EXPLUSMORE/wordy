@@ -10,7 +10,18 @@
   function snd(ok) { try { if (S.state.settings.audio) global.VTC.sound(S.state.profile.snd, ok); } catch (e) {} }
   function say(t) { try { if (global.VTUI && global.VTUI.speak) global.VTUI.speak(t); } catch (e) {} }
   function toast(m) { try { global.VTUI.toast(m); } catch (e) {} }
-  function topic(id) { return TOPICS.filter(function (t) { return t.id === id; })[0]; }
+  var MIX = null;
+  function mixTopic() {   // Mischprüfung (v2.221): Aufgaben aus allen Themen, Fortschritt wird beim jeweiligen Thema verbucht
+    if (MIX) return MIX;
+    var items = [];
+    TOPICS.forEach(function (t) { if (!t.soon) t.items.forEach(function (it, j) { var c = {}; for (var k in it) c[k] = it[k]; c.from = [t.id, j]; items.push(c); }); });
+    MIX = { id: "mix", icon: "🎲", title: "Mischprüfung", book: "Alle Themen", short: "bunt gemischt aus allen Themen",
+      explain: { lead: "Hier ist <b>alles gemischt</b>: Aufgaben aus allen Grammatik-Themen, die noch nicht sitzen kommen zuerst.", points: ["Es gibt keine Erklärung vorweg – lies bei Bedarf über das <b>?</b> oben nach, wenn du ein Thema wiederholen willst.", "Richtige Antworten zählen beim jeweiligen Thema mit."], examples: [], merk: "Erst überlegen, welche Zeit oder Regel gefragt ist – dann antworten." }, items: items };
+    return MIX;
+  }
+  function topic(id) { return id === "mix" ? mixTopic() : TOPICS.filter(function (t) { return t.id === id; })[0]; }
+  function lvOf(it) { return it.lv || (it.t === "error" ? "k" : "l"); }
+  function recOf(c, t) { return c.it && c.it.from ? { r: rec(c.it.from[0]), i: c.it.from[1] } : { r: rec(t.id), i: c.i }; }
   function gs() { return S.state.gram || (S.state.gram = {}); }
   function rec(id) { var g = gs(); return g[id] || (g[id] = { lessons: 0, ok: {}, best: 0 }); }
   function plain(s) { return String(s).replace(/\[\[|\]\]/g, ""); }
@@ -33,6 +44,17 @@
 
   /* ---------- Lektion ---------- */
   function pickItems(t) {
+    if (t.id === "mix") {
+      var ix = t.items.map(function (x, i) { return i; }), isOk = function (i) { var f = t.items[i].from; return rec(f[0]).ok[f[1]]; };
+      var op = S.shuffle(ix.filter(function (i) { return !isOk(i); })), dn = S.shuffle(ix.filter(isOk));
+      return S.shuffle(op.concat(dn).slice(0, 12)).map(function (i) { return { i: i, it: t.items[i], tries: 0 }; });
+    }
+    var lvl = S.state.settings.gramLv || "mix";
+    if (lvl !== "mix") {
+      var want = lvl === "knifflig" ? "k" : "l", all = t.items.map(function (x, i) { return i; }), m = all.filter(function (i) { return lvOf(t.items[i]) === want; }), o2 = all.filter(function (i) { return lvOf(t.items[i]) !== want; });
+      var r0 = rec(t.id), pool = S.shuffle(m.filter(function (i) { return !r0.ok[i]; })).concat(S.shuffle(m.filter(function (i) { return r0.ok[i]; }))).concat(S.shuffle(o2));
+      return S.shuffle(pool.slice(0, PER_LESSON)).map(function (i) { return { i: i, it: t.items[i], tries: 0 }; });
+    }
     var r = rec(t.id), idx = t.items.map(function (x, i) { return i; }), open = S.shuffle(idx.filter(function (i) { return !r.ok[i]; })), done = S.shuffle(idx.filter(function (i) { return r.ok[i]; }));
     var pick = open.concat(done).slice(0, PER_LESSON);
     return S.shuffle(pick).map(function (i) { return { i: i, it: t.items[i], tries: 0 }; });
@@ -107,13 +129,13 @@
   /* Ergebnis einer Aufgabe: ok = richtig, fullText = ganzer richtiger Satz */
   function answer(ok, full) {
     var c = L.cur; if (L.answered) return; L.answered = true; c.tries++;
-    var r = rec(L.t.id);
+    var rr = recOf(c, L.t), r = rr.r;
     if (ok) {
       var pts = c.retry ? 5 : 10; L.score += pts; L.right++; if (!c.retry) L.first++; L.streak++; L.maxStreak = Math.max(L.maxStreak, L.streak);
-      if (!c.retry) r.ok[c.i] = 1; L.res[L.n] = true; snd(true);
+      if (!c.retry) r.ok[rr.i] = 1; L.res[L.n] = true; snd(true);
       try { global.VTC.burst(S.state.profile.fx, global.innerWidth / 2, global.innerHeight * .45, 8, .8); } catch (e) {}
     } else {
-      L.wrong++; L.streak = 0; r.ok[c.i] = 0; L.res[L.n] = false; snd(false);
+      L.wrong++; L.streak = 0; r.ok[rr.i] = 0; L.res[L.n] = false; snd(false);
       if (!c.retry) { L.queue.push({ i: c.i, it: c.it, tries: 0, retry: true }); L.total++; }   // Fehler kommt am Ende noch einmal
     }
     L.n++;
@@ -171,7 +193,7 @@
     S.state.daily.gramCoins = (S.state.daily.gramCoins || 0) + coins;
     coins = S.boost(coins); S.addCoins(coins);
     var rw = S.finishSession({ items: items, correct: correct, sec: sec, maxChain: L.maxStreak, newSeen: 0, boxSolved: 0, mastered: 0, sentOk: 0, arena: true, complete: complete });
-    var info = list().filter(function (x) { return x.id === t.id; })[0], acc = items ? Math.round(correct * 100 / items) : 0;
+    var info = list().filter(function (x) { return x.id === t.id; })[0], acc = items ? Math.round(correct * 100 / items) : 0; info = info || { pct: 0 };
     var pr = null, stars = L.first >= L.orig * 0.85 ? 3 : L.first >= L.orig * 0.6 ? 2 : 1;   // Lernpfad: Station geschafft, Sterne nach „gleich richtig“
     if (L.opts && L.opts.station && !L.quit) pr = S.pathComplete(L.opts.station, stars);
     el.innerHTML = '<div class="ar-end"><div class="ar-endicon">' + (L.wrong === 0 ? "🏆" : esc(t.icon)) + '</div><h1>' + (!complete ? "Lektion beendet" : L.wrong === 0 ? "Alles richtig!" : "Lektion geschafft!") + '</h1>' +
@@ -285,5 +307,5 @@
   });
   el.addEventListener("click", function (e) { if (gSwallow) { gSwallow = false; e.stopPropagation(); e.preventDefault(); } }, true);   // nach dem Ziehen kein Antippen auslösen
 
-  global.VTGR = { list: list, next: next, start: start, resume: resume, topic: topic, _state: function () { return L; } };
+  global.VTGR = { mix: mixTopic, list: list, next: next, start: start, resume: resume, topic: topic, _state: function () { return L; } };
 })(window);

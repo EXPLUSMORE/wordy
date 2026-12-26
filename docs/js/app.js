@@ -1611,6 +1611,10 @@
     var l = global.VTGR.list(), nx = global.VTGR.next(), h = "";
     if (nx) h += '<section class="card"><div class="eyebrow">Heute dran</div><h2 style="margin:6px 0 2px">' + esc(nx.icon) + ' ' + esc(nx.title) + '</h2><div class="small muted">' + esc(nx.book) + ' · ' + esc(nx.short) + '</div>' +
       '<p class="small" style="margin:8px 0 0">Erst eine kurze Erklärung, dann ' + 8 + ' Übungen.</p><button class="btn wide lg" data-act="gramstart" data-id="' + esc(nx.id) + '" style="margin-top:10px">' + (nx.lessons ? "Weiter üben ▶" : "Los geht\u2019s ▶") + '</button></section>';
+    var glv = S.state.settings.gramLv || "mix";
+    h += '<section class="card"><div class="eyebrow">Schwierigkeit</div><div class="row wrap" style="margin-top:8px">' + [["mix", "Gemischt"], ["leicht", "Leicht"], ["knifflig", "Knifflig"]].map(function (x) {
+      return '<button class="chip" data-act="gramlv" data-v="' + x[0] + '" aria-pressed="' + (glv === x[0]) + '">' + x[1] + '</button>'; }).join("") +
+      '</div><button class="btn wide" data-act="gramstart" data-id="mix" style="margin-top:12px">🎲 Mischprüfung (12 Aufgaben aus allen Themen)</button></section>';
     h += '<section class="card"><div class="eyebrow">Grammatik-Themen</div><p class="small muted" style="margin:6px 0 10px">Das braucht jeder: erst eine kurze Erklärung, dann Übungen. Das Etikett zeigt, wo das Thema im Schulbuch steht.</p>' +
       l.map(function (x) {
         return '<button class="unit gru' + (x.soon ? " soonu" : "") + '" ' + (x.soon ? "disabled" : 'data-act="gramstart" data-id="' + esc(x.id) + '"') + '><span class="ic">' + (x.soon ? "🔒" : esc(x.icon)) + '</span><span class="t"><b>' + esc(x.title) + '</b>' +
@@ -4498,6 +4502,7 @@
       if (i >= 0) { if (arr.length > 1) arr.splice(i, 1); }
       else arr.push(k);
       st.settings.units = []; S.save(true); render();
+    } else if (a === "gramlv") { st.settings.gramLv = act.getAttribute("data-v"); S.save(true); var syG = view.scrollTop; render(); view.scrollTop = syG;
     } else if (a === "unit") { detailUnit = act.getAttribute("data-id"); render(); }
     else if (a === "vtoggle") { var vs2 = act.nextElementSibling; if (vs2 && vs2.classList.contains("vsent")) { vs2.hidden = !vs2.hidden; var ch = act.querySelector(".vchev"); if (ch) ch.textContent = vs2.hidden ? "▸" : "▾"; } }
     else if (a === "mallevel") { global.VTM.setLevel(act.getAttribute("data-v")); var syM = view.scrollTop; render(); view.scrollTop = syM; }

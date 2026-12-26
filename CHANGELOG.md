@@ -1,3 +1,11 @@
+## 2.221.0 – Grammatik: Ausbau (26 Themen, Mischprüfung, Leicht/Knifflig)
+
+- **8 weitere Themen:** Past Progressive, Past Perfect, Fürwörter (I, me, my, mine), Fragewörter und Fragen, Adjektiv oder Adverb, must / mustn't / needn't / may / might, Satzverbinder (because, so, but, although, however) und **Typische Fehler im Deutschen** (am statt have, get statt become, advice ohne -s, feste Präpositionen u. a.).
+- **Die ersten 9 Themen haben jetzt je 30 Aufgaben** (15 neue angehängt, bestehender Lernstand bleibt erhalten).
+- **Mischprüfung:** 12 Aufgaben aus allen Themen, noch nicht sitzende zuerst; richtige Antworten zählen beim jeweiligen Thema.
+- **Schwierigkeit** (Gemischt / Leicht / Knifflig) in Lernen › Grammatik. Als knifflig gelten ausgewählte Aufgaben und alle „Fehler finden“-Aufgaben; reicht ein Thema dafür nicht aus, wird mit anderen aufgefüllt.
+- Insgesamt 525 Aufgaben in 26 Themen. Quelle: `tools/gram2_src.py` → `data/grammatik2.js`.
+
 ## 2.220.0 – Grammatik: 9 neue Themen
 
 - Neu in Lernen › Grammatik (Reihe „Aufbau“): **Present Perfect**, **Passiv**, **If-Sätze Typ 2**, **Relativsätze**, **Question Tags**, **Artikel a / an / the**, **Präpositionen Zeit und Ort**, **Indirekte Rede**, **Gerundium oder Infinitiv**.

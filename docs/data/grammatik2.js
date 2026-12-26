@@ -1784,5 +1784,3099 @@ window.GRAMMAR = (window.GRAMMAR || []).concat([
     "why": "look forward to + -ing."
    }
   ]
+ },
+ {
+  "id": "pastprog",
+  "icon": "🎬",
+  "title": "Past Progressive",
+  "book": "Grammatik · Aufbau",
+  "short": "was / were + -ing: was gerade lief",
+  "explain": {
+   "lead": "Das <b>Past Progressive</b> beschreibt, was in der Vergangenheit <b>gerade im Gange</b> war – oft, als etwas anderes dazwischenkam.",
+   "points": [
+    "Bildung: <b>was / were</b> + Verb mit <b>-ing</b>. I <b>was watching</b> TV. They <b>were playing</b> football.",
+    "Verneinung: <b>wasn't / weren't</b> + -ing. He <b>wasn't listening</b>.",
+    "Frage: <b>Was / Were</b> + Person + -ing? <b>Were</b> you <b>sleeping</b> when I called?",
+    "Mit <b>when</b> kommt das Kurze (Simple Past): I <b>was reading</b> when the phone <b>rang</b>.",
+    "Mit <b>while</b> läuft das Lange (Past Progressive): <b>While</b> she <b>was walking</b>, it started to rain."
+   ],
+   "examples": [
+    {
+     "en": "I [[was watching]] TV when the phone rang.",
+     "de": "Ich sah gerade fern, als das Telefon klingelte."
+    },
+    {
+     "en": "They [[were playing]] football at five.",
+     "de": "Um fünf spielten sie gerade Fußball."
+    },
+    {
+     "en": "What [[were]] you [[doing]] at nine?",
+     "de": "Was hast du um neun gerade gemacht?"
+    }
+   ],
+   "merk": "was / were + -ing. while = das Lange läuft, when = das Kurze unterbricht."
+  },
+  "items": [
+   {
+    "t": "choice",
+    "q": "I ____ TV when the phone rang.",
+    "opts": [
+     "was watching",
+     "watched",
+     "were watching",
+     "am watching"
+    ],
+    "why": "Handlung im Gange: was watching."
+   },
+   {
+    "t": "choice",
+    "q": "They ____ football at five o'clock.",
+    "opts": [
+     "were playing",
+     "was playing",
+     "played",
+     "are playing"
+    ],
+    "why": "they → were playing."
+   },
+   {
+    "t": "choice",
+    "q": "While she ____, it started to rain.",
+    "opts": [
+     "was walking",
+     "walked",
+     "were walking",
+     "walks"
+    ],
+    "why": "while + Handlung im Gange: was walking."
+   },
+   {
+    "t": "choice",
+    "q": "What ____ you doing at 8 pm?",
+    "opts": [
+     "were",
+     "was",
+     "did",
+     "are"
+    ],
+    "why": "you → were."
+   },
+   {
+    "t": "choice",
+    "q": "He ____ sleeping when I arrived.",
+    "opts": [
+     "wasn't",
+     "weren't",
+     "didn't",
+     "isn't"
+    ],
+    "why": "he → wasn't."
+   },
+   {
+    "t": "choice",
+    "q": "We were having lunch ____ the doorbell rang.",
+    "opts": [
+     "when",
+     "while",
+     "during",
+     "since"
+    ],
+    "why": "Das Kurze unterbricht: when.",
+    "lv": "k"
+   },
+   {
+    "t": "type",
+    "q": "I ____ (study) at 7 o'clock last night.",
+    "a": [
+     "was studying"
+    ],
+    "full": "I was studying at 7 o'clock last night.",
+    "why": "I → was studying."
+   },
+   {
+    "t": "type",
+    "q": "The kids ____ (play) in the garden.",
+    "a": [
+     "were playing"
+    ],
+    "full": "The kids were playing in the garden.",
+    "why": "kids → were playing."
+   },
+   {
+    "t": "type",
+    "q": "He ____ (not / listen) to the teacher.",
+    "a": [
+     "wasn't listening",
+     "was not listening"
+    ],
+    "full": "He wasn't listening to the teacher.",
+    "why": "he → wasn't listening."
+   },
+   {
+    "t": "type",
+    "q": "____ you (sleep) when I called?",
+    "a": [
+     "Were"
+    ],
+    "full": "Were you sleeping when I called?",
+    "why": "you → Were."
+   },
+   {
+    "t": "order",
+    "w": [
+     "I",
+     "was",
+     "reading",
+     "when",
+     "you",
+     "called."
+    ],
+    "why": "was reading … when + Simple Past."
+   },
+   {
+    "t": "order",
+    "w": [
+     "They",
+     "were",
+     "swimming",
+     "in",
+     "the",
+     "lake."
+    ],
+    "why": "were + -ing."
+   },
+   {
+    "t": "order",
+    "w": [
+     "What",
+     "were",
+     "you",
+     "doing",
+     "at",
+     "nine?"
+    ],
+    "why": "Frage: What were you doing?"
+   },
+   {
+    "t": "error",
+    "s": "We was playing cards.",
+    "bad": 1,
+    "fix": [
+     "were",
+     "are",
+     "is",
+     "be"
+    ],
+    "why": "we → were."
+   },
+   {
+    "t": "error",
+    "s": "She were reading a book.",
+    "bad": 1,
+    "fix": [
+     "was",
+     "is",
+     "are",
+     "be"
+    ],
+    "why": "she → was."
+   }
+  ]
+ },
+ {
+  "id": "pastperf",
+  "icon": "⏮️",
+  "title": "Past Perfect",
+  "book": "Grammatik · Aufbau",
+  "short": "was schon vorher passiert war",
+  "explain": {
+   "lead": "Das <b>Past Perfect</b> sagt: Etwas war <b>schon passiert</b>, bevor etwas anderes in der Vergangenheit geschah.",
+   "points": [
+    "Bildung: <b>had</b> + 3. Form (für alle Personen). I <b>had finished</b>. She <b>had left</b>.",
+    "Verneinung: <b>hadn't</b> + 3. Form. He <b>hadn't eaten</b> anything.",
+    "Frage: <b>Had</b> + Person + 3. Form? <b>Had</b> he <b>seen</b> the film before?",
+    "Signalwörter: <b>before, after, already, by the time, never … before</b>.",
+    "Zwei Ereignisse: das <b>frühere</b> im Past Perfect, das <b>spätere</b> im Simple Past: When I arrived, the film <b>had started</b>."
+   ],
+   "examples": [
+    {
+     "en": "When I arrived, the film [[had started]].",
+     "de": "Als ich ankam, hatte der Film schon begonnen."
+    },
+    {
+     "en": "She [[had finished]] before she went out.",
+     "de": "Sie war fertig, bevor sie ausging."
+    },
+    {
+     "en": "I [[had never seen]] snow before.",
+     "de": "Ich hatte vorher noch nie Schnee gesehen."
+    }
+   ],
+   "merk": "had + 3. Form: das, was zuerst passiert war. Das Spätere steht im Simple Past."
+  },
+  "items": [
+   {
+    "t": "choice",
+    "q": "When I arrived, the film ____ already started.",
+    "opts": [
+     "had",
+     "has",
+     "have",
+     "was"
+    ],
+    "why": "Früher passiert: had started."
+   },
+   {
+    "t": "choice",
+    "q": "She ____ finished her homework before she went out.",
+    "opts": [
+     "had",
+     "has",
+     "was",
+     "did"
+    ],
+    "why": "had finished."
+   },
+   {
+    "t": "choice",
+    "q": "He was tired because he ____ all night.",
+    "opts": [
+     "had worked",
+     "has worked",
+     "works",
+     "was work"
+    ],
+    "why": "Grund lag früher: had worked."
+   },
+   {
+    "t": "choice",
+    "q": "I realised that I ____ my keys at home.",
+    "opts": [
+     "had left",
+     "have left",
+     "leave",
+     "was leaving"
+    ],
+    "why": "had left."
+   },
+   {
+    "t": "choice",
+    "q": "They ____ never seen snow before they moved to Canada.",
+    "opts": [
+     "had",
+     "have",
+     "did",
+     "were"
+    ],
+    "why": "had never seen."
+   },
+   {
+    "t": "choice",
+    "q": "By the time we got there, the shop ____.",
+    "opts": [
+     "had closed",
+     "closed",
+     "has closed",
+     "was closing"
+    ],
+    "why": "Schon geschlossen, bevor wir kamen: had closed.",
+    "lv": "k"
+   },
+   {
+    "t": "type",
+    "q": "She had already ____ (leave) when I arrived.",
+    "a": [
+     "left"
+    ],
+    "full": "She had already left when I arrived.",
+    "why": "had + 3. Form: left."
+   },
+   {
+    "t": "type",
+    "q": "I ____ (not / eat) anything before the test.",
+    "a": [
+     "hadn't eaten",
+     "had not eaten"
+    ],
+    "full": "I hadn't eaten anything before the test.",
+    "why": "hadn't + 3. Form."
+   },
+   {
+    "t": "type",
+    "q": "They ____ (win) the game before the rain started.",
+    "a": [
+     "had won"
+    ],
+    "full": "They had won the game before the rain started.",
+    "why": "had + 3. Form."
+   },
+   {
+    "t": "type",
+    "q": "Had he ____ (see) the film before?",
+    "a": [
+     "seen"
+    ],
+    "full": "Had he seen the film before?",
+    "why": "Had + 3. Form."
+   },
+   {
+    "t": "order",
+    "w": [
+     "I",
+     "had",
+     "never",
+     "been",
+     "to",
+     "London",
+     "before."
+    ],
+    "why": "had never been."
+   },
+   {
+    "t": "order",
+    "w": [
+     "She",
+     "said",
+     "that",
+     "she",
+     "had",
+     "lost",
+     "her",
+     "bag."
+    ],
+    "why": "had + 3. Form nach said that."
+   },
+   {
+    "t": "order",
+    "w": [
+     "When",
+     "we",
+     "arrived,",
+     "the",
+     "train",
+     "had",
+     "left."
+    ],
+    "why": "Spätere Handlung Simple Past, frühere had left."
+   },
+   {
+    "t": "error",
+    "s": "When I got home, my sister has already gone to bed.",
+    "bad": 6,
+    "fix": [
+     "had",
+     "have",
+     "was",
+     "is"
+    ],
+    "why": "Beides in der Vergangenheit, das Frühere: had gone."
+   },
+   {
+    "t": "error",
+    "s": "He had went home before ten.",
+    "bad": 2,
+    "fix": [
+     "gone",
+     "go",
+     "going",
+     "goed"
+    ],
+    "why": "had + 3. Form: gone."
+   }
+  ]
+ },
+ {
+  "id": "pronouns",
+  "icon": "👥",
+  "title": "Fürwörter: I, me, my, mine",
+  "book": "Grammatik · Aufbau",
+  "short": "wer macht was mit wem?",
+  "explain": {
+   "lead": "Englische Fürwörter ändern ihre Form – je nachdem, ob sie <b>handeln</b>, <b>etwas bekommen</b> oder <b>etwas besitzen</b>.",
+   "points": [
+    "<b>Handelnde Person</b>: I, you, he, she, it, we, they. <b>She</b> is my friend.",
+    "<b>Mich / mir / ihn …</b> nach Verb oder Präposition: me, you, him, her, it, us, them. Give <b>me</b> the book. Look at <b>them</b>.",
+    "<b>Mein / dein …</b> vor einem Nomen: my, your, his, her, its, our, their. <b>My</b> bike is new.",
+    "<b>Meiner / deiner …</b> allein, ohne Nomen: mine, yours, his, hers, ours, theirs. That bag is <b>mine</b>.",
+    "<b>Mich selbst</b>: myself, yourself, himself, herself, itself, ourselves, themselves. She hurt <b>herself</b>."
+   ],
+   "examples": [
+    {
+     "en": "Give [[me]] the book, please.",
+     "de": "Gib mir bitte das Buch."
+    },
+    {
+     "en": "That bag is [[mine]], not yours.",
+     "de": "Die Tasche gehört mir, nicht dir."
+    },
+    {
+     "en": "She hurt [[herself]] when she fell.",
+     "de": "Sie hat sich beim Sturz wehgetan."
+    }
+   ],
+   "merk": "I / me / my / mine. Nomen dahinter: my. Allein: mine. Selbst: myself."
+  },
+  "items": [
+   {
+    "t": "choice",
+    "q": "Give ____ the book, please.",
+    "opts": [
+     "me",
+     "I",
+     "my",
+     "mine"
+    ],
+    "why": "Nach dem Verb: me."
+   },
+   {
+    "t": "choice",
+    "q": "This is Anna. ____ is my best friend.",
+    "opts": [
+     "She",
+     "Her",
+     "Hers",
+     "Herself"
+    ],
+    "why": "Handelnde Person: She."
+   },
+   {
+    "t": "choice",
+    "q": "That bag is ____. It's not yours.",
+    "opts": [
+     "mine",
+     "my",
+     "me",
+     "I"
+    ],
+    "why": "Allein ohne Nomen: mine."
+   },
+   {
+    "t": "choice",
+    "q": "Tom and ____ are brothers.",
+    "opts": [
+     "I",
+     "me",
+     "my",
+     "mine"
+    ],
+    "why": "Handelnd: Tom and I."
+   },
+   {
+    "t": "choice",
+    "q": "I like Sam. I often play with ____.",
+    "opts": [
+     "him",
+     "he",
+     "his",
+     "himself"
+    ],
+    "why": "Nach Präposition: him."
+   },
+   {
+    "t": "choice",
+    "q": "She hurt ____ when she fell.",
+    "opts": [
+     "herself",
+     "her",
+     "hers",
+     "she"
+    ],
+    "why": "Sie verletzt sich selbst: herself.",
+    "lv": "k"
+   },
+   {
+    "t": "type",
+    "q": "That's Tom's bike. It's ____. (he)",
+    "a": [
+     "his"
+    ],
+    "full": "That's Tom's bike. It's his.",
+    "why": "Allein: his."
+   },
+   {
+    "t": "type",
+    "q": "We love ____ teacher. (we)",
+    "a": [
+     "our"
+    ],
+    "full": "We love our teacher.",
+    "why": "Vor Nomen: our."
+   },
+   {
+    "t": "type",
+    "q": "Can you help ____? (we)",
+    "a": [
+     "us"
+    ],
+    "full": "Can you help us?",
+    "why": "Nach dem Verb: us."
+   },
+   {
+    "t": "type",
+    "q": "Is this pen ____? (you)",
+    "a": [
+     "yours"
+    ],
+    "full": "Is this pen yours?",
+    "why": "Allein: yours."
+   },
+   {
+    "t": "order",
+    "w": [
+     "She",
+     "gave",
+     "me",
+     "her",
+     "phone",
+     "number."
+    ],
+    "why": "gave me + her + Nomen."
+   },
+   {
+    "t": "order",
+    "w": [
+     "Is",
+     "this",
+     "umbrella",
+     "yours",
+     "or",
+     "mine?"
+    ],
+    "why": "yours or mine."
+   },
+   {
+    "t": "order",
+    "w": [
+     "They",
+     "are",
+     "looking",
+     "at",
+     "us."
+    ],
+    "why": "Nach at: us."
+   },
+   {
+    "t": "error",
+    "s": "Me and Tom are late.",
+    "bad": 0,
+    "fix": [
+     "I",
+     "My",
+     "Mine",
+     "Myself"
+    ],
+    "why": "Als Handelnder: Tom and I."
+   },
+   {
+    "t": "error",
+    "s": "The book is her.",
+    "bad": 3,
+    "fix": [
+     "hers",
+     "she",
+     "herself",
+     "her's"
+    ],
+    "why": "Allein ohne Nomen: hers."
+   }
+  ]
+ },
+ {
+  "id": "questions",
+  "icon": "❓",
+  "title": "Fragewörter und Fragen",
+  "book": "Grammatik · Aufbau",
+  "short": "who, what, where, when, why, how",
+  "explain": {
+   "lead": "Mit <b>Fragewörtern</b> fragst du nach Genauem. Die Frage hat meist die Reihenfolge: <b>Fragewort + do/does/did + Person + Verb</b>.",
+   "points": [
+    "<b>who</b> (wer), <b>what</b> (was), <b>where</b> (wo), <b>when</b> (wann), <b>why</b> (warum), <b>which</b> (welche/r), <b>whose</b> (wessen).",
+    "<b>How</b>: how old (wie alt), how long (wie lange), how often (wie oft), how much (wie viel, nicht zählbar), how many (wie viele, zählbar).",
+    "Mit do / does / did: <b>Where do</b> you live? <b>What time does</b> the film start?",
+    "Mit be: <b>Where is</b> the cat? <b>Who are</b> they?",
+    "Fragt das Fragewort nach dem Handelnden, steht <b>kein do</b>: <b>Who</b> lives here? (nicht: Who does live here?)"
+   ],
+   "examples": [
+    {
+     "en": "[[Where]] do you live?",
+     "de": "Wo wohnst du?"
+    },
+    {
+     "en": "[[How much]] is this jacket?",
+     "de": "Wie viel kostet diese Jacke?"
+    },
+    {
+     "en": "[[Whose]] bag is this?",
+     "de": "Wessen Tasche ist das?"
+    }
+   ],
+   "merk": "Fragewort + do/does/did + Person + Verb. Zählbar: how many, nicht zählbar: how much."
+  },
+  "items": [
+   {
+    "t": "choice",
+    "q": "____ is your birthday? — In June.",
+    "opts": [
+     "When",
+     "Where",
+     "Who",
+     "Why"
+    ],
+    "why": "Zeit: When."
+   },
+   {
+    "t": "choice",
+    "q": "____ do you live? — In Hamburg.",
+    "opts": [
+     "Where",
+     "When",
+     "What",
+     "Who"
+    ],
+    "why": "Ort: Where."
+   },
+   {
+    "t": "choice",
+    "q": "____ is that boy? — He's my cousin.",
+    "opts": [
+     "Who",
+     "What",
+     "Where",
+     "Whose"
+    ],
+    "why": "Person: Who."
+   },
+   {
+    "t": "choice",
+    "q": "____ do you go to the cinema? — Twice a month.",
+    "opts": [
+     "How often",
+     "How much",
+     "How long",
+     "How many"
+    ],
+    "why": "Häufigkeit: How often."
+   },
+   {
+    "t": "choice",
+    "q": "____ is this jacket? — It's 40 euros.",
+    "opts": [
+     "How much",
+     "How many",
+     "How long",
+     "How old"
+    ],
+    "why": "Preis: How much."
+   },
+   {
+    "t": "choice",
+    "q": "____ bag is this? — It's Jenny's.",
+    "opts": [
+     "Whose",
+     "Who",
+     "Who's",
+     "Which"
+    ],
+    "why": "Besitz: Whose.",
+    "lv": "k"
+   },
+   {
+    "t": "type",
+    "q": "____ is your teacher? — Mr Brown. (who / what / where)",
+    "a": [
+     "Who"
+    ],
+    "full": "Who is your teacher?",
+    "why": "Person: Who."
+   },
+   {
+    "t": "type",
+    "q": "____ old are you? — I'm twelve. (how / what)",
+    "a": [
+     "How"
+    ],
+    "full": "How old are you?",
+    "why": "how old."
+   },
+   {
+    "t": "type",
+    "q": "____ do you get up? — At seven. (When / What time)",
+    "a": [
+     "What time",
+     "When"
+    ],
+    "full": "What time do you get up?",
+    "why": "Uhrzeit: What time / When."
+   },
+   {
+    "t": "type",
+    "q": "____ many brothers have you got? — Two. (how / what)",
+    "a": [
+     "How"
+    ],
+    "full": "How many brothers have you got?",
+    "why": "zählbar: How many."
+   },
+   {
+    "t": "order",
+    "w": [
+     "Where",
+     "do",
+     "you",
+     "come",
+     "from?"
+    ],
+    "why": "Fragewort + do + Person."
+   },
+   {
+    "t": "order",
+    "w": [
+     "How",
+     "long",
+     "is",
+     "the",
+     "film?"
+    ],
+    "why": "How long + is."
+   },
+   {
+    "t": "order",
+    "w": [
+     "Why",
+     "didn't",
+     "you",
+     "call",
+     "me?"
+    ],
+    "why": "Why + didn't + Person + Verb."
+   },
+   {
+    "t": "error",
+    "s": "Where does you live?",
+    "bad": 1,
+    "fix": [
+     "do",
+     "did",
+     "are",
+     "is"
+    ],
+    "why": "you → do."
+   },
+   {
+    "t": "error",
+    "s": "How much brothers have you got?",
+    "bad": 1,
+    "fix": [
+     "many",
+     "old",
+     "long",
+     "often"
+    ],
+    "why": "Brüder sind zählbar: how many."
+   }
+  ]
+ },
+ {
+  "id": "advadj",
+  "icon": "🌟",
+  "title": "Adjektiv oder Adverb",
+  "book": "Grammatik · Aufbau",
+  "short": "good / well, quick / quickly",
+  "explain": {
+   "lead": "<b>Adjektive</b> beschreiben Nomen (ein <i>schneller</i> Läufer), <b>Adverbien</b> beschreiben Verben (er läuft <i>schnell</i>).",
+   "points": [
+    "Adjektiv bei Nomen und nach <b>be, look, smell, taste, feel</b>: a careful driver, The soup smells <b>good</b>.",
+    "Adverb meist mit <b>-ly</b>: slow → slowly, careful → carefully, quick → quickly.",
+    "<b>good</b> ist das Adjektiv, <b>well</b> das Adverb: She is a good singer. She sings <b>well</b>.",
+    "Gleiche Form: <b>fast, hard, late, early</b>. He runs <b>fast</b>. They worked <b>hard</b>.",
+    "<b>hardly</b> heißt „kaum“: She <b>hardly</b> ever goes out."
+   ],
+   "examples": [
+    {
+     "en": "She sings very [[well]].",
+     "de": "Sie singt sehr gut."
+    },
+    {
+     "en": "He is a [[careful]] driver.",
+     "de": "Er ist ein vorsichtiger Fahrer."
+    },
+    {
+     "en": "Please speak [[slowly]].",
+     "de": "Bitte sprich langsam."
+    }
+   ],
+   "merk": "Nomen → Adjektiv. Verb → Adverb (-ly). good → well. fast / hard bleiben gleich."
+  },
+  "items": [
+   {
+    "t": "choice",
+    "q": "She sings very ____.",
+    "opts": [
+     "well",
+     "good",
+     "goodly",
+     "best"
+    ],
+    "why": "Verb → Adverb: well."
+   },
+   {
+    "t": "choice",
+    "q": "He is a ____ driver.",
+    "opts": [
+     "careful",
+     "carefully",
+     "carefuly",
+     "care"
+    ],
+    "why": "Vor Nomen: Adjektiv."
+   },
+   {
+    "t": "choice",
+    "q": "Please speak ____.",
+    "opts": [
+     "slowly",
+     "slow",
+     "slowlier",
+     "slowness"
+    ],
+    "why": "Zum Verb: slowly."
+   },
+   {
+    "t": "choice",
+    "q": "The soup smells ____.",
+    "opts": [
+     "good",
+     "well",
+     "goodly",
+     "nicely"
+    ],
+    "why": "Nach smell: Adjektiv good."
+   },
+   {
+    "t": "choice",
+    "q": "They worked ____ and finished early.",
+    "opts": [
+     "hard",
+     "hardly",
+     "hardy",
+     "harden"
+    ],
+    "why": "fleißig: hard."
+   },
+   {
+    "t": "choice",
+    "q": "She ____ ever goes out. She stays at home.",
+    "opts": [
+     "hardly",
+     "hard",
+     "hardy",
+     "hardness"
+    ],
+    "why": "kaum jemals: hardly.",
+    "lv": "k"
+   },
+   {
+    "t": "type",
+    "q": "He runs very ____. (fast)",
+    "a": [
+     "fast"
+    ],
+    "full": "He runs very fast.",
+    "why": "fast bleibt fast."
+   },
+   {
+    "t": "type",
+    "q": "It was a ____ test. (easy)",
+    "a": [
+     "easy"
+    ],
+    "full": "It was an easy test.",
+    "why": "Vor Nomen: easy."
+   },
+   {
+    "t": "type",
+    "q": "She answered ____. (quick)",
+    "a": [
+     "quickly"
+    ],
+    "full": "She answered quickly.",
+    "why": "Zum Verb: quickly."
+   },
+   {
+    "t": "type",
+    "q": "He plays the guitar ____. (good)",
+    "a": [
+     "well"
+    ],
+    "full": "He plays the guitar well.",
+    "why": "Zum Verb: well."
+   },
+   {
+    "t": "order",
+    "w": [
+     "She",
+     "speaks",
+     "English",
+     "very",
+     "well."
+    ],
+    "why": "Adverb am Ende."
+   },
+   {
+    "t": "order",
+    "w": [
+     "He",
+     "is",
+     "a",
+     "slow",
+     "walker."
+    ],
+    "why": "Adjektiv vor dem Nomen."
+   },
+   {
+    "t": "order",
+    "w": [
+     "He",
+     "drives",
+     "very",
+     "carefully."
+    ],
+    "why": "Adverb nach dem Verb."
+   },
+   {
+    "t": "error",
+    "s": "She dances beautiful.",
+    "bad": 2,
+    "fix": [
+     "beautifully",
+     "beautifuls",
+     "beauty",
+     "beautify"
+    ],
+    "why": "Zum Verb: beautifully."
+   },
+   {
+    "t": "error",
+    "s": "He plays tennis good.",
+    "bad": 3,
+    "fix": [
+     "well",
+     "best",
+     "goodly",
+     "better"
+    ],
+    "why": "Zum Verb: well."
+   }
+  ]
+ },
+ {
+  "id": "modal2",
+  "icon": "🚦",
+  "title": "must, mustn't, needn't, may, might",
+  "book": "Grammatik · Aufbau",
+  "short": "müssen, nicht dürfen, nicht brauchen, vielleicht",
+  "explain": {
+   "lead": "Diese Modalverben sagen, was <b>Pflicht</b>, <b>verboten</b>, <b>unnötig</b> oder nur <b>möglich</b> ist. Danach steht immer die <b>Grundform</b> ohne to.",
+   "points": [
+    "<b>must</b> = müssen: You <b>must</b> wear a helmet.",
+    "<b>mustn't</b> = nicht dürfen (verboten!): You <b>mustn't</b> smoke here.",
+    "<b>needn't</b> = nicht brauchen (unnötig): You <b>needn't</b> come. I can go alone.",
+    "<b>may / might</b> = vielleicht, möglich: It <b>might</b> rain later. <b>May</b> I use your phone? ist die höfliche Bitte.",
+    "Vermutung: <b>must be</b> = bestimmt, <b>can't be</b> = unmöglich: He <b>must</b> be at home. She <b>can't</b> be at school. It's Sunday."
+   ],
+   "examples": [
+    {
+     "en": "You [[mustn't]] smoke here.",
+     "de": "Du darfst hier nicht rauchen."
+    },
+    {
+     "en": "You [[needn't]] come with me.",
+     "de": "Du musst nicht mitkommen."
+    },
+    {
+     "en": "It [[might]] rain later.",
+     "de": "Es regnet vielleicht später."
+    }
+   ],
+   "merk": "mustn't = verboten. needn't = unnötig. might = vielleicht. must be = bestimmt, can't be = unmöglich."
+  },
+  "items": [
+   {
+    "t": "choice",
+    "q": "You ____ smoke here. It's forbidden.",
+    "opts": [
+     "mustn't",
+     "needn't",
+     "may",
+     "might"
+    ],
+    "why": "verboten: mustn't."
+   },
+   {
+    "t": "choice",
+    "q": "You ____ come with me. I can go alone.",
+    "opts": [
+     "needn't",
+     "mustn't",
+     "can't",
+     "must"
+    ],
+    "why": "unnötig: needn't."
+   },
+   {
+    "t": "choice",
+    "q": "It ____ rain later, so take an umbrella.",
+    "opts": [
+     "might",
+     "must",
+     "need",
+     "mustn't"
+    ],
+    "why": "möglich: might."
+   },
+   {
+    "t": "choice",
+    "q": "____ I use your phone, please?",
+    "opts": [
+     "May",
+     "Must",
+     "Need",
+     "Might"
+    ],
+    "why": "höfliche Bitte: May I …?"
+   },
+   {
+    "t": "choice",
+    "q": "He ____ be at home. His car is outside.",
+    "opts": [
+     "must",
+     "mustn't",
+     "needn't",
+     "may not"
+    ],
+    "why": "bestimmt: must be."
+   },
+   {
+    "t": "choice",
+    "q": "She ____ be at school. It's Sunday.",
+    "opts": [
+     "can't",
+     "mustn't",
+     "needn't",
+     "may"
+    ],
+    "why": "unmöglich: can't be.",
+    "lv": "k"
+   },
+   {
+    "t": "type",
+    "q": "We ____ (must / not) be late.",
+    "a": [
+     "mustn't",
+     "must not"
+    ],
+    "full": "We mustn't be late.",
+    "why": "verboten: mustn't."
+   },
+   {
+    "t": "type",
+    "q": "You ____ (need / not) bring food.",
+    "a": [
+     "needn't",
+     "need not",
+     "don't need to"
+    ],
+    "full": "You needn't bring food.",
+    "why": "unnötig: needn't."
+   },
+   {
+    "t": "type",
+    "q": "It ____ be true. I don't believe it. (can / not)",
+    "a": [
+     "can't"
+    ],
+    "full": "It can't be true.",
+    "why": "unmöglich: can't."
+   },
+   {
+    "t": "type",
+    "q": "It's so late. They ____ be sleeping now. (must)",
+    "a": [
+     "must"
+    ],
+    "full": "They must be sleeping now.",
+    "why": "bestimmt: must."
+   },
+   {
+    "t": "order",
+    "w": [
+     "You",
+     "mustn't",
+     "tell",
+     "anyone."
+    ],
+    "why": "mustn't + Grundform."
+   },
+   {
+    "t": "order",
+    "w": [
+     "It",
+     "might",
+     "snow",
+     "tonight."
+    ],
+    "why": "might + Grundform."
+   },
+   {
+    "t": "order",
+    "w": [
+     "You",
+     "needn't",
+     "wait",
+     "for",
+     "me."
+    ],
+    "why": "needn't + Grundform."
+   },
+   {
+    "t": "error",
+    "s": "It maybe rain tomorrow.",
+    "bad": 1,
+    "fix": [
+     "might",
+     "must",
+     "need",
+     "should"
+    ],
+    "why": "maybe ist kein Verb: It might rain."
+   },
+   {
+    "t": "error",
+    "s": "You mustn't bring a present. It's not necessary.",
+    "bad": 1,
+    "fix": [
+     "needn't",
+     "must",
+     "can",
+     "may"
+    ],
+    "why": "unnötig, nicht verboten: needn't."
+   }
+  ]
+ },
+ {
+  "id": "linking",
+  "icon": "🧱",
+  "title": "Satzverbinder",
+  "book": "Grammatik · Aufbau",
+  "short": "because, so, but, although, however",
+  "explain": {
+   "lead": "<b>Satzverbinder</b> zeigen, wie zwei Aussagen zusammenhängen: Grund, Folge, Gegensatz.",
+   "points": [
+    "<b>because</b> = weil (Grund): I stayed home <b>because</b> I was ill.",
+    "<b>so</b> = also, deshalb (Folge): It was raining, <b>so</b> we took an umbrella.",
+    "<b>but</b> = aber (Gegensatz): He is rich <b>but</b> he isn't happy.",
+    "<b>although</b> = obwohl (Gegensatz im Nebensatz): <b>Although</b> it was cold, we went swimming.",
+    "<b>however</b> = jedoch (am Satzanfang, mit Komma): She was tired. <b>However</b>, she did her homework. <b>Despite</b> + Nomen: Despite the rain, we played."
+   ],
+   "examples": [
+    {
+     "en": "I stayed at home [[because]] I was ill.",
+     "de": "Ich blieb zu Hause, weil ich krank war."
+    },
+    {
+     "en": "[[Although]] it was cold, we went swimming.",
+     "de": "Obwohl es kalt war, gingen wir schwimmen."
+    },
+    {
+     "en": "It was raining, [[so]] we took an umbrella.",
+     "de": "Es regnete, also nahmen wir einen Schirm mit."
+    }
+   ],
+   "merk": "because = Grund, so = Folge, but = Gegensatz, although = obwohl, however = jedoch."
+  },
+  "items": [
+   {
+    "t": "choice",
+    "q": "I stayed at home ____ I was ill.",
+    "opts": [
+     "because",
+     "so",
+     "but",
+     "although"
+    ],
+    "why": "Grund: because."
+   },
+   {
+    "t": "choice",
+    "q": "It was raining, ____ we took an umbrella.",
+    "opts": [
+     "so",
+     "because",
+     "but",
+     "although"
+    ],
+    "why": "Folge: so."
+   },
+   {
+    "t": "choice",
+    "q": "He is rich ____ he isn't happy.",
+    "opts": [
+     "but",
+     "so",
+     "because",
+     "or"
+    ],
+    "why": "Gegensatz: but."
+   },
+   {
+    "t": "choice",
+    "q": "____ it was cold, we went swimming.",
+    "opts": [
+     "Although",
+     "Because",
+     "So",
+     "But"
+    ],
+    "why": "Gegensatz: Although."
+   },
+   {
+    "t": "choice",
+    "q": "She was tired. ____, she did her homework.",
+    "opts": [
+     "However",
+     "Because",
+     "Although",
+     "So that"
+    ],
+    "why": "Satzanfang: However,"
+   },
+   {
+    "t": "choice",
+    "q": "We went out ____ the rain.",
+    "opts": [
+     "despite",
+     "although",
+     "because",
+     "but"
+    ],
+    "why": "vor Nomen: despite.",
+    "lv": "k"
+   },
+   {
+    "t": "type",
+    "q": "I like tea ____ I don't like coffee. (but / so)",
+    "a": [
+     "but"
+    ],
+    "full": "I like tea but I don't like coffee.",
+    "why": "Gegensatz: but."
+   },
+   {
+    "t": "type",
+    "q": "She was late ____ the bus broke down. (because / so)",
+    "a": [
+     "because"
+    ],
+    "full": "She was late because the bus broke down.",
+    "why": "Grund: because."
+   },
+   {
+    "t": "type",
+    "q": "____ he was tired, he kept working. (Although / Because)",
+    "a": [
+     "Although"
+    ],
+    "full": "Although he was tired, he kept working.",
+    "why": "Gegensatz: Although."
+   },
+   {
+    "t": "type",
+    "q": "He was ill, ____ he went to the doctor. (but / so)",
+    "a": [
+     "so"
+    ],
+    "full": "He was ill, so he went to the doctor.",
+    "why": "Folge: so."
+   },
+   {
+    "t": "order",
+    "w": [
+     "I",
+     "stayed",
+     "at",
+     "home",
+     "because",
+     "I",
+     "was",
+     "ill."
+    ],
+    "why": "Grund mit because."
+   },
+   {
+    "t": "order",
+    "w": [
+     "Although",
+     "it",
+     "was",
+     "cold,",
+     "we",
+     "played",
+     "outside."
+    ],
+    "why": "Although + Nebensatz, Hauptsatz."
+   },
+   {
+    "t": "order",
+    "w": [
+     "She",
+     "was",
+     "tired,",
+     "but",
+     "she",
+     "kept",
+     "working."
+    ],
+    "why": "Gegensatz mit but."
+   },
+   {
+    "t": "error",
+    "s": "I was hungry, because I ate a sandwich.",
+    "bad": 3,
+    "fix": [
+     "so",
+     "but",
+     "although",
+     "or"
+    ],
+    "why": "Folge, nicht Grund: so."
+   },
+   {
+    "t": "error",
+    "s": "Despite he was ill, he came.",
+    "bad": 0,
+    "fix": [
+     "Although",
+     "Because",
+     "So",
+     "But"
+    ],
+    "why": "Vor einem Satz: Although (despite braucht ein Nomen)."
+   }
+  ]
+ },
+ {
+  "id": "deerr",
+  "icon": "🇩🇪",
+  "title": "Typische Fehler im Deutschen",
+  "book": "Grammatik · Aufbau",
+  "short": "das passiert fast allen",
+  "explain": {
+   "lead": "Manche Fehler entstehen, weil man <b>Deutsch Wort für Wort übersetzt</b>. Hier trainierst du die häufigsten Stolperfallen.",
+   "points": [
+    "Alter: <b>I am</b> twelve (nicht „I have twelve years“).",
+    "<b>bekommen</b> heißt <b>get</b>, nicht become: I <b>got</b> a bike. <b>become</b> heißt „werden“.",
+    "<b>lend</b> = verleihen, <b>borrow</b> = ausleihen. <b>make</b> (herstellen), <b>do</b> (tun), <b>take</b> a photo.",
+    "Nur Einzahl: <b>advice, information, news</b> (kein -s): good advice, The news is good.",
+    "Feste Verbindungen: interested <b>in</b>, afraid <b>of</b>, good <b>at</b>, look forward <b>to</b>."
+   ],
+   "examples": [
+    {
+     "en": "I [[am]] twelve years old.",
+     "de": "Ich bin zwölf Jahre alt."
+    },
+    {
+     "en": "I [[got]] a new phone for my birthday.",
+     "de": "Ich habe ein neues Handy zum Geburtstag bekommen."
+    },
+    {
+     "en": "She gave me good [[advice]].",
+     "de": "Sie gab mir einen guten Rat."
+    }
+   ],
+   "merk": "am statt have, get statt become, advice / information ohne -s, feste Präpositionen lernen."
+  },
+  "items": [
+   {
+    "t": "choice",
+    "q": "I ____ 13 years old.",
+    "opts": [
+     "am",
+     "have",
+     "make",
+     "get"
+    ],
+    "why": "Alter mit be: I am."
+   },
+   {
+    "t": "choice",
+    "q": "Can you ____ me your pen?",
+    "opts": [
+     "lend",
+     "borrow",
+     "leave",
+     "bring"
+    ],
+    "why": "Du gibst es her: lend."
+   },
+   {
+    "t": "choice",
+    "q": "Let's ____ a photo of the dog.",
+    "opts": [
+     "take",
+     "make",
+     "do",
+     "have"
+    ],
+    "why": "a photo: take."
+   },
+   {
+    "t": "choice",
+    "q": "He gave me good ____.",
+    "opts": [
+     "advice",
+     "advices",
+     "an advice",
+     "advise"
+    ],
+    "why": "advice ist nicht zählbar."
+   },
+   {
+    "t": "choice",
+    "q": "The news ____ very bad today.",
+    "opts": [
+     "is",
+     "are",
+     "were",
+     "be"
+    ],
+    "why": "news ist Einzahl: is."
+   },
+   {
+    "t": "type",
+    "q": "I'm interested ____ music. (preposition)",
+    "a": [
+     "in"
+    ],
+    "full": "I'm interested in music.",
+    "why": "interested in."
+   },
+   {
+    "t": "type",
+    "q": "He is good ____ maths. (preposition)",
+    "a": [
+     "at"
+    ],
+    "full": "He is good at maths.",
+    "why": "good at."
+   },
+   {
+    "t": "type",
+    "q": "Please, ____ me your book. (borrow / lend)",
+    "a": [
+     "lend"
+    ],
+    "full": "Please, lend me your book.",
+    "why": "Du gibst es her: lend."
+   },
+   {
+    "t": "order",
+    "w": [
+     "Can",
+     "you",
+     "lend",
+     "me",
+     "five",
+     "euros?"
+    ],
+    "why": "lend me."
+   },
+   {
+    "t": "order",
+    "w": [
+     "She",
+     "is",
+     "afraid",
+     "of",
+     "dogs."
+    ],
+    "why": "afraid of."
+   },
+   {
+    "t": "error",
+    "s": "I have 12 years.",
+    "bad": 1,
+    "fix": [
+     "am",
+     "is",
+     "are",
+     "make"
+    ],
+    "why": "Alter mit be: I am 12."
+   },
+   {
+    "t": "error",
+    "s": "He has become a present from his aunt.",
+    "bad": 2,
+    "fix": [
+     "got",
+     "make",
+     "made",
+     "take"
+    ],
+    "why": "bekommen = get: got."
+   },
+   {
+    "t": "error",
+    "s": "I do a photo of the dog.",
+    "bad": 1,
+    "fix": [
+     "take",
+     "make",
+     "have",
+     "get"
+    ],
+    "why": "a photo: take."
+   },
+   {
+    "t": "error",
+    "s": "She gave me many advices.",
+    "bad": 4,
+    "fix": [
+     "advice",
+     "advises",
+     "advise",
+     "adviced"
+    ],
+    "why": "advice hat keine Mehrzahl."
+   },
+   {
+    "t": "error",
+    "s": "I'm interested for music.",
+    "bad": 2,
+    "fix": [
+     "in",
+     "on",
+     "at",
+     "of"
+    ],
+    "why": "interested in."
+   }
+  ]
  }
 ]);
+/* Zusätzliche Aufgaben für die ersten Themen (angehängt, Aufgaben-Nummern bleiben stabil) */
+(function(){var X={
+ "be1": [
+  {
+   "t": "choice",
+   "q": "I ____ twelve years old.",
+   "opts": [
+    "am",
+    "is",
+    "are",
+    "be"
+   ],
+   "why": "Bei ich: am."
+  },
+  {
+   "t": "choice",
+   "q": "My parents ____ at work.",
+   "opts": [
+    "are",
+    "is",
+    "am",
+    "be"
+   ],
+   "why": "parents = Mehrzahl: are."
+  },
+  {
+   "t": "choice",
+   "q": "____ your sister a teacher?",
+   "opts": [
+    "Is",
+    "Are",
+    "Am",
+    "Do"
+   ],
+   "why": "sister = Einzahl: Is …?"
+  },
+  {
+   "t": "choice",
+   "q": "We ____ not in the garden.",
+   "opts": [
+    "are",
+    "is",
+    "am",
+    "be"
+   ],
+   "why": "we → are."
+  },
+  {
+   "t": "choice",
+   "q": "There ____ two bikes in the garage.",
+   "opts": [
+    "are",
+    "is",
+    "am",
+    "be"
+   ],
+   "why": "two bikes = Mehrzahl: There are."
+  },
+  {
+   "t": "choice",
+   "q": "Tom and I ____ best friends.",
+   "opts": [
+    "are",
+    "is",
+    "am",
+    "be"
+   ],
+   "why": "Tom and I = wir: are.",
+   "lv": "k"
+  },
+  {
+   "t": "type",
+   "q": "She ____ (be) my cousin.",
+   "a": [
+    "is"
+   ],
+   "full": "She is my cousin.",
+   "why": "she → is."
+  },
+  {
+   "t": "type",
+   "q": "I ____ (be not) hungry.",
+   "a": [
+    "am not",
+    "'m not"
+   ],
+   "full": "I am not hungry.",
+   "why": "ich → am not."
+  },
+  {
+   "t": "type",
+   "q": "____ you in my class? (be)",
+   "a": [
+    "Are",
+    "are"
+   ],
+   "full": "Are you in my class?",
+   "why": "Frage: Are you …?"
+  },
+  {
+   "t": "type",
+   "q": "The children ____ (be not) tired.",
+   "a": [
+    "aren't",
+    "are not"
+   ],
+   "full": "The children aren't tired.",
+   "why": "children = Mehrzahl: aren't."
+  },
+  {
+   "t": "order",
+   "w": [
+    "I",
+    "am",
+    "not",
+    "afraid",
+    "of",
+    "dogs."
+   ],
+   "why": "I am not."
+  },
+  {
+   "t": "order",
+   "w": [
+    "Are",
+    "your",
+    "friends",
+    "here?"
+   ],
+   "why": "Frage: Are vorn."
+  },
+  {
+   "t": "order",
+   "w": [
+    "There",
+    "are",
+    "five",
+    "apples",
+    "in",
+    "the",
+    "bag."
+   ],
+   "why": "There are + Mehrzahl."
+  },
+  {
+   "t": "error",
+   "s": "I is thirteen years old.",
+   "bad": 1,
+   "fix": [
+    "am",
+    "are",
+    "be",
+    "been"
+   ],
+   "why": "ich → am."
+  },
+  {
+   "t": "error",
+   "s": "There is three cats in the garden.",
+   "bad": 1,
+   "fix": [
+    "are",
+    "be",
+    "am",
+    "been"
+   ],
+   "why": "three cats = Mehrzahl: are."
+  }
+ ],
+ "pres1": [
+  {
+   "t": "choice",
+   "q": "He usually ____ to school by bike.",
+   "opts": [
+    "goes",
+    "go",
+    "is going",
+    "going"
+   ],
+   "why": "Gewohnheit, he: goes."
+  },
+  {
+   "t": "choice",
+   "q": "Listen! Someone ____ at the door.",
+   "opts": [
+    "is knocking",
+    "knocks",
+    "knock",
+    "are knocking"
+   ],
+   "why": "Jetzt gerade: is knocking."
+  },
+  {
+   "t": "choice",
+   "q": "My mum ____ coffee every morning.",
+   "opts": [
+    "drinks",
+    "drink",
+    "is drinking",
+    "drinking"
+   ],
+   "why": "every morning, she: drinks."
+  },
+  {
+   "t": "choice",
+   "q": "I ____ my homework right now.",
+   "opts": [
+    "am doing",
+    "do",
+    "does",
+    "doing"
+   ],
+   "why": "right now: am doing."
+  },
+  {
+   "t": "choice",
+   "q": "They ____ football every Saturday.",
+   "opts": [
+    "play",
+    "plays",
+    "are playing",
+    "playing"
+   ],
+   "why": "Gewohnheit, they: play."
+  },
+  {
+   "t": "choice",
+   "q": "She ____ to the radio at the moment.",
+   "opts": [
+    "is listening",
+    "listens",
+    "listen",
+    "are listening"
+   ],
+   "why": "at the moment: is listening.",
+   "lv": "k"
+  },
+  {
+   "t": "type",
+   "q": "They ____ (play) football every Saturday.",
+   "a": [
+    "play"
+   ],
+   "full": "They play football every Saturday.",
+   "why": "Gewohnheit: play."
+  },
+  {
+   "t": "type",
+   "q": "Look! It ____ (rain).",
+   "a": [
+    "is raining",
+    "'s raining"
+   ],
+   "full": "Look! It is raining.",
+   "why": "Jetzt gerade: is raining."
+  },
+  {
+   "t": "type",
+   "q": "He ____ (not / like) fish.",
+   "a": [
+    "doesn't like",
+    "does not like"
+   ],
+   "full": "He doesn't like fish.",
+   "why": "he: doesn't like."
+  },
+  {
+   "t": "type",
+   "q": "We ____ (watch) TV now.",
+   "a": [
+    "are watching",
+    "'re watching"
+   ],
+   "full": "We are watching TV now.",
+   "why": "now: are watching."
+  },
+  {
+   "t": "order",
+   "w": [
+    "She",
+    "doesn't",
+    "play",
+    "the",
+    "piano",
+    "on",
+    "Sundays."
+   ],
+   "why": "doesn't + Grundform."
+  },
+  {
+   "t": "order",
+   "w": [
+    "Are",
+    "you",
+    "listening",
+    "to",
+    "me?"
+   ],
+   "why": "Frage Progressive."
+  },
+  {
+   "t": "order",
+   "w": [
+    "My",
+    "brother",
+    "is",
+    "reading",
+    "a",
+    "book",
+    "now."
+   ],
+   "why": "is + -ing."
+  },
+  {
+   "t": "error",
+   "s": "He go to school every day.",
+   "bad": 1,
+   "fix": [
+    "goes",
+    "going",
+    "gone",
+    "is"
+   ],
+   "why": "he → goes."
+  },
+  {
+   "t": "error",
+   "s": "They is playing in the garden.",
+   "bad": 1,
+   "fix": [
+    "are",
+    "am",
+    "be",
+    "does"
+   ],
+   "why": "they → are playing."
+  }
+ ],
+ "past1": [
+  {
+   "t": "choice",
+   "q": "We ____ a great film yesterday.",
+   "opts": [
+    "saw",
+    "see",
+    "seen",
+    "have seen"
+   ],
+   "why": "yesterday: Simple Past saw."
+  },
+  {
+   "t": "choice",
+   "q": "She ____ her keys last week.",
+   "opts": [
+    "lost",
+    "loosed",
+    "lose",
+    "losed"
+   ],
+   "why": "lose → lost."
+  },
+  {
+   "t": "choice",
+   "q": "I ____ up at six this morning.",
+   "opts": [
+    "got",
+    "get",
+    "gotten",
+    "getted"
+   ],
+   "why": "get → got."
+  },
+  {
+   "t": "choice",
+   "q": "They ____ to Italy last summer.",
+   "opts": [
+    "went",
+    "go",
+    "gone",
+    "goed"
+   ],
+   "why": "go → went."
+  },
+  {
+   "t": "choice",
+   "q": "He ____ a letter to his friend.",
+   "opts": [
+    "wrote",
+    "write",
+    "written",
+    "writed"
+   ],
+   "why": "write → wrote."
+  },
+  {
+   "t": "choice",
+   "q": "The film ____ at nine and ended at eleven.",
+   "opts": [
+    "started",
+    "start",
+    "starts",
+    "were starting"
+   ],
+   "why": "Regelmäßig: started.",
+   "lv": "k"
+  },
+  {
+   "t": "type",
+   "q": "I ____ (buy) a new bike yesterday.",
+   "a": [
+    "bought"
+   ],
+   "full": "I bought a new bike yesterday.",
+   "why": "buy → bought."
+  },
+  {
+   "t": "type",
+   "q": "She ____ (come) home late.",
+   "a": [
+    "came"
+   ],
+   "full": "She came home late.",
+   "why": "come → came."
+  },
+  {
+   "t": "type",
+   "q": "We ____ (play) tennis last week.",
+   "a": [
+    "played"
+   ],
+   "full": "We played tennis last week.",
+   "why": "play → played."
+  },
+  {
+   "t": "type",
+   "q": "He ____ (take) a photo of the lake.",
+   "a": [
+    "took"
+   ],
+   "full": "He took a photo of the lake.",
+   "why": "take → took."
+  },
+  {
+   "t": "order",
+   "w": [
+    "We",
+    "visited",
+    "our",
+    "grandma",
+    "last",
+    "weekend."
+   ],
+   "why": "Simple Past + last weekend."
+  },
+  {
+   "t": "order",
+   "w": [
+    "He",
+    "drank",
+    "a",
+    "glass",
+    "of",
+    "milk."
+   ],
+   "why": "drink → drank."
+  },
+  {
+   "t": "order",
+   "w": [
+    "They",
+    "left",
+    "the",
+    "party",
+    "at",
+    "ten."
+   ],
+   "why": "leave → left."
+  },
+  {
+   "t": "error",
+   "s": "I buyed a new phone.",
+   "bad": 1,
+   "fix": [
+    "bought",
+    "buy",
+    "buys",
+    "buying"
+   ],
+   "why": "buy ist unregelmäßig: bought."
+  },
+  {
+   "t": "error",
+   "s": "She teached us English.",
+   "bad": 1,
+   "fix": [
+    "taught",
+    "teach",
+    "teaches",
+    "teaching"
+   ],
+   "why": "teach → taught."
+  }
+ ],
+ "past2": [
+  {
+   "t": "choice",
+   "q": "Did you ____ the film?",
+   "opts": [
+    "like",
+    "liked",
+    "likes",
+    "liking"
+   ],
+   "why": "Nach did: Grundform."
+  },
+  {
+   "t": "choice",
+   "q": "She didn't ____ to the party.",
+   "opts": [
+    "come",
+    "came",
+    "comes",
+    "coming"
+   ],
+   "why": "Nach didn't: Grundform."
+  },
+  {
+   "t": "choice",
+   "q": "____ they win the game?",
+   "opts": [
+    "Did",
+    "Do",
+    "Were",
+    "Does"
+   ],
+   "why": "Simple Past Frage: Did."
+  },
+  {
+   "t": "choice",
+   "q": "What ____ you do last night?",
+   "opts": [
+    "did",
+    "do",
+    "does",
+    "were"
+   ],
+   "why": "last night: did."
+  },
+  {
+   "t": "choice",
+   "q": "He didn't ____ his homework.",
+   "opts": [
+    "do",
+    "did",
+    "does",
+    "done"
+   ],
+   "why": "Nach didn't: Grundform."
+  },
+  {
+   "t": "choice",
+   "q": "Where ____ you go on holiday last year?",
+   "opts": [
+    "did",
+    "do",
+    "were",
+    "have"
+   ],
+   "why": "last year: did.",
+   "lv": "k"
+  },
+  {
+   "t": "type",
+   "q": "I ____ (not / watch) TV yesterday.",
+   "a": [
+    "didn't watch",
+    "did not watch"
+   ],
+   "full": "I didn't watch TV yesterday.",
+   "why": "didn't + Grundform."
+  },
+  {
+   "t": "type",
+   "q": "____ you see Tom yesterday?",
+   "a": [
+    "Did"
+   ],
+   "full": "Did you see Tom yesterday?",
+   "why": "Frage: Did."
+  },
+  {
+   "t": "type",
+   "q": "He ____ (not / go) to school.",
+   "a": [
+    "didn't go",
+    "did not go"
+   ],
+   "full": "He didn't go to school.",
+   "why": "didn't + go."
+  },
+  {
+   "t": "type",
+   "q": "What ____ they eat for dinner?",
+   "a": [
+    "did"
+   ],
+   "full": "What did they eat for dinner?",
+   "why": "did."
+  },
+  {
+   "t": "order",
+   "w": [
+    "Did",
+    "you",
+    "visit",
+    "your",
+    "aunt",
+    "yesterday?"
+   ],
+   "why": "Did + Person + Grundform."
+  },
+  {
+   "t": "order",
+   "w": [
+    "She",
+    "didn't",
+    "answer",
+    "the",
+    "phone."
+   ],
+   "why": "didn't + Grundform."
+  },
+  {
+   "t": "order",
+   "w": [
+    "Where",
+    "did",
+    "they",
+    "go",
+    "last",
+    "summer?"
+   ],
+   "why": "Fragewort + did."
+  },
+  {
+   "t": "error",
+   "s": "Did you went to the party?",
+   "bad": 2,
+   "fix": [
+    "go",
+    "goes",
+    "gone",
+    "going"
+   ],
+   "why": "Nach did: Grundform go."
+  },
+  {
+   "t": "error",
+   "s": "She didn't called me.",
+   "bad": 2,
+   "fix": [
+    "call",
+    "calls",
+    "calling",
+    "to call"
+   ],
+   "why": "Nach didn't: Grundform call."
+  }
+ ],
+ "modal1": [
+  {
+   "t": "choice",
+   "q": "You ____ wear a helmet. It's the law.",
+   "opts": [
+    "have to",
+    "should to",
+    "can to",
+    "are"
+   ],
+   "why": "Pflicht: have to."
+  },
+  {
+   "t": "choice",
+   "q": "I ____ swim when I was five.",
+   "opts": [
+    "could",
+    "can",
+    "should",
+    "must"
+   ],
+   "why": "Vergangenheit: could."
+  },
+  {
+   "t": "choice",
+   "q": "You ____ eat so many sweets. It's not healthy.",
+   "opts": [
+    "shouldn't",
+    "can",
+    "have to",
+    "will"
+   ],
+   "why": "Rat: shouldn't."
+  },
+  {
+   "t": "choice",
+   "q": "____ I open the window?",
+   "opts": [
+    "Can",
+    "Do",
+    "Am",
+    "Are"
+   ],
+   "why": "Frage: Can I …?"
+  },
+  {
+   "t": "choice",
+   "q": "She doesn't ____ get up early on Sundays.",
+   "opts": [
+    "have to",
+    "has to",
+    "must to",
+    "had to"
+   ],
+   "why": "doesn't + have to."
+  },
+  {
+   "t": "choice",
+   "q": "Yesterday we ____ wait for an hour.",
+   "opts": [
+    "had to",
+    "have to",
+    "must",
+    "should"
+   ],
+   "why": "gestern: had to.",
+   "lv": "k"
+  },
+  {
+   "t": "type",
+   "q": "He ____ (have to) clean his room.",
+   "a": [
+    "has to"
+   ],
+   "full": "He has to clean his room.",
+   "why": "he → has to."
+  },
+  {
+   "t": "type",
+   "q": "You ____ (should / not) shout.",
+   "a": [
+    "shouldn't",
+    "should not"
+   ],
+   "full": "You shouldn't shout.",
+   "why": "Rat: shouldn't."
+  },
+  {
+   "t": "type",
+   "q": "I ____ (can / not) find my keys.",
+   "a": [
+    "can't",
+    "cannot",
+    "can not"
+   ],
+   "full": "I can't find my keys.",
+   "why": "can't."
+  },
+  {
+   "t": "type",
+   "q": "____ you help me? (can)",
+   "a": [
+    "Can",
+    "Could"
+   ],
+   "full": "Can you help me?",
+   "why": "Frage: Can."
+  },
+  {
+   "t": "order",
+   "w": [
+    "You",
+    "should",
+    "drink",
+    "more",
+    "water."
+   ],
+   "why": "should + Grundform."
+  },
+  {
+   "t": "order",
+   "w": [
+    "I",
+    "can't",
+    "come",
+    "to",
+    "the",
+    "party."
+   ],
+   "why": "can't + Grundform."
+  },
+  {
+   "t": "order",
+   "w": [
+    "Do",
+    "we",
+    "have",
+    "to",
+    "wear",
+    "uniforms?"
+   ],
+   "why": "Frage mit have to: Do we have to …?"
+  },
+  {
+   "t": "error",
+   "s": "He can swims very well.",
+   "bad": 2,
+   "fix": [
+    "swim",
+    "swam",
+    "swum",
+    "to swim"
+   ],
+   "why": "Nach can: Grundform."
+  },
+  {
+   "t": "error",
+   "s": "She have to work today.",
+   "bad": 1,
+   "fix": [
+    "has",
+    "had",
+    "having",
+    "is"
+   ],
+   "why": "she → has to."
+  }
+ ],
+ "will1": [
+  {
+   "t": "choice",
+   "q": "Wait! I ____ help you with the bag.",
+   "opts": [
+    "will",
+    "am going to",
+    "do",
+    "would"
+   ],
+   "why": "spontan: will."
+  },
+  {
+   "t": "choice",
+   "q": "We ____ visit Grandma on Sunday. We've got the tickets.",
+   "opts": [
+    "are going to",
+    "will",
+    "are",
+    "do"
+   ],
+   "why": "geplant: going to."
+  },
+  {
+   "t": "choice",
+   "q": "The phone is ringing. — I ____ get it.",
+   "opts": [
+    "'ll",
+    "'m going to",
+    "do",
+    "have"
+   ],
+   "why": "spontan: I'll."
+  },
+  {
+   "t": "choice",
+   "q": "I promise I ____ tell anyone.",
+   "opts": [
+    "won't",
+    "don't",
+    "am not",
+    "isn't"
+   ],
+   "why": "Versprechen: won't."
+  },
+  {
+   "t": "choice",
+   "q": "Look at the dark clouds! It ____ rain.",
+   "opts": [
+    "is going to",
+    "will",
+    "is",
+    "does"
+   ],
+   "why": "Anzeichen: going to."
+  },
+  {
+   "t": "choice",
+   "q": "Tom has bought paint. He ____ paint his room.",
+   "opts": [
+    "is going to",
+    "will",
+    "does",
+    "is"
+   ],
+   "why": "Plan: is going to.",
+   "lv": "k"
+  },
+  {
+   "t": "type",
+   "q": "I ____ (not / forget) your birthday.",
+   "a": [
+    "won't forget",
+    "will not forget"
+   ],
+   "full": "I won't forget your birthday.",
+   "why": "Versprechen: won't."
+  },
+  {
+   "t": "type",
+   "q": "They ____ (be going to) buy a house.",
+   "a": [
+    "are going to"
+   ],
+   "full": "They are going to buy a house.",
+   "why": "they: are going to."
+  },
+  {
+   "t": "type",
+   "q": "It's cold. I ____ (close) the window.",
+   "a": [
+    "will close",
+    "'ll close"
+   ],
+   "full": "It's cold. I will close the window.",
+   "why": "spontan: will."
+  },
+  {
+   "t": "type",
+   "q": "He ____ (not / be) late, I promise.",
+   "a": [
+    "won't be",
+    "will not be"
+   ],
+   "full": "He won't be late, I promise.",
+   "why": "won't be."
+  },
+  {
+   "t": "order",
+   "w": [
+    "I",
+    "will",
+    "call",
+    "you",
+    "tomorrow."
+   ],
+   "why": "will + Grundform."
+  },
+  {
+   "t": "order",
+   "w": [
+    "She",
+    "is",
+    "going",
+    "to",
+    "study",
+    "medicine."
+   ],
+   "why": "is going to + Grundform."
+  },
+  {
+   "t": "order",
+   "w": [
+    "Are",
+    "you",
+    "going",
+    "to",
+    "watch",
+    "the",
+    "match?"
+   ],
+   "why": "Frage: Are you going to …?"
+  },
+  {
+   "t": "error",
+   "s": "He are going to buy a car.",
+   "bad": 1,
+   "fix": [
+    "is",
+    "am",
+    "be",
+    "will"
+   ],
+   "why": "he → is going to."
+  },
+  {
+   "t": "error",
+   "s": "We will goes to the cinema.",
+   "bad": 3,
+   "fix": [
+    "go",
+    "went",
+    "going",
+    "gone"
+   ],
+   "why": "Nach will: Grundform."
+  }
+ ],
+ "comp1": [
+  {
+   "t": "choice",
+   "q": "My sister is ____ than me.",
+   "opts": [
+    "taller",
+    "more tall",
+    "tallest",
+    "the taller"
+   ],
+   "why": "kurzes Adjektiv: taller."
+  },
+  {
+   "t": "choice",
+   "q": "This is the ____ film I've ever seen.",
+   "opts": [
+    "best",
+    "better",
+    "most good",
+    "goodest"
+   ],
+   "why": "good → best."
+  },
+  {
+   "t": "choice",
+   "q": "A car is ____ than a bike.",
+   "opts": [
+    "faster",
+    "more fast",
+    "fastest",
+    "fastly"
+   ],
+   "why": "fast → faster."
+  },
+  {
+   "t": "choice",
+   "q": "Maths is ____ than English for me.",
+   "opts": [
+    "more difficult",
+    "difficulter",
+    "most difficult",
+    "more difficulter"
+   ],
+   "why": "langes Adjektiv: more difficult."
+  },
+  {
+   "t": "choice",
+   "q": "She is the ____ girl in our class.",
+   "opts": [
+    "most intelligent",
+    "more intelligent",
+    "intelligentest",
+    "intelligenter"
+   ],
+   "why": "langes Adjektiv: the most intelligent."
+  },
+  {
+   "t": "choice",
+   "q": "Today is not as ____ as yesterday.",
+   "opts": [
+    "cold",
+    "colder",
+    "coldest",
+    "more cold"
+   ],
+   "why": "as … as + Grundform.",
+   "lv": "k"
+  },
+  {
+   "t": "type",
+   "q": "My bag is ____ (heavy) than yours.",
+   "a": [
+    "heavier"
+   ],
+   "full": "My bag is heavier than yours.",
+   "why": "heavy → heavier."
+  },
+  {
+   "t": "type",
+   "q": "He is the ____ (tall) boy in the team.",
+   "a": [
+    "tallest"
+   ],
+   "full": "He is the tallest boy in the team.",
+   "why": "the + tallest."
+  },
+  {
+   "t": "type",
+   "q": "This book is ____ (interesting) than that one.",
+   "a": [
+    "more interesting"
+   ],
+   "full": "This book is more interesting than that one.",
+   "why": "langes Adjektiv: more."
+  },
+  {
+   "t": "type",
+   "q": "Who is ____ (good) at chess, you or Tom?",
+   "a": [
+    "better"
+   ],
+   "full": "Who is better at chess, you or Tom?",
+   "why": "good → better."
+  },
+  {
+   "t": "order",
+   "w": [
+    "Tom",
+    "is",
+    "older",
+    "than",
+    "his",
+    "sister."
+   ],
+   "why": "older than."
+  },
+  {
+   "t": "order",
+   "w": [
+    "This",
+    "is",
+    "the",
+    "most",
+    "beautiful",
+    "beach",
+    "in",
+    "Spain."
+   ],
+   "why": "the most beautiful."
+  },
+  {
+   "t": "order",
+   "w": [
+    "My",
+    "bike",
+    "is",
+    "not",
+    "as",
+    "fast",
+    "as",
+    "yours."
+   ],
+   "why": "not as … as."
+  },
+  {
+   "t": "error",
+   "s": "He is taller as me.",
+   "bad": 3,
+   "fix": [
+    "than",
+    "then",
+    "that",
+    "like"
+   ],
+   "why": "Vergleich: taller than."
+  },
+  {
+   "t": "error",
+   "s": "It was the baddest day ever.",
+   "bad": 3,
+   "fix": [
+    "worst",
+    "worse",
+    "most bad",
+    "badder"
+   ],
+   "why": "bad → worst."
+  }
+ ],
+ "quant1": [
+  {
+   "t": "choice",
+   "q": "There aren't ____ apples left.",
+   "opts": [
+    "any",
+    "some",
+    "a",
+    "an"
+   ],
+   "why": "Verneinung: any."
+  },
+  {
+   "t": "choice",
+   "q": "Would you like ____ tea?",
+   "opts": [
+    "some",
+    "any",
+    "a",
+    "an"
+   ],
+   "why": "Angebot: some."
+  },
+  {
+   "t": "choice",
+   "q": "Do we have ____ milk?",
+   "opts": [
+    "any",
+    "some",
+    "a",
+    "an"
+   ],
+   "why": "Frage: any."
+  },
+  {
+   "t": "choice",
+   "q": "There is ____ water in the bottle.",
+   "opts": [
+    "some",
+    "an",
+    "many",
+    "two"
+   ],
+   "why": "unzählbar: some."
+  },
+  {
+   "t": "choice",
+   "q": "I'd like ____ sugar, please.",
+   "opts": [
+    "some",
+    "any",
+    "a",
+    "many"
+   ],
+   "why": "Wunsch: some."
+  },
+  {
+   "t": "choice",
+   "q": "How ____ money do you have?",
+   "opts": [
+    "much",
+    "many",
+    "some",
+    "any"
+   ],
+   "why": "unzählbar: how much.",
+   "lv": "k"
+  },
+  {
+   "t": "type",
+   "q": "There isn't ____ juice in the fridge. (some / any)",
+   "a": [
+    "any"
+   ],
+   "full": "There isn't any juice in the fridge.",
+   "why": "Verneinung: any."
+  },
+  {
+   "t": "type",
+   "q": "There ____ (be) some books on the shelf.",
+   "a": [
+    "are"
+   ],
+   "full": "There are some books on the shelf.",
+   "why": "books: There are."
+  },
+  {
+   "t": "type",
+   "q": "Is there ____ bread? (some / any)",
+   "a": [
+    "any"
+   ],
+   "full": "Is there any bread?",
+   "why": "Frage: any."
+  },
+  {
+   "t": "type",
+   "q": "She has ____ friends here. (some / any)",
+   "a": [
+    "some"
+   ],
+   "full": "She has some friends here.",
+   "why": "Aussage: some."
+  },
+  {
+   "t": "order",
+   "w": [
+    "There",
+    "aren't",
+    "any",
+    "pens",
+    "on",
+    "the",
+    "desk."
+   ],
+   "why": "aren't any."
+  },
+  {
+   "t": "order",
+   "w": [
+    "Is",
+    "there",
+    "a",
+    "bank",
+    "near",
+    "here?"
+   ],
+   "why": "Is there a …?"
+  },
+  {
+   "t": "order",
+   "w": [
+    "We",
+    "have",
+    "some",
+    "cheese",
+    "and",
+    "bread."
+   ],
+   "why": "Aussage: some."
+  },
+  {
+   "t": "error",
+   "s": "There is some apples on the table.",
+   "bad": 1,
+   "fix": [
+    "are",
+    "be",
+    "am",
+    "been"
+   ],
+   "why": "apples = Mehrzahl: are."
+  },
+  {
+   "t": "error",
+   "s": "I haven't got some money.",
+   "bad": 3,
+   "fix": [
+    "any",
+    "a",
+    "an",
+    "many"
+   ],
+   "why": "Verneinung: any."
+  }
+ ],
+ "if1": [
+  {
+   "t": "choice",
+   "q": "If it rains, we ____ at home.",
+   "opts": [
+    "will stay",
+    "stayed",
+    "would stay",
+    "are staying"
+   ],
+   "why": "Typ 1: will + Grundform."
+  },
+  {
+   "t": "choice",
+   "q": "If you ____ hard, you will pass.",
+   "opts": [
+    "study",
+    "will study",
+    "studied",
+    "would study"
+   ],
+   "why": "if + Simple Present."
+  },
+  {
+   "t": "choice",
+   "q": "She will be angry if you ____ late.",
+   "opts": [
+    "are",
+    "will be",
+    "were",
+    "would be"
+   ],
+   "why": "if + Simple Present: are."
+  },
+  {
+   "t": "choice",
+   "q": "If I see him, I ____ him.",
+   "opts": [
+    "will tell",
+    "tell",
+    "told",
+    "would tell"
+   ],
+   "why": "Hauptsatz: will tell."
+  },
+  {
+   "t": "choice",
+   "q": "We will go for a walk if the weather ____ nice.",
+   "opts": [
+    "is",
+    "will be",
+    "was",
+    "would be"
+   ],
+   "why": "if + is."
+  },
+  {
+   "t": "choice",
+   "q": "What will happen if I ____ the red button?",
+   "opts": [
+    "press",
+    "will press",
+    "pressed",
+    "would press"
+   ],
+   "why": "if + Simple Present: press.",
+   "lv": "k"
+  },
+  {
+   "t": "type",
+   "q": "If he ____ (come), we will start.",
+   "a": [
+    "comes"
+   ],
+   "full": "If he comes, we will start.",
+   "why": "if + he comes."
+  },
+  {
+   "t": "type",
+   "q": "I ____ (call) you if I have time.",
+   "a": [
+    "will call",
+    "'ll call"
+   ],
+   "full": "I will call you if I have time.",
+   "why": "Hauptsatz: will."
+  },
+  {
+   "t": "type",
+   "q": "If they ____ (not / hurry), they will miss the bus.",
+   "a": [
+    "don't hurry",
+    "do not hurry"
+   ],
+   "full": "If they don't hurry, they will miss the bus.",
+   "why": "if + don't hurry."
+  },
+  {
+   "t": "type",
+   "q": "She ____ (be) happy if you give her a present.",
+   "a": [
+    "will be",
+    "'ll be"
+   ],
+   "full": "She will be happy if you give her a present.",
+   "why": "will be."
+  },
+  {
+   "t": "order",
+   "w": [
+    "If",
+    "you",
+    "help",
+    "me,",
+    "I",
+    "will",
+    "help",
+    "you."
+   ],
+   "why": "If + Present, will + Grundform."
+  },
+  {
+   "t": "order",
+   "w": [
+    "I",
+    "will",
+    "be",
+    "angry",
+    "if",
+    "you",
+    "are",
+    "late."
+   ],
+   "why": "Hauptsatz zuerst."
+  },
+  {
+   "t": "order",
+   "w": [
+    "If",
+    "it",
+    "snows,",
+    "we",
+    "will",
+    "build",
+    "a",
+    "snowman."
+   ],
+   "why": "If-Satz zuerst."
+  },
+  {
+   "t": "error",
+   "s": "If it will rain, we will stay home.",
+   "bad": 2,
+   "fix": [
+    "rains",
+    "rained",
+    "rain",
+    "raining"
+   ],
+   "why": "Nach if kein will: rains."
+  },
+  {
+   "t": "error",
+   "s": "If she pass the test, she will celebrate.",
+   "bad": 2,
+   "fix": [
+    "passes",
+    "passed",
+    "passing",
+    "to pass"
+   ],
+   "why": "she → passes."
+  }
+ ]
+};(window.GRAMMAR||[]).forEach(function(t){if(X[t.id])t.items=t.items.concat(X[t.id]);});})();
