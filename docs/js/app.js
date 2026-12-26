@@ -1611,7 +1611,7 @@
     var l = global.VTGR.list(), nx = global.VTGR.next(), h = "";
     if (nx) h += '<section class="card"><div class="eyebrow">Heute dran</div><h2 style="margin:6px 0 2px">' + esc(nx.icon) + ' ' + esc(nx.title) + '</h2><div class="small muted">' + esc(nx.book) + ' · ' + esc(nx.short) + '</div>' +
       '<p class="small" style="margin:8px 0 0">Erst eine kurze Erklärung, dann ' + 8 + ' Übungen.</p><button class="btn wide lg" data-act="gramstart" data-id="' + esc(nx.id) + '" style="margin-top:10px">' + (nx.lessons ? "Weiter üben ▶" : "Los geht\u2019s ▶") + '</button></section>';
-    h += '<section class="card"><div class="eyebrow">Basis-Grammatik nach Headlight 2</div><p class="small muted" style="margin:6px 0 10px">Das braucht jeder. Die Themen folgen dem Schulbuch.</p>' +
+    h += '<section class="card"><div class="eyebrow">Grammatik-Themen</div><p class="small muted" style="margin:6px 0 10px">Das braucht jeder: erst eine kurze Erklärung, dann Übungen. Das Etikett zeigt, wo das Thema im Schulbuch steht.</p>' +
       l.map(function (x) {
         return '<button class="unit gru' + (x.soon ? " soonu" : "") + '" ' + (x.soon ? "disabled" : 'data-act="gramstart" data-id="' + esc(x.id) + '"') + '><span class="ic">' + (x.soon ? "🔒" : esc(x.icon)) + '</span><span class="t"><b>' + esc(x.title) + '</b>' +
           '<span class="small muted" style="display:block">' + esc(x.book) + (x.soon ? " · kommt bald" : " · " + esc(x.short)) + '</span>' +
@@ -1663,8 +1663,8 @@
     var seg = detailUnit ? "units" : lernSeg, fach = MS[seg] ? "mathe" : "englisch";
     if (seg === "pfad" && !pfadOn) seg = "units";
     var sub = fach === "mathe" ? (contract ? [["mpfad", "🗺️ Pfad"]] : []).concat([["mueben", "✖️ Üben"], ["mwis", "💡 Wissen"], ["mstats", "📈 Fortschritt"]])
-      : (pfadOn ? [["pfad", "🗺️ Pfad"]] : []).concat([["units", "📚 Einheiten"], ["suche", "🔎 Suche"], ["stats", "📈 Fortschritt"]]);
-    var top = (mathOn ? segBar("lernfach", fach === "mathe" ? "fm" : "fe", [["fe", "🇬🇧 Englisch"], ["fm", "🧮 Mathe"]]) : "") + (mathOn ? segBar("lernen", seg === "gram" ? "units" : seg, sub).replace(/<button class="howto"[^>]*>[^<]*<\/button>/, "") : segBar("lernen", seg === "gram" ? "units" : seg, sub));
+      : (pfadOn ? [["pfad", "🗺️ Pfad"]] : []).concat([["units", "📚 Einheiten"]], global.VTGR ? [["gram", "🧩 Grammatik"]] : [], [["suche", "🔎 Suche"], ["stats", "📈 Fortschritt"]]);
+    var top = (mathOn ? segBar("lernfach", fach === "mathe" ? "fm" : "fe", [["fe", "🇬🇧 Englisch"], ["fm", "🧮 Mathe"]]) : "") + (mathOn ? segBar("lernen", seg, sub).replace(/<button class="howto"[^>]*>[^<]*<\/button>/, "") : segBar("lernen", seg, sub));
     if (detailUnit === "__verbs") return viewVerbList();
     if (detailUnit) return viewUnitDetail(detailUnit);
     if (seg === "stats") viewStats();
@@ -1674,7 +1674,7 @@
     else if (seg === "mueben") view.innerHTML = '<div class="stack">' + global.VTM.panel() + global.VTK.panel() + '</div>';
     else if (seg === "mwis") view.innerHTML = '<div class="stack"><div id="mathWis">' + global.VTK.wissen() + '</div></div>';
     else if (seg === "mstats") view.innerHTML = '<div class="stack">' + mstatsHtml() + '</div>';
-    else if (seg === "gram") view.innerHTML = '<div class="stack"><button class="backb" data-act="seg" data-g="lernen" data-v="units">← Zurück</button>' + gramHtml() + '</div>';
+    else if (seg === "gram") view.innerHTML = '<div class="stack">' + gramHtml() + verbCard() + '</div>';
     else {
       view.innerHTML = '<div class="stack">' + unitsHtml() + '</div>';
       $$("details.grp").forEach(function (d) { d.addEventListener("toggle", function () { openGroups[d.getAttribute("data-k")] = d.open; }); });
@@ -2377,10 +2377,10 @@
         : "Headlight 2 ist das Schulbuch. Klassen kannst du dazuschalten.") + '</p></div>';
     html += '</details>' + modiHtml("lern");
 
-    if (!biz) {
+    {
       var vs0 = S.verbStats();
       html += '<div class="row" style="gap:10px;align-items:stretch">' +
-        (global.VTGR ? '<button class="card" data-act="seg" data-g="lernen" data-v="gram" style="display:block;flex:1 1 0;min-width:0;text-align:left;cursor:pointer"><b>✏️ Grammatik</b><span class="small muted" style="display:block">Themen aus Headlight 2</span></button>' : '') +
+        (global.VTGR ? '<button class="card" data-act="seg" data-g="lernen" data-v="gram" style="display:block;flex:1 1 0;min-width:0;text-align:left;cursor:pointer"><b>🧩 Grammatik</b><span class="small muted" style="display:block">Themen mit Erklärung und Übungen</span></button>' : '') +
         '<button class="card" data-act="verblist" style="display:block;flex:1 1 0;min-width:0;text-align:left;cursor:pointer"><b>🔀 Unregelmäßige Verben</b><span class="small muted" style="display:block">' + vs0.seen + ' von ' + vs0.total + ' geübt · ' + vs0.mastered + ' sitzen</span></button></div>';
     }
     var byGroup = {}, order = [], guidedIds = {};

@@ -1,3 +1,10 @@
+## 2.218.0 – Reiter „Grammatik“ für alle Spuren
+
+- Lernen hat einen eigenen Reiter **🧩 Grammatik** (zwischen Einheiten und Suche), sichtbar in jeder Spur, auch Business und Prüfung.
+- Der Reiter zeigt „Heute dran“, die Grammatik-Themen und darunter die unregelmäßigen Verben (Üben, Nur Tippen, Verbenliste).
+- Die Kacheln in „Einheiten“ (Grammatik, Verben) erscheinen jetzt auch in der Business-Spur und führen in den neuen Reiter bzw. die Verbenliste.
+- Texte ohne Buchtitel: „Grammatik-Themen“; der Schulbuchbezug bleibt als Etikett am Thema.
+
 ## 2.217.1 – Läuft auch bei schlechtem Netz
 
 - Start sofort aus dem Speicher: Die App öffnet sich auch bei hängender oder sehr langsamer Verbindung nach unter einer Sekunde (vorher wartete der Service Worker ohne Zeitlimit auf das Netz).
