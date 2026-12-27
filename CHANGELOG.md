@@ -1,3 +1,10 @@
+## 2.227.0 – 125 weitere Wissens-Häppchen
+
+- **Je Fach 25 neue Häppchen** (Physik, Chemie, Biologie, Erde & Weltall, Gesellschaft & Alltag): insgesamt jetzt **150**. Die wichtigsten Grundlagen, die jedes Kind und jeder Erwachsene verstanden haben sollte (Kräfte, Energie, Stoffe, Körper, Klima, Weltall, Demokratie, Geld, Internet, Sicherheit).
+- Abzeichen-Leitern „Häppchen“ und „Quizfragen“ reichen bis 150, „Minuten Wissen“ bis 600. Schon erreichte Fach-Abzeichen bleiben erhalten.
+- Dashboard zeigt die neuen Gesamtzahlen (150, je Fach).
+- Texte sind selbst geschrieben (kein Wiktionary-Bestand) – bitte gegenlesen.
+
 ## 2.226.0 – Abzeichen für Wissen und Mathe
 
 - **Neue Rubrik „🔬 Wissen“** bei den Abzeichen: Häppchen gelesen (1 bis 25), Quizfragen richtig, Minuten Wissen und je Fach ein Abzeichen fürs Durchlesen (Physiker, Chemiker, Biologe, Entdecker, Allrounder).

@@ -1697,12 +1697,12 @@
     /* Wissen und Mathe (v2.226) */
     var wi = wissState(), wiIds = Object.keys(wi.read), wiRight = wiIds.filter(function (k) { return wi.read[k].q === 1; }).length, wiMin = Math.floor(((t.wissSec) || 0) / 60);
     var g11 = G("wissen", "Wissen", "🔬");
-    ladder(g11, "wsl", [1, 3, 5, 10, 15, 20, 25], wiIds.length, function (n) { return n === 1 ? "Neugierig" : n === 25 ? "Wissens-Profi" : n + " Häppchen"; }, function (n) { return n === 1 ? "Ein Wissens-Häppchen lesen" : n + " Wissens-Häppchen lesen"; });
-    ladder(g11, "wsq", [1, 5, 10, 15, 20, 25], wiRight, function (n) { return n === 1 ? "Schlaue Antwort" : n + " Quizfragen"; }, function (n) { return n + " Wissens-Quizfragen richtig beantworten"; });
-    ladder(g11, "wsm", [5, 15, 30, 60, 120, 300], wiMin, function (n) { return n + " Min. Wissen"; }, function (n) { return n + " Minuten Wissens-Häppchen lesen"; });
+    ladder(g11, "wsl", [1, 3, 5, 10, 15, 20, 25, 50, 75, 100, 150], wiIds.length, function (n) { return n === 1 ? "Neugierig" : n === 150 ? "Wissens-Profi" : n + " Häppchen"; }, function (n) { return n === 1 ? "Ein Wissens-Häppchen lesen" : n + " Wissens-Häppchen lesen"; });
+    ladder(g11, "wsq", [1, 5, 10, 15, 20, 25, 50, 75, 100, 150], wiRight, function (n) { return n === 1 ? "Schlaue Antwort" : n + " Quizfragen"; }, function (n) { return n + " Wissens-Quizfragen richtig beantworten"; });
+    ladder(g11, "wsm", [5, 15, 30, 60, 120, 300, 600], wiMin, function (n) { return n + " Min. Wissen"; }, function (n) { return n + " Minuten Wissens-Häppchen lesen"; });
     [["ph", "Physiker", "⚛️", "Physik"], ["ch", "Chemiker", "🧪", "Chemie"], ["bi", "Biologe", "🌱", "Biologie"], ["er", "Entdecker", "🌍", "Erde & Weltall"], ["ge", "Allrounder", "🏛️", "Gesellschaft & Alltag"]].forEach(function (f) {
       var all = (global.WISSEN || []).filter(function (x) { return x.f === f[0]; }), n = all.filter(function (x) { return wi.read[x.id]; }).length;
-      if (all.length) M(g11, "wsf-" + f[0], f[1], "rare", n >= all.length, "Alle " + all.length + " Häppchen aus " + f[3] + " lesen", f[2], n, all.length);
+      if (all.length) M(g11, "wsf-" + f[0], f[1], "rare", n >= all.length || !!(state.medalsGot && state.medalsGot["wsf-" + f[0]]), "Alle " + all.length + " Häppchen aus " + f[3] + " lesen", f[2], n, all.length);
     });
     var kf = (state.kopf && state.kopf.f) || {}, mf = (state.mal && state.mal.f) || {}, mOk = 0, mTypes = 0, mDays = 0;
     Object.keys(kf).forEach(function (k) { mOk += kf[k].ok || 0; if ((kf[k].ok || 0) >= 5) mTypes++; }); Object.keys(mf).forEach(function (k) { mOk += mf[k].ok || 0; });
@@ -1721,13 +1721,13 @@
   function medalList() { var l = []; medalGroups().forEach(function (g) { l = l.concat(g.items); }); return l; }
   /* Neu erreichte Abzeichen (ohne die Meilensteine, die checkBadges schon meldet): beim ersten Aufruf nur Bestand aufnehmen, sonst gäbe es für alles Alte ein Fenster */
   function checkMedals() {
-    var got = state.medalsGot || (state.medalsGot = {}), first = !state.medalsInit || (state.medalsVer || 0) < 3, out = [];
+    var got = state.medalsGot || (state.medalsGot = {}), first = !state.medalsInit || (state.medalsVer || 0) < 4, out = [];
     medalGroups().forEach(function (g) { if (g.id === "pass" || g.id === "start") return; g.items.forEach(function (m) {
       if (!m.owned || got[m.id]) return; got[m.id] = 1; if (!first) out.push({ id: m.id, n: m.label, d: m.how.replace(/ \(\d+\/\d+\)$/, "") });
     }); });
     var hw2 = state.hw || (state.hw = { seen: 0, mast: 0 }), st2 = stats(), al = [0, 0, 0, 0, 0]; Object.keys(state.w || {}).forEach(function (id) { if (byId[id]) al[levelOf(id)]++; });
     hw2.mast = Math.max(hw2.mast || 0, st2.dist[4], al[4]); hw2.seen = Math.max(hw2.seen || 0, st2.dist[1] + st2.dist[2] + st2.dist[3] + st2.dist[4], al[1] + al[2] + al[3] + al[4]);
-    state.medalsInit = 1; state.medalsVer = 3; return out;
+    state.medalsInit = 1; state.medalsVer = 4; return out;
   }
   function howText(x) {
     if (x.pass) return "Gibt es im " + x.pass + "-Pass";

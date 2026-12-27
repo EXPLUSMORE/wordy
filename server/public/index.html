@@ -1001,7 +1001,7 @@ details.sg .sgb{padding:0 0 12px}details.sg .sgb>.card{box-shadow:none;border:0;
   var MAL_K = { blitz: "⚡ Blitz", stimmts: "🤔 Stimmt's?", match: "🔗 Match" }, MAL_LV = { klein: "kleines 1×1", gross10: "großes 1×1 (bis 10)", gross25: "großes 1×1 (bis 25)" };
   function malMs(ms) { var s = Math.round(ms / 100) / 10, mi = Math.floor(s / 60); return mi + ":" + (s - mi * 60 < 10 ? "0" : "") + (s - mi * 60).toFixed(1).replace(".", ","); }
   /* Wissens-Häppchen (Lernen › Wissen): Lesezeit zählt zur Lernzeit; hier prüfbar: gezählte Zeit, gelesene Häppchen, Quizergebnisse */
-  var WISS_F = { ph: "⚛️ Physik", ch: "🧪 Chemie", bi: "🌱 Biologie", er: "🌍 Erde & Weltall", ge: "🏛️ Gesellschaft & Alltag" }, WISS_MAX = { ph: 6, ch: 5, bi: 6, er: 4, ge: 4 };
+  var WISS_F = { ph: "⚛️ Physik", ch: "🧪 Chemie", bi: "🌱 Biologie", er: "🌍 Erde & Weltall", ge: "🏛️ Gesellschaft & Alltag" }, WISS_MAX = { ph: 31, ch: 30, bi: 31, er: 29, ge: 29 };
   function fsec(x) { return x < 90 ? x + " Sek." : fmtMin(x); }
   function wissCard(r, m) {
     var a = r && r.wiss; if (!(a && a.total && a.total.runs)) return "";
