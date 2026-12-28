@@ -1,3 +1,8 @@
+## 2.227.4 – Sturmflut im Spiel
+
+- **Sturmflut** (3. Fehler bei Wasser-Ungetümen): Das Wasser schlägt bis zum oberen Rand, mit „STURMFLUT!“-Schriftzug, und weicht nach etwa 1,7 Sekunden zurück.
+- Das Wasser überlagert die Antworten nur **leicht**: Sie bleiben lesbar und antippbar (Pegel 2/3 ebenfalls durchsichtiger).
+
 ## 2.227.3 – Flut: Wasser bis zum Hals
 
 - Pegel 1/3 = 30 % Wasser, **2/3 = 58 % (bis zum Hals)** mit wütenden, hohen Wellen, dunklerem Wasser und wackelndem Bild.

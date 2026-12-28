@@ -2085,8 +2085,10 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
 #arFlood{position:fixed;left:0;right:0;bottom:0;height:0;z-index:70;pointer-events:none;background:linear-gradient(180deg,rgba(40,130,220,.42),rgba(10,60,140,.62));transition:height 1.1s cubic-bezier(.3,1.4,.5,1),background .6s;overflow:hidden}
 #arFlood i{position:absolute;left:-15%;top:-16px;width:130%;height:34px;border-radius:50%;background:rgba(225,243,255,.7);animation:flWave 2.6s ease-in-out infinite}
 #arFlood i:nth-child(2){top:-6px;opacity:.55;animation-duration:3.4s;animation-direction:reverse}#arFlood i:nth-child(3){top:6px;opacity:.35;animation-duration:2.1s}
-#arFlood.fl2{background:linear-gradient(180deg,rgba(10,70,170,.62),rgba(2,20,80,.85));animation:flShake .35s linear infinite}
+#arFlood.fl2{background:linear-gradient(180deg,rgba(10,70,170,.4),rgba(2,20,80,.55));animation:flShake .35s linear infinite}
 #arFlood.fl2 i{height:52px;top:-26px;background:rgba(235,248,255,.85);animation:flRage .9s ease-in-out infinite}#arFlood.fl2 i:nth-child(2){animation-duration:.7s;top:-14px}#arFlood.fl2 i:nth-child(3){animation-duration:1.1s;top:0}
+#arFlood.storm{background:linear-gradient(180deg,rgba(30,110,210,.34),rgba(2,15,70,.52));transition:height .5s ease-out}
+#arStormTx{position:fixed;left:0;right:0;top:14%;z-index:71;text-align:center;pointer-events:none;color:#fff;font:900 38px system-ui;text-shadow:0 4px 18px #001a4d,0 0 30px #5ec8ff;animation:flShake .35s linear infinite}
 #arFlood.fl2.calm{animation:none;background:linear-gradient(180deg,rgba(20,100,200,.5),rgba(5,40,110,.7))}#arFlood.fl2.calm i{height:36px;top:-18px;animation:flWave 2.4s ease-in-out infinite}
 #arFlood.fl1.calm i{animation-duration:4.2s}
 @keyframes flWave{0%,100%{transform:translateX(-5%)}50%{transform:translateX(5%)}}
@@ -2145,7 +2147,7 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
 </style>
 
 
-<script>window.WORDY_VERSION="2.227.2";window.WORDY_BUILD="8d12903eb2";</script>
+<script>window.WORDY_VERSION="2.227.3";window.WORDY_BUILD="6e065fac00";</script>
 </head>
 <body>
 <div id="app">
@@ -28749,7 +28751,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     }
   }
   var hbStorm = false;   // Herbst: Gewitter-Arena, je weniger Zeit, desto stärker der Wind
-  function stopClock() { var fe = document.getElementById("arFlood"); if (fe) fe.remove(); if (shufTimer) { clearInterval(shufTimer); shufTimer = null; } if (timer) clearInterval(timer); timer = null; if (hbStorm) { hbStorm = false; global.VTS2.storm(0); } }
+  function stopClock() { var fe = document.getElementById("arFlood"); if (fe) fe.remove(); var ft = document.getElementById("arStormTx"); if (ft) ft.remove(); if (shufTimer) { clearInterval(shufTimer); shufTimer = null; } if (timer) clearInterval(timer); timer = null; if (hbStorm) { hbStorm = false; global.VTS2.storm(0); } }
 
   /* ================= Modus 1: Match-Rausch ================= */
   function renderMatch() {
@@ -28822,7 +28824,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     if (cut) flash("🔥 −" + cut, "combo");
     if (hasMod("wasser")) {   /* Flut (v2.228): jeder Fehler hebt den Pegel; bei 3 kommt die Sturmflut und kostet ein weiteres Herz */
       run.flood = (run.flood || 0) + 1; run.fc = 0;
-      if (run.flood >= 3) { run.flood = 0; flash("🌊 Sturmflut! −1 ❤️", "combo"); if (run.eg && run.lives > 1) run.lives--; else if (!(hasMod("erde") && !run.shieldUsed)) return true; }
+      if (run.flood >= 3) { run.flood = 0; stormSurge(); flash("🌊 Sturmflut! −1 ❤️", "combo"); if (run.eg && run.lives > 1) run.lives--; else if (!(hasMod("erde") && !run.shieldUsed)) return true; }
       else flash("🌊 Flut " + run.flood + "/3 · weniger Zeit", "combo");
       floodPaint();
     }
@@ -28835,6 +28837,13 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     if (!run || run.done || !hasMod("wasser")) { if (el) el.remove(); return; }
     if (!el) { el = document.createElement("div"); el.id = "arFlood"; el.innerHTML = '<i></i><i></i><i></i>'; document.body.appendChild(el); }
     var f = run.flood || 0; el.className = "fl" + f + ((run.fc || 0) >= 2 ? " calm" : ""); el.style.height = ([0, 30, 58][f] || 0) + "%";
+  }
+  /* Sturmflut: das Wasser schlägt bis zum oberen Rand, überlagert die Antworten nur leicht (sie bleiben lesbar und antippbar) und weicht dann zurück */
+  function stormSurge() {
+    var el = document.getElementById("arFlood"); if (!el) { floodPaint(); el = document.getElementById("arFlood"); } if (!el) return;
+    el.className = "fl2 storm"; el.style.height = "100%";
+    var t = document.createElement("div"); t.id = "arStormTx"; t.textContent = "🌊 STURMFLUT!"; document.body.appendChild(t);
+    setTimeout(function () { if (t.parentNode) t.remove(); floodPaint(); }, 1700);
   }
   function floodDown() { if (!hasMod("wasser")) return; run.fc = (run.fc || 0) + 1; if (run.flood > 0 && run.chain % 5 === 0) { run.fc = 0; run.flood--; flash("🌊 Pegel sinkt " + run.flood + "/3", "ok"); floodPaint(); } }
   var shufTimer = null;

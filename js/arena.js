@@ -171,7 +171,7 @@
     }
   }
   var hbStorm = false;   // Herbst: Gewitter-Arena, je weniger Zeit, desto stärker der Wind
-  function stopClock() { var fe = document.getElementById("arFlood"); if (fe) fe.remove(); if (shufTimer) { clearInterval(shufTimer); shufTimer = null; } if (timer) clearInterval(timer); timer = null; if (hbStorm) { hbStorm = false; global.VTS2.storm(0); } }
+  function stopClock() { var fe = document.getElementById("arFlood"); if (fe) fe.remove(); var ft = document.getElementById("arStormTx"); if (ft) ft.remove(); if (shufTimer) { clearInterval(shufTimer); shufTimer = null; } if (timer) clearInterval(timer); timer = null; if (hbStorm) { hbStorm = false; global.VTS2.storm(0); } }
 
   /* ================= Modus 1: Match-Rausch ================= */
   function renderMatch() {
@@ -244,7 +244,7 @@
     if (cut) flash("🔥 −" + cut, "combo");
     if (hasMod("wasser")) {   /* Flut (v2.228): jeder Fehler hebt den Pegel; bei 3 kommt die Sturmflut und kostet ein weiteres Herz */
       run.flood = (run.flood || 0) + 1; run.fc = 0;
-      if (run.flood >= 3) { run.flood = 0; flash("🌊 Sturmflut! −1 ❤️", "combo"); if (run.eg && run.lives > 1) run.lives--; else if (!(hasMod("erde") && !run.shieldUsed)) return true; }
+      if (run.flood >= 3) { run.flood = 0; stormSurge(); flash("🌊 Sturmflut! −1 ❤️", "combo"); if (run.eg && run.lives > 1) run.lives--; else if (!(hasMod("erde") && !run.shieldUsed)) return true; }
       else flash("🌊 Flut " + run.flood + "/3 · weniger Zeit", "combo");
       floodPaint();
     }
@@ -257,6 +257,13 @@
     if (!run || run.done || !hasMod("wasser")) { if (el) el.remove(); return; }
     if (!el) { el = document.createElement("div"); el.id = "arFlood"; el.innerHTML = '<i></i><i></i><i></i>'; document.body.appendChild(el); }
     var f = run.flood || 0; el.className = "fl" + f + ((run.fc || 0) >= 2 ? " calm" : ""); el.style.height = ([0, 30, 58][f] || 0) + "%";
+  }
+  /* Sturmflut: das Wasser schlägt bis zum oberen Rand, überlagert die Antworten nur leicht (sie bleiben lesbar und antippbar) und weicht dann zurück */
+  function stormSurge() {
+    var el = document.getElementById("arFlood"); if (!el) { floodPaint(); el = document.getElementById("arFlood"); } if (!el) return;
+    el.className = "fl2 storm"; el.style.height = "100%";
+    var t = document.createElement("div"); t.id = "arStormTx"; t.textContent = "🌊 STURMFLUT!"; document.body.appendChild(t);
+    setTimeout(function () { if (t.parentNode) t.remove(); floodPaint(); }, 1700);
   }
   function floodDown() { if (!hasMod("wasser")) return; run.fc = (run.fc || 0) + 1; if (run.flood > 0 && run.chain % 5 === 0) { run.fc = 0; run.flood--; flash("🌊 Pegel sinkt " + run.flood + "/3", "ok"); floodPaint(); } }
   var shufTimer = null;
