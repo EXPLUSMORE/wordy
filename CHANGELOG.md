@@ -1,3 +1,8 @@
+## 2.227.3 – Flut: Wasser bis zum Hals
+
+- Pegel 1/3 = 30 % Wasser, **2/3 = 58 % (bis zum Hals)** mit wütenden, hohen Wellen, dunklerem Wasser und wackelndem Bild.
+- Zwei richtige Antworten in Folge beruhigen die Wellen, je 5 richtige in Folge senken den Pegel.
+
 ## 2.227.2 – Flut sichtbar und mit Zeitdruck
 
 - Wasser-Ungetüme: Ein **Wasserpegel** steigt mit jedem Fehler von unten ins Bild (mit Wellen, bei 2/3 dunkler) und sinkt wieder, wenn der Pegel fällt.

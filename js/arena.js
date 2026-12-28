@@ -243,7 +243,7 @@
     run.chain = 0;
     if (cut) flash("🔥 −" + cut, "combo");
     if (hasMod("wasser")) {   /* Flut (v2.228): jeder Fehler hebt den Pegel; bei 3 kommt die Sturmflut und kostet ein weiteres Herz */
-      run.flood = (run.flood || 0) + 1;
+      run.flood = (run.flood || 0) + 1; run.fc = 0;
       if (run.flood >= 3) { run.flood = 0; flash("🌊 Sturmflut! −1 ❤️", "combo"); if (run.eg && run.lives > 1) run.lives--; else if (!(hasMod("erde") && !run.shieldUsed)) return true; }
       else flash("🌊 Flut " + run.flood + "/3 · weniger Zeit", "combo");
       floodPaint();
@@ -255,10 +255,10 @@
   function floodPaint() {
     var el = document.getElementById("arFlood");
     if (!run || run.done || !hasMod("wasser")) { if (el) el.remove(); return; }
-    if (!el) { el = document.createElement("div"); el.id = "arFlood"; el.innerHTML = '<i></i><i></i>'; document.body.appendChild(el); }
-    var f = run.flood || 0; el.className = "fl" + f; el.style.height = (f * 14) + "%";
+    if (!el) { el = document.createElement("div"); el.id = "arFlood"; el.innerHTML = '<i></i><i></i><i></i>'; document.body.appendChild(el); }
+    var f = run.flood || 0; el.className = "fl" + f + ((run.fc || 0) >= 2 ? " calm" : ""); el.style.height = ([0, 30, 58][f] || 0) + "%";
   }
-  function floodDown() { if (hasMod("wasser") && run.flood > 0 && run.chain % 5 === 0) { run.flood--; flash("🌊 Pegel sinkt " + run.flood + "/3", "ok"); floodPaint(); } }
+  function floodDown() { if (!hasMod("wasser")) return; run.fc = (run.fc || 0) + 1; if (run.flood > 0 && run.chain % 5 === 0) { run.fc = 0; run.flood--; flash("🌊 Pegel sinkt " + run.flood + "/3", "ok"); floodPaint(); } }
   var shufTimer = null;
   function egFx() {
     if (shufTimer) { clearInterval(shufTimer); shufTimer = null; }
