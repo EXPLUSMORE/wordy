@@ -1171,7 +1171,7 @@
   /* Boss-Besonderheiten je Element (v2.213) */
   var BOSS_MODS = {
     feuer: { ic: "🔥", n: "Flammenschaden", d: "Jeder Fehler brennt die Hälfte deiner aktuellen Serie weg." },
-    wasser: { ic: "🌊", n: "Strömung", d: "Die Antworten wechseln ständig ihre Plätze." },
+    wasser: { ic: "🌊", n: "Flut", d: "Jeder Fehler hebt den Wasserpegel. Bei 3 kommt die Sturmflut und kostet ein weiteres Herz. Je 5 richtige in Folge senken ihn um 1." },
     erde: { ic: "🛡️", n: "Steinschild", d: "Der erste Fehler kostet kein Herz: das Schild fängt ihn ab." },
     luft: { ic: "💨", n: "Sturmböen", d: "Die Zeit je Wort ist jedes Mal anders, mal kurz, mal lang." },
     schatten: { ic: "🌑", n: "Dunkelheit", d: "Das Wort verschwindet nach anderthalb Sekunden." },

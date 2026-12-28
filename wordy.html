@@ -2075,8 +2075,8 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
 .bi-fire,.bi-water,.bi-ice,.bi-dark,.bi-earth,.bi-air{height:64px;display:flex;align-items:center;justify-content:center;gap:6px;position:relative;font-size:24px;overflow:hidden}
 .bi-fire span{animation:biBurn 3.2s infinite}.bi-fire span:nth-child(n+4){animation-name:biBurn2}.bi-fire i{font-style:normal;animation:biWrong 3.2s infinite}.bi-fire b{position:absolute;right:30%;animation:biFlame 3.2s infinite}
 @keyframes biBurn{0%,60%{opacity:1}70%,100%{opacity:1}}@keyframes biBurn2{0%,60%{opacity:1;transform:none}72%{opacity:0;transform:translateY(-14px) scale(.4)}100%{opacity:0}}@keyframes biWrong{0%,55%{opacity:0}60%,100%{opacity:1}}@keyframes biFlame{0%,58%{opacity:0;transform:scale(.3)}68%{opacity:1;transform:scale(1.5)}100%{opacity:0}}
-.bi-water span{width:44px;height:44px;border-radius:12px;background:#1d6fb8;display:grid;place-items:center;font-weight:800;font-size:18px;animation:biSwap 2.4s infinite}.bi-water span:nth-child(2){animation-delay:.3s}.bi-water span:nth-child(3){animation-delay:.6s}.bi-water span:nth-child(4){animation-delay:.9s}
-@keyframes biSwap{0%,40%{transform:translateX(0)}50%{transform:translateX(52px) rotate(10deg)}60%,100%{transform:translateX(0)}}
+.bi-water span{min-width:44px;padding:6px 8px;border-radius:12px;background:#1d6fb8;color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;opacity:.25;animation:biRise 3.6s infinite}.bi-water span:nth-child(2){animation-delay:.9s}.bi-water span:nth-child(3){animation-delay:1.8s}.bi-water b{position:absolute;right:8%;font-size:16px;opacity:0;animation:biBoom 3.6s infinite}
+@keyframes biRise{0%{opacity:.25;transform:translateY(8px)}15%,70%{opacity:1;transform:none}100%{opacity:.25}}@keyframes biBoom{0%,55%{opacity:0}65%,90%{opacity:1}100%{opacity:0}}
 .bi-earth u{text-decoration:none;font-size:34px}.bi-earth s{text-decoration:none;position:absolute;left:46%;font-size:30px;animation:biShield 2.4s infinite}.bi-earth i{font-style:normal;position:absolute;left:62%;animation:biHit 2.4s infinite}
 @keyframes biShield{0%,30%{opacity:0;transform:scale(.4)}45%,100%{opacity:1;transform:scale(1)}}@keyframes biHit{0%,40%{transform:translateX(50px);opacity:0}55%{transform:translateX(0);opacity:1}100%{opacity:0;transform:translateX(0) scale(1.6)}}
 .bi-air{flex-direction:column;align-items:stretch;justify-content:center;gap:5px;padding:0 6%}.bi-air i{display:block;height:9px;border-radius:5px;background:#7a8cc0;width:var(--w);animation:biAir 2.6s infinite}.bi-air i:nth-child(2){animation-delay:.4s}.bi-air i:nth-child(3){animation-delay:.8s}@keyframes biAir{0%{width:100%}100%{width:var(--w)}}
@@ -2135,7 +2135,7 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
 </style>
 
 
-<script>window.WORDY_VERSION="2.226.0";window.WORDY_BUILD="0057336a21";</script>
+<script>window.WORDY_VERSION="2.227.0";window.WORDY_BUILD="5c7d5300b2";</script>
 </head>
 <body>
 <div id="app">
@@ -17637,7 +17637,7 @@ window.SENTENCES = (window.SENTENCES || []).concat([
   /* Boss-Besonderheiten je Element (v2.213) */
   var BOSS_MODS = {
     feuer: { ic: "🔥", n: "Flammenschaden", d: "Jeder Fehler brennt die Hälfte deiner aktuellen Serie weg." },
-    wasser: { ic: "🌊", n: "Strömung", d: "Die Antworten wechseln ständig ihre Plätze." },
+    wasser: { ic: "🌊", n: "Flut", d: "Jeder Fehler hebt den Wasserpegel. Bei 3 kommt die Sturmflut und kostet ein weiteres Herz. Je 5 richtige in Folge senken ihn um 1." },
     erde: { ic: "🛡️", n: "Steinschild", d: "Der erste Fehler kostet kein Herz: das Schild fängt ihn ab." },
     luft: { ic: "💨", n: "Sturmböen", d: "Die Zeit je Wort ist jedes Mal anders, mal kurz, mal lang." },
     schatten: { ic: "🌑", n: "Dunkelheit", d: "Das Wort verschwindet nach anderthalb Sekunden." },
@@ -25701,7 +25701,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
   /* Animierte Erklärung der Boss-Besonderheiten */
   var BI_ANIM = {
     feuer: '<div class="bi-fire"><span>✅</span><span>✅</span><span>✅</span><span>✅</span><span>✅</span><span>✅</span><i>❌</i><b>🔥</b></div>',
-    wasser: '<div class="bi-water"><span>A</span><span>B</span><span>C</span><span>D</span></div>',
+    wasser: '<div class="bi-water"><span>🌊 1</span><span>🌊 2</span><span>🌊 3</span><b>💥 −1 ❤️</b></div>',
     erde: '<div class="bi-earth"><u>❤️</u><s>🛡️</s><i>💥</i></div>',
     luft: '<div class="bi-air"><i style="--w:90%"></i><i style="--w:45%"></i><i style="--w:70%"></i></div>',
     schatten: '<div class="bi-dark"><b>apple</b></div>',
@@ -28810,15 +28810,20 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     if (hasMod("feuer") && run.chain > 1) { cut = Math.floor(run.chain / 2); run.correct = Math.max(0, run.correct - cut); }
     run.chain = 0;
     if (cut) flash("🔥 −" + cut, "combo");
+    if (hasMod("wasser")) {   /* Flut (v2.228): jeder Fehler hebt den Pegel; bei 3 kommt die Sturmflut und kostet ein weiteres Herz */
+      run.flood = (run.flood || 0) + 1;
+      if (run.flood >= 3) { run.flood = 0; flash("🌊 Sturmflut! −1 ❤️", "combo"); if (run.eg && run.lives > 1) run.lives--; else if (!(hasMod("erde") && !run.shieldUsed)) return true; }
+      else flash("🌊 Flut " + run.flood + "/3", "combo");
+    }
     if (hasMod("erde") && !run.shieldUsed) { run.shieldUsed = true; flash("🛡️ geschützt!", "ok"); return false; }
     if (run.eg && run.lives > 1) { run.lives--; return false; }
     return true;
   }
+  function floodDown() { if (hasMod("wasser") && run.flood > 0 && run.chain % 5 === 0) { run.flood--; flash("🌊 Pegel sinkt " + run.flood + "/3", "ok"); } }
   var shufTimer = null;
   function egFx() {
     if (shufTimer) { clearInterval(shufTimer); shufTimer = null; }
     if (!run || !run.eg) return;
-    if (hasMod("wasser")) shufTimer = setInterval(function () { var box = $(".ar-opts"); if (!box || !run || run.locked) return; var k = Array.prototype.slice.call(box.children); S.shuffle(k).forEach(function (n) { box.appendChild(n); }); }, 1800);
     if (hasMod("schatten")) setTimeout(function () { var w = $(".ar-word"); if (w) w.classList.add("ar-dark"); }, 1500);
   }
   function typeNorm(s) { return String(s || "").toLowerCase().replace(/\([^)]*\)/g, " ").replace(/^to\s+/, "").replace(/[^a-zäöüß0-9 ]/g, " ").replace(/\s+/g, " ").trim(); }
@@ -28836,7 +28841,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     if (!run || run.locked) return; var inp = $("#arTy"), w = run.cur; if (!inp || !w) return;
     var ok = typeOk(w, inp.value); run.locked = true;
     if (ok) {
-      hit(w, 1); run.chain = (run.chain || 0) + 1; inp.classList.add("ok");
+      hit(w, 1); run.chain = (run.chain || 0) + 1; floodDown(); inp.classList.add("ok");
       if (run.correct >= run.eg.target) { paintHud(); return setTimeout(function () { finish("won"); }, 650); }
     } else {
       inp.classList.add("bad"); inp.value = w.en; miss(w);
@@ -28886,7 +28891,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     var btns = $$(".ar-opt");
     if (o.ok) {
       btns[i].classList.add("right");
-      hit(w, run.mode === "hunt" ? 1.4 : 1); run.chain = (run.chain || 0) + 1;
+      hit(w, run.mode === "hunt" ? 1.4 : 1); run.chain = (run.chain || 0) + 1; floodDown();
       if (run.mode === "blitz") run.left = Math.min(run.cap, run.left + 1500);
       if (run.mode === "survival") {
         if (!run.eg && run.correct % 5 === 0) run.qTotal = Math.max(2800, run.qTotal - 300);

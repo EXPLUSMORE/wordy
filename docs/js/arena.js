@@ -242,15 +242,20 @@
     if (hasMod("feuer") && run.chain > 1) { cut = Math.floor(run.chain / 2); run.correct = Math.max(0, run.correct - cut); }
     run.chain = 0;
     if (cut) flash("🔥 −" + cut, "combo");
+    if (hasMod("wasser")) {   /* Flut (v2.228): jeder Fehler hebt den Pegel; bei 3 kommt die Sturmflut und kostet ein weiteres Herz */
+      run.flood = (run.flood || 0) + 1;
+      if (run.flood >= 3) { run.flood = 0; flash("🌊 Sturmflut! −1 ❤️", "combo"); if (run.eg && run.lives > 1) run.lives--; else if (!(hasMod("erde") && !run.shieldUsed)) return true; }
+      else flash("🌊 Flut " + run.flood + "/3", "combo");
+    }
     if (hasMod("erde") && !run.shieldUsed) { run.shieldUsed = true; flash("🛡️ geschützt!", "ok"); return false; }
     if (run.eg && run.lives > 1) { run.lives--; return false; }
     return true;
   }
+  function floodDown() { if (hasMod("wasser") && run.flood > 0 && run.chain % 5 === 0) { run.flood--; flash("🌊 Pegel sinkt " + run.flood + "/3", "ok"); } }
   var shufTimer = null;
   function egFx() {
     if (shufTimer) { clearInterval(shufTimer); shufTimer = null; }
     if (!run || !run.eg) return;
-    if (hasMod("wasser")) shufTimer = setInterval(function () { var box = $(".ar-opts"); if (!box || !run || run.locked) return; var k = Array.prototype.slice.call(box.children); S.shuffle(k).forEach(function (n) { box.appendChild(n); }); }, 1800);
     if (hasMod("schatten")) setTimeout(function () { var w = $(".ar-word"); if (w) w.classList.add("ar-dark"); }, 1500);
   }
   function typeNorm(s) { return String(s || "").toLowerCase().replace(/\([^)]*\)/g, " ").replace(/^to\s+/, "").replace(/[^a-zäöüß0-9 ]/g, " ").replace(/\s+/g, " ").trim(); }
@@ -268,7 +273,7 @@
     if (!run || run.locked) return; var inp = $("#arTy"), w = run.cur; if (!inp || !w) return;
     var ok = typeOk(w, inp.value); run.locked = true;
     if (ok) {
-      hit(w, 1); run.chain = (run.chain || 0) + 1; inp.classList.add("ok");
+      hit(w, 1); run.chain = (run.chain || 0) + 1; floodDown(); inp.classList.add("ok");
       if (run.correct >= run.eg.target) { paintHud(); return setTimeout(function () { finish("won"); }, 650); }
     } else {
       inp.classList.add("bad"); inp.value = w.en; miss(w);
@@ -318,7 +323,7 @@
     var btns = $$(".ar-opt");
     if (o.ok) {
       btns[i].classList.add("right");
-      hit(w, run.mode === "hunt" ? 1.4 : 1); run.chain = (run.chain || 0) + 1;
+      hit(w, run.mode === "hunt" ? 1.4 : 1); run.chain = (run.chain || 0) + 1; floodDown();
       if (run.mode === "blitz") run.left = Math.min(run.cap, run.left + 1500);
       if (run.mode === "survival") {
         if (!run.eg && run.correct % 5 === 0) run.qTotal = Math.max(2800, run.qTotal - 300);

@@ -1,3 +1,9 @@
+## 2.227.1 – Wasser-Besonderheit „Flut“ statt „Strömung“
+
+- Die Antworten wechseln bei Wasser-Ungetümen **nicht mehr** ihre Plätze (zu unberechenbar).
+- Neu: **Flut**. Jeder Fehler hebt den Wasserpegel (1/3, 2/3). Bei 3 kommt die Sturmflut und kostet ein weiteres Herz. Je 5 richtige in Folge senken den Pegel um 1. Alles bleibt an festen Plätzen.
+- Erklär-Animation angepasst.
+
 ## 2.227.0 – 125 weitere Wissens-Häppchen
 
 - **Je Fach 25 neue Häppchen** (Physik, Chemie, Biologie, Erde & Weltall, Gesellschaft & Alltag): insgesamt jetzt **150**. Die wichtigsten Grundlagen, die jedes Kind und jeder Erwachsene verstanden haben sollte (Kräfte, Energie, Stoffe, Körper, Klima, Weltall, Demokratie, Geld, Internet, Sicherheit).

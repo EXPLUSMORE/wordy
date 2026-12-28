@@ -2171,7 +2171,7 @@
   /* Animierte Erklärung der Boss-Besonderheiten */
   var BI_ANIM = {
     feuer: '<div class="bi-fire"><span>✅</span><span>✅</span><span>✅</span><span>✅</span><span>✅</span><span>✅</span><i>❌</i><b>🔥</b></div>',
-    wasser: '<div class="bi-water"><span>A</span><span>B</span><span>C</span><span>D</span></div>',
+    wasser: '<div class="bi-water"><span>🌊 1</span><span>🌊 2</span><span>🌊 3</span><b>💥 −1 ❤️</b></div>',
     erde: '<div class="bi-earth"><u>❤️</u><s>🛡️</s><i>💥</i></div>',
     luft: '<div class="bi-air"><i style="--w:90%"></i><i style="--w:45%"></i><i style="--w:70%"></i></div>',
     schatten: '<div class="bi-dark"><b>apple</b></div>',
