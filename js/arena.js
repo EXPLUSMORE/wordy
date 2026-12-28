@@ -171,7 +171,7 @@
     }
   }
   var hbStorm = false;   // Herbst: Gewitter-Arena, je weniger Zeit, desto stärker der Wind
-  function stopClock() { if (shufTimer) { clearInterval(shufTimer); shufTimer = null; } if (timer) clearInterval(timer); timer = null; if (hbStorm) { hbStorm = false; global.VTS2.storm(0); } }
+  function stopClock() { var fe = document.getElementById("arFlood"); if (fe) fe.remove(); if (shufTimer) { clearInterval(shufTimer); shufTimer = null; } if (timer) clearInterval(timer); timer = null; if (hbStorm) { hbStorm = false; global.VTS2.storm(0); } }
 
   /* ================= Modus 1: Match-Rausch ================= */
   function renderMatch() {
@@ -245,17 +245,25 @@
     if (hasMod("wasser")) {   /* Flut (v2.228): jeder Fehler hebt den Pegel; bei 3 kommt die Sturmflut und kostet ein weiteres Herz */
       run.flood = (run.flood || 0) + 1;
       if (run.flood >= 3) { run.flood = 0; flash("🌊 Sturmflut! −1 ❤️", "combo"); if (run.eg && run.lives > 1) run.lives--; else if (!(hasMod("erde") && !run.shieldUsed)) return true; }
-      else flash("🌊 Flut " + run.flood + "/3", "combo");
+      else flash("🌊 Flut " + run.flood + "/3 · weniger Zeit", "combo");
+      floodPaint();
     }
     if (hasMod("erde") && !run.shieldUsed) { run.shieldUsed = true; flash("🛡️ geschützt!", "ok"); return false; }
     if (run.eg && run.lives > 1) { run.lives--; return false; }
     return true;
   }
-  function floodDown() { if (hasMod("wasser") && run.flood > 0 && run.chain % 5 === 0) { run.flood--; flash("🌊 Pegel sinkt " + run.flood + "/3", "ok"); } }
+  function floodPaint() {
+    var el = document.getElementById("arFlood");
+    if (!run || run.done || !hasMod("wasser")) { if (el) el.remove(); return; }
+    if (!el) { el = document.createElement("div"); el.id = "arFlood"; el.innerHTML = '<i></i><i></i>'; document.body.appendChild(el); }
+    var f = run.flood || 0; el.className = "fl" + f; el.style.height = (f * 14) + "%";
+  }
+  function floodDown() { if (hasMod("wasser") && run.flood > 0 && run.chain % 5 === 0) { run.flood--; flash("🌊 Pegel sinkt " + run.flood + "/3", "ok"); floodPaint(); } }
   var shufTimer = null;
   function egFx() {
     if (shufTimer) { clearInterval(shufTimer); shufTimer = null; }
     if (!run || !run.eg) return;
+    floodPaint();
     if (hasMod("schatten")) setTimeout(function () { var w = $(".ar-word"); if (w) w.classList.add("ar-dark"); }, 1500);
   }
   function typeNorm(s) { return String(s || "").toLowerCase().replace(/\([^)]*\)/g, " ").replace(/^to\s+/, "").replace(/[^a-zäöüß0-9 ]/g, " ").replace(/\s+/g, " ").trim(); }
@@ -307,7 +315,7 @@
       }).join("") + '</div></div>';
     if ($("#arBoard")) { $("#arBoard").innerHTML = inner; }
     else el.innerHTML = chrome(inner);
-    if (run.mode === "survival") { if (run.eg && hasMod("luft")) run.qTotal = Math.round(run.eg.qms * (0.55 + Math.random() * 0.5)); run.qLeft = run.qTotal; var c = $("#arClock"); if (c) c.textContent = run.correct; }
+    if (run.mode === "survival") { if (run.eg && hasMod("luft")) run.qTotal = Math.round(run.eg.qms * (0.55 + Math.random() * 0.5)); if (run.eg && hasMod("wasser") && run.flood) run.qTotal = Math.round((hasMod("luft") ? run.qTotal : run.eg.qms) * (1 - 0.1 * run.flood)); run.qLeft = run.qTotal; var c = $("#arClock"); if (c) c.textContent = run.correct; }
     egFx();
     paintHud();
   }

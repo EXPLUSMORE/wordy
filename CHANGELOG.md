@@ -1,3 +1,8 @@
+## 2.227.2 – Flut sichtbar und mit Zeitdruck
+
+- Wasser-Ungetüme: Ein **Wasserpegel** steigt mit jedem Fehler von unten ins Bild (mit Wellen, bei 2/3 dunkler) und sinkt wieder, wenn der Pegel fällt.
+- **Zeitdruck:** Pro Pegelstufe 10 % weniger Zeit je Wort.
+
 ## 2.227.1 – Wasser-Besonderheit „Flut“ statt „Strömung“
 
 - Die Antworten wechseln bei Wasser-Ungetümen **nicht mehr** ihre Plätze (zu unberechenbar).

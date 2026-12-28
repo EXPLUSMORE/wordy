@@ -2082,6 +2082,10 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
 .bi-air{flex-direction:column;align-items:stretch;justify-content:center;gap:5px;padding:0 6%}.bi-air i{display:block;height:9px;border-radius:5px;background:#7a8cc0;width:var(--w);animation:biAir 2.6s infinite}.bi-air i:nth-child(2){animation-delay:.4s}.bi-air i:nth-child(3){animation-delay:.8s}@keyframes biAir{0%{width:100%}100%{width:var(--w)}}
 .bi-dark{background:radial-gradient(circle,#2b1a47,#0b0516)}.bi-dark b{font-size:30px;font-family:Georgia,serif;animation:biFade 2.8s infinite}@keyframes biFade{0%,35%{opacity:1}60%,100%{opacity:0}}
 .bi-ice span{width:30px;height:38px;border-radius:8px;background:#3aa9c9;display:grid;place-items:center;font-size:15px;font-weight:800}.bi-ice span.k{width:70px;animation:biKey 1.4s infinite}@keyframes biKey{50%{transform:scale(1.12);background:#8fe0f5}}
+#arFlood{position:fixed;left:0;right:0;bottom:0;height:0;z-index:70;pointer-events:none;background:linear-gradient(180deg,rgba(40,130,220,.38),rgba(10,60,140,.55));transition:height .9s ease,background .6s;overflow:hidden;border-top:3px solid rgba(190,230,255,.8)}
+#arFlood i{position:absolute;left:-10%;top:-10px;width:120%;height:16px;border-radius:50%;background:rgba(220,240,255,.55);animation:flWave 2.4s ease-in-out infinite}#arFlood i+i{top:-4px;opacity:.6;animation-duration:3.1s;animation-direction:reverse}
+#arFlood.fl2{background:linear-gradient(180deg,rgba(20,90,190,.5),rgba(5,30,100,.7))}#arFlood.fl2 i{animation-duration:1.4s}
+@keyframes flWave{0%,100%{transform:translateX(-4%)}50%{transform:translateX(4%)}}
 .ar-word.ar-dark{opacity:0;transition:opacity .9s}.ar-type{display:flex;gap:8px;margin-top:10px}.ar-type input{flex:1;font-size:20px;padding:10px;border-radius:12px;border:2px solid #3aa9c9;background:#0c2a35;color:#fff}.ar-type input.ok{border-color:#4FC48C}.ar-type input.bad{border-color:#e5484d}
 .eg-week{border-color:#7a8cc0}
 .pg-pill{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:#ffcf6b;color:#3a1204;border-radius:99px;padding:4px 12px;font-weight:800;font-size:12px;z-index:2;white-space:nowrap}
@@ -2135,7 +2139,7 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
 </style>
 
 
-<script>window.WORDY_VERSION="2.227.0";window.WORDY_BUILD="5c7d5300b2";</script>
+<script>window.WORDY_VERSION="2.227.1";window.WORDY_BUILD="0380e6a0fd";</script>
 </head>
 <body>
 <div id="app">
@@ -28739,7 +28743,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     }
   }
   var hbStorm = false;   // Herbst: Gewitter-Arena, je weniger Zeit, desto stärker der Wind
-  function stopClock() { if (shufTimer) { clearInterval(shufTimer); shufTimer = null; } if (timer) clearInterval(timer); timer = null; if (hbStorm) { hbStorm = false; global.VTS2.storm(0); } }
+  function stopClock() { var fe = document.getElementById("arFlood"); if (fe) fe.remove(); if (shufTimer) { clearInterval(shufTimer); shufTimer = null; } if (timer) clearInterval(timer); timer = null; if (hbStorm) { hbStorm = false; global.VTS2.storm(0); } }
 
   /* ================= Modus 1: Match-Rausch ================= */
   function renderMatch() {
@@ -28813,17 +28817,25 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
     if (hasMod("wasser")) {   /* Flut (v2.228): jeder Fehler hebt den Pegel; bei 3 kommt die Sturmflut und kostet ein weiteres Herz */
       run.flood = (run.flood || 0) + 1;
       if (run.flood >= 3) { run.flood = 0; flash("🌊 Sturmflut! −1 ❤️", "combo"); if (run.eg && run.lives > 1) run.lives--; else if (!(hasMod("erde") && !run.shieldUsed)) return true; }
-      else flash("🌊 Flut " + run.flood + "/3", "combo");
+      else flash("🌊 Flut " + run.flood + "/3 · weniger Zeit", "combo");
+      floodPaint();
     }
     if (hasMod("erde") && !run.shieldUsed) { run.shieldUsed = true; flash("🛡️ geschützt!", "ok"); return false; }
     if (run.eg && run.lives > 1) { run.lives--; return false; }
     return true;
   }
-  function floodDown() { if (hasMod("wasser") && run.flood > 0 && run.chain % 5 === 0) { run.flood--; flash("🌊 Pegel sinkt " + run.flood + "/3", "ok"); } }
+  function floodPaint() {
+    var el = document.getElementById("arFlood");
+    if (!run || run.done || !hasMod("wasser")) { if (el) el.remove(); return; }
+    if (!el) { el = document.createElement("div"); el.id = "arFlood"; el.innerHTML = '<i></i><i></i>'; document.body.appendChild(el); }
+    var f = run.flood || 0; el.className = "fl" + f; el.style.height = (f * 14) + "%";
+  }
+  function floodDown() { if (hasMod("wasser") && run.flood > 0 && run.chain % 5 === 0) { run.flood--; flash("🌊 Pegel sinkt " + run.flood + "/3", "ok"); floodPaint(); } }
   var shufTimer = null;
   function egFx() {
     if (shufTimer) { clearInterval(shufTimer); shufTimer = null; }
     if (!run || !run.eg) return;
+    floodPaint();
     if (hasMod("schatten")) setTimeout(function () { var w = $(".ar-word"); if (w) w.classList.add("ar-dark"); }, 1500);
   }
   function typeNorm(s) { return String(s || "").toLowerCase().replace(/\([^)]*\)/g, " ").replace(/^to\s+/, "").replace(/[^a-zäöüß0-9 ]/g, " ").replace(/\s+/g, " ").trim(); }
@@ -28875,7 +28887,7 @@ return mk(svg,function(st,fx,done){st.querySelector('.ice').classList.add('shake
       }).join("") + '</div></div>';
     if ($("#arBoard")) { $("#arBoard").innerHTML = inner; }
     else el.innerHTML = chrome(inner);
-    if (run.mode === "survival") { if (run.eg && hasMod("luft")) run.qTotal = Math.round(run.eg.qms * (0.55 + Math.random() * 0.5)); run.qLeft = run.qTotal; var c = $("#arClock"); if (c) c.textContent = run.correct; }
+    if (run.mode === "survival") { if (run.eg && hasMod("luft")) run.qTotal = Math.round(run.eg.qms * (0.55 + Math.random() * 0.5)); if (run.eg && hasMod("wasser") && run.flood) run.qTotal = Math.round((hasMod("luft") ? run.qTotal : run.eg.qms) * (1 - 0.1 * run.flood)); run.qLeft = run.qTotal; var c = $("#arClock"); if (c) c.textContent = run.correct; }
     egFx();
     paintHud();
   }
