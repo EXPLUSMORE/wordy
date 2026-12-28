@@ -1,6 +1,6 @@
 {
   "name": "wordy",
-  "version": "2.227.4",
+  "version": "2.227.5",
   "private": true,
   "description": "Wordy – Englisch-Vokabeltrainer",
   "dependencies": {

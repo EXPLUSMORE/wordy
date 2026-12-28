@@ -1,3 +1,8 @@
+## 2.227.5 – Sturmflut: Wasser war nicht zu sehen
+
+- Fehlerkorrektur: Bei der Sturmflut erschien nur der Schriftzug, das Wasser wurde sofort wieder auf 0 gesetzt. Jetzt füllt es den Bildschirm bis oben und weicht nach etwa 1,7 Sekunden zurück.
+- Der Schriftzug „STURMFLUT!“ steht unter den Antworten und verdeckt weder Herzen noch Frage.
+
 ## 2.227.4 – Sturmflut im Spiel
 
 - **Sturmflut** (3. Fehler bei Wasser-Ungetümen): Das Wasser schlägt bis zum oberen Rand, mit „STURMFLUT!“-Schriftzug, und weicht nach etwa 1,7 Sekunden zurück.

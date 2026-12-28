@@ -256,14 +256,15 @@
     var el = document.getElementById("arFlood");
     if (!run || run.done || !hasMod("wasser")) { if (el) el.remove(); return; }
     if (!el) { el = document.createElement("div"); el.id = "arFlood"; el.innerHTML = '<i></i><i></i><i></i>'; document.body.appendChild(el); }
+    if (run.surge) return;
     var f = run.flood || 0; el.className = "fl" + f + ((run.fc || 0) >= 2 ? " calm" : ""); el.style.height = ([0, 30, 58][f] || 0) + "%";
   }
   /* Sturmflut: das Wasser schlägt bis zum oberen Rand, überlagert die Antworten nur leicht (sie bleiben lesbar und antippbar) und weicht dann zurück */
   function stormSurge() {
     var el = document.getElementById("arFlood"); if (!el) { floodPaint(); el = document.getElementById("arFlood"); } if (!el) return;
-    el.className = "fl2 storm"; el.style.height = "100%";
+    run.surge = true; el.className = "fl2 storm"; el.style.height = "100%";
     var t = document.createElement("div"); t.id = "arStormTx"; t.textContent = "🌊 STURMFLUT!"; document.body.appendChild(t);
-    setTimeout(function () { if (t.parentNode) t.remove(); floodPaint(); }, 1700);
+    setTimeout(function () { if (t.parentNode) t.remove(); if (run) run.surge = false; floodPaint(); }, 1700);
   }
   function floodDown() { if (!hasMod("wasser")) return; run.fc = (run.fc || 0) + 1; if (run.flood > 0 && run.chain % 5 === 0) { run.fc = 0; run.flood--; flash("🌊 Pegel sinkt " + run.flood + "/3", "ok"); floodPaint(); } }
   var shufTimer = null;
