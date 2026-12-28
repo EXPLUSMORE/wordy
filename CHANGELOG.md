@@ -1,3 +1,8 @@
+## 2.228.0 – Tages-Boss wechselt täglich das Element
+
+- Sind alle Ungetüme besiegt, kommt der Tages-Boss jeden Tag aus einem anderen Element (Feuer, Wasser, Erde, Luft, Schatten, Eis, dann wieder von vorn), innerhalb des Elements reihum. „Morgen wartet …“ zeigt das Tier des nächsten Tages.
+- Das erste Besiegen bleibt Element für Element (Gehege-Freischaltung unverändert).
+
 ## 2.227.5 – Sturmflut: Wasser war nicht zu sehen
 
 - Fehlerkorrektur: Bei der Sturmflut erschien nur der Schriftzug, das Wasser wurde sofort wieder auf 0 gesetzt. Jetzt füllt es den Bildschirm bis oben und weicht nach etwa 1,7 Sekunden zurück.

@@ -2147,7 +2147,7 @@ body.arcGlitch #app{animation:arcGl .5s steps(2) 2}@keyframes arcGl{0%{transform
 </style>
 
 
-<script>window.WORDY_VERSION="2.227.4";window.WORDY_BUILD="526ffb4adc";</script>
+<script>window.WORDY_VERSION="2.227.5";window.WORDY_BUILD="ff031605e7";</script>
 </head>
 <body>
 <div id="app">
@@ -17636,7 +17636,11 @@ window.SENTENCES = (window.SENTENCES || []).concat([
   var RAID_BOSSES = MONSTERS.filter(function (m) { return m[3]; }).map(function (m) { return m[1]; }), UR = "Ur-Ungetüm";   // Ur-Ungetüm kommt nicht in die Reihe, sondern erst nach 30 ausgewachsenen Tieren
   /* Reihenfolge der Tages-Bosse (v2.213): Element für Element (Feuer → Wasser → Erde → Luft → Schatten → Eis), innerhalb eines Elements wie in MONSTERS; nächster Boss = erstes noch nicht besiegtes Tier, danach reihum */
   var RAID_ORDER = ELEMENTS.reduce(function (a, el) { return a.concat(MONSTERS.filter(function (m) { return m[3] === el.k; }).map(function (m) { return m[1]; })); }, []);
-  function nextBoss(skip) { var pb = eg().pen.b; for (var i = 0; i < RAID_ORDER.length; i++) { var n = RAID_ORDER[i]; if (n !== skip && !(pb[n] && pb[n].wins)) return n; } var w = eg().raid.wins || 0; return RAID_ORDER[w % RAID_ORDER.length]; }
+  function nextBoss(skip, off) { var pb = eg().pen.b; for (var i = 0; i < RAID_ORDER.length; i++) { var n = RAID_ORDER[i]; if (n !== skip && !(pb[n] && pb[n].wins)) return n; } /* alle besiegt (v2.228): jeden Tag ein anderes Element, innerhalb des Elements reihum */
+    var dn = Math.floor(Date.UTC(+today().slice(0, 4), +today().slice(5, 7) - 1, +today().slice(8, 10)) / 864e5) + (off || 0), el = ELEMENTS[dn % ELEMENTS.length].k,
+      ms = MONSTERS.filter(function (m) { return m[3] === el; }).map(function (m) { return m[1]; }), c = ms[Math.floor(dn / ELEMENTS.length) % ms.length];
+    if (c === skip && ms.length > 1) c = ms[(ms.indexOf(c) + 1) % ms.length];
+    return c; }
   function elOpenIdx() { var pb = eg().pen.b; for (var i = 0; i < ELEMENTS.length; i++) if (MONSTERS.some(function (m) { return m[3] === ELEMENTS[i].k && !(pb[m[1]] && pb[m[1]].wins); })) return i; return ELEMENTS.length; }
   function monOf(name) { for (var i = 0; i < MONSTERS.length; i++) if (MONSTERS[i][1] === name) return MONSTERS[i]; return null; }
   function urReady() { var p = eg().pen; return RAID_BOSSES.every(function (n) { return penStage(p.b[n]) >= 3; }); }
@@ -17672,7 +17676,7 @@ window.SENTENCES = (window.SENTENCES || []).concat([
   function raidInfo() {
     var r = eg().raid, wk = today();
     if (r.wk !== wk) { r.wk = wk; r.won = 0; r.tries = 0; }
-    var lvl = Math.min(20, r.wins || 0), pb = eg().pen.b, boss = r.won && r.boss ? r.boss : nextBoss(), nxt = nextBoss(boss);
+    var lvl = Math.min(20, r.wins || 0), pb = eg().pen.b, boss = r.won && r.boss ? r.boss : nextBoss(), nxt = nextBoss(boss, 1);
     if (urReady() && !(pb[UR] && pb[UR].wins)) { if (!r.won) boss = UR; else nxt = UR; }   // Ur-Ungetüm: erster Kampf, sobald alle 30 ausgewachsen sind
     return { on: egOn("raid"), wk: wk, won: !!r.won, wins: r.wins || 0, tries: r.tries, best: r.best || 0, lvl: lvl, boss: boss, next: nxt,
       mods: modsOf(boss), target: raidTune(r.wins || 0).target, lives: 3, qms: raidTune(r.wins || 0).qms, coins: 2500 };
