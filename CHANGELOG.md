@@ -1,3 +1,8 @@
+## 2.229.0 – Tages-Boss: jeden Tag ein anderes Element
+
+- Der Tages-Boss wechselt von Anfang an täglich das Element (nie zwei Tage hintereinander dasselbe), im Element kommt das erste noch unbesiegte Tier; sind alle besiegt, reihum.
+- Gehege: Ein Element ist sichtbar, sobald dort ein Tier besiegt wurde oder es heute dran ist (vorher Element für Element).
+
 ## 2.228.0 – Tages-Boss wechselt täglich das Element
 
 - Sind alle Ungetüme besiegt, kommt der Tages-Boss jeden Tag aus einem anderen Element (Feuer, Wasser, Erde, Luft, Schatten, Eis, dann wieder von vorn), innerhalb des Elements reihum. „Morgen wartet …“ zeigt das Tier des nächsten Tages.
